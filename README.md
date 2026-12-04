@@ -1,0 +1,129 @@
+# Physics vs AI: the 2026 eastern Pacific hurricanes
+
+A runnable demo that replays every forecast four global models made for this season's twelve
+eastern Pacific hurricanes, side by side with where the storms really went:
+
+| Model | Who | Kind | Starts from |
+|---|---|---|---|
+| **GFS** | NOAA | physics (dynamical NWP) | NOAA analysis |
+| **AIGFS** | NOAA | AI (GraphCast architecture) | the same NOAA analysis |
+| **IFS** ("the European") | ECMWF | physics (dynamical NWP) | ECMWF analysis |
+| **AIFS** | ECMWF | AI (graph transformer) | the same ECMWF analysis |
+| **HAFS-A** | NOAA | physics, hurricane-specific, 2 km moving nest | reference for intensity |
+
+Each AI model is paired with the physics model that shares its starting data, so the
+comparison isolates the forecast engine.
+
+![Storm replay: Hurricane Simon, forecasts from Oct 9 00Z](docs/replay.png)
+
+![Season scorecard](docs/scorecard.png)
+
+## What the 2026 season shows
+
+From 222 forecasts (00 and 12 UTC, Jul 20 to Oct 28), verified against NHC's operational fixes:
+
+- **AI wins on track.** Mean 72-hour track error, same 145 cases for all four models:
+  AIFS 89 km, IFS 114 km, AIGFS 121 km, GFS 143 km. Each AI model beat the physics model it was
+  built from at every lead time from 12 hours on, and AIFS had the smallest 72-hour error for 10 of the 12 hurricanes.
+- **AI loses on intensity.** At 48 hours the AI models forecast storms 30 to 41 kt weaker than
+  observed, against about 20 kt for GFS and IFS and 5 kt for HAFS-A. Their 25 km grids (and
+  training on smoothed ERA5 reanalysis) blur a hurricane's eyewall.
+- **Hurricane Simon** (Oct 2026, 134 kt, skirted Cabo Corrientes then stalled offshore): the
+  Oct 9 00Z forecasts open the demo. AIFS was 34 km off at 72 hours versus 119 km for IFS and
+  206 km for GFS, while forecasting a peak of 42 kt for a storm that reached 134 kt. HAFS-A
+  forecast 112 kt.
+
+The lesson for a customer: use AI for where, physics (or AI with a physics or ML correction,
+such as ECMWF's AIFS-TC) for how strong. Hybrid, not replacement.
+
+## Run it
+
+**Laptop, nothing to install:** open `demo/index.html` in a browser. All data is in
+`demo/data/*.js` and the fonts are bundled, so it works offline.
+
+**Laptop, container:**
+
+```bash
+podman build -t wx-demo -f Containerfile .
+podman run --rm -p 8080:8080 wx-demo           # http://localhost:8080
+```
+
+**OpenShift** (any 4.x cluster, no GPU needed):
+
+```bash
+oc new-project wx-demo
+oc apply -k deploy/openshift          # ImageStream, BuildConfig, PVC, Deployment, Service, Route, CronJob
+oc start-build wx-demo --follow       # builds the Containerfile from this repo (BuildConfig uses the main branch)
+oc get route wx-web                   # open the URL
+oc create job refresh-now --from=cronjob/wx-refresh   # re-pull and re-verify now (30-60 min first time)
+```
+
+The CronJob re-runs the pipeline daily at 06:00 UTC into the shared volume; the web pod serves
+whatever is there and seeds the volume from the image on first start.
+
+**OpenShift AI:** open `notebooks/explore.ipynb` in a workbench to slice the verification
+yourself (by storm, lead time, model family) with pandas.
+
+## Presenter walkthrough (about 5 minutes)
+
+1. **Storm replay** opens on Hurricane Simon, forecast made Oct 9 00Z, playing. Point at the white
+   line (what happened) and the five coloured forecasts drawing in. Watch the distance column:
+   AIFS and AIGFS (cool colours, AI) stay closest; GFS (orange) drifts west.
+2. Glance at **Peak wind**: the white line climbs to 134 kt; the AI lines stay near 40 to 70 kt.
+   Only HAFS-A (dashed pink) gets close. Same AI forecast, right place, wrong strength.
+3. Turn **Auto tour** on and let it step through forecasts and storms, or pick Polo (strongest
+   of the season, 892 hPa) from the list.
+4. **Wind fields**: four panels, same storm, same moment. GFS and AIGFS share starting data, as do
+   IFS and AIFS. The AI panels keep the storm in the right spot but smear the core.
+5. **Season scorecard**: the two charts are the whole story. Track error, AI lower. Intensity
+   bias, AI further below zero. The table shows it held storm by storm.
+6. **How it runs**: the same container on a laptop and on OpenShift; open data in, a Job does the
+   work, a Route serves it. Running an AI model yourself is the next step: a GPU node and
+   OpenShift AI model serving.
+
+Keyboard: space pauses, left and right arrows step six hours.
+
+## How the data is made
+
+```
+pipeline/
+  tcvitals.py        observed positions: NHC/JTWC TCVitals from the NOAA GFS bucket, every 6 h
+  models.py          where each model's open data lives; HTTP range reads of MSLP + 10 m wind only
+  tracker.py         one vortex tracker applied identically to GFS, AIGFS, IFS and AIFS
+  build_season.py    picks the cases, fetches, tracks, verifies, writes the stats
+  package_demo.py    writes demo/data/*.js
+  build_basemap.py   Natural Earth coastlines clipped to the region
+```
+
+```bash
+pip install -r requirements.txt
+python3 pipeline/build_season.py --cache /tmp/wx-cache           # writes demo/data/
+python3 pipeline/build_season.py --cache /tmp/wx-cache --storms 20E   # one storm, ~3 minutes
+```
+
+A full run reads about 10,000 forecast steps (about 2 MB each after range requests) and takes
+30 to 60 minutes; reruns use the cache.
+
+**Method and caveats**
+
+- Cases: every 00 and 12 UTC forecast while a 2026 eastern Pacific hurricane was at least tropical
+  storm strength with 24 h or more of life left; forecast hours 0 to 120 every 6 h.
+- Observed track: operational TCVitals, the real-time fixes NHC sends to the models. NHC's final
+  best track (released months after the season) will differ slightly.
+- Tracker: lowest smoothed sea-level pressure within 300 km of a persistence first guess,
+  kept only while there is a closed low (1 hPa below its 300 km ring) with cyclonic 10 m winds.
+  Operational trackers use more fields, so absolute errors are a little larger than NHC's
+  published model verification; the comparison between models is fair because every model
+  goes through the same code.
+- Intensity: strongest 10 m wind within 150 km of the centre on each model's 0.25 degree grid.
+  HAFS-A positions and intensities come from NOAA's own tracker output.
+- "Homogeneous" track statistics use only cases where all four global models still had the
+  storm. HAFS-A is shown alongside, not in that sample.
+- Not an official forecast. Follow NHC, SMN-CONAGUA and Protección Civil.
+
+## Data and licences
+
+- NOAA GFS, AIGFS, HAFS and TCVitals: NOAA Open Data Dissemination on AWS (public domain).
+- ECMWF IFS and AIFS open data: © ECMWF, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+- Coastlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- Fonts: Red Hat Display, Text and Mono (SIL Open Font License, `demo/fonts/OFL.txt`).
