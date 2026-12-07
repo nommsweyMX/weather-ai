@@ -1,0 +1,283 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storm Forecasting Landing</title>
+<meta name="description" content="Start small with AI storm forecasting: a bite-by-bite path, who it's for, the cost of doing nothing, and use cases for the Fed Civ, LEJ and Financials pods.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+
+/* landing page: hero, five-question strip, bite stepper, pod sections, calculator */
+.nav a{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;border-bottom:4px solid transparent;margin-bottom:-4px;min-height:48px;display:flex;align-items:center}
+.nav a:hover{color:#fff;background:#292929}.nav a[aria-current=page]{color:#fff;font-weight:700;border-bottom-color:#fff}
+.nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.eyebrow{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:4px solid var(--redsolid);background:var(--soft);margin:20px 0}
+.five div{padding:16px 18px}.five div+div{border-left:1px solid var(--line)}
+.five b{display:block;font:700 18px "Red Hat Display",sans-serif;margin-bottom:6px}
+.five p{margin:0;font-size:15px}.five div:last-child{background:light-dark(#fce3e3,#2a1515)}.five div:last-child b{color:var(--red)}
+.bites{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:b}
+.bites li{border:1px solid var(--line);border-top:6px solid var(--grey);padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.bites li+li{border-left:0}
+.bites li:nth-child(1){border-top-color:#f9a8a8}.bites li:nth-child(2){border-top-color:#f56e6e}.bites li:nth-child(3){border-top-color:#ee0000}.bites li:nth-child(4){border-top-color:#a60000}.bites li:nth-child(5){border-top-color:#5f0000}
+.bites .n{font:700 13px "Red Hat Text";color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bites h3{font-size:19px;margin:0}
+.bites .t{font:500 14px "Red Hat Mono",monospace;color:var(--red)}
+.bites dl{margin:0;font-size:14px}.bites dt{font-weight:700;margin-top:6px}.bites dd{margin:0;color:var(--muted)}
+.pod{border-top:1px solid var(--line)}
+.podhead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.podhead .tag{font:700 13px "Red Hat Text";background:#151515;color:#fff;padding:3px 10px;text-transform:uppercase;letter-spacing:.06em}
+.lead-uc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);margin:20px 0}
+.w5{border:1px solid var(--line);background:var(--card)}
+.w5 div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.w5 div:last-child{border-bottom:0;background:light-dark(#fce3e3,#2a1515)}
+.w5 b{font-family:"Red Hat Display",sans-serif}.w5 div:last-child b{color:var(--red)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.calc form{display:grid;gap:14px}
+.calc label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.calc input{font:500 18px "Red Hat Mono",monospace;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;min-height:44px;width:100%}
+.calc output{display:block;font:700 clamp(34px,4.6vw,56px)/1 "Red Hat Display",sans-serif;color:var(--red);margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.box{border:1px solid var(--line);background:var(--soft);padding:18px 20px}
+.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid var(--redsolid);background:var(--soft);margin:24px 0}
+.sa div{padding:16px 18px}.sa div+div{border-left:1px solid var(--line)}
+.sa b{display:block;font:700 15px "Red Hat Display",sans-serif;margin-bottom:4px}.sa p{margin:0;font-size:15px}
+.sa div:last-child b{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin:8px 0 0}
+.fig-n{font:700 clamp(28px,3.4vw,42px)/1 "Red Hat Display",sans-serif;white-space:nowrap}.fig-n.red{color:var(--red)}
+.fig-l{font-size:14px;color:var(--muted);margin-top:6px}
+.alt{background:var(--soft)}
+@media(max-width:1000px){.bites{grid-template-columns:minmax(0,1fr)}.bites li+li{border-left:1px solid var(--line);border-top-width:6px}.five{grid-template-columns:minmax(0,1fr)}.five div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.hero,.lead-uc,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.w5 div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Forecasting the storm</b><span>AI storm forecasting on the platform agencies already run · start here · December 2026</span></div></header>
+<nav class="tabs nav" aria-label="Site"><div class="wrap">
+<a href="landing.html" aria-current="page">Start here</a>
+<a href="showcase.html">Solution Showcase</a>
+<a href="index.html">Briefing kit</a>
+<a href="presentation/slides.html">Deck</a>
+<a href="demo/index.html">Live demo</a>
+</div></nav>
+
+<main>
+<section class="band"><div class="wrap hero">
+<div>
+<div class="eyebrow">For account SAs in the Fed Civ, LEJ and Financials pods</div>
+<h1>Better storm tracks, days earlier, one bite at a time</h1>
+<p class="lead">Open AI weather models put hurricane tracks closer to the truth three to four days out than the physics models agencies plan on today. Agencies don't need a new supercomputer to use them. They need a container, a platform they already run, and a first step small enough to say yes to this week.</p>
+<a class="btn primary" href="#bites">See the five bites</a><a class="btn" href="showcase.html">15 takeaways for ASAs</a>
+</div>
+<div>
+<div class="figs">
+<div><div class="fig-n red">34 km</div><div class="fig-l">AIFS track error, Hurricane Simon at 72 h. Best physics: 119 km.</div></div>
+<div><div class="fig-n red">20 km</div><div class="fig-l">AIGFS track error, Trudy at 96 h. Physics: about 460 km.</div></div>
+<div><div class="fig-n">1 laptop</div><div class="fig-l">All it takes to replay and score a storm. No GPU needed.</div></div>
+</div>
+<p class="note" style="margin-top:14px">One forecast cycle per storm from the weather-ai demo, scored against NHC best-track positions. AI did not win every lead time or every storm, and it was weaker on intensity. See the <a href="index.html#cases">case study</a>.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="five"><div class="wrap">
+<h2>Who, what, why, how, and the cost of doing nothing</h2>
+<p class="lead">The whole story on one line, for any agency that has to act before a storm arrives.</p>
+<div class="five">
+<div><b>Who</b><p>Agencies that must commit people, ships, money or supplies three to five days before landfall. The buyer is the mission owner who makes that call; the user is the platform team that already runs OpenShift.</p></div>
+<div><b>What</b><p>Open AI weather models (ECMWF AIFS, NOAA AIGFS, Google GraphCast) in a UBI container on Red Hat OpenShift AI, scored against physics models for the agency's own storms and wired into the decisions it already makes.</p></div>
+<div><b>Why</b><p>Track decides where to move things, and this season AI tracks were 3 to 20 times closer at three to four days out. A good "where" a day earlier is a day more to act calmly. It is decision support beside NHC, never a replacement for official warnings.</p></div>
+<div><b>How</b><p>Bite by bite. A laptop replay in an hour, the agency's own storm in a day, the same container inside their walls in two weeks, a shadow season, then production and edge. Every bite leaves proof and has a clear exit.</p></div>
+<div><b>Cost of doing nothing</b><p>Decisions keep waiting for certainty that arrives late, so the costliest moves happen in a rush, in the wrong place, or twice. And the agency ends up buying AI weather later as someone else's black box instead of running it on its own platform.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="bites"><div class="wrap">
+<h2>The bite-by-bite approach</h2>
+<p class="lead">Nobody buys a forecast platform on the first call. Each bite is small, proves one thing, and earns the next. Stop after any bite and the customer still keeps something useful.</p>
+<ol class="bites">
+<li><span class="n">Bite 1</span><h3>Replay a storm</h3><span class="t">1 hour · a laptop</span>
+<dl><dt>What you run</dt><dd>Podman Desktop and the UBI demo image, or just the HTML demo. Replay Simon, Trudy and Vance.</dd>
+<dt>Proof left behind</dt><dd>A scored AI vs physics comparison on screen.</dd>
+<dt>Exit when</dt><dd>The mission owner says "show me ours".</dd></dl></li>
+<li><span class="n">Bite 2</span><h3>Their storm, their sites</h3><span class="t">1–2 days · laptop or OpenShift Local</span>
+<dl><dt>What you run</dt><dd>Replay a storm that hit their region, with their ports, depots or facilities on the map.</dd>
+<dt>Proof left behind</dt><dd>Their decision timeline next to the AI and physics tracks.</dd>
+<dt>Exit when</dt><dd>One named decision, its owner and its cost per day.</dd></dl></li>
+<li><span class="n">Bite 3</span><h3>Inside their walls</h3><span class="t">1–2 weeks · their dev cluster</span>
+<dl><dt>What you run</dt><dd>The same container on OpenShift Local, then their cluster, with a mirror of NOAA and ECMWF open data or a disconnected bundle.</dd>
+<dt>Proof left behind</dt><dd>A working Route inside their network on a UBI base.</dd>
+<dt>Exit when</dt><dd>The platform team signs off on running it.</dd></dl></li>
+<li><span class="n">Bite 4</span><h3>Shadow season</h3><span class="t">1 season · OpenShift AI + a GPU</span>
+<dl><dt>What you run</dt><dd>Serve the AIFS ensemble every cycle, publish beside official guidance, score every storm automatically.</dd>
+<dt>Proof left behind</dt><dd>A season scorecard against their own decisions.</dd>
+<dt>Exit when</dt><dd>The decision owner asks for it in the ops brief.</dd></dl></li>
+<li><span class="n">Bite 5</span><h3>Operate and extend</h3><span class="t">Next fiscal year · fleet and edge</span>
+<dl><dt>What you run</dt><dd>MicroShift at ports, ships and incident sites; Ansible to burst on an advisory; Advanced Cluster Management for the fleet. Reuse for heat, flood and winter storms.</dd>
+<dt>Proof left behind</dt><dd>A line in the continuity plan.</dd>
+<dt>Exit when</dt><dd>It is how they plan, not a project.</dd></dl></li>
+</ol>
+<div class="sa">
+<div><b>What it is</b><p>A five-step adoption path from a laptop demo to an operational, edge-ready forecast service.</p></div>
+<div><b>Why it matters</b><p>Each bite fits a budget someone already has. No procurement until bite 4, and each step de-risks the next.</p></div>
+<div><b>How an account SA shows the value</b><p>Do bite 1 in the first meeting. Leave with bite 2's ask: "Which storm, which sites, which decision?"</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="cost"><div class="wrap calc">
+<div>
+<h2>Put a number on doing nothing</h2>
+<p class="lead">Lead time is the product. Cost one day of one decision, times the days of head start, times the storms that trigger it.</p>
+<p>Ask for the account's own numbers. A day of a staged convoy, a closed port, an evacuated facility or a surged contact centre each has a known daily cost somewhere in the agency. Use ranges, not points, and treat the result as a conversation starter, not a business case.</p>
+<p class="note">There are no published 2026 cost figures for these decisions. The example inputs below are placeholders to replace, not estimates.</p>
+</div>
+<div class="box">
+<form id="calc" onsubmit="return false">
+<label>Cost of one day of the decision ($)<input id="c1" inputmode="numeric" value="250,000" aria-describedby="eg"></label>
+<label>Days of head start from a better track<input id="c2" inputmode="decimal" value="1"></label>
+<label>Storms per season that trigger it<input id="c3" inputmode="decimal" value="3"></label>
+</form>
+<p style="margin:16px 0 0;font-weight:500">Value at stake per season</p>
+<output id="out" for="c1 c2 c3">$750,000</output>
+<p class="note" id="eg">Example inputs only. Replace them with the account's figures.</p>
+</div>
+</div></section>
+
+<section class="band pod" id="fedciv"><div class="wrap">
+<div class="podhead"><span class="tag">Fed Civ</span><h2 style="margin:0">Federal civilian: stage the response before the storm picks a state</h2></div>
+<p class="lead">Civilian agencies run the response: logistics, health, power, transport. Their costliest calls are multi-day logistics bets placed on a forecast track.</p>
+<div class="lead-uc">
+<div>
+<h3>Lead use case: FEMA pre-positioning</h3>
+<p>FEMA stages commodities, teams and generators days before landfall. Trudy is the story: at 96 hours the AI track was 20 km off and the physics guidance about 460 km off. That gap is the difference between one state and the next.</p>
+<p class="note">Pod mapping varies by territory; FEMA may sit with your DHS team.</p>
+</div>
+<div class="w5">
+<div><b>Who</b><span>FEMA Logistics and Response, regional administrators; DHS OCIO platform team.</span></div>
+<div><b>What</b><span>An AI-track layer beside NHC guidance in the staging decision, served from OpenShift AI.</span></div>
+<div><b>Why</b><span>Staging is decided three to five days out, exactly where AI tracks were strongest.</span></div>
+<div><b>How</b><span>Bite 2 with a past storm and their distribution centres; bite 4 as a shadow season.</span></div>
+<div><b>Cost of doing nothing</b><span>Supplies staged for the wrong state, then moved again; teams and trucks committed twice.</span></div>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Agency</th><th>Decision 3–5 days out</th><th>What a better track changes</th><th>First bite</th></tr></thead>
+<tbody>
+<tr><td data-l="Agency">NOAA / NWS / NHC</td><td data-l="Decision">Guidance, watches and warnings</td><td data-l="Changes">More ensemble members, faster, at lower cost</td><td data-l="First bite">3: AIFS on OpenShift AI next to HPC</td></tr>
+<tr><td data-l="Agency">HHS · ASPR</td><td data-l="Decision">Hospital and nursing-home evacuation support</td><td data-l="Changes">Move patients from the right facilities, earlier</td><td data-l="First bite">2: their region's hospitals on the map</td></tr>
+<tr><td data-l="Agency">DOE and power marketing administrations</td><td data-l="Decision">Grid restoration crews and fuel</td><td data-l="Changes">Mutual-aid crews staged where the outage will be</td><td data-l="First bite">2: replay with substations</td></tr>
+<tr><td data-l="Agency">DOT · FAA</td><td data-l="Decision">Airport and airspace closures, asset moves</td><td data-l="Changes">Close fewer airports, move aircraft once</td><td data-l="First bite">1, then 2 with their airports</td></tr>
+<tr><td data-l="Agency">USDA · VA · GSA</td><td data-l="Decision">Crops and food supply; medical centres; federal buildings</td><td data-l="Changes">One forecast service reused by every mission</td><td data-l="First bite">1 at an agency AI or continuity forum</td></tr>
+</tbody></table></div>
+<div class="sa">
+<div><b>What it is</b><p>AI tracks as a shared forecast service for civilian response agencies.</p></div>
+<div><b>Why it matters</b><p>Civilian logistics decisions are made exactly at the lead times where AI helped most.</p></div>
+<div><b>How an account SA shows the value</b><p>Replay Trudy against last season's staging plan: "Which depots did you activate on 14 October, and which would AIGFS have told you to hold?"</p></div>
+</div>
+</div></section>
+
+<section class="band pod alt" id="lej"><div class="wrap">
+<div class="podhead"><span class="tag">LEJ</span><h2 style="margin:0">Law enforcement and justice: move people in custody and keep the mission running</h2></div>
+<p class="lead">LEJ agencies hold people, guard borders and ports, and run field offices that cannot simply close. Evacuating people in custody takes days of planning, transport and receiving capacity.</p>
+<div class="lead-uc">
+<div>
+<h3>Lead use case: Bureau of Prisons evacuation decisions</h3>
+<p>Whether a facility shelters in place or evacuates is decided days ahead, because buses, escorts and receiving beds must be lined up. A track that puts the storm at the facility when it passes 100 km offshore, as the official 36-hour track did for Puerto Vallarta with Simon, forces a costly move that wasn't needed. A late track forces a rushed one.</p>
+</div>
+<div class="w5">
+<div><b>Who</b><span>BOP regional directors and wardens; US Marshals for transport; DOJ OCIO platform team.</span></div>
+<div><b>What</b><span>A per-facility AI track and wind-probability view, refreshed every cycle, beside NHC products.</span></div>
+<div><b>Why</b><span>Custody moves need three to five days; that is where AI tracks were most accurate.</span></div>
+<div><b>How</b><span>Bite 2 with their Gulf and Atlantic facilities; bite 3 on DOJ's cluster.</span></div>
+<div><b>Cost of doing nothing</b><span>Evacuations that weren't needed, or rushed ones that were, with the safety risk to staff and people in custody that comes with both.</span></div>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Agency</th><th>Decision 3–5 days out</th><th>What a better track changes</th><th>First bite</th></tr></thead>
+<tbody>
+<tr><td data-l="Agency">DHS · US Coast Guard</td><td data-l="Decision">Port conditions; move cutters and aircraft</td><td data-l="Changes">Close the right ports, keep others open</td><td data-l="First bite">2, then MicroShift afloat at bite 5</td></tr>
+<tr><td data-l="Agency">DHS · CBP</td><td data-l="Decision">Ports of entry; Air and Marine assets</td><td data-l="Changes">Protect assets, keep trade moving</td><td data-l="First bite">2 with their ports and air branches</td></tr>
+<tr><td data-l="Agency">DHS · ICE</td><td data-l="Decision">Detention facility shelter or move</td><td data-l="Changes">Same lead-time problem as BOP</td><td data-l="First bite">2 with their facilities</td></tr>
+<tr><td data-l="Agency">DOJ · US Marshals</td><td data-l="Decision">Prisoner transport, courthouse operations</td><td data-l="Changes">Fewer transports booked and cancelled</td><td data-l="First bite">1 alongside the BOP story</td></tr>
+<tr><td data-l="Agency">DOJ · FBI · Secret Service</td><td data-l="Decision">Field office continuity, evidence, protective events</td><td data-l="Changes">Relocate or reschedule with a day more notice</td><td data-l="First bite">1 at a continuity review</td></tr>
+</tbody></table></div>
+<div class="sa">
+<div><b>What it is</b><p>Earlier, site-level storm tracks for agencies that move people and assets under custody and guard.</p></div>
+<div><b>Why it matters</b><p>For these moves, both a false alarm and a late call carry safety risk, not just cost.</p></div>
+<div><b>How an account SA shows the value</b><p>Put their facilities on the Simon map and ask: "At 36 hours the official track came ashore here. What would you have moved?"</p></div>
+</div>
+</div></section>
+
+<section class="band pod" id="fin"><div class="wrap">
+<div class="podhead"><span class="tag">Financials</span><h2 style="margin:0">Financials: get relief, payments and people ready before the surge</h2></div>
+<p class="lead">Financial agencies are forecast consumers that don't know it yet. Storms drive filing relief, payment continuity, call spikes and disaster lending, and each has a ramp-up time.</p>
+<div class="lead-uc">
+<div>
+<h3>Lead use case: IRS disaster relief and contact-centre surge</h3>
+<p>The IRS postpones filing and payment deadlines in FEMA-declared disaster areas, and storms drive calls about relief, lost records and refunds. A forecast-driven demand model gets notices, scripts and staffing ready before landfall instead of after.</p>
+</div>
+<div class="w5">
+<div><b>Who</b><span>IRS Wage and Investment, customer service and continuity leads; IRS IT platform team.</span></div>
+<div><b>What</b><span>AI storm tracks as an input to a staffing and relief-readiness model on the same OpenShift AI platform as their tax AI.</span></div>
+<div><b>Why</b><span>Staffing and notices take days to move; a good "where" three days out sets them up.</span></div>
+<div><b>How</b><span>Bite 1 at an AI roadmap session; a one-season staffing pilot at bite 4.</span></div>
+<div><b>Cost of doing nothing</b><span>Relief and staffing set up after landfall, while call volume and wait times are already peaking.</span></div>
+</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Agency</th><th>Decision 3–5 days out</th><th>What a better track changes</th><th>First bite</th></tr></thead>
+<tbody>
+<tr><td data-l="Agency">Treasury · Bureau of the Fiscal Service</td><td data-l="Decision">Payment continuity into affected areas</td><td data-l="Changes">Contingency for benefit and disaster payments set in time</td><td data-l="First bite">1 at a continuity review</td></tr>
+<tr><td data-l="Agency">Federal Reserve Banks</td><td data-l="Decision">Cash and payment services continuity in a district</td><td data-l="Changes">Operations and cash readiness planned for the right district</td><td data-l="First bite">2 with their district's sites</td></tr>
+<tr><td data-l="Agency">FDIC · OCC</td><td data-l="Decision">Supervisory relief guidance; examiner travel</td><td data-l="Changes">Guidance ready for the right counties, travel moved once</td><td data-l="First bite">1, then 2 with branch locations</td></tr>
+<tr><td data-l="Agency">SBA</td><td data-l="Decision">Disaster loan staffing and recovery centres</td><td data-l="Changes">Staff and centres planned for where damage will be</td><td data-l="First bite">2 with last season's loan volumes</td></tr>
+</tbody></table></div>
+<div class="sa">
+<div><b>What it is</b><p>Storm tracks as a demand signal for relief, payments, lending and contact centres.</p></div>
+<div><b>Why it matters</b><p>It extends an AI platform the account already wants for its core mission, so it lands on an existing roadmap.</p></div>
+<div><b>How an account SA shows the value</b><p>Pair it with their AI roadmap and propose one forecast-driven staffing pilot for next hurricane season.</p></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Where to go next</h2>
+<p><a class="btn primary" href="showcase.html">Solution Showcase: 15 takeaways</a><a class="btn" href="index.html">Briefing kit</a><a class="btn" href="presentation/slides.html">Deck</a><a class="btn" href="demo/index.html">Live demo</a></p>
+<p class="note">Agency use cases on this page are discovery ideas to test with each account, not claims about what any agency does today. IRS disaster postponements follow FEMA declarations (irs.gov, "Tax relief in disaster situations").</p>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Styled per the Red Hat brand standards for an internal briefing. Not affiliated with or endorsed by Red Hat, Inc. Not an official forecast: follow NHC, NWS, SMN-CONAGUA and local emergency managers. Data: NOAA open data on AWS (public domain); ECMWF open data (CC BY 4.0). Verification from the weather-ai demo, 20 Jul–28 Oct 2026.</div></footer>
+
+<script>
+(()=>{const f=s=>parseFloat(String(s).replace(/[^0-9.]/g,''))||0,ids=['c1','c2','c3'].map(i=>document.getElementById(i)),o=document.getElementById('out');
+const run=()=>{const v=f(ids[0].value)*f(ids[1].value)*f(ids[2].value);o.textContent='$'+Math.round(v).toLocaleString('en-US')};
+ids.forEach(i=>i.addEventListener('input',run));run();})();
+</script>

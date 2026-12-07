@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solution Showcase</title>
+<meta name="description" content="Fifteen takeaways for account SAs on AI storm forecasting with Red Hat OpenShift AI: the evidence, the platform and the motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+
+/* showcase: a 30-second pitch, then 15 numbered takeaways in three groups */
+.nav a{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;border-bottom:4px solid transparent;margin-bottom:-4px;min-height:48px;display:flex;align-items:center}
+.nav a:hover{color:#fff;background:#292929}.nav a[aria-current=page]{color:#fff;font-weight:700;border-bottom-color:#fff}
+.nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.pitch{border-left:6px solid var(--redsolid);background:var(--soft);padding:18px 22px;font-size:clamp(18px,1.8vw,21px);max-width:70ch;margin:18px 0 0}
+.grp{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:4px solid var(--redsolid);padding-bottom:8px;margin:8px 0 18px}
+.grp h2{margin:0}.grp span{color:var(--muted)}
+.tk{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.tk li{border:1px solid var(--line);background:var(--card);padding:16px 18px 18px;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 12px;align-content:start}
+.tk .n{font:900 30px/1 "Red Hat Display",sans-serif;color:var(--red);grid-row:span 3}
+.tk h3{font-size:18px;margin:0}
+.tk p{margin:0;font-size:15px;color:var(--muted)}
+.tk q{display:block;margin-top:8px;font-size:15px;border-top:1px solid var(--line);padding-top:8px;quotes:none}
+.tk q::before{content:"Say it: ";font-weight:700;color:var(--ink)}
+.alt{background:var(--soft)}
+@media print{.tabs,.mast,footer{display:none}.tk li{break-inside:avoid}}
+@media(max-width:420px){.tk{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Forecasting the storm</b><span>Solution Showcase · 15 takeaways for account SAs · December 2026</span></div></header>
+<nav class="tabs nav" aria-label="Site"><div class="wrap">
+<a href="landing.html">Start here</a>
+<a href="showcase.html" aria-current="page">Solution Showcase</a>
+<a href="index.html">Briefing kit</a>
+<a href="presentation/slides.html">Deck</a>
+<a href="demo/index.html">Live demo</a>
+</div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+<h1>Solution Showcase: what every ASA should walk away with</h1>
+<p class="lead">Fifteen points, in three groups: the evidence, the platform, and the motion. Each has the proof behind it and a line you can use with a customer.</p>
+<p class="pitch"><b>The 30-second version.</b> This hurricane season, open AI weather models put storm tracks closer to the truth three to four days out than the physics models agencies plan on. They run in minutes on one GPU, in a container, on OpenShift. Start with a one-hour replay on a laptop and grow bite by bite to a forecast service at the edge.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="grp"><h2>The evidence</h2><span>What happened in 2026</span></div>
+<ol class="tk">
+<li><span class="n">1</span><h3>AI won the track this season</h3><p>Simon at 72 h: AIFS 34 km vs IFS 119, GFS 206, HAFS-A 259. Vance at 96 h: AIFS 189 vs GFS 582.</p><q>The open AI model was three times closer at three days out.</q></li>
+<li><span class="n">2</span><h3>Track is the number that pays</h3><p>Evacuations, staging, port closures and staffing hinge on where, three to five days out. Trudy at 96 h: AIGFS 20 km vs about 460 km for physics.</p><q>Where is the decision. A better where, a day earlier, is a day more to act.</q></li>
+<li><span class="n">3</span><h3>AI did not win everything</h3><p>AI was weaker on intensity: Simon's AI vortex was weak and shallow. Physics and HAFS still lead on how strong.</p><q>Use AI for where and physics for how strong. Saying so is why they'll trust you.</q></li>
+<li><span class="n">4</span><h3>It sits beside official forecasts</h3><p>At 36 h the official track brought Simon ashore at Puerto Vallarta; it passed about 118 km offshore. AIFS kept it offshore. NHC remains the authority.</p><q>This is decision support for your plan, not a replacement for the warning.</q></li>
+<li><span class="n">5</span><h3>It is real, open and replayable</h3><p>NOAA HAFS and GFS on AWS open data, ECMWF open data, AIFS, AIGFS and GraphCast models. Every number above can be rerun from a laptop.</p><q>Don't take my word for it. Let's replay your storm.</q></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="grp"><h2>The platform</h2><span>Where Red Hat fits</span></div>
+<ol class="tk" start="6">
+<li><span class="n">6</span><h3>Inference is cheap; the platform is the problem</h3><p>An AI forecast runs in minutes on one GPU instead of hours on a supercomputer. Ingest, serving, ensembles, scoring and publishing are the hard part.</p><q>The model is free. Running it every cycle, securely, is the job.</q></li>
+<li><span class="n">7</span><h3>One container, everywhere</h3><p>UBI image runs the same on a laptop with Podman, on OpenShift Local, on their cluster, and at the edge.</p><q>What you see on my laptop is what runs in your data centre.</q></li>
+<li><span class="n">8</span><h3>OpenShift AI serves the models</h3><p>GPU scheduling, model serving and pipelines for AIFS ensembles, next to the HPC they already have.</p><q>Add AI guidance without replacing the supercomputer.</q></li>
+<li><span class="n">9</span><h3>Edge and disconnected are the differentiator</h3><p>MicroShift on a cutter, at a port or an incident site holds the last forecast when links fail. Ansible bursts capacity when an advisory drops; ACM runs the fleet.</p><q>The forecast is still there when the network isn't.</q></li>
+<li><span class="n">10</span><h3>One pattern, every pod</h3><p>The same service serves FEMA staging, BOP evacuations, Coast Guard port conditions and IRS staffing. Hurricanes first, then heat, flood and winter storms.</p><q>Build it once for the storm, reuse it for every mission that watches the weather.</q></li>
+</ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="grp"><h2>The motion</h2><span>How to run the account</span></div>
+<ol class="tk" start="11">
+<li><span class="n">11</span><h3>Open with the decision, not the model</h3><p>Ask which decisions they make three to five days before a storm, who owns each, and what last season's cost.</p><q>What did you have to commit to before you knew where it would land?</q></li>
+<li><span class="n">12</span><h3>Go bite by bite</h3><p>Laptop replay in an hour; their storm in a day; their cluster in two weeks; a shadow season; then production and edge.</p><q>Let's do the one-hour version now and decide on the next step after.</q></li>
+<li><span class="n">13</span><h3>Price the cost of doing nothing</h3><p>Cost of one day of one decision, times days of head start, times storms per season. Ranges, not points, from their numbers.</p><q>What does one extra day of a closed port, or a staged convoy, cost you?</q></li>
+<li><span class="n">14</span><h3>Leave proof behind every time</h3><p>A scored replay, then their storm on their sites, then a Route inside their network, then a season scorecard.</p><q>You'll keep the scorecard whether or not we go further.</q></li>
+<li><span class="n">15</span><h3>Know the caveats cold</h3><p>One cycle per storm; Simon figures preliminary until NHC's report; intensity is a weakness; use cases are discovery ideas; no published 2026 cost figures.</p><q>Here's what this doesn't prove yet, and how we'd test it with you.</q></li>
+</ol>
+<p><a class="btn primary" href="landing.html">Bite-by-bite and pod use cases</a><a class="btn" href="index.html#cases">Case study</a><a class="btn" href="demo/index.html">Live demo</a></p>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Styled per the Red Hat brand standards for an internal briefing. Not affiliated with or endorsed by Red Hat, Inc. Not an official forecast: follow NHC, NWS, SMN-CONAGUA and local emergency managers. Verification from the weather-ai demo, 20 Jul–28 Oct 2026; one forecast cycle per storm.</div></footer>
