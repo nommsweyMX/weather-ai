@@ -1,0 +1,473 @@
+<meta charset="utf-8">
+<title>Forecasting the Storm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical briefing portal for account SAs
+   IDEA a Red Hat product-docs page: black masthead, red rule, tabs, ruled tables
+   PICTURE the head-start chart: each storm's forecast error per model, AI in red, physics in grey
+   COLOUR white / #151515 ink, Red Hat red #EE0000 leads, link blue #0066CC, greys; dark = #151515 ground
+   TYPE Red Hat Display + Red Hat Text, Red Hat Mono for terminals
+   LAYOUT sticky black tab bar; overview = finding left, chart right; phone stacks title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;color:#e0e0e0;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-4px;min-height:48px}
+.tabs button:hover{color:#fff;background:#292929}.tabs button[aria-selected=true]{color:#fff;font-weight:700;border-bottom-color:#fff}
+.tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+[hidden]{display:none!important}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin:24px 0}
+.fig-n{font:700 clamp(30px,3.6vw,44px)/1 "Red Hat Display",sans-serif;white-space:nowrap}.fig-n.red{color:var(--red)}
+.fig-l{font-size:14px;color:var(--muted);margin-top:6px}
+.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid var(--redsolid);background:var(--soft);margin:24px 0}
+.sa div{padding:16px 18px}.sa div+div{border-left:1px solid var(--line)}
+.sa b{display:block;font:700 15px "Red Hat Display",sans-serif;margin-bottom:4px}.sa p{margin:0;font-size:15px}
+.sa div:last-child b{color:var(--red)}
+.chart{border:1px solid var(--line);padding:18px 18px 10px;background:var(--card)}
+.storm{margin-bottom:18px}.storm h3{font-size:17px;margin:0 0 6px}.storm h3 small{font:400 14px "Red Hat Text";color:var(--muted)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:3px 0}
+.row .bar{height:14px;background:var(--grey)}.row.ai .bar{background:var(--redsolid)}.row.ai .nm{font-weight:700}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-block:28px;border-top:1px solid var(--line)}
+.case img{width:100%;border:1px solid var(--line);background:#dceaf4}
+.case ul{padding-left:20px;margin:0 0 12px}.case li{margin:4px 0}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.term{background:#151515;color:#e0e0e0;border-radius:6px;overflow:hidden;border:1px solid #3d3d3d}
+.term-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#292929;font:500 14px "Red Hat Text",sans-serif;color:#fff}
+.term-bar .dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#4d4d4d;margin-right:5px}
+.term-bar .sp{flex:1}
+.term-bar button,.term-bar select{font:500 14px "Red Hat Text",sans-serif;background:#151515;color:#fff;border:1px solid #707070;border-radius:3px;padding:6px 10px;min-height:36px;cursor:pointer}
+.term-bar button[aria-pressed=true]{background:var(--redsolid);border-color:var(--redsolid)}
+.term-screen{height:440px;overflow-y:auto;padding:12px 16px;font:14px/1.5 "Red Hat Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.t-chap{display:inline-block;background:var(--redsolid);color:#fff;font-weight:500;padding:0 8px;margin:8px 0 4px}
+.t-prompt{color:#f9a8a8}.t-note{color:#a3a3a3}.t-hl{color:#ffe072}
+.t-caret{display:inline-block;width:8px;height:16px;background:#e0e0e0;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+pre{background:#151515;color:#e0e0e0;padding:14px 16px;border-radius:4px;overflow-x:auto;font:14px/1.5 "Red Hat Mono",ui-monospace,monospace;margin:12px 0}
+code{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.92em}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.card .th{aspect-ratio:16/10;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .th span{font:700 22px "Red Hat Display";color:var(--muted);padding:16px;text-align:center}
+.card .bd{padding:14px 16px;flex:1;display:flex;flex-direction:column}.card .bd p{font-size:15px;color:var(--muted);flex:1}
+.card .tag{font-size:13px;color:var(--muted);margin-bottom:4px}
+.card h3{font-size:18px;margin-bottom:6px}
+.slides{display:grid;gap:22px}
+.embed169{aspect-ratio:16/9;width:100%;border:1px solid var(--line);background:#151515}.embed169 iframe,.embeddemo iframe{width:100%;height:100%;border:0;display:block}
+.embeddemo{height:min(86vh,920px);min-height:560px;border:1px solid var(--line);background:#151515}
+.slide{border:1px solid var(--line);background:var(--card);padding:clamp(18px,3vw,36px);position:relative;overflow:hidden}
+.slide.dark{background:#151515;color:#fff;border-color:#151515}.slide.dark h1,.slide.dark h2,.slide.dark h3{color:#fff}
+.slide h2{border-bottom:4px solid var(--redsolid);padding-bottom:8px}
+.slide .pg{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--grey)}
+.slide img{max-width:100%}.slide img.bg{float:right;width:44%;margin:0 0 12px 20px;border:1px solid var(--line)}
+.slide blockquote{margin:14px 0 0;border-left:6px solid var(--redsolid);background:var(--soft);padding:10px 14px;font-size:15px}
+.slide.dark blockquote{background:#292929}.slide.dark a{color:#92c5f9}
+.slide .ft{clear:both;font-size:13px;color:var(--muted);margin-top:12px}.slide.dark .ft{color:#c7c7c7}
+.slide details{clear:both;margin-top:12px;font-size:14px}.slide details summary{cursor:pointer;color:var(--blue)}
+.slide table{font-size:14px}
+.deckbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+@media(max-width:900px){.grid2,.case{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.slide img.bg{float:none;width:100%;margin:0 0 12px}.term-screen{height:380px;font-size:12.5px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:45%}.row{grid-template-columns:6.8em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){.t-caret{animation:none}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Forecasting the storm</b><span>AI weather forecasting, the 2026 eastern Pacific hurricanes, and the platform behind it · briefing kit for account SAs · December 2026</span></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+<button role="tab" id="t-overview" aria-controls="overview" aria-selected="true">Overview</button>
+<button role="tab" id="t-deck" aria-controls="deck" aria-selected="false">Deck</button>
+<button role="tab" id="t-demo" aria-controls="demo" aria-selected="false">Live demo</button>
+<button role="tab" id="t-cases" aria-controls="cases" aria-selected="false">Simon, Trudy, Vance</button>
+<button role="tab" id="t-laptop" aria-controls="laptop" aria-selected="false">Laptop demo</button>
+<button role="tab" id="t-openshift" aria-controls="openshift" aria-selected="false">OpenShift demo</button>
+<button role="tab" id="t-federal" aria-controls="federal" aria-selected="false">Federal value</button>
+<button role="tab" id="t-artifacts" aria-controls="artifacts" aria-selected="false">Artifacts</button>
+</div></nav>
+
+<main>
+<!-- OVERVIEW -->
+<section role="tabpanel" id="overview" aria-labelledby="t-overview" class="band"><div class="wrap">
+<div class="grid2">
+<div>
+<h1>AI saw where Simon, Trudy and Vance were going 3 to 4 days before the physics models did</h1>
+<p class="lead">Same forecast cycle, same starting data, same tracker. The AI models placed each storm far closer to where it really went, while the physics guidance pointed at the Mexican coast. They were badly wrong on strength, so the lesson is hybrid: AI for where, physics for how strong.</p>
+<div class="figs">
+<div><div class="fig-n red">89 km</div><div class="fig-l">AIFS mean 72-h track error, 2026 season</div></div>
+<div><div class="fig-n">143 km</div><div class="fig-l">GFS, same 145 cases</div></div>
+<div><div class="fig-n red">~1 GB</div><div class="fig-l">AIFS weights; runs on a laptop</div></div>
+</div>
+<p><a class="btn primary" href="#laptop" data-go="laptop">Run it on a laptop</a><a class="btn" href="#cases" data-go="cases">See the three storms</a></p>
+</div>
+<div class="chart" aria-label="Forecast position error by model for three storms">
+<div id="headchart"></div>
+<div class="legend"><span><i style="background:var(--redsolid)"></i>AI model</span><span><i style="background:var(--grey)"></i>Physics model</span><span>Distance from the real centre at the lead time shown</span></div>
+</div>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>A replay of every forecast GFS, AIGFS, IFS, AIFS and HAFS-A made for the 2026 eastern Pacific hurricanes, scored against NHC's real-time fixes, packaged as a container that runs on a laptop and on OpenShift.</p></div>
+<div><b>Why it matters</b><p>Evacuations, port closures and asset moves are decided 3 to 5 days out. That is exactly where the AI models were hundreds of kilometres better, and US studies put each day of better warning in the tens of millions of dollars per storm.</p></div>
+<div><b>How an account SA shows the value</b><p>Replay the customer's own worst storm from your laptop, ask what they did on day 4, cost one day of that decision, then move the same container to their cluster.</p></div>
+</div>
+<h2>What's in each tab</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tab</th><th>What you get</th></tr></thead><tbody>
+<tr><td data-l="Tab"><a href="#deck" data-go="deck">Deck</a></td><td data-l="What">The full talk as Markdown slides (Marp), 44 slides with speaker notes. Download it or present from this page</td></tr>
+<tr><td data-l="Tab"><a href="#cases" data-go="cases">Simon, Trudy, Vance</a></td><td data-l="What">Maps, per-model errors, what NHC said at the time and what a day of warning is worth</td></tr>
+<tr><td data-l="Tab"><a href="#laptop" data-go="laptop">Laptop demo</a></td><td data-l="What">Mock terminal recording and the real steps to run AIFS yourself on RHEL or Podman Desktop</td></tr>
+<tr><td data-l="Tab"><a href="#openshift" data-go="openshift">OpenShift demo</a></td><td data-l="What">Six commands from repo to URL, what gets deployed, hardware tiers, Mexico and remote sites</td></tr>
+<tr><td data-l="Tab"><a href="#federal" data-go="federal">Federal value</a></td><td data-l="What">The same story for DHS, IRS, DoD and others, plus the account SA playbook</td></tr>
+<tr><td data-l="Tab"><a href="#artifacts" data-go="artifacts">Artifacts</a></td><td data-l="What">Every Simon and Vallarta page, the slide deck, the demo and the walkthrough video</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- DECK -->
+<section role="tabpanel" id="deck" aria-labelledby="t-deck" class="band" hidden><div class="wrap">
+<h1>The deck, in Markdown</h1>
+<div class="deckbar"><a class="btn primary" href="presentation/slides.html">Present full screen</a><a class="btn" href="presentation/deck.md" download>Download deck.md</a><span class="note">Slide show: arrow keys to move, F for full screen, P for presenter view with notes. Marp format: present it with the Marp extension for VS Code, or <code>npx @marp-team/marp-cli deck.md --pdf</code>. Images are in <code>assets/</code>. Speaker notes are under each slide.</span></div>
+<div class="embed169"><iframe src="presentation/slides.html" title="Forecasting the storm slide show" loading="lazy" allowfullscreen></iframe></div>
+<h2 style="margin-top:32px">Every slide, with speaker notes</h2>
+<div id="slides" class="slides"><p id="deckload" class="note">Loading slides…</p></div>
+</div></section>
+
+<!-- LIVE DEMO -->
+<section role="tabpanel" id="demo" aria-labelledby="t-demo" class="band" hidden><div class="wrap">
+<div class="deckbar"><h1 style="margin:0;flex:1 1 20em">Physics vs AI: the 2026 eastern Pacific hurricanes</h1><a class="btn primary" href="demo/index.html">Open full screen</a></div>
+<p class="lead">The live demo replays every forecast GFS, AIGFS, IFS, AIFS and HAFS-A made for the season's twelve hurricanes. It opens on Simon, 9 Oct 00Z. Space pauses, arrows step six hours.</p>
+<div class="embeddemo"><iframe src="demo/index.html" title="Physics vs AI hurricane demo" loading="lazy"></iframe></div>
+</div></section>
+
+<!-- CASES -->
+<section role="tabpanel" id="cases" aria-labelledby="t-cases" class="band" hidden><div class="wrap">
+<h1>We knew days ahead: Simon, Trudy and Vance</h1>
+<p class="lead">For each storm, one forecast cycle 3 to 4 days before the outcome. Black is where the storm really went; red lines are AI models, dashed lines are physics models, drawn to the lead time scored.</p>
+<div class="sa">
+<div><b>What it is</b><p>Five models from the same cycle, run through one tracker, scored against NHC's operational fixes (TCVitals).</p></div>
+<div><b>Why it matters</b><p>Each storm threatened ports, resorts and fishing fleets from Guerrero to Sinaloa. The physics tracks pointed at the coast; the storms slid past.</p></div>
+<div><b>How an account SA shows the value</b><p>Put the map on screen and ask: "On this date, what did you start moving, and what would this AI track have told you to hold?"</p></div>
+</div>
+<div id="casebox"></div>
+<h2>Be straight about what this shows</h2>
+<ul>
+<li><b>These are selected runs.</b> Over the season (145 cases) mean 72-h track error was AIFS 89 km, IFS 114, AIGFS 121, GFS 143. AI won on average, not every run.</li>
+<li><b>AI was badly wrong on strength.</b> At 48 h the AI models were 30 to 41 kt too weak; HAFS-A about 5 kt. AIFS forecast a 42 kt peak for Simon's 134 kt.</li>
+<li><b>We compare model guidance, not NHC's forecast.</b> NHC's official track followed the HCCA consensus and Google's aid, and some Google ensemble members did show a Trudy landfall.</li>
+<li><b>Landfall details and costs</b> for these storms are not confirmed until NHC's Tropical Cyclone Reports are out. No 2026 cost figures have been published.</li>
+</ul>
+<h2>What a day of warning is worth</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Evidence</th><th>Figure</th><th>Source</th></tr></thead><tbody>
+<tr><td data-l="Evidence">Forecast improvements since 2007 cut total hurricane costs</td><td data-l="Figure"><b>23%, about $2 billion per hurricane</b></td><td data-l="Source">Molina &amp; Rudik, NBER w32548 (2024, rev. 2026), 31 US landfalls</td></tr>
+<tr><td data-l="Evidence">Pre-landfall evacuation cost</td><td data-l="Figure"><b>Can exceed tens of millions per hurricane</b></td><td data-l="Source">Same paper, citing Beatty et al. (2019)</td></tr>
+<tr><td data-l="Evidence">Under-forecasting wind by 10 m/s</td><td data-l="Figure"><b>+$177M damages, +$23M recovery per county</b></td><td data-l="Source">Same paper</td></tr>
+<tr><td data-l="Evidence">Value of an accurate forecast vs its cost</td><td data-l="Figure"><b>6.2×</b></td><td data-l="Source">NOAA, via the HFIP flyer</td></tr>
+<tr><td data-l="Evidence">A warning of 515 km instead of 645 km</td><td data-l="Figure"><b>About $80M per storm (2005 $)</b></td><td data-l="Source">R. Pielke Jr., IEEE Spectrum (2005); the "$1M per mile" rule he calls an underestimate</td></tr>
+</tbody></table></div>
+<p class="note">Illustration, not a measurement. Use these as ranges with the customer, then cost their own decision.</p>
+</div></section>
+
+<!-- LAPTOP -->
+<section role="tabpanel" id="laptop" aria-labelledby="t-laptop" class="band" hidden><div class="wrap">
+<h1>Run your own AI weather model on a laptop, with Red Hat tools</h1>
+<p class="lead">What took a supercomputer queue now fits in a UBI container: replay and score a storm with no GPU, run ECMWF's AIFS yourself, then move the same container to OpenShift Local.</p>
+<div class="term" id="term">
+<div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>Mock session recording</span><span class="sp"></span>
+<button data-chap="0" aria-pressed="true">1 · Replay</button><button data-chap="1" aria-pressed="false">2 · AIFS</button><button data-chap="2" aria-pressed="false">3 · OpenShift Local</button>
+<button data-act="play" aria-pressed="false">Play</button><button data-act="restart">Restart</button>
+<select data-act="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<div class="term-screen" aria-live="off"></div>
+</div>
+<p class="note">Mock recording: the commands are real (weather-ai README, the Hugging Face AIFS-single-2.0-on-all-GPUs README, Red Hat OpenShift Local docs); output is shortened and illustrative. The Trudy numbers are the demo's real verification. Downloads: <a href="presentation/assets/laptop-session.cast" download>asciinema .cast</a> · <a href="presentation/assets/laptop-session.mp4" download>.mp4</a> · <a href="presentation/assets/laptop-session.json" download>script .json</a> · <a href="presentation/assets/Containerfile.aifs" download>Containerfile.aifs</a></p>
+<div class="sa">
+<div><b>What it is</b><p>A forecast-and-verify workflow on RHEL, Podman, UBI 9 and OpenShift Local, with ECMWF's open AIFS model (CC BY 4.0).</p></div>
+<div><b>Why it matters</b><p>An analyst, a state emergency office or a ship can rerun the comparison and a new forecast without an HPC allocation.</p></div>
+<div><b>How an account SA shows the value</b><p>Run steps 1 and 3 live in the meeting for the customer's region. The same container then moves to their cluster unchanged.</p></div>
+</div>
+<div class="grid2">
+<div>
+<h2>The steps</h2>
+<ol class="steps">
+<li><b>Get the tools.</b> RHEL 9 with a free Red Hat Developer subscription, or macOS / Windows with Podman Desktop. 16 GB RAM is enough for steps 1 and 2; OpenShift Local needs 4 physical cores and 10.5 GB free.</li>
+<li><b>Replay and score a storm (no GPU).</b> Build the weather-ai container on UBI 9 and rerun one storm: about 3 minutes, pulling only pressure and wind from NOAA and ECMWF open data.</li>
+<li><b>Run AIFS yourself.</b> Build <code>Containerfile.aifs</code> (UBI 9 + the Hugging Face patch that runs AIFS on any GPU or on CPU). The ~1 GB checkpoint and the initial conditions download once; first initial-conditions fetch takes 3 to 5 minutes.</li>
+<li><b>Use a GPU if you have one.</b> NVIDIA on RHEL: add <code>--device nvidia.com/gpu=all</code>. Apple silicon: run natively in a Python 3.12 venv; Hugging Face reports a few seconds per 6-h step on an M5 Pro. CPU works, 10 to 100 times slower.</li>
+<li><b>Move it to a cluster.</b> <code>crc start</code>, then the same <code>oc apply -k deploy/openshift</code> you would run on a production cluster.</li>
+<li><b>Rehearse the edge.</b> <code>crc config set preset microshift</code> needs 2 cores and 4 GB.</li>
+</ol>
+</div>
+<div>
+<h2>What runs where, honestly</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>Used to need</th><th>Now</th></tr></thead><tbody>
+<tr><td data-l="Job">Make the starting state (data assimilation)</td><td data-l="Used to need">Supercomputer</td><td data-l="Now">Still a supercomputer at ECMWF and NOAA; open data publishes the result</td></tr>
+<tr><td data-l="Job">Run a global AI forecast</td><td data-l="Used to need">Hours on HPC</td><td data-l="Now">AIFS on a laptop GPU in minutes; ~10 min for 48 h on a $0.40/h T4</td></tr>
+<tr><td data-l="Job">Compare models, verify a season</td><td data-l="Used to need">A research group and an HPC allocation</td><td data-l="Now">A laptop container: 30 to 60 min for the season, ~3 min per storm</td></tr>
+<tr><td data-l="Job">Serve it to decision makers</td><td data-l="Used to need">A data centre</td><td data-l="Now">A Route on OpenShift, or MicroShift at the edge</td></tr>
+</tbody></table></div>
+<pre>FROM registry.access.redhat.com/ubi9/python-312:latest
+RUN git clone --depth 1 \
+    https://github.com/huggingface/AIFS-single-2.0-on-all-GPUs aifs \
+ &amp;&amp; pip install --no-cache-dir -r aifs/requirements.txt
+WORKDIR /opt/app-root/src/aifs
+ENTRYPOINT ["python", "run_forecast.py"]</pre>
+<p class="note">The Hugging Face patch is a community project, not affiliated with ECMWF and not for operational or safety-critical use. Its attention path is not bit-identical to ECMWF's.</p>
+</div>
+</div>
+</div></section>
+
+<!-- OPENSHIFT -->
+<section role="tabpanel" id="openshift" aria-labelledby="t-openshift" class="band" hidden><div class="wrap">
+<h1>OpenShift demo: from Git repo to a live URL in six commands</h1>
+<p class="lead">Any OpenShift 4.x cluster, no GPU. About 5 minutes to build and roll out; the page works at once with the season's data baked into the image.</p>
+<div class="grid2">
+<div>
+<pre>oc login https://api.&lt;cluster&gt;:6443
+oc new-project wx-demo
+oc apply -k deploy/openshift
+oc start-build wx-demo --follow
+oc rollout status deploy/wx-web
+oc get route wx-web
+# optional: refresh from live open data (30-60 min first run)
+oc create job refresh-now --from=cronjob/wx-refresh</pre>
+<p class="note"><b>Before you start:</b> the BuildConfig builds the <code>main</code> branch of github.com/nommsweyMX/weather-ai. Merge the demo branch first, or point the BuildConfig's git ref at it.</p>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Object</th><th>What it does</th><th>Resources</th></tr></thead><tbody>
+<tr><td data-l="Object">ImageStream, BuildConfig</td><td data-l="Does">Builds the Containerfile on UBI 9 Python 3.12</td><td data-l="Resources">Build pod only while building</td></tr>
+<tr><td data-l="Object">Deployment wx-web</td><td data-l="Does">Serves the demo on port 8080, non-root</td><td data-l="Resources">50m CPU, 64 MiB</td></tr>
+<tr><td data-l="Object">CronJob wx-refresh</td><td data-l="Does">06:00 UTC daily: pull, track, re-verify</td><td data-l="Resources">1 CPU, 1 GiB</td></tr>
+<tr><td data-l="Object">PVC wx-data</td><td data-l="Does">Shared data and download cache</td><td data-l="Resources">10 GiB</td></tr>
+<tr><td data-l="Object">Service, Route</td><td data-l="Does">HTTPS URL with edge TLS</td><td data-l="Resources">None</td></tr>
+</tbody></table></div>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>The laptop container, built and run by OpenShift: BuildConfig, Deployment, CronJob, Route.</p></div>
+<div><b>Why it matters</b><p>The step from "a scientist's notebook" to "a service with TLS, schedules and a rollback" is where forecast projects stall.</p></div>
+<div><b>How an account SA shows the value</b><p>Run the six commands on the customer's cluster in the meeting, then show the next step: AIFS on a GPU node with OpenShift AI model serving.</p></div>
+</div>
+<h2>Hardware tiers</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tier</th><th>Runs</th><th>Minimum</th><th>Recommended</th></tr></thead><tbody>
+<tr><td data-l="Tier">1 · Laptop</td><td data-l="Runs">Demo offline, Podman container, AIFS on CPU or GPU</td><td data-l="Minimum">16 GB RAM</td><td data-l="Recommended">32 GB, Apple silicon or NVIDIA GPU</td></tr>
+<tr><td data-l="Tier">2 · Single-node OpenShift</td><td data-l="Runs">Full OpenShift demo</td><td data-l="Minimum">4 vCPU, 16 GB, 120 GB</td><td data-l="Recommended">8–16 cores, 32–64 GB, 500 GB NVMe</td></tr>
+<tr><td data-l="Tier">3 · Edge site</td><td data-l="Runs">MicroShift, last forecast, local alerts</td><td data-l="Minimum">2 cores, 2 GB, 10 GB</td><td data-l="Recommended">Fanless, 4 cores, 8 GB, UPS, LTE or satellite</td></tr>
+<tr><td data-l="Tier">4 · AI model node</td><td data-l="Runs">AIFS ensemble with OpenShift AI</td><td data-l="Minimum">24 GB GPU, chunked</td><td data-l="Recommended">48 GB L40S or 80 GB A100/H100</td></tr>
+</tbody></table></div>
+<h2>Why it matters in Mexico and at remote sites</h2>
+<div class="grid3">
+<div><h3>Sovereignty</h3><p>Data that must stay in Mexico runs on premises or in AWS Mexico Central, Azure or Google in Querétaro.</p></div>
+<div><h3>Disconnected</h3><p>Install from a local mirror with oc-mirror. Single-node OpenShift or MicroShift keeps serving when the hurricane takes the link.</p></div>
+<div><h3>Local scale</h3><p>Global models see 25 km. Puerto Vallarta's flood risk lives in the Pitillal, Cuale and Ameca basins.</p></div>
+</div>
+</div></section>
+
+<!-- FEDERAL -->
+<section role="tabpanel" id="federal" aria-labelledby="t-federal" class="band" hidden><div class="wrap">
+<h1>Beyond NOAA: every agency that moves things before a storm is a forecast customer</h1>
+<p class="lead">The pitch is the same everywhere: earlier certainty about where, on a platform the agency already runs. These are discovery ideas to test with each account, not claims about what agencies do today.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Agency</th><th>The decision 3–5 days out</th><th>What a better track changes</th><th>Red Hat angle</th></tr></thead><tbody>
+<tr><td data-l="Agency"><b>NOAA / NWS / NHC</b></td><td data-l="Decision">Watches, warnings, cones</td><td data-l="Changes">Cheaper, faster guidance; more ensemble members</td><td data-l="Red Hat">OpenShift AI model serving next to HPC</td></tr>
+<tr><td data-l="Agency"><b>DHS · FEMA</b></td><td data-l="Decision">Pre-position supplies, teams, generators</td><td data-l="Changes">Stage to the right states; fewer double moves</td><td data-l="Red Hat">Hybrid cloud; edge kits at incident sites</td></tr>
+<tr><td data-l="Agency"><b>DHS · US Coast Guard</b></td><td data-l="Decision">Set port conditions; move cutters and aircraft</td><td data-l="Changes">Close the right ports, keep others open</td><td data-l="Red Hat">Disconnected OpenShift and MicroShift afloat and ashore</td></tr>
+<tr><td data-l="Agency"><b>DHS · CBP</b></td><td data-l="Decision">Ports of entry; air and marine assets</td><td data-l="Changes">Protect assets, keep trade moving</td><td data-l="Red Hat">Edge, Ansible for site failover</td></tr>
+<tr><td data-l="Agency"><b>DHS · CISA</b></td><td data-l="Decision">Warn critical-infrastructure owners</td><td data-l="Changes">Earlier, narrower sector notices</td><td data-l="Red Hat">Streaming data, shared risk dashboards</td></tr>
+<tr><td data-l="Agency"><b>Treasury · IRS</b></td><td data-l="Decision">Disaster filing relief; contact-centre and campus continuity</td><td data-l="Changes">Relief notices and staffing ready before landfall</td><td data-l="Red Hat">One OpenShift AI platform for tax AI and demand models</td></tr>
+<tr><td data-l="Agency"><b>DoD</b></td><td data-l="Decision">Sortie ships and aircraft from threatened bases</td><td data-l="Changes">Fewer unnecessary sorties</td><td data-l="Red Hat">Air-gapped and tactical edge OpenShift</td></tr>
+<tr><td data-l="Agency"><b>USDA, DOE, HHS, VA, USACE</b></td><td data-l="Decision">Crops, grid, hospitals, dams and levees</td><td data-l="Changes">Earlier, more local action</td><td data-l="Red Hat">One model-serving pattern reused across missions</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:28px">
+<div>
+<h2>DHS: the clearest second customer after NOAA</h2>
+<ul>
+<li><b>FEMA:</b> pre-positioning is a multi-day logistics bet. A track 450 km better at 96 hours, as with Trudy, decides which state gets the trucks.</li>
+<li><b>US Coast Guard:</b> hurricane port conditions are set days ahead and close ports to traffic. Better tracks close the right ports.</li>
+<li><b>CBP and CISA:</b> protect ports of entry and assets; give infrastructure owners earlier, narrower warnings.</li>
+<li><b>Platform:</b> MicroShift on a cutter or at an incident site holds the last forecast; a regional cluster runs the AI ensemble; Ansible scales both when an advisory drops.</li>
+</ul>
+<div class="sa" style="grid-template-columns:minmax(0,1fr)"><div><b>How an account SA shows the value</b><p>Replay Trudy and Vance against the account's own staging plan: "On 14 October, which ports and depots would you have activated, and which would AIGFS have told you to hold?"</p></div></div>
+</div>
+<div>
+<h2>IRS: a forecast consumer that doesn't know it yet</h2>
+<ul>
+<li><b>Disaster relief:</b> the IRS postpones filing and payment deadlines for taxpayers in FEMA-declared disaster areas. Earlier certainty gets notices, systems and scripts ready on day one.</li>
+<li><b>Contact-centre demand:</b> storms drive call spikes about relief, lost records and refunds. A forecast-driven staffing model moves capacity before the surge.</li>
+<li><b>Campus continuity:</b> processing sites in storm-prone regions can trigger plans on a forecast, not on landfall.</li>
+<li><b>Platform:</b> the OpenShift AI platform for tax AI (case selection, document understanding, demand forecasting) also serves a weather-driven demand model.</li>
+</ul>
+<div class="sa" style="grid-template-columns:minmax(0,1fr)"><div><b>How an account SA shows the value</b><p>Pair it with the account's AI roadmap (see <a href="https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL">Red Hat AI for Intelligent Tax Administration</a>) and propose one forecast-driven staffing pilot for next hurricane season.</p></div></div>
+</div>
+</div>
+<h2>The account SA playbook</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>What you do</th><th>Proof you leave behind</th></tr></thead><tbody>
+<tr><td data-l="Step"><b>1 · Discover</b></td><td data-l="Do">Which decisions do you make 3–5 days before a storm, and what did last season's cost?</td><td data-l="Proof">Three decisions, each with an owner and a cost per day</td></tr>
+<tr><td data-l="Step"><b>2 · Show</b></td><td data-l="Do">Replay Simon, Trudy and Vance, then their own region, from your laptop</td><td data-l="Proof">The scored comparison for their storms</td></tr>
+<tr><td data-l="Step"><b>3 · Prove</b></td><td data-l="Do">Run the container on OpenShift Local, then on their cluster</td><td data-l="Proof">A working Route inside their network</td></tr>
+<tr><td data-l="Step"><b>4 · Value</b></td><td data-l="Do">Cost one day of one decision × days of head start</td><td data-l="Proof">A one-page business case, ranges not points</td></tr>
+<tr><td data-l="Step"><b>5 · Expand</b></td><td data-l="Do">OpenShift AI for AIFS serving, MicroShift at the edge, Ansible for burst</td><td data-l="Proof">A roadmap across NOAA, DHS, Treasury and DoD</td></tr>
+</tbody></table></div>
+<p class="note">Related: <a href="https://claude.ai/artifact/SCEDF95Ny89hMdj9ym77wU">AWIPS to CIRRUS/HIVE</a> for the NOAA platform story. IRS disaster postponements follow FEMA declarations (irs.gov, "Tax relief in disaster situations"); the staffing and continuity points are discovery ideas.</p>
+</div></section>
+
+<!-- ARTIFACTS -->
+<section role="tabpanel" id="artifacts" aria-labelledby="t-artifacts" class="band" hidden><div class="wrap">
+<h1>Everything built for Simon and the 2026 season</h1>
+<p class="lead">Each card opens the page. The demo and slide show are hosted here; the claude.ai pages open for people they have been shared with. Thumbnails are screenshots taken on 7 December 2026.</p>
+<div class="gal" id="gal"></div>
+<h2 style="margin-top:36px">Walkthrough video</h2>
+<p class="note">The silent two-minute walkthrough, a backup for the live demo.</p>
+<video src="presentation/media/ai-weather-demo-walkthrough.mp4" controls muted playsinline preload="metadata" poster="presentation/thumbs/deck.jpg" style="width:100%;max-width:900px;border:1px solid var(--line);margin-bottom:28px"></video>
+<h2>Laptop session recording</h2>
+<video src="presentation/assets/laptop-session.mp4" controls muted playsinline preload="metadata" style="width:100%;max-width:900px;border:1px solid var(--line)"></video>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Styled per the Red Hat brand standards for an internal briefing. Not affiliated with or endorsed by Red Hat, Inc. Source: <a href="https://github.com/nommsweyMX/weather-ai">github.com/nommsweyMX/weather-ai</a>. Not an official forecast: follow NHC, SMN-CONAGUA and Protección Civil. Data: NOAA open data on AWS (public domain); ECMWF open data (CC BY 4.0). Verification from the weather-ai demo, 20 Jul–28 Oct 2026.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---- head-start chart ---- */
+const CASES=[
+ {name:'Simon',sub:'forecast 9 Oct 00Z · error at 72 h',rows:[['AIFS',34,1],['IFS',119,0],['GFS',206,0],['HAFS-A',259,0]],
+  map:'presentation/assets/case-simon.svg',title:'Simon: AI held it off Cabo Corrientes; physics brought it ashore',
+  pts:['Observed at +72 h (12 Oct 00Z): <b>19.7N 105.8W</b>, offshore south-west of Cabo Corrientes.','AIFS: 20.0N 105.75W, <b>34 km</b>. IFS 119 km and GFS 206 km to the north; <b>HAFS-A 259 km, inland in Nayarit</b>.','Jalisco Civil Protection called preventive evacuations on 8 Oct; tourism businesses had guests sheltered by 9 Oct afternoon (Out &amp; About Puerto Vallarta).','Simon passed about 120 km south-west of the city and stalled; the city saw little wind and rain.'],
+  honest:'AIFS forecast a 42 kt peak for a 134 kt storm. Sheltering was the right call; the AI head start was on where, not how strong.'},
+ {name:'Trudy',sub:'forecast 14 Oct 00Z · error at 96 h',rows:[['AIGFS',20,1],['AIFS',129,1],['IFS',457,0],['HAFS-A',465,0],['GFS',478,0]],
+  map:'presentation/assets/case-trudy.svg',title:'Trudy: four days out, NOAA\u2019s AI saw it slide past',
+  pts:['Observed at +96 h (18 Oct 00Z): <b>17.9N 105.4W</b>, moving north-west, offshore.','AIGFS: <b>20 km</b>. AIFS: 129 km. GFS 478 km and HAFS-A 465 km lingering off Guerrero; IFS 457 km far to the south.','NHC, 13 Oct: \u201cConfidence in the track forecast is low, especially beyond day 3\u201d; several Google DeepMind ensemble members showed landfall.','NHC, 18 Oct: \u201cthe hurricane will move away from southwest and west-central Mexico.\u201d'],
+  honest:'Port closures after Trudy were reported by Latin Times citing Vallarta Daily; not verified.'},
+ {name:'Vance',sub:'forecast 24 Oct 12Z · error at 96 h',rows:[['AIFS',189,1],['AIGFS',296,1],['HAFS-A',327,0],['IFS',369,0],['GFS',582,0]],
+  map:'presentation/assets/case-vance.svg',title:'Vance: everyone was too far east; AI was least wrong, first',
+  pts:['Observed at +96 h (28 Oct 12Z): <b>18.8N 109.2W</b>, well offshore, weakening.','AIFS: <b>189 km</b>, already west of every physics model. IFS 369 km and HAFS-A 327 km off Colima and Jalisco; GFS 582 km far to the south-east.','NHC, 24 Oct 9 PM CST, 15 hours after that run\u2019s start: guidance \u201cshifted significantly to the west\u201d, including the GDMI and HCCA aids.','NHC, 28 Oct: landfall forecast north of Mazatl\u00e1n; \u201cthreat of tropical storm conditions over land remains low.\u201d'],
+  honest:'Fishing fleets were docked and hotel cancellations piled up while the track was uncertain (Latin Times, no figures). Intensity sources disagree.'}];
+const MAX=600;
+document.getElementById('headchart').innerHTML=CASES.map(c=>`<div class="storm"><h3>${c.name} <small>${c.sub}</small></h3>${c.rows.map(r=>`<div class="row${r[2]?' ai':''}"><span class="nm">${r[0]}${r[2]?' (AI)':''}</span><span><span class="bar" style="display:block;width:${(r[1]/MAX*100).toFixed(1)}%"></span></span><span class="v">${r[1]} km</span></div>`).join('')}</div>`).join('');
+document.getElementById('casebox').innerHTML=CASES.map(c=>`<article class="case"><div><img src="${c.map}" alt="Map of ${c.name}'s observed track against AI and physics forecasts" loading="lazy"></div><div><h2>${c.title}</h2><p class="note">${c.sub}</p><ul>${c.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="scroll"><table><thead><tr><th>Model</th><th>Kind</th><th class="num">Error</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[2]?'AI':'Physics'}</td><td class="num">${r[1]} km</td></tr>`).join('')}</tbody></table></div><p class="q">${c.honest}</p></div></article>`).join('');
+
+/* ---- gallery ---- */
+const G=[
+ ['Physics vs AI Hurricanes','The live demo: every 2026 forecast from GFS, AIGFS, IFS, AIFS and HAFS-A, replayed and scored.','demo/index.html','presentation/thumbs/physics-ai.jpg','Demo'],
+ ['Forecasting the storm (slide show)','The full 44-slide deck as a slide show, with presenter notes.','presentation/slides.html','presentation/thumbs/deck.jpg','Deck'],
+ ['Simon \u2013 NHC track evolution','How the Hurricane Center\u2019s forecast track moved from 7 to 10 October.','https://claude.ai/artifact/TFUqMm18wvsrzZTNvKCNgs','presentation/thumbs/nhc-track.jpg','Simon'],
+ ['Simon Hour by Hour','Rain and wind forecast for three Puerto Vallarta addresses from 12 models and NHC.','https://claude.ai/artifact/WAUVzfERh1R4M9mawwRoKt','presentation/thumbs/hour-by-hour.jpg','Simon'],
+ ['Simon and Vallarta, street by street','GOES-18 loop, NHC track and model rain by neighbourhood, in English and Spanish.','https://claude.ai/artifact/8nN9cLcj6DWw4FGycv9xyj','presentation/thumbs/simon-vallarta.jpg','Simon'],
+ ['Simon \u00b7 Puerto Vallarta','The Simon page for Puerto Vallarta: pass distance, stall and what the city saw.','https://claude.ai/artifact/Xw3VMEvngPTbxLXkRDNvYd','','Simon'],
+ ['Hurac\u00e1n Simon \u2013 PV hora por hora','Hour-by-hour conditions for Puerto Vallarta addresses, in Spanish.','https://claude.ai/artifact/VBL1zQgBCt3MNyBCYcCkNX','presentation/thumbs/pv-hora.jpg','Simon'],
+ ['Bah\u00eda de Banderas: GFS scenario vs Kenna','A 27 Oct GFS scenario measured against Hurricane Kenna (2002), with surge reach bands.','https://claude.ai/artifact/6EYqBobBK2k4A2P6wskoJ5','presentation/thumbs/kenna.jpg','Vallarta'],
+ ['Vallarta Weather','The Vallarta weather and hazards page: tides, marine and 16-day forecast.','https://claude.ai/artifact/2K7aBZ3sTXZhvkvtWxXjhT','presentation/thumbs/vallarta-weather.jpg','Vallarta'],
+ ['Pron\u00f3stico del oleaje','Wave forecast design.','https://claude.ai/artifact/2LEZLx8wJERaLaWssBaKmv','','Vallarta'],
+ ['Red Hat AI for Intelligent Tax Administration','The IRS AI story to pair with the federal section.','https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL','','Federal'],
+ ['AWIPS to CIRRUS/HIVE','The NOAA forecaster-platform story.','https://claude.ai/artifact/SCEDF95Ny89hMdj9ym77wU','','Federal'],
+ ['vallarta-weather repo','Source for the Simon pages, GOES-18 frames and NHC advisory data.','https://github.com/nommsweyMX/vallarta-weather','','Code'],
+ ['weather-ai repo','Source for the demo, the pipeline and the OpenShift manifests.','https://github.com/nommsweyMX/weather-ai','','Code']];
+document.getElementById('gal').innerHTML=G.map(g=>`<a class="card" href="${g[2]}" style="text-decoration:none;color:inherit"><div class="th">${g[3]?`<img src="${g[3]}" alt="" loading="lazy">`:`<span>${esc(g[0])}</span>`}</div><div class="bd"><div class="tag">${g[4]}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p><span style="color:var(--blue);font-weight:500">Open \u2192</span></div></a>`).join('');
+
+/* ---- tabs ---- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(id,push){const t=tabs.find(b=>b.getAttribute('aria-controls')===id)||tabs[0];id=t.getAttribute('aria-controls');
+ tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});
+ if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ if(id==='deck')loadDeck(); if(id==='laptop')initTerm(); if(id==='demo'){const f=document.querySelector('#demo iframe');if(f&&!f.dataset.on){f.dataset.on=1;}}
+ const w=t.parentElement;w.scrollTo({left:Math.max(0,t.offsetLeft-24)});}
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.getAttribute('aria-controls'),true);window.scrollTo({top:0})});
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go,true);window.scrollTo({top:0})}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---- deck ---- */
+let deckDone=false;
+async function loadDeck(){if(deckDone)return;deckDone=true;const box=document.getElementById('slides');
+ try{const r=await fetch('presentation/deck.md');if(!r.ok)throw new Error(r.status);let md=await r.text();
+  md=md.replace(/^---\n[\s\S]*?\n---\n/,'');
+  const parts=md.split(/\n---\n/);
+  box.innerHTML=parts.map((p,i)=>{let notes='',foot='';const lead=/_class:\s*lead/.test(p);
+   p=p.replace(/<!--\s*_footer:\s*"([\s\S]*?)"\s*-->/g,(m,t)=>{foot=t;return ''});
+   p=p.replace(/<!--([\s\S]*?)-->/g,(m,t)=>{t=t.trim();if(!/^_/.test(t))notes+=t+'\n';return ''});
+   let html=window.marked?marked.parse(p,{mangle:false,headerIds:false}):'<pre>'+esc(p)+'</pre>';
+   html=html.replace(/src="(assets|media)\//g,'src="presentation/$1/').replace(/<img src="([^"]+)" alt="bg[^"]*"\s*\/?>/g,'<img class="bg" src="$1" alt="" loading="lazy">').replace(/<img src="([^"]+)" alt="w:\d+ center"\s*\/?>/g,'<img src="$1" alt="" loading="lazy">');
+   return `<article class="slide${lead?' dark':''}" id="slide-${i+1}">${html}${foot?`<div class="ft">${esc(foot)}</div>`:''}${notes?`<details><summary>Speaker notes</summary><p>${esc(notes)}</p></details>`:''}<span class="pg">${i+1} / ${parts.length}</span></article>`}).join('');
+ }catch(e){box.innerHTML='<p class="note">The slides could not be loaded here. Download <a href="deck.md">deck.md</a> instead.</p>';}}
+
+/* ---- terminal ---- */
+let termDone=false;
+async function initTerm(){if(termDone)return;termDone=true;const root=document.getElementById('term');
+ try{const r=await fetch('presentation/assets/laptop-session.json');const d=await r.json();mountTerm(root,d,{});}
+ catch(e){root.querySelector('.term-screen').textContent='The session script could not be loaded. Download laptop-session.cast below.';}}
+/* Mock terminal player: types commands and prints output from a session script. */
+function mountTerm(root, data, opt) {
+  opt = opt || {};
+  const screen = root.querySelector('.term-screen');
+  const chapBtns = root.querySelectorAll('[data-chap]');
+  const playBtn = root.querySelector('[data-act=play]');
+  const speedSel = root.querySelector('[data-act=speed]');
+  let chap = 0, step = 0, char = 0, timer = null, playing = false, speed = 1;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PROMPT = '<span class="t-prompt">[dev@rhel-laptop ~]$</span> ';
+  function line(cls, html) { const d = document.createElement('div'); d.className = 't-line ' + cls; d.innerHTML = html; screen.appendChild(d); screen.scrollTop = screen.scrollHeight; return d; }
+  function header() { line('t-chap', esc(data.chapters[chap].title)); }
+  function markChap() { chapBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.chap === chap))); }
+  let cur = null;
+  function tick() {
+    const ch = data.chapters[chap];
+    if (!ch) { stop(); if (opt.loop) { setTimeout(() => { reset(0); play(); }, 2500); } return; }
+    const s = ch.steps[step];
+    if (!s) { chap++; step = 0; char = 0; cur = null; if (data.chapters[chap]) { if (opt.single) { stop(); return; } markChap(); header(); } return sched(1100); }
+    if (s.p) {
+      if (!cur) { cur = line('t-cmd', PROMPT + '<span class="t-typed"></span><span class="t-caret"></span>'); }
+      const typed = cur.querySelector('.t-typed');
+      if (char < s.p.length) { char += 1; typed.textContent = s.p.slice(0, char); return sched(s.p[char - 1] === ' ' ? 45 : 26); }
+      cur.querySelector('.t-caret').remove(); cur = null; char = 0; step++; return sched(520);
+    }
+    if (s.n) { line('t-note', esc(s.n)); step++; return sched(650); }
+    line(s.hl ? 't-out t-hl' : 't-out', esc(s.o)); step++; return sched(s.hl ? 380 : 140);
+  }
+  function sched(ms) { if (playing) timer = setTimeout(tick, ms / speed); }
+  function play() { if (playing) return; playing = true; if (playBtn) { playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed', 'true'); } tick(); }
+  function stop() { playing = false; clearTimeout(timer); if (playBtn) { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed', 'false'); } }
+  function reset(c) { stop(); chap = c; step = 0; char = 0; cur = null; screen.innerHTML = ''; markChap(); header(); }
+  if (playBtn) playBtn.addEventListener('click', () => playing ? stop() : play());
+  chapBtns.forEach(b => b.addEventListener('click', () => { reset(+b.dataset.chap); play(); }));
+  if (speedSel) speedSel.addEventListener('change', () => { speed = +speedSel.value || 1; });
+  const rst = root.querySelector('[data-act=restart]');
+  if (rst) rst.addEventListener('click', () => { reset(0); play(); });
+  reset(0);
+  /* static first frame so the box is never empty */
+  if (!opt.autoplay) {
+    const ch = data.chapters[0];
+    ch.steps.forEach(s => { if (s.p) line('t-cmd', PROMPT + esc(s.p)); else if (s.n) line('t-note', esc(s.n)); else line(s.hl ? 't-out t-hl' : 't-out', esc(s.o)); });
+    step = ch.steps.length; screen.scrollTop = 0;
+  } else play();
+  return { play, stop, reset, get playing() { return playing; } };
+}
+
+show(location.hash.slice(1)||'overview');
+window.scrollTo(0,0);
+}
+</script>

@@ -127,3 +127,8 @@ A full run reads about 10,000 forecast steps (about 2 MB each after range reques
 - ECMWF IFS and AIFS open data: © ECMWF, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
 - Coastlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - Fonts: Red Hat Display, Text and Mono (SIL Open Font License, `demo/fonts/OFL.txt`).
+
+## Presentation site (GitHub Pages)
+
+`index.html` at the repo root is the briefing site: tabs for the slide show, the live demo, the Simon, Trudy and Vance case study, the laptop demo, the OpenShift demo, the federal value story and every related artifact. The slides are `presentation/deck.md` (Marp); `presentation/slides.html` is built from it with
+`npx @marp-team/marp-cli --html presentation/deck.md -o presentation/slides.html`. Media is under `presentation/assets/` and `presentation/media/`, so videos and the demo work without any other host.
