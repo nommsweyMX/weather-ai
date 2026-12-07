@@ -142,7 +142,7 @@ footer.site a{color:#92c5f9}
 </div>
 <h2>What's in each tab</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>Tab</th><th>What you get</th></tr></thead><tbody>
-<tr><td data-l="Tab"><a href="#deck" data-go="deck">Deck</a></td><td data-l="What">The full talk as Markdown slides (Marp), 44 slides with speaker notes. Download it or present from this page</td></tr>
+<tr><td data-l="Tab"><a href="#deck" data-go="deck">Deck</a></td><td data-l="What">The full talk as Markdown slides (Marp), 48 slides with speaker notes. Download it or present from this page</td></tr>
 <tr><td data-l="Tab"><a href="#cases" data-go="cases">Simon, Trudy, Vance</a></td><td data-l="What">Maps, per-model errors, what NHC said at the time and what a day of warning is worth</td></tr>
 <tr><td data-l="Tab"><a href="#laptop" data-go="laptop">Laptop demo</a></td><td data-l="What">Mock terminal recording and the real steps to run AIFS yourself on RHEL or Podman Desktop</td></tr>
 <tr><td data-l="Tab"><a href="#openshift" data-go="openshift">OpenShift demo</a></td><td data-l="What">Six commands from repo to URL, what gets deployed, hardware tiers, Mexico and remote sites</td></tr>
@@ -176,6 +176,48 @@ footer.site a{color:#92c5f9}
 <div><b>Why it matters</b><p>Each storm threatened ports, resorts and fishing fleets from Guerrero to Sinaloa. The physics tracks pointed at the coast; the storms slid past.</p></div>
 <div><b>How an account SA shows the value</b><p>Put the map on screen and ask: "On this date, what did you start moving, and what would this AI track have told you to hold?"</p></div>
 </div>
+<h2>Puerto Vallarta's view: what the city was told on Saturday</h2>
+<div class="case" style="border-top:0;padding-top:0">
+<div><img src="presentation/assets/simon-pv.svg" alt="Map of Banderas Bay: NHC advisory 14 track coming ashore near Puerto Vallarta, AIFS track staying off Cabo Corrientes, HAFS-A and IFS to the north, and the observed track stalling offshore and turning west" loading="lazy"></div>
+<div>
+<p><b>NHC advisory 14, 3 PM CST Sat 10 Oct</b>, as captured by the vallarta-weather project: Category 4, 150 mph, 932 mb, 325 km SSE of Cabo Corrientes, moving north at 7 km/h. Hurricane warning from Punta San Telmo to El Roblito and the Islas Marías.</p>
+<ul>
+<li>Official track: <b>"on the coast"</b> by Sunday noon, then <b>inland at 20.8N 105.2W by Sunday midnight, 20 km from Puerto Vallarta</b>.</li>
+<li>Chance of winds in the city: 63% tropical-storm force, 22% 50 kt, 4% hurricane force.</li>
+<li>Rain at Amapas, Sat noon to Mon noon: 12 models from 4 mm (GEM) to 195 mm (IFS). AIFS ensemble median 40 mm, IFS ensemble 143 mm.</li>
+<li>What happened: Simon <b>stalled offshore</b>, closest about 118 km south-west of the city at Sunday 6 PM CST, then drifted west.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>Forecast, for Sunday midnight CST</th><th>Position</th><th class="num">From PV</th><th class="num">Error</th></tr></thead><tbody>
+<tr><td><b>NHC official</b>, adv 14</td><td>20.8N 105.2W, inland</td><td class="num"><b>20 km</b></td><td class="num">137 km</td></tr>
+<tr><td><b>AIFS (AI)</b>, 6 AM CST Sat run</td><td>20.5N 106.0W</td><td class="num">81 km</td><td class="num"><b>68 km</b></td></tr>
+<tr><td>IFS (physics), same run</td><td>21.0N 106.25W</td><td class="num">114 km</td><td class="num">123 km</td></tr>
+<tr><td>HAFS-A (physics), same run</td><td>21.9N 105.9W</td><td class="num">158 km</td><td class="num">223 km</td></tr>
+<tr><td><b>Observed</b></td><td>19.9N 106.1W</td><td class="num"><b>121 km</b></td><td class="num"></td></tr>
+</tbody></table></div>
+<p class="note">Sources: vallarta-weather <code>hurricane-simon/data/forecast.json</code> (NHC TCP/TCM/PWS advisory 14, Open-Meteo, generated 10 Oct 22:31Z); weather-ai model runs; NHC TCVitals. NHC's track is a blend of guidance, not one model.</p>
+</div></div>
+<h2>Why each model did, or didn't, do well</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Track</th><th>Strength</th><th>Why (our reading)</th></tr></thead><tbody>
+<tr><td data-l="Model"><b>AIFS, AIGFS</b> (AI, 25 km)</td><td data-l="Track"><b>Best</b>, kept Simon off Cabo Corrientes</td><td data-l="Strength"><b>Worst</b>, 42 kt vs 134 kt</td><td data-l="Why">Where a storm goes depends on the large-scale steering pattern, which AI learned well from 40 years of ERA5. The smoothing that blurs the eyewall keeps the storm shallow, so it followed the low-level flow, as the real, weakening Simon did.</td></tr>
+<tr><td data-l="Model"><b>HAFS-A</b> (hurricane physics, 2 km)</td><td data-l="Track"><b>Worst</b>, north into Nayarit</td><td data-l="Strength"><b>Best</b>, 112 kt</td><td data-l="Why">Right strength, but a deep, intense vortex is steered by winds higher up, which pulled it north. The real storm weakened from 134 to 99 kt near the coast and stopped feeling that pull.</td></tr>
+<tr><td data-l="Model"><b>IFS, GFS</b> (global physics)</td><td data-l="Track">In between, north bias</td><td data-l="Strength">Too weak, 80–90 kt</td><td data-l="Why">Hydrostatic 9–13 km grids only partly resolve the core; in a stall's weak steering, small vortex differences send it different ways.</td></tr>
+<tr><td data-l="Model"><b>NHC official</b></td><td data-l="Track">Followed the consensus north and inland</td><td data-l="Strength">Close until it went inland</td><td data-l="Why">A blend of all of the above; the consensus inherited the physics models' northward pull.</td></tr>
+</tbody></table></div>
+<p class="note"><b>The pattern:</b> the models that made Simon strongest sent it furthest north. This is our reading of the forecasts, consistent with the data, not a published diagnosis.</p>
+<h2>Why track is the number that pays for advance planning</h2>
+<div class="grid2">
+<div class="scroll" style="margin:0"><table class="stack"><thead><tr><th>When</th><th>Decisions that move money</th><th>Depends on</th></tr></thead><tbody>
+<tr><td data-l="When"><b>5 to 4 days</b></td><td data-l="Decisions">Close ports, fleets to sea or dock, stage supplies and crews, cancel bookings</td><td data-l="Depends on"><b>Where</b></td></tr>
+<tr><td data-l="When"><b>3 to 2 days</b></td><td data-l="Decisions">Evacuation orders, shelter tourists, close schools</td><td data-l="Depends on"><b>Where</b>, then how strong</td></tr>
+<tr><td data-l="When"><b>36 to 12 h</b></td><td data-l="Decisions">Hurricane warning, final shelters, power crews</td><td data-l="Depends on">Where and how strong</td></tr>
+</tbody></table></div>
+<ul style="margin:0">
+<li><b>Track sets the size of the area you move.</b> Every 100 km of extra coast warned is more people, ports and roads; pre-landfall evacuations alone can cost tens of millions per hurricane.</li>
+<li><b>Strength can be fixed late; track can't.</b> Inside the warned area you prepare for a major hurricane anyway, and strength is refined in the last 48 hours by HAFS, recon flights and AI corrections. Once ports close and buses move, the money is spent.</li>
+<li><b>AI's lead sits in that 3 to 5 day window.</b> Simon: 36 h out, AIFS kept the centre about 80 km offshore while the official track came ashore. Trudy and Vance: 4 days out, AI was 300 to 450 km closer than the physics models.</li>
+</ul>
+</div>
+<h2 style="margin-top:32px">Three storms, one forecast cycle each</h2>
 <div id="casebox"></div>
 <h2>Be straight about what this shows</h2>
 <ul>
@@ -374,7 +416,7 @@ document.getElementById('casebox').innerHTML=CASES.map(c=>`<article class="case"
 /* ---- gallery ---- */
 const G=[
  ['Physics vs AI Hurricanes','The live demo: every 2026 forecast from GFS, AIGFS, IFS, AIFS and HAFS-A, replayed and scored.','demo/index.html','presentation/thumbs/physics-ai.jpg','Demo'],
- ['Forecasting the storm (slide show)','The full 44-slide deck as a slide show, with presenter notes.','presentation/slides.html','presentation/thumbs/deck.jpg','Deck'],
+ ['Forecasting the storm (slide show)','The full 48-slide deck as a slide show, with presenter notes.','presentation/slides.html','presentation/thumbs/deck.jpg','Deck'],
  ['Simon \u2013 NHC track evolution','How the Hurricane Center\u2019s forecast track moved from 7 to 10 October.','https://claude.ai/artifact/TFUqMm18wvsrzZTNvKCNgs','presentation/thumbs/nhc-track.jpg','Simon'],
  ['Simon Hour by Hour','Rain and wind forecast for three Puerto Vallarta addresses from 12 models and NHC.','https://claude.ai/artifact/WAUVzfERh1R4M9mawwRoKt','presentation/thumbs/hour-by-hour.jpg','Simon'],
  ['Simon and Vallarta, street by street','GOES-18 loop, NHC track and model rain by neighbourhood, in English and Spanish.','https://claude.ai/artifact/8nN9cLcj6DWw4FGycv9xyj','presentation/thumbs/simon-vallarta.jpg','Simon'],
@@ -385,6 +427,8 @@ const G=[
  ['Pron\u00f3stico del oleaje','Wave forecast design.','https://claude.ai/artifact/2LEZLx8wJERaLaWssBaKmv','','Vallarta'],
  ['Red Hat AI for Intelligent Tax Administration','The IRS AI story to pair with the federal section.','https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL','','Federal'],
  ['AWIPS to CIRRUS/HIVE','The NOAA forecaster-platform story.','https://claude.ai/artifact/SCEDF95Ny89hMdj9ym77wU','','Federal'],
+ ['Simon hour by hour (vallarta-weather site)','The public GitHub Pages version of the Simon rain and wind page.','https://nommsweymx.github.io/vallarta-weather/hurricane-simon/','presentation/thumbs/hour-by-hour.jpg','Simon'],
+ ['Simon over Vallarta, street map (vallarta-weather site)','GOES-18 eye fixes, NHC track and street-level threats for three buildings.','https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/','presentation/thumbs/simon-vallarta.jpg','Simon'],
  ['vallarta-weather repo','Source for the Simon pages, GOES-18 frames and NHC advisory data.','https://github.com/nommsweyMX/vallarta-weather','','Code'],
  ['weather-ai repo','Source for the demo, the pipeline and the OpenShift manifests.','https://github.com/nommsweyMX/weather-ai','','Code']];
 document.getElementById('gal').innerHTML=G.map(g=>`<a class="card" href="${g[2]}" style="text-decoration:none;color:inherit"><div class="th">${g[3]?`<img src="${g[3]}" alt="" loading="lazy">`:`<span>${esc(g[0])}</span>`}</div><div class="bd"><div class="tag">${g[4]}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p><span style="color:var(--blue);font-weight:500">Open \u2192</span></div></a>`).join('');

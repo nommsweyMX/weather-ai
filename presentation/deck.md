@@ -315,6 +315,90 @@ This is the slide the brief asked for. Three storms, the same method each time. 
 
 <!-- _class: small -->
 
+## Puerto Vallarta's view: what the city was told on Saturday
+
+![bg right:42% fit](assets/simon-pv.svg)
+
+**NHC advisory 14, 3 PM CST Sat 10 Oct** (from the vallarta-weather project)
+
+- Category 4, **150 mph, 932 mb**, 325 km SSE of Cabo Corrientes, moving north at 7 km/h
+- Hurricane warning from Punta San Telmo to El Roblito and the Islas Marías
+- Official track: **"on the coast"** at 19.4N 105.1W by Sunday noon, then **inland at 20.8N 105.2W by Sunday midnight, 20 km from Puerto Vallarta**
+- Chance of winds in the city: **63%** tropical-storm force, 22% 50 kt, **4%** hurricane force; most likely Sunday noon to midnight
+- Rain at Amapas, Sat noon to Mon noon: 12 models ranged **4 mm (GEM) to 195 mm (IFS)**. 212 ensemble members: median 49 mm. **AIFS ensemble median 40 mm vs IFS ensemble 143 mm**
+- What happened: Simon **stalled offshore**, closest about **118 km SW** of the city on 12 Oct 00Z, then drifted west
+
+<!-- _footer: "vallarta-weather repo, hurricane-simon/data/forecast.json (generated 10 Oct 22:31Z from NHC TCP/TCM/PWS advisory 14 and Open-Meteo) and hurricane-simon/map (GOES-18 eye fixes). Observed positions: NHC TCVitals." -->
+
+<!--
+This is the view from the ground, from the vallarta-weather pages we built that weekend. On Saturday afternoon the official forecast brought a Category 4 onto the coast by Sunday noon and inland right over Banderas Bay by midnight, 20 km from the city. The probabilities were more cautious: 63% for tropical-storm winds, only 4% for hurricane-force. And the rain forecasts for one address ranged from 4 mm to 195 mm. Then Simon stalled offshore and drifted west. The map shows where each forecast said the centre would be at Sunday midnight.
+-->
+
+---
+
+<!-- _class: small -->
+
+## 36 hours out: the official track came ashore at Vallarta; the AI track did not
+
+![bg right:42% fit](assets/simon-pv.svg)
+
+Where each forecast put Simon at **12 Oct 06Z (Sunday midnight CST)**
+
+| Forecast | Position | From Puerto Vallarta | Error |
+|---|---|---|---|
+| **NHC official**, adv 14 (3 PM CST Sat) | 20.8N 105.2W, inland (52 km off 12 h earlier) | **20 km** | 137 km |
+| **AIFS (AI)**, run from 6 AM CST Sat | 20.5N 106.0W (19 km off 12 h earlier) | 81 km | **68 km** |
+| IFS (physics), same run | 21.0N 106.25W | 114 km | 123 km |
+| HAFS-A (hurricane physics), same run | 21.9N 105.9W, toward San Blas | 158 km (43 km 12 h earlier) | 223 km |
+| **Observed** | 19.9N 106.1W, offshore | **121 km** | |
+
+> **Why it matters:** 100 km decides whether a city of about 290,000 evacuates its coast or watches the storm pass. **SA move:** ask which line the customer's plan followed, and what it cost.
+
+<!-- _footer: "Official forecast: NHC advisory 14 via the vallarta-weather project. Model runs: weather-ai demo (10 Oct 12Z cycle). NHC's track is a blend of guidance, not a single model; AIFS and IFS share the same ECMWF starting data." -->
+
+---
+
+<!-- _class: small -->
+
+## Why each model did, or didn't, do well with Simon
+
+| Model | Track | Strength | Why (our reading) |
+|---|---|---|---|
+| **AIFS, AIGFS** (AI, 25 km) | **Best.** Kept Simon off Cabo Corrientes | **Worst.** Peak 42 kt vs 134 kt | Where a storm goes depends on the large-scale steering pattern, which AI learned well from 40 years of ERA5. The same smoothing that blurs the eyewall keeps the storm shallow, so it followed the low-level flow, as the real, weakening Simon did |
+| **HAFS-A** (hurricane physics, 2 km) | **Worst.** North across the bay into Nayarit | **Best.** 112 kt | Right strength, but a deep, intense vortex is steered by winds higher up, which pulled it north. The real storm weakened from 134 to 99 kt near the coast and stopped feeling that pull |
+| **IFS, GFS** (global physics, 9–13 km) | In between, biased north | Too weak, 80–90 kt | Hydrostatic grids only partly resolve the core. In the weak steering of a stall, small differences in the vortex send it different ways |
+| **NHC official** | Followed the consensus north and inland | Close (110 kt vs 115 kt on Sunday noon) until its track took Simon inland | A blend of all of the above. The consensus inherited the physics models' northward pull |
+
+**The pattern:** the models that made Simon strongest sent it furthest north. Strength and track trade off, so you need both kinds of model.
+
+<!-- _footer: "Explanations are our reading of the forecasts, consistent with the data (strongest vortex = furthest north; Simon weakened 134 → 99 kt between 11 Oct 06Z and 12 Oct 06Z), not a published diagnosis. Check against NHC's Tropical Cyclone Report." -->
+
+<!--
+Why did they do what they did? Our reading, and say it's our reading. AI models are good at the large-scale steering pattern, the ridge and the weakness, because that's exactly what 40 years of reanalysis teaches. Their weakness is the eyewall, so their Simon was a shallow, weak storm, and a shallow storm follows low-level winds. That turned out to be right, because the real Simon weakened fast near the coast. HAFS-A got the strength right, and a deep, strong storm feels winds higher up that pulled it north into Nayarit. Notice: the stronger each model made Simon, the further north it went. That's why the answer is hybrid.
+-->
+
+---
+
+## Why track is the number that pays for advance planning
+
+| When | Decisions that move money | Depends on |
+|---|---|---|
+| **5 to 4 days out** | Close ports, send fleets to sea or dock them, stage supplies and crews, cancel bookings | **Where** |
+| **3 to 2 days out** | Evacuation orders, shelter tourists, close schools | **Where**, then how strong |
+| **36 to 12 hours** | Hurricane warning, final shelters, power crews | Where and how strong |
+
+- **Track sets the size of the area you move.** Every 100 km of extra coastline warned is more people, ports and roads. Pre-landfall evacuations alone can cost tens of millions per hurricane (NBER w32548)
+- **Strength can be fixed late, track can't.** Inside the warned area you prepare for a major hurricane anyway; strength is refined in the last 48 hours by HAFS, recon flights and AI corrections (ECMWF's cut error about 3×). Once ports close and buses move, the money is spent
+- **AI's lead sits exactly in the 3 to 5 day window.** Simon: 36 h out, AIFS kept the centre ~80 km offshore while the official track came ashore. Trudy and Vance: 4 days out, AI was 300 to 450 km closer than the physics models
+
+> **What it is:** a planning timeline mapped to forecast skill. **Why it matters:** most of the cost of a storm is committed before its strength is known. **How an SA shows the value:** put the customer's own decisions on this ladder, mark which depend on "where", and show the AI track skill at those lead times.
+
+<!-- _footer: "Cost figure: Molina & Rudik, NBER w32548. Intensity correction: ECMWF (Aug 2026). Hybrid use (AI for where, physics for how strong) is our recommendation, not an official NHC practice." -->
+
+---
+
+<!-- _class: small -->
+
 ## Trudy: four days out, NOAA's AI saw it slide past
 
 ![bg right:50% fit](assets/case-trudy.svg)
@@ -685,7 +769,7 @@ Silent walkthrough ([media/ai-weather-demo-walkthrough.mp4](media/ai-weather-dem
 
 ## Three things to remember
 
-1. **AI won the track. Physics still owns intensity.** For Simon, Trudy and Vance the AI models placed the storm 3 to 4 days ahead of the physics guidance; hybrids win both.
+1. **AI won the track, and track is what pays for advance planning.** For Simon, Trudy and Vance the AI models placed the storm better 1.5 to 4 days out, while the official and physics tracks pointed at the coast. Physics still owns intensity; hybrids win both.
 2. **It runs on a laptop now.** What took a supercomputer queue now runs in a UBI container on RHEL or Podman Desktop, and moves unchanged to OpenShift.
 3. **The bottleneck is the platform, and it's every agency's problem.** NOAA, DHS, IRS and DoD all act days before landfall. That's where account SAs and Red Hat come in.
 
