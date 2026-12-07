@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The forecasting chain from observations through data assimilation, the analysis, the forecast model, scored fields and guidance to a warning a person issues; each stage sits on a rung of the data-to-judgement ladder."><style>:root{--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}text{font-family:"Red Hat Text",system-ui,sans-serif}</style><rect width="640" height="400" fill="var(--surface)"/>
+<defs><marker id="wxl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker></defs>
+<rect x="14" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M24 14 H148 A10 10 0 0 1 158 24 V20 H14 V24 A10 10 0 0 1 24 14 Z" fill="var(--accent)"/>
+<circle cx="30" cy="38" r="9" fill="var(--accent)"/><text x="30" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">1</text>
+<text x="45" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Observe</text>
+<text x="26" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Balloons, satellites,</text><text x="26" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">aircraft, ships, buoys,</text><text x="26" y="89.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">radar</text>
+<text x="26" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">92 NWS sites; 800+</text><text x="26" y="137.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">worldwide</text>
+<text x="148" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="var(--accent)">DATA</text>
+<line x1="158" y1="89.0" x2="168" y2="89.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
+<rect x="170" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M180 14 H304 A10 10 0 0 1 314 24 V20 H170 V24 A10 10 0 0 1 180 14 Z" fill="#C2410C"/>
+<circle cx="186" cy="38" r="9" fill="#C2410C"/><text x="186" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">2</text>
+<text x="201" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Assimilate</text>
+<text x="182" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Observations plus a</text><text x="182" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">short-range forecast</text>
+<text x="182" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">~60M observations every 6</text><text x="182" y="137.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">hours</text>
+<text x="304" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<line x1="314" y1="89.0" x2="324" y2="89.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
+<rect x="326" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M336 14 H460 A10 10 0 0 1 470 24 V20 H326 V24 A10 10 0 0 1 336 14 Z" fill="#C2410C"/>
+<circle cx="342" cy="38" r="9" fill="#C2410C"/><text x="342" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">3</text>
+<text x="357" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Analysis</text>
+<text x="338" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">The gridded state now:</text><text x="338" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">the initial condition</text>
+<text x="338" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">4D-Var at ECMWF; GDAS at</text><text x="338" y="137.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">NOAA</text>
+<text x="460" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<line x1="470" y1="89.0" x2="480" y2="89.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
+<rect x="482" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M492 14 H616 A10 10 0 0 1 626 24 V20 H482 V24 A10 10 0 0 1 492 14 Z" fill="#C2410C"/>
+<circle cx="498" cy="38" r="9" fill="#C2410C"/><text x="498" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">4</text>
+<text x="513" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Model</text>
+<text x="494" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Step the state forward:</text><text x="494" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">physics or learned</text>
+<text x="494" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">IFS, GFS; AIFS, AIGFS</text>
+<text x="616" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<line x1="554.0" y1="164" x2="554.0" y2="212" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
+<rect x="326" y="214" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M336 214 H460 A10 10 0 0 1 470 224 V220 H326 V224 A10 10 0 0 1 336 214 Z" fill="#C2410C"/>
+<circle cx="342" cy="238" r="9" fill="#C2410C"/><text x="342" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">5</text>
+<text x="357" y="242" font-size="11.5" font-weight="800" fill="var(--ink)">Ensemble and blend</text>
+<text x="338" y="264.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Perturbed runs;</text><text x="338" y="276.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">calibrated multi-model</text><text x="338" y="289.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">guidance</text>
+<text x="338" y="326.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">ENS 51; GEFS 31; NBM</text>
+<text x="460" y="356" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<line x1="326" y1="289.0" x2="316" y2="289.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
+<rect x="170" y="214" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M180 214 H304 A10 10 0 0 1 314 224 V220 H170 V224 A10 10 0 0 1 180 214 Z" fill="var(--good)"/>
+<circle cx="186" cy="238" r="9" fill="var(--good)"/><text x="186" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">6</text>
+<text x="201" y="242" font-size="11.5" font-weight="800" fill="var(--ink)">Review</text>
+<text x="182" y="264.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Forecasters weigh models</text><text x="182" y="276.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">that disagree</text>
+<text x="182" y="326.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">WFO forecasters, local</text><text x="182" y="337.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">experience</text>
+<text x="304" y="356" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="var(--good)">KNOWLEDGE</text>
+<line x1="170" y1="289.0" x2="160" y2="289.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
+<rect x="14" y="214" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
+<path d="M24 214 H148 A10 10 0 0 1 158 224 V220 H14 V224 A10 10 0 0 1 24 214 Z" fill="var(--violet)"/>
+<circle cx="30" cy="238" r="9" fill="var(--violet)"/><text x="30" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">7</text>
+<text x="45" y="242" font-size="11.5" font-weight="800" fill="var(--ink)">Warn</text>
+<text x="26" y="264.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">A person issues the</text><text x="26" y="276.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">warning; team decision</text>
+<text x="26" y="326.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">WFO forecasters, NWSI</text><text x="26" y="337.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">10-511</text>
+<text x="148" y="356" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="var(--violet)">JUDGEMENT</text>
+<text x="320" y="392" text-anchor="middle" font-size="10" fill="var(--ink-3)">a learned model can replace step four; steps one to three still feed it, and step seven stays with a person</text>
+</svg>

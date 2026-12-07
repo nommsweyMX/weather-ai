@@ -1,0 +1,710 @@
+{
+ "_comment": "Source of truth for presentation/two-kinds-of-ai/index.html. Facts were researched from primary pages on 2026-12-07, checked by independent refuters, and the season numbers come from demo/data/season.js. Edit here, then rebuild with tools/build-brief.py.",
+ "title": "Will it rain tomorrow? Two kinds of AI and one platform",
+ "subtitle": "What the forecast AI models choose and use, what a chat assistant predicts, and why Models-as-a-Service on OpenShift AI matters for every agency with its own weather",
+ "total_minutes": 23.0,
+ "leave_behind": [
+  "presentation/two-kinds-of-ai/companion.html",
+  "docs/two-kinds-of-ai.md"
+ ],
+ "graphic_data": {
+  "wxchain": [
+   {
+    "stage": "Observe",
+    "what": "Balloons, satellites, aircraft, ships, buoys, radar",
+    "who_or_what": "92 NWS sites; 800+ worldwide",
+    "rung": "data"
+   },
+   {
+    "stage": "Assimilate",
+    "what": "Observations plus a short-range forecast",
+    "who_or_what": "~60M observations every 6 hours",
+    "rung": "information"
+   },
+   {
+    "stage": "Analysis",
+    "what": "The gridded state now: the initial condition",
+    "who_or_what": "4D-Var at ECMWF; GDAS at NOAA",
+    "rung": "information"
+   },
+   {
+    "stage": "Model",
+    "what": "Step the state forward: physics or learned",
+    "who_or_what": "IFS, GFS; AIFS, AIGFS",
+    "rung": "information"
+   },
+   {
+    "stage": "Ensemble and blend",
+    "what": "Perturbed runs; calibrated multi-model guidance",
+    "who_or_what": "ENS 51; GEFS 31; NBM",
+    "rung": "information"
+   },
+   {
+    "stage": "Review",
+    "what": "Forecasters weigh models that disagree",
+    "who_or_what": "WFO forecasters, local experience",
+    "rung": "knowledge"
+   },
+   {
+    "stage": "Warn",
+    "what": "A person issues the warning; team decision",
+    "who_or_what": "WFO forecasters, NWSI 10-511",
+    "rung": "judgement"
+   }
+  ],
+  "twoengines": [
+   {
+    "dimension": "Predicts",
+    "forecast_model": "Next atmospheric state on a 0.25 degree grid",
+    "chat_assistant": "Next token in a document"
+   },
+   {
+    "dimension": "Trained on",
+    "forecast_model": "Decades of reanalysis (ERA5 1979 to 2022)",
+    "chat_assistant": "Internet-scale text, then human feedback"
+   },
+   {
+    "dimension": "Starts from",
+    "forecast_model": "Analysis: ~60M observations every 6 hours",
+    "chat_assistant": "A prompt, plus whatever a tool returns"
+   },
+   {
+    "dimension": "Outputs",
+    "forecast_model": "Physical fields: wind, pressure, humidity",
+    "chat_assistant": "Language; a number only as text"
+   },
+   {
+    "dimension": "Uncertainty",
+    "forecast_model": "Ensembles; calibrated probabilities",
+    "chat_assistant": "Post-training hurts calibration"
+   },
+   {
+    "dimension": "Scored",
+    "forecast_model": "Daily, against analyses; scores public",
+    "chat_assistant": "Grading rewards guessing over abstaining"
+   },
+   {
+    "dimension": "Fails by",
+    "forecast_model": "Wrong timing or intensity, measurable",
+    "chat_assistant": "Fluent, confident, unverifiable"
+   }
+  ],
+  "askbot": [
+   {
+    "path": "Model alone",
+    "what_happens": "Next-token continuation of weather text; no today, no tomorrow",
+    "trust": "Not a forecast; do not act on it"
+   },
+   {
+    "path": "Web search",
+    "what_happens": "Model fetches a published forecast page, paraphrases it, cites it",
+    "trust": "Relayed forecast; check source, place"
+   },
+   {
+    "path": "Tool call",
+    "what_happens": "Model emits get_weather(location); your code calls a service",
+    "trust": "As good as the service and the wiring"
+   }
+  ],
+  "maas": [
+   {
+    "layer": "Identity",
+    "component": "External OIDC (GA 3.5), API keys",
+    "role": "Who is calling; self-managed API keys"
+   },
+   {
+    "layer": "Access policy",
+    "component": "MaaSAuthPolicy (Kuadrant)",
+    "role": "Which groups may reach which model; 403 without it"
+   },
+   {
+    "layer": "Quota",
+    "component": "MaaSSubscription, Limitador",
+    "role": "Token limits per time window; 429 when exceeded"
+   },
+   {
+    "layer": "Gateway",
+    "component": "Gateway API, Connectivity Link",
+    "role": "One governed entry point; Authorino authenticates"
+   },
+   {
+    "layer": "Metering",
+    "component": "Prometheus on Limitador; Loki",
+    "role": "Showback dashboard (TP); not billing-grade metering"
+   },
+   {
+    "layer": "Generative path",
+    "component": "LLMInferenceService, llm-d, vLLM",
+    "role": "Token-by-token decode; prefill/decode split on GPUs"
+   },
+   {
+    "layer": "Predictive path",
+    "component": "KServe InferenceService, MLServer",
+    "role": "ONNX, scikit-learn, XGBoost; GPU ONNX runtime in 3.5"
+   },
+   {
+    "layer": "Boundary",
+    "component": "OpenShift AI disconnected install",
+    "role": "oc-mirror v2 image mirroring; runs inside the air gap"
+   }
+  ],
+  "wxladder": [
+   {
+    "rung": "judgement",
+    "weather_example": "The warning: issued, signed, a team decision",
+    "who": "WFO forecaster"
+   },
+   {
+    "rung": "knowledge",
+    "weather_example": "Why the models disagree; what this pattern usually does",
+    "who": "LLM explains, cites, routes"
+   },
+   {
+    "rung": "information",
+    "weather_example": "Analysis, forecast fields, ensemble spread",
+    "who": "Forecast models: IFS, AIFS"
+   },
+   {
+    "rung": "data",
+    "weather_example": "Radiosondes, satellites, radar: the atmosphere now",
+    "who": "Observing networks, WMO"
+   }
+  ],
+  "wxmodels": [
+   {
+    "model": "AIFS Single",
+    "who_when": "ECMWF, op. 25 Feb 2025",
+    "inputs": "IFS analysis, two states, ~0.25 deg grid",
+    "output": "10-day gridded fields, 6 h steps",
+    "licence_status": "Weights CC BY 4.0; runs 4x daily"
+   },
+   {
+    "model": "AIGFS v1.0",
+    "who_when": "NOAA, op. 17 Dec 2025",
+    "inputs": "NCEP GDAS analysis, 0.25 deg",
+    "output": "16-day deterministic, 6-hourly",
+    "licence_status": "Products CC0; GraphCast-based"
+   },
+   {
+    "model": "GraphCast",
+    "who_when": "Google DeepMind, 2022-23",
+    "inputs": "ERA5-trained; HRES analysis to start",
+    "output": "10-day, 0.25 deg, under 1 minute",
+    "licence_status": "Code Apache 2.0; weights: check"
+   },
+   {
+    "model": "GenCast",
+    "who_when": "Google DeepMind, 2023-24",
+    "inputs": "Analysis state; diffusion ensemble",
+    "output": "15-day ensemble, 12 h steps, 8 min",
+    "licence_status": "Research; weights licence: check"
+   },
+   {
+    "model": "Pangu-Weather",
+    "who_when": "Huawei Cloud, 2022-23",
+    "inputs": "ERA5 or ECMWF HRES fields, 13 levels",
+    "output": "ONNX models; 1, 3, 6, 24 h steps",
+    "licence_status": "CC BY-NC-SA 4.0; no commercial use"
+   },
+   {
+    "model": "FastNet v1.1",
+    "who_when": "Met Office + Turing",
+    "inputs": "ERA5-trained, ~104 km O96 grid",
+    "output": "Global fields; one A100 or CPU",
+    "licence_status": "OGL v3.0; experimental, not op."
+   }
+  ],
+  "hurricanes": [
+   {
+    "model": "AIFS",
+    "family": "AI",
+    "org": "ECMWF",
+    "track72_km": "89",
+    "bias48_kt": "-41"
+   },
+   {
+    "model": "IFS",
+    "family": "physics",
+    "org": "ECMWF",
+    "track72_km": "114",
+    "bias48_kt": "-21"
+   },
+   {
+    "model": "AIGFS",
+    "family": "AI",
+    "org": "NOAA",
+    "track72_km": "121",
+    "bias48_kt": "-30"
+   },
+   {
+    "model": "GFS",
+    "family": "physics",
+    "org": "NOAA",
+    "track72_km": "143",
+    "bias48_kt": "-19"
+   },
+   {
+    "model": "HAFS-A",
+    "family": "physics",
+    "org": "NOAA, 2 km nest",
+    "track72_km": "",
+    "bias48_kt": "-5"
+   }
+  ],
+  "hurricanes_meta": {
+   "season": "2026 eastern Pacific, 12 hurricanes, forecasts verified against NHC fixes",
+   "cases": "145 homogeneous cases at 72 h, 182 at 48 h",
+   "source": "demo/data/season.js, generated 2026-12-04"
+  }
+ },
+ "slides": [
+  {
+   "kind": "title",
+   "minutes": 0.5,
+   "eyebrow": "Red Hat · weather, two kinds of AI, one platform · December 2026",
+   "title": "Will it rain tomorrow? Two kinds of AI and one platform",
+   "lede": "What the forecast AI models choose and use, what a chat assistant predicts, and why Models-as-a-Service on OpenShift AI matters for every agency with its own weather",
+   "hosts": [
+    "Red Hat",
+    "Open data",
+    "Open weights"
+   ],
+   "bullets": [],
+   "graphic": "",
+   "notes": "Open with the question everyone in the room has typed into a chat assistant: will it rain tomorrow. It is the cleanest test case we have for the difference between two kinds of AI, because weather already has a mature answer. Public agencies have run numerical forecasts for decades, score them every day against reality, and now run learned models beside the physics models in production. So nothing in this talk is speculative. The first third walks the chain from a balloon launch to a signed warning. The middle third puts a forecast model and a chat assistant side by side and reads each vendor's own documentation for what the model is trained to do. The last third shows the platform pattern Red Hat sells into agencies today, Models-as-a-Service on OpenShift AI, with its support status stated exactly, and ends with the lesson for agencies whose weather is returns, claims or logs. Keep the kit's standing rules throughout: no model names for the language model, plain prose, judgement stays human.",
+   "sources": [
+    "https://nommsweymx.github.io/redhat-ai-tax-labs/"
+   ],
+   "n": 1
+  },
+  {
+   "minutes": 1,
+   "eyebrow": "01 · The question",
+   "title": "Everyone asks a chat assistant: will it rain tomorrow?",
+   "lede": "The question is simple. The answer can come from three places, and in none of them does the assistant forecast; at best it relays one.",
+   "bullets": [
+    "**The habit:** many people now ask a consumer chat assistant about tomorrow; its vendor's own function-calling notebook opens with the user message \"What's the weather like today\".",
+    "**The trap:** the answer reads the same whether it came from a national forecast or from a plausible continuation of text about weather; fluency hides the source.",
+    "**The test:** weather is the one domain where we can check, because agencies publish their forecasts, verify them daily against observations and publish the scores.",
+    "**The chain:** a forecast is observation, assimilation, modelling, ensembles, blending, review and a signed warning; a chat answer is one sentence with no visible chain behind it.",
+    "**The ask:** hold the question through the talk; by the end you will know which answers to trust and what a platform must do to make them trustworthy."
+   ],
+   "graphic": "",
+   "notes": "Start with a show of hands: who asked a chat assistant about the weather this week. Then make the point that the question is a perfect probe, because the same sentence can be produced three ways. The vendor of the consumer assistant publishes a function-calling notebook whose first user message is the exact question, and whose own text says the API never executes the function; the developer's code does. Hold that for slide eight. Weather is also the one domain where we can audit the answer, because the agencies publish their forecasts, verify them every day and publish the scores, so fluency can be tested against reality rather than against our impression of it. Set the arc: first what a forecast is, then what the learned forecast models actually consume and emit, then what a next-token model does with the same words, then the platform that lets an agency run both kinds safely. Ask the room to hold their own answer to the question until the end.",
+   "sources": [
+    "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/How_to_call_functions_with_chat_models.ipynb",
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts"
+   ],
+   "verify": "",
+   "n": 2
+  },
+  {
+   "minutes": 2,
+   "eyebrow": "02 · The chain",
+   "title": "A forecast is a chain, from balloon launch to signed warning",
+   "lede": "Seven links, each documented by the agencies that run them. Data becomes information in the model, knowledge in the forecaster, judgement in the warning.",
+   "bullets": [
+    "**Observe:** NWS flies radiosondes from 92 sites; worldwide \"there are over 800 upper-air observation stations\", twice daily, \"365 days a year\"; satellites, aircraft, ships, buoys, radar add more.",
+    "**Assimilate:** ECMWF: data assimilation \"combines the latest observations with a short-range forecast\" to produce the analysis, \"the initial conditions on which weather forecasts are based\".",
+    "**Model and ensemble:** GFS runs at 13 km, four times a day, to 16 days; ECMWF's ENS is \"an ensemble of 51 forecasts\" at about 9 km, and the greater the spread, the greater the uncertainty.",
+    "**Blend and review:** the National Blend of Models is \"a consistent starting point for the gridded forecast\"; forecasters \"determine which models perform best for the given situation\".",
+    "**Warn:** NWS Instruction 10-511: \"WFO forecasters issue TORs\" on \"radar indication and/or reliable reports\"; a tornado emergency \"should never be a single forecaster's choice\"."
+   ],
+   "graphic": "wxchain",
+   "graphic_key": "wxchain",
+   "notes": "Walk the chain left to right and name the rung as you go. Observation is physical and international: the NWS fact sheet counts 92 NWS radiosonde stations and over 800 worldwide, launched twice a day, 365 days a year, with data exchanged under international agreements. Assimilation is the step no chat assistant has: ECMWF's 2025 fact sheet defines the analysis as the combination of the latest observations with a short-range forecast, done by 4D-Var since 1997, with satellites making the biggest contribution to skill. The model steps the state forward; the ensemble runs it many times so the spread shows uncertainty. The National Blend of Models is a calibrated blend of NWS and non-NWS output and the starting point for the gridded forecast. Then people: forecasters review models that disagree, and NWS Instruction 10-511 puts the warning in a forecaster's hands and makes the tornado emergency a team decision. Verification closes the loop: ECMWF publishes headline scores and an annual report, compared across centres under WMO procedures.",
+   "sources": [
+    "https://www.weather.gov/upperair/factsheet",
+    "https://www.ecmwf.int/en/about/media-centre/focus/2025/fact-sheet-earth-system-data-assimilation",
+    "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php",
+    "https://www.ecmwf.int/en/forecasts/documentation-and-support/medium-range-forecasts",
+    "https://vlab.noaa.gov/web/mdl/nbm",
+    "https://www.weather.gov/about/forecast-process",
+    "https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf",
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts"
+   ],
+   "verify": "",
+   "n": 3
+  },
+  {
+   "minutes": 1,
+   "eyebrow": "03 · Data to judgement",
+   "title": "The kit's ladder, read against the weather chain",
+   "lede": "Data is what happened. Information is data in context. Knowledge is what the institution has learned. Judgement is a determination someone signs.",
+   "bullets": [
+    "**Data:** a radiosonde transmits \"pressure, temperature, relative humidity and GPS position data each second\"; satellite radiances; radar returns. Uninterpreted, physical, timestamped.",
+    "**Information:** the analysis, the forecast fields, the ensemble spread, the blended guidance. A forecast is a score about one place and time, \"there is a 70% chance\", not a guarantee.",
+    "**Knowledge:** which model performs best in which pattern, an office's local experience, the verification record; ECMWF reports on its skill \"every year as an ECMWF Technical Memorandum\".",
+    "**Judgement:** the warning. \"It is the forecasters' role to sift through the mountain of data, determine what's important and issue the warning.\" Deliberately human.",
+    "**Why it matters:** every agency has this ladder. The weather version is simply the one with the best-documented rungs, which is why it is the right teaching example."
+   ],
+   "graphic": "pyramid",
+   "graphic_key": "pyramid",
+   "notes": "The kit's ladder from the IRS deck, now read against weather. The rungs are not abstractions; each has a named owner in the weather chain. Data is the instrument reading: the radiosonde reports pressure, temperature, humidity and position every second. Information is the analysis and the forecast fields, a score about one place and time, which is why the kit's deck already uses the 70 percent chance, not a guarantee, as its analogy for predictive AI. Knowledge is what the institution has learned about its own models: which performs best in which pattern, an office's local experience, and the public verification record, at ECMWF an annual Technical Memorandum. Judgement is the warning, and the NWS says plainly that it is the forecasters' role to sift the data, decide what matters and issue it. The graphic is the kit's pyramid beside its three building rules, solve a problem someone has, keep judgement human, right tool at the right time; name them as you pass. Keep this slide short; it is the key for reading the rest of the talk.",
+   "sources": [
+    "https://www.weather.gov/upperair/factsheet",
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts",
+    "https://www.weather.gov/about/warnings-issuance-process",
+    "https://nommsweymx.github.io/redhat-ai-tax-labs/"
+   ],
+   "verify": "",
+   "n": 4
+  },
+  {
+   "minutes": 2,
+   "eyebrow": "04 · Six models",
+   "title": "The forecast AI models: who built them, what they eat, what they emit",
+   "lede": "Six learned forecast models, from operational to experimental. Every one maps a gridded state of the atmosphere to the next; none of them reads a prompt.",
+   "bullets": [
+    "**Operational in Europe:** ECMWF's AIFS Single has been \"fully operational at ECMWF since the 25th of February 2025\", runs four times daily beside the IFS, weights under CC BY 4.0.",
+    "**Operational in the US:** NOAA's AIGFS, AIGEFS (31 members) and the hybrid HGEFS (62 members) were implemented \"effective on December 17, 2025\"; the first two are based on the open GraphCast model.",
+    "**Research that started it:** GraphCast predicts \"hundreds of weather variables, over 10 days at 0.25° resolution globally, in under one minute\"; GenCast makes a 15-day ensemble in 8 minutes.",
+    "**Licences split:** AIFS weights CC BY 4.0; NOAA products CC0; Pangu-Weather weights \"BY-NC-SA 4.0\", commercial use forbidden; FastNet weights OGL v3.0 and \"not intended for operational forecasting\".",
+    "**The artefact:** Pangu-Weather ships as four ONNX files of about 1.1 GB each; one gridded state in, the state 1, 3, 6 or 24 hours later out. No language anywhere in the pipeline."
+   ],
+   "graphic": "wxmodels",
+   "graphic_key": "wxmodels",
+   "notes": "Six models, one shape. Each takes a gridded atmospheric state and emits the next one; none takes text. Two are operational at national agencies. ECMWF's AIFS Single has been fully operational since 25 February 2025, runs four times daily beside the IFS, and its weights are CC BY 4.0 on a public model hub (Hugging Face). NOAA's AIGFS, AIGEFS and the hybrid HGEFS went into operations on 17 December 2025, the first two based on GraphCast and fine-tuned on NOAA's own analyses. GraphCast and GenCast are the research models that started the operational interest: ten-day forecasts in under a minute, fifteen-day ensembles in eight minutes. Pangu-Weather shows what the artefact is: four ONNX files of about 1.1 GB each, with commercial use forbidden. FastNet from the Met Office is the honest other end: an experimental release not intended for operational forecasting or public warnings. Aurora from Microsoft Research is MIT-licensed and carries the same caveat. Licences differ sharply; the verify list names the ones to check at the file.",
+   "sources": [
+    "https://arxiv.org/html/2509.18994",
+    "https://huggingface.co/ecmwf/aifs-single-1.0",
+    "https://www.weather.gov/media/notification/pdf_2025/scn25-89_AIGFS_AIGEFS_and_HGEFS.pdf",
+    "https://arxiv.org/abs/2212.12794",
+    "https://arxiv.org/abs/2312.15796",
+    "https://raw.githubusercontent.com/198808xc/Pangu-Weather/main/README.md",
+    "https://huggingface.co/MetOffice/FastNet-global",
+    "https://raw.githubusercontent.com/microsoft/aurora/main/README.md",
+    "https://raw.githubusercontent.com/microsoft/aurora/main/LICENSE.txt"
+   ],
+   "verify": "GraphCast and GenCast weights licence: the current README says code is Apache 2.0 and all other materials CC BY 4.0; ECMWF's plugin README and the pre-2026 README say CC BY-NC-SA 4.0. Check the licence file next to the weights before claiming commercial use is or is not allowed. Journal figures (Science, Nature) were not fetched; arXiv versions are quoted.",
+   "n": 5
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "05 · Choose and use",
+   "title": "What a forecast model chooses and uses",
+   "lede": "Trained on decades of reanalysis, initialised from the analysis, emitting physical fields, scored against reality, finished in minutes on one accelerator.",
+   "bullets": [
+    "**Trained on:** AIFS pre-training \"was performed on ERA5 for the years 1979 to 2022\", then fine-tuning on \"operational real-time IFS NWP analyses for the years 2016 to 2022\"; about a week on 64 GPUs.",
+    "**Initialised from:** \"The AIFS uses the same initial conditions for its forecasts as the IFS\": a short-range forecast plus \"around 60 million quality-controlled observations\", every six hours.",
+    "**Outputs:** gridded physical fields at roughly 0.25 degrees with a 6 hour time step; NOAA's AIGFS likewise outputs a \"0.25 degree lat-lon grid\", 6-hourly out to 384 hours.",
+    "**Scored:** ECMWF scores the IFS by the lead time at which 500 hPa anomaly correlation \"reaches 80%\" and ensemble CRPSS for 850 hPa temperature \"reaches 25%\"; the AIFS papers use the same metrics.",
+    "**Cost:** \"A 10-day forecast can be produced in about 2 minutes and 30 seconds on a single A100 GPU\"; ECMWF reports about 1,000 times less energy; AIGFS uses 0.3% of the operational GFS's compute."
+   ],
+   "graphic": "",
+   "notes": "This slide answers the user's question directly: what do the weather AI models choose and use. Training data is reanalysis, 44 years of ERA5 for AIFS, followed by fine-tuning on seven years of the agency's own live analyses, and the whole run took about a week on 64 data-centre GPUs, which is modest. Initial conditions come from the physics-based data assimilation, not from raw observations: ECMWF says the AIFS uses the same initial conditions as the IFS, built from around 60 million quality-controlled observations every six hours. Output is physical fields on a quarter-degree grid, six hours at a time. Scoring: the AIFS papers verify against the same analyses with the same metric families as the IFS, anomaly correlation and CRPS, so the two kinds of model can be compared. Cost is where the headline sits: two and a half minutes on one GPU for ten days, roughly a thousand times less energy at ECMWF, 0.3 percent of GFS compute at NOAA. End-to-end models that start from raw observations, GraphDOP and Aardvark, are still research.",
+   "sources": [
+    "https://huggingface.co/ecmwf/aifs-single-1.0",
+    "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational",
+    "https://arxiv.org/html/2509.18994",
+    "https://www.weather.gov/media/notification/pdf_2025/scn25-89_AIGFS_AIGEFS_and_HGEFS.pdf",
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts",
+    "https://www.noaa.gov/news-release/noaa-deploys-new-generation-of-ai-driven-global-weather-models",
+    "https://arxiv.org/abs/2412.15687",
+    "https://arxiv.org/abs/2404.00411"
+   ],
+   "verify": "",
+   "n": 6
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "06 · The season, replayed",
+   "title": "The 2026 season, replayed: AI for where, physics for how strong",
+   "lede": "This repository replays every forecast four global models made for twelve eastern Pacific hurricanes and scores them against where the storms really went.",
+   "bullets": [
+    "**Same start, different engine.** Each AI model is paired with the physics model that shares its analysis: AIGFS with GFS at NOAA, AIFS with IFS at ECMWF; the comparison isolates the forecast engine",
+    "**AI wins on where.** Mean 72-hour track error on the same 145 cases: AIFS 89 km, IFS 114 km, AIGFS 121 km, GFS 143 km; each AI model beat its physics sibling from 12 hours on",
+    "**AI loses on how strong.** At 48 hours the AI models ran 41 and 30 kt too weak against about 21 kt for the physics pair and 5 kt for HAFS-A, the 2 km hurricane model",
+    "**Hurricane Simon, 9 October 00Z:** AIFS 34 km off at 72 hours against 119 km for IFS and 206 km for GFS, while forecasting a 42 kt peak for a storm that reached 134 kt",
+    "**The lesson is hybrid, not replacement:** the learned model for the track, physics or a corrected model for intensity, and a person reading both before anything is issued"
+   ],
+   "graphic": "hurricanes",
+   "graphic_key": "hurricanes",
+   "notes": "This is the slide that makes the abstract concrete, and every number on it comes from this repository's own pipeline: pipeline/build_season.py pulls the open model output and the NHC fixes, tracks every forecast with the same code, and writes demo/data/season.js, which the chart reads. Say what the pairing means: AIGFS is NOAA's GraphCast-architecture model started from the same NOAA analysis as GFS, and AIFS is ECMWF's learned model started from the same ECMWF analysis as IFS, so the only thing that differs inside each pair is the forecast engine. Then read the two charts. On the left the AI bars are shorter at every lead time, and AIFS had the smallest 72-hour error for ten of the twelve hurricanes. On the right the AI bars are far below zero: a 25 km grid trained on smoothed reanalysis blurs the eyewall, so the models see the storm in the right place and call it a tropical storm when it is a category four. HAFS-A, the 2 km physics nest, gets the strength. Land it on the hybrid line and on the demo: the Storm replay tab shows Simon drawing in, forecast by forecast.",
+   "sources": [
+    "demo/data/season.js (generated 2026-12-04)",
+    "pipeline/build_season.py",
+    "pipeline/tracker.py",
+    "README.md: What the 2026 season shows"
+   ],
+   "verify": "Observed track is operational TCVitals, not the final NHC best track; the tracker is simpler than operational trackers, so absolute errors run a little high while the comparison between models stays fair. Not an official forecast.",
+   "n": 7
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "07 · Next token",
+   "title": "What a chat assistant predicts: the next token",
+   "lede": "The vendor's own technical report says what the model is trained to do. Nothing in that objective is about the atmosphere.",
+   "bullets": [
+    "**The objective:** the vendor's 2023 technical report for its then-newest model calls it \"pre-trained to predict the next token in a document\", then tuned with human feedback.",
+    "**The cutoff:** the same report says the model \"does not learn from its experience\" after its training data ends; it has no today, so it cannot have a tomorrow of its own.",
+    "**Calibration:** \"The post-training hurts calibration significantly\"; the model \"can also be confidently wrong in its predictions\". In weather, calibration is the whole product.",
+    "**Why it guesses:** the vendor's 2025 paper: models hallucinate because training and evaluation \"reward guessing over acknowledging uncertainty\"; \"IDK-type responses are maximally penalized\".",
+    "**Asked to forecast alone:** a 2024 study of the same model on rainfall found it \"often reverting to historical averages in the absence of clear trend signals\". Climatology dressed as a forecast."
+   ],
+   "graphic": "",
+   "notes": "Now the other engine, in its vendor's own words. The 2023 technical report describes the model as pre-trained to predict the next token in a document and then fine-tuned with human feedback. That is the whole objective; the word weather does not appear in the report outside a sample exam question. The same report says the model does not learn from its experience after its training data ends, so it has no today and therefore no tomorrow. It also records that post-training hurts calibration significantly and that the model can be confidently wrong. The vendor's 2025 paper on hallucination explains why: grading rewards a confident guess over an honest abstention, and search does not remove that incentive when the lookup fails. The one fetched study that asked the model to forecast rainfall on its own found it reverting to historical averages. Say plainly that none of this is a criticism of the tool; it is a description of what the tool is for. Do not name the model; today's model and its cutoff are on the verify list.",
+   "sources": [
+    "https://arxiv.org/abs/2303.08774",
+    "https://arxiv.org/pdf/2303.08774",
+    "https://arxiv.org/abs/2509.04664",
+    "https://arxiv.org/html/2509.04664v1",
+    "https://arxiv.org/abs/2411.13724"
+   ],
+   "verify": "The 2023 report describes that year's model; which model the consumer assistant runs today, and its knowledge cutoff, were not fetched (the vendor's model pages were blocked). The rainfall study is a preprint (20 Nov 2024) whose baseline is an LSTM and 30-year averages, not an operational forecast model.",
+   "n": 8
+  },
+  {
+   "minutes": 2,
+   "eyebrow": "08 · Three paths",
+   "title": "Three ways a chat assistant answers, none of them its own forecast",
+   "lede": "Model alone, a web search, or a tool call. The number you see is only as good as the forecast service wired in behind the words.",
+   "bullets": [
+    "**Path one, model alone:** a continuation of text about weather. No observations, no analysis, no ensemble. Plausible, fluent, and not a prediction of the atmosphere.",
+    "**Path two, search:** a second vendor's web-search tool documents the example prompt \"What's the weather in NYC?\"; the model fetches a published forecast page and relays it with citations.",
+    "**Path three, tool call:** both vendors use a weather lookup as the example; one says \"the API will not actually execute any function calls\", the other \"your code runs the lookup\".",
+    "**Still a relay, still a risk:** the model \"might guess values you didn't supply\", such as a location it was never given; grading \"still rewards guessing whenever search fails\".",
+    "**Measured:** in 117 frozen cases built from NWS alerts, an assistant with no alert feed gave implicit false reassurance in 37.7% (26 of 69) of alert cases; real alerts fixed it, disclosure did not."
+   ],
+   "graphic": "askbot",
+   "graphic_key": "askbot",
+   "notes": "Three paths, one question, and in none of them does the assistant forecast. Path one is the model alone, a continuation of text about weather and nothing more. Path two is search: a second vendor's web-search tool documents the example prompt about the weather in New York and relays a published forecast page with citations. Path three is a tool call: both vendors' documentation uses a weather lookup as the example, and both say that the model only emits a structured call; the developer's code runs it and the number comes from whatever service was wired in. In paths two and three a real forecast model's output passes through the assistant, but the relay can fail: the model may guess a location it was never given, and grading still rewards guessing when search fails. The alerts replay is the measurement: 117 frozen cases built from real NWS alerts; without an alert feed, implicit false reassurance in 26 of 69 alert cases, 37.7 percent; a disclosure instruction did not fix it, real data did. The answer is wiring, not prompting.",
+   "sources": [
+    "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/How_to_call_functions_with_chat_models.ipynb",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+    "https://arxiv.org/html/2509.04664v1",
+    "https://arxiv.org/abs/2611.05290"
+   ],
+   "verify": "The consumer assistant's own search help page and its vendor's platform function-calling guide were not fetched (hosts blocked); the vendor's public cookbook notebook and a second vendor's docs stand in. The alerts study is a single-author preprint (3 Nov 2026) with one rater and one vendor's pipeline.",
+   "n": 9
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "09 · Two kinds",
+   "title": "Two kinds of AI: predictive gives a number, generative gives language",
+   "lede": "The kit's framing. They answer different questions, fail differently and are governed differently. The strongest workflows chain them, with a person last.",
+   "bullets": [
+    "**Predictive:** data to information. A model turns the analysis into fields and probabilities; a reliable 70% forecast verifies \"in 70% of cases when such a forecast is made\" (ECMWF: temperature).",
+    "**Generative:** information to knowledge. A language model turns context into fluent text; useful for explaining, drafting and routing, and, in the kit's words, \"still capable of being wrong\".",
+    "**Different failures:** a forecast model fails measurably, wrong intensity or timing, caught by verification; a language model fails plausibly, confident and unverifiable in the sentence itself.",
+    "**Different governance:** the forecast model is governed by skill scores and WMO-standard verification; the language model by grounding, citation, quotas and an audit of what it was shown.",
+    "**Chain them:** NOAA's HGEFS already chains two engines, \"one physics-based, one AI-based\"; the next chain is forecast model to language model to forecaster, never the reverse."
+   ],
+   "graphic": "twoengines",
+   "graphic_key": "twoengines",
+   "notes": "This is the kit's framing slide, now with weather as the proof. Predictive AI gives a number: a forecast model turns the analysis into fields and probabilities, and ECMWF's own test of a reliable forecast is that a 70 percent chance verifies in 70 percent of such cases; its example is a temperature threshold. Generative AI gives language: fluent, useful, and still capable of being wrong, as the kit's card says. The failure modes differ: a forecast model fails measurably, with wrong intensity or timing that verification catches the next day, while a language model fails plausibly, in a sentence that carries no sign of its own error. So the governance differs: skill scores and WMO-standard verification for the first, grounding, citation, quotas and an audit of what the model was shown for the second. The strongest workflows chain them. NOAA's HGEFS already chains a physics ensemble with a learned one; the next chain is forecast model to language model to forecaster, never the reverse. This slide and the next are the two the kit's deck should borrow back.",
+   "sources": [
+    "https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting",
+    "https://nommsweymx.github.io/redhat-ai-tax-labs/",
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts",
+    "https://www.noaa.gov/news-release/noaa-deploys-new-generation-of-ai-driven-global-weather-models",
+    "https://arxiv.org/pdf/2303.08774"
+   ],
+   "verify": "",
+   "n": 10
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "10 · Right tool",
+   "title": "The right tool at the right time",
+   "lede": "The language model explains and routes. The forecast model forecasts. The forecaster decides. Each sits on its own rung of the ladder.",
+   "bullets": [
+    "**Data rung:** instruments and the observing network. NHC: \"AIWP models also begin with the initial conditions\"; without the analysis there is no learned forecast either.",
+    "**Information rung:** the forecast model, physics or learned. NHC values both because \"their forecasts have different types of errors, which can be very valuable to forecasters\".",
+    "**Knowledge rung:** the language model, grounded on the forecast and the discussion text, explaining why models disagree, summarising for a briefing, routing the question to the right tool.",
+    "**Judgement rung:** the forecaster. Will AI replace the hurricane forecaster? The NHC's answer is \"a resounding 'no'\"; \"we need trusted experts in the loop\".",
+    "**The failure mode:** letting the knowledge rung invent the information rung. A 2026 benchmark on NWS forecast discussions found language models \"hallucinate numerical values\" even given the data."
+   ],
+   "graphic": "wxladder",
+   "graphic_key": "wxladder",
+   "notes": "The ladder with owners. On the data rung sit the instruments and the observing network; the NHC's own explainer says the AI models also begin with the initial conditions, so without the analysis there is no learned forecast either. On the information rung sits the forecast model, physics or learned, and the NHC values both because their errors differ. On the knowledge rung sits the language model, grounded on the forecast fields and the forecast discussion, explaining why models disagree, summarising for a briefing, routing a question to the right tool. On the judgement rung sits the forecaster, and the NHC's science operations officer answers the replacement question with a resounding no. The failure mode is letting the knowledge rung invent the information rung: a 2026 benchmark on NWS forecast discussions found language models hallucinate numerical values even when handed the data. That is why the forecast must come from the forecast model and the sentence must cite it, and why the person signs.",
+   "sources": [
+    "https://www.weather.gov/news/261102-AI-Hurricane-Forecasting",
+    "https://arxiv.org/abs/2608.24954"
+   ],
+   "verify": "AFDBench is a preprint (25 Aug 2026); its inputs are a proprietary weather model's forecasts, so it measures text fidelity, not forecast skill. The NHC page's metadata date (24 June 2026) and URL slug disagree; the quotes are from a Q&A with one named officer, not a formal directive.",
+   "n": 11
+  },
+  {
+   "minutes": 2,
+   "eyebrow": "11 · One platform",
+   "title": "One platform: Models-as-a-Service on OpenShift AI",
+   "lede": "One cluster, two paths: a forecast model on KServe; a language model on vLLM behind the MaaS gateway with identity, token quotas and showback. GA since 3.4.",
+   "bullets": [
+    "**Status:** \"Models-as-a-Service (MaaS) is now Generally Available in Red Hat OpenShift AI 3.4\", after a Technology Preview in 3.3; 3.4 GA 2026-05-14, 3.5 GA 2026-08-27 and in Full Support.",
+    "**Two paths, one cluster:** predictive workloads \"continue to use InferenceService with ServingRuntime deployments\"; generative workloads use LLMInferenceService, the path onto MaaS.",
+    "**Gateway:** Kubernetes Gateway API with Red Hat Connectivity Link (Kuadrant); Authorino and Limitador authenticate and rate-limit; a MaaSSubscription and a MaaSAuthPolicy are required per model.",
+    "**Metering, honestly:** Prometheus scrapes Limitador for token counts; the dashboard \"is designed for showback reporting, not as a billing-grade metering system\"; Loki adds 30-day retention.",
+    "**Engines:** Red Hat AI Inference 3.5.0 \"packages the upstream vLLM v0.24.0\"; llm-d is a CNCF sandbox project founded by Red Hat, Google Cloud, IBM Research, CoreWeave and NVIDIA, Apache 2.0."
+   ],
+   "graphic": "maas",
+   "graphic_key": "maas",
+   "notes": "The Red Hat slide, support status stated exactly. Models-as-a-Service went Generally Available in OpenShift AI 3.4 after a Technology Preview in 3.3; 3.4 is already end of life and 3.5, GA on 27 August 2026, is the release to deploy. The 3.5 release notes draw the line the talk needs: predictive workloads stay on KServe InferenceService with a ServingRuntime, where an ONNX weather model lands on MLServer, OpenVINO or Triton, with a new GPU ONNX runtime, outside the token gateway; generative workloads use LLMInferenceService, which brings a model under the MaaS gateway. Red Hat's MaaS overview calls extending beyond text-based models to predictive analytics a direction, not a shipped 3.5 feature. The gateway is the Kubernetes Gateway API with Red Hat Connectivity Link: Authorino authenticates, Limitador enforces the token limits in a MaaSSubscription, a MaaSAuthPolicy grants access, users create their own API keys. Metering is showback, not billing-grade, in Red Hat's words. Red Hat AI Inference 3.5.0 packages vLLM v0.24.0; llm-d is a CNCF sandbox project under Apache 2.0. Read the verify line before promising anything marked preview.",
+   "sources": [
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.4/html-single/release_notes/index",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/release_notes/index",
+    "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20OpenShift%20AI%20Self-Managed",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/govern_llm_access_with_models-as-a-service/index",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/deploying_models/index",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/configuring_your_model-serving_platform/index",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/deploy_models_using_distributed_inference_with_llm-d/index",
+    "https://docs.redhat.com/en/documentation/red_hat_ai_inference/3.5/html-single/release_notes/index",
+    "https://raw.githubusercontent.com/llm-d/llm-d/main/README.md",
+    "https://www.redhat.com/en/resources/models-as-a-service-overview"
+   ],
+   "verify": "In 3.5 the vLLM runtime on MaaS, the observability dashboard and routing to external model providers are Technology Preview; external metering via BBR plugins is Developer Preview. Triton is a tested-and-verified runtime not directly supported by Red Hat. The llm-d v1.0 year rests on the README's [2026-10] tag. The predictive/generative sentence is from known issue RHOAIENG-85220 (a misleading UI label), not a feature section.",
+   "n": 12
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "12 · Boundary",
+   "title": "Inside the boundary: open data, open weights, disconnected install",
+   "lede": "What both operational agency pipelines need is open: data, AIFS weights, NOAA products. The platform runs them where the data lives and logs who called what.",
+   "bullets": [
+    "**Open data in:** ECMWF open data is CC BY 4.0 and \"may be redistributed and used commercially\"; NOAA Open Data Dissemination serves NOAA data on commercial clouds \"at no net cost to the taxpayer\".",
+    "**Open weights:** AIFS Single weights are CC BY 4.0 on a public model hub (Hugging Face); its training framework, Anemoi, is Apache 2.0; NOAA's GraphCast-based products are CC0.",
+    "**Disconnected:** OpenShift AI 3.5 installs in a disconnected environment by mirroring images with \"the oc-mirror plugin v2\"; a 3.5 fix covers the MaaS dashboard \"when the cluster was disconnected\".",
+    "**Authorization:** Red Hat OpenShift Service on AWS in GovCloud holds FedRAMP High (hosted control planes 17 Dec 2025). OpenShift AI has \"controls that align with\" frameworks; none is claimed for it.",
+    "**Already on Red Hat:** ECMWF's forecast supercomputer in Bologna, 7,680 compute nodes, lists \"Red Hat Enterprise Linux\" as its operating system and Slurm as its scheduler."
+   ],
+   "graphic": "",
+   "notes": "The sovereignty slide. Every input the two operational agency pipelines need is open: ECMWF open data is CC BY 4.0 and may be used commercially with attribution, and NOAA's open data program puts NOAA data on commercial clouds at no net cost to the taxpayer. The operational weights are open: AIFS Single under CC BY 4.0, the Anemoi training framework under Apache 2.0, NOAA's GraphCast-based products under CC0. The platform runs where the data lives: OpenShift AI 3.5 documents a disconnected install by mirroring images with oc-mirror v2, and a 3.5 fix for the MaaS dashboard in disconnected clusters shows MaaS is tested there. Be exact about authorization: Red Hat OpenShift Service on AWS in AWS GovCloud holds FedRAMP High, first announced in January 2024 with Red Hat Insights and extended to hosted control planes on 17 December 2025; Red Hat's own blog speaks of FedRAMP alignment for OpenShift AI, and no page claims an authorization for it. Close with the sourced tie-in: ECMWF's Bologna supercomputer, 7,680 compute nodes, runs Red Hat Enterprise Linux with Slurm.",
+   "sources": [
+    "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "https://www.noaa.gov/information-technology/open-data-dissemination",
+    "https://huggingface.co/ecmwf/aifs-single-1.0",
+    "https://raw.githubusercontent.com/ecmwf/anemoi-core/main/README.md",
+    "https://registry.opendata.aws/noaa-nws-graphcastgfs-pds/",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/installing_and_uninstalling_openshift_ai_self-managed_in_a_disconnected_environment/index",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/release_notes/index",
+    "https://www.redhat.com/en/about/press-releases/red-hat-openshift-service-aws-hosted-control-planes-aws-govcloud-achieves-fedramp-high-authorization",
+    "https://www.redhat.com/en/about/press-releases/red-hat-openshift-service-aws-govcloud-and-red-hat-insights-achieve-fedrampr-high-authorization",
+    "https://www.redhat.com/en/blog/how-red-hat-openshift-ai-simplifies-trust-and-compliance",
+    "https://www.ecmwf.int/en/computing/our-facilities/supercomputer-facility"
+   ],
+   "verify": "Whether OpenShift AI is in scope of a specific agency ATO on an authorized platform is an agency question; no Red Hat page answers it. The FedRAMP marketplace listing itself was not fetched (host blocked). ECMWF's facility page mentions RHEL 7 in older prose; quote the table line, not a version.",
+   "n": 13
+  },
+  {
+   "minutes": 1,
+   "eyebrow": "13 · NOAA's pattern",
+   "title": "What NOAA did: open base, own analyses, open products",
+   "lede": "The clearest case of an agency taking an open research model, fine-tuning it on its own data and running it in production beside the physics model.",
+   "bullets": [
+    "**Base:** for AIGFS and AIGEFS, \"The models are based on Google DeepMind's GraphCast model\", an open model; NOAA \"fine-tuned the model using NOAA's own Global Data Assimilation System analyses\".",
+    "**Own data:** \"fine-tuned with NCEP's GDAS analysis data as inputs and ECMWF's ERA5 data as ground truth. The new weights created from the training are used to create global forecasts.\"",
+    "**Production:** AIGFS, AIGEFS and HGEFS effective 17 December 2025, marked complete in NCEP's production change log; a 16-day AIGFS run \"finishes in approximately 40 minutes\".",
+    "**Hybrid, not replacement:** HGEFS is a 62-member ensemble of 31 AIGEFS and 31 GEFSv12 members; NOAA notes that v1.0 \"shows a degradation in tropical cyclone intensity forecasts\".",
+    "**Open out:** \"NOAA's GraphCast GFS products are released under CC0 license\"; since 21 April 2026 AIFS and AIGFS are inputs to the National Blend of Models for temperature, wind and precipitation."
+   ],
+   "graphic": "",
+   "notes": "A one-slide case study, because it is the pattern the platform exists to serve. NOAA took GraphCast, an open research model, and fine-tuned it on its own Global Data Assimilation System analyses with ERA5 as ground truth; the new weights produce the forecasts. The Service Change Notice put AIGFS, AIGEFS and HGEFS into operations on 17 December 2025, and NCEP's production change log marks the implementation complete. NOAA kept the physics model: HGEFS is a 62-member hybrid of 31 learned and 31 GEFSv12 members, and NOAA's release records that version 1.0 degrades tropical cyclone intensity forecasts, which is exactly the kind of honest verification note the talk is asking for. Outputs are CC0 and, since April 2026, the National Blend of Models takes both AIFS and AIGFS as inputs. For the agency audience: open base, own data, own weights, open products, physics kept alongside, forecaster still signing. Whether NOAA publishes the fine-tuned weights themselves is unconfirmed.",
+   "sources": [
+    "https://www.weather.gov/media/notification/pdf_2025/scn25-89_AIGFS_AIGEFS_and_HGEFS.pdf",
+    "https://www.noaa.gov/news-release/noaa-deploys-new-generation-of-ai-driven-global-weather-models",
+    "https://registry.opendata.aws/noaa-nws-graphcastgfs-pds/",
+    "https://www.nco.ncep.noaa.gov/pmb/changes/",
+    "https://www.weather.gov/media/notification/pdf_2026/scn26-24NBM_V5(1).0_aaa.pdf"
+   ],
+   "verify": "Whether NOAA publishes the fine-tuned AIGFS weights (not just CC0 products) is unconfirmed; the NCEP office notes cited by the SCN were refused by the proxy. The 17 December 2025 date rests on the SCN plus the NCO change log; no separate implementation notice was fetched.",
+   "n": 14
+  },
+  {
+   "minutes": 1,
+   "eyebrow": "14 · Why it matters",
+   "title": "Why it matters: verification, sovereignty, cost, judgement",
+   "lede": "Four lessons from the one domain where AI has been scored against reality every day for years.",
+   "bullets": [
+    "**Verification culture:** two public headline scores, an annual skill report, WMO-standard exchange of scores between centres. Ask of any AI system: where is its daily score against reality?",
+    "**Sovereignty:** open data in, open weights, open products out, on infrastructure you can mirror into an air gap. Bring the model to the mission, not the mission data to someone else's.",
+    "**Cost:** the physics chain's computing: \"a 10-year, $505 million contract\" (contractor's figure), twin machines at \"12.1 petaflops\"; the learned model: minutes on one GPU, about 1,000x less energy.",
+    "**Judgement kept human:** \"it should never be a single forecaster's choice, but rather a team decision\"; \"we need trusted experts in the loop\". The model proposes, a person signs.",
+    "**Economic stakes:** NWS estimates \"between three-to-six percent of variability in US GDP can be attributed to weather\", up to 1,344 billion dollars a year on 2011 to 2014 figures."
+   ],
+   "graphic": "",
+   "notes": "Four lessons. Verification culture: ECMWF publishes two headline scores and an annual report and exchanges scores with other centres under WMO procedures; ask of every AI system in your agency where its daily score against reality is. Sovereignty: the whole chain can be open and self-hosted, which is the kit's line about bringing the model to the mission rather than the mission data to someone else's model. Cost: according to the contractor, the computing for NOAA's physics chain is a 10-year, 505 million dollar contract, and the twin machines run 12.1 petaflops each; the learned model finishes in minutes on one GPU, with ECMWF's estimate of roughly a thousand times less energy. Judgement: the directive language is unambiguous, a team decision, trusted experts in the loop. The stakes are not small: the NWS enterprise report attributes three to six percent of GDP variability to weather, up to 1,344 billion dollars a year on 2011 to 2014 figures. Flag the vintage of that number when you say it.",
+   "sources": [
+    "https://www.ecmwf.int/en/forecasts/quality-our-forecasts",
+    "https://www.gdit.com/about-gdit/press-releases/noaa-awards-general-dynamics-high-performance-computing-contract/",
+    "https://www.noaa.gov/news-release/us-supercomputers-for-weather-and-climate-forecasts-get-major-bump",
+    "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational",
+    "https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf",
+    "https://www.weather.gov/news/261102-AI-Hurricane-Forecasting",
+    "https://www.weather.gov/media/about/Final_NWS%20Enterprise%20Analysis%20Report_June%202017.pdf"
+   ],
+   "verify": "The 505 million dollar figure is from the contractor's release; NOAA's own page confirms the February 2020 award but not the value. The GDP figures are from a June 2017 report using 2011 to 2014 GDP; check for a newer NOAA or NWS valuation.",
+   "n": 15
+  },
+  {
+   "minutes": 1,
+   "eyebrow": "15 · Your own weather",
+   "title": "Every agency has its own weather: returns, claims, logs",
+   "lede": "Swap the atmosphere for a filing season, a claims queue or a fleet of servers. The chain, the two engines and the governance are the same.",
+   "bullets": [
+    "**Your observations:** returns, transactions, tickets, telemetry. Uninterpreted, timestamped, yours. Where they live decides the architecture.",
+    "**Your forecast model:** a predictive model that scores a case or forecasts a load. Hold it to the weather standard: initialised from your data, scored against your outcomes, its skill published.",
+    "**Your language model:** explains the score, drafts the letter, routes the case, cites the guidance. Grounded on your records, behind your gateway, with quotas and audit.",
+    "**Your forecaster:** examiner, adjudicator, on-call engineer. A score is not a determination; a person decides. NOAA's AI policy asks for provenance and \"continuous monitoring and auditing\".",
+    "**Your platform:** one cluster where both kinds of model are served, the language model metered behind MaaS, and the record shows which model produced which result and whether it was approved."
+   ],
+   "graphic": "",
+   "notes": "Bring it home. Every agency in the room has its own atmosphere: returns and transactions, claims and tickets, logs and telemetry. The chain is the same. Observations are yours, and where they live decides the architecture. The forecast model is a predictive model that scores a case or forecasts a load, and it should be held to the weather standard: initialised from your data, scored against your outcomes, with its skill published inside the agency. The language model explains the score, drafts the letter, routes the case and cites the guidance, grounded on your records behind your gateway. The forecaster is the examiner, the adjudicator, the on-call engineer, and the kit's rule stands: a score is not a determination, a person decides. NOAA's own AI policy, effective 16 April 2026, asks for scientific integrity, data provenance safeguards and continuous monitoring and auditing, which are platform functions. One platform serving both kinds of model, with the language model metered behind the gateway, is how an agency meets that policy without giving up its data.",
+   "sources": [
+    "https://www.noaa.gov/nao-216-128-artificial-intelligence-in-noaa",
+    "https://nommsweymx.github.io/redhat-ai-tax-labs/",
+    "https://www.redhat.com/en/resources/models-as-a-service-overview"
+   ],
+   "verify": "The agency analogies (returns, claims, logs) are the author's framing in the kit's terms, not sourced claims. NOAA's NAO 216-128 page shows Effective 04/16/2026.",
+   "n": 16
+  },
+  {
+   "minutes": 0.5,
+   "eyebrow": "16 · How this was made",
+   "title": "How this talk was made, and where to check it",
+   "lede": "Built like the kit: research agents fetched primary pages, independent checkers tried to refute each claim, and the author kept only what survived.",
+   "bullets": [
+    "**Method:** every fact was read on a primary page on 7 December 2026; each claim carries its URL and a verbatim quote; refuted or unreachable claims went to the appendix, not the slides.",
+    "**Refutation pass:** two claims were corrected: the FedRAMP framing (Red Hat Insights holds the same authorization) and \"all three NOAA models are GraphCast-based\" (HGEFS is half GEFSv12).",
+    "**What was blocked:** journal versions of the model papers (Nature, Science), the consumer assistant's own help and platform pages, DoD and FAA weather pages. Their claims are marked unverified.",
+    "**The kit's methods pages:** /how-it-was-built.html (briefing), /how-it-was-built-talk.html, /how-it-was-built-essay.html, /docs/#adapting-the-kit at nommsweymx.github.io/redhat-ai-tax-labs/.",
+    "**Same rules as the kit:** no model names for the language model, public and open sources only, a verify-before-quoting list on every page, judgement stays human."
+   ],
+   "graphic": "",
+   "notes": "A short methods slide, in the spirit of the kit's own how-it-was-built pages. Research agents fetched primary pages through an allow-listed proxy and recorded every failure. Independent checkers then tried to refute each load-bearing claim against the page itself, and two were corrected: the FedRAMP framing, because Red Hat Insights holds the same authorization, and the claim that all three NOAA models are GraphCast-based, because HGEFS is half GEFSv12. The author re-fetched every page quoted here and kept only what survived; the rest moved to the appendix. Hosts that stayed blocked are named there: the journals, the consumer assistant's own help and platform pages, DoD and FAA weather pages. The kit's methods pages describe the same approach for the IRS deck: the 15-minute briefing, the longer talk, the essay and the adapting guide, all published beside the kit. Same standing rules throughout: no model names for the language model, public and open sources only, a verify list on every page, judgement human.",
+   "sources": [
+    "https://nommsweymx.github.io/redhat-ai-tax-labs/"
+   ],
+   "verify": "",
+   "n": 17
+  },
+  {
+   "minutes": 0,
+   "eyebrow": "17 · Appendix",
+   "title": "Verify before quoting",
+   "lede": "Everything on these slides that is not confirmed from a primary page, in one place. Do not say these numbers aloud until someone has read the source.",
+   "bullets": [
+    "**Journal figures:** GraphCast 89.3% of 2760 targets (Science) vs 90% of 1380 (arXiv); GenCast 97.2% (Nature) vs 97.4% (arXiv); Pangu 39 years (Nature) vs 43 (arXiv). Journal pages blocked.",
+    "**ECMWF ensemble AI:** AIFS ENS runs four times daily with CC BY 4.0 weights (confirmed); the 1 July 2025 start, 51 members and \"10 times faster\" claims come from ECMWF pages not opened.",
+    "**Licences to check at the file:** GraphCast, GenCast weights (CC BY 4.0 in the current README, CC BY-NC-SA in older copies); which FourCastNet artefact to use; whether NOAA publishes AIGFS weights.",
+    "**Vendor pages not fetched:** the consumer assistant's search help article and platform function-calling guide; its current model's knowledge cutoff. Second-vendor docs and the cookbook stand in.",
+    "**Leads, not citations:** Air Force 557th Weather Wing synthetic radar and FAA machine-learning confidence metrics (hosts blocked); NHC Q&A page date (metadata 24 June 2026, slug suggests Nov 2026)."
+   ],
+   "graphic": "",
+   "notes": "Do not present this slide; hand it out. It collects every claim in the talk that rests on a page that could not be fetched or on a source that could differ from the journal version. The journal figures for GraphCast, GenCast and Pangu-Weather come from the authors' preprints because Nature and Science were blocked; the differences are small but real. ECMWF's ensemble AI is confirmed as running four times daily with open weights, but its start date and member count come from pages that could not be opened. The GraphCast weights licence changed wording in 2026 and must be checked at the file. The consumer assistant's own documentation was unreachable, so a second vendor's documentation and the first vendor's public notebook carry the tool-calling point. Two agency leads, Air Force and FAA, stay leads. If someone needs one of these numbers on a slide, the fix is a fetch, not a guess; the research scratch folders hold the saved pages and the URL ledger.",
+   "sources": [
+    "https://arxiv.org/abs/2212.12794",
+    "https://arxiv.org/abs/2312.15796",
+    "https://arxiv.org/abs/2211.02556",
+    "https://huggingface.co/ecmwf/aifs-ens-1.0",
+    "https://raw.githubusercontent.com/google-deepmind/graphcast/main/README.md",
+    "https://raw.githubusercontent.com/NVlabs/FourCastNet/master/README.md",
+    "https://raw.githubusercontent.com/NVlabs/FourCastNet/master/LICENSE",
+    "https://huggingface.co/nvidia/fourcastnet1",
+    "https://www.weather.gov/news/261102-AI-Hurricane-Forecasting"
+   ],
+   "verify": "This whole slide is the verify list.",
+   "n": 18
+  }
+ ]
+}

@@ -128,6 +128,27 @@ A full run reads about 10,000 forecast steps (about 2 MB each after range reques
 - Coastlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - Fonts: Red Hat Display, Text and Mono (SIL Open Font License, `demo/fonts/OFL.txt`).
 
+## Two kinds of AI: the talk and its companion
+
+`presentation/two-kinds-of-ai/` holds a second, shorter talk (about 22 minutes) that uses this
+season's replay to explain the two kinds of AI an agency meets: the forecast models, which learn
+from decades of reanalysis, start from an analysis, output physical fields and are scored against
+what happened; and a chat assistant, which predicts the next token and is only forecasting when it
+relays a forecast model's output through a tool. It lands on the data-to-judgement ladder (the
+forecaster still issues the warning) and on Red Hat OpenShift AI, where a forecast model runs on
+KServe with its own endpoint and a language model runs on vLLM behind the Models-as-a-Service
+gateway with identity, token quotas and showback.
+
+- `presentation/two-kinds-of-ai/index.html`: the talk (arrows, N for notes, F full screen, D dark;
+  swipe on a phone).
+- `presentation/two-kinds-of-ai/companion.html` and `docs/two-kinds-of-ai.md`: the same arc in
+  prose, with every figure, the sources read and a verify-before-quoting list.
+- `presentation/two-kinds-of-ai/talk.json` and `companion.json`: the sources of truth. Edit them,
+  then run `python3 tools/build-brief.py --outline presentation/two-kinds-of-ai/talk.json --out presentation/two-kinds-of-ai/index.html --font-css ../../demo/fonts/fonts.css`
+  and the matching `--essay` command (see the top of `tools/build-brief.py`).
+- Every number on the season slide comes from `demo/data/season.js`; every federal or product
+  claim carries the page it was read from and the date.
+
 ## Presentation site (GitHub Pages)
 
 `index.html` at the repo root is the briefing site: tabs for the slide show, the live demo, the Simon, Trudy and Vance case study, the laptop demo, the OpenShift demo, the federal value story and every related artifact. The slides are `presentation/deck.md` (Marp); `presentation/slides.html` is built from it with

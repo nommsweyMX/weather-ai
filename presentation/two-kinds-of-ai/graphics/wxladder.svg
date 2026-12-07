@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid with weather examples: data is observations and reanalysis, information is the model's forecast fields, knowledge is warning criteria and local guidance, judgement is the forecaster issuing the warning."><style>:root{--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}text{font-family:"Red Hat Text",system-ui,sans-serif}</style><rect width="640" height="400" fill="var(--surface)"/>
+<g><polygon points="150,30 290,330 10,330" fill="none" stroke="var(--border-strong)"/><polygon points="150,32 211,164 89,164" fill="var(--violet)"/><polygon points="87,168 213,168 221,186 79,186" fill="#1D4ED8"/><polygon points="78,190 222,190 252,254 48,254" fill="var(--good)"/><polygon points="46,258 254,258 261,272 39,272" fill="#D99A00"/><polygon points="38,276 262,276 281,316 19,316" fill="#C2410C"/><polygon points="17,320 283,320 288,330 12,330" fill="var(--accent)"/><text x="150" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">04</text><text x="150" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">03</text><text x="150" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">02</text><text x="150" y="352" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--ink-3)">DATA · INFORMATION · KNOWLEDGE · JUDGEMENT</text></g>
+<rect x="312" y="30" width="314" height="78" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.4"/>
+<rect x="324" y="42" width="92" height="18" rx="9" fill="var(--violet)" opacity=".14"/><circle cx="334" cy="51" r="3.5" fill="var(--violet)"/>
+<text x="342" y="55" font-size="9.5" font-weight="700" fill="var(--ink)">judgement</text>
+<text x="324" y="78.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">The warning: issued, signed, a team decision</text>
+<text x="614" y="98" text-anchor="end" font-size="9" fill="var(--ink-3)">WFO forecaster</text>
+<rect x="312" y="116" width="314" height="78" rx="10" fill="var(--surface)" stroke="var(--good)" stroke-width="1.4"/>
+<rect x="324" y="128" width="92" height="18" rx="9" fill="var(--good)" opacity=".14"/><circle cx="334" cy="137" r="3.5" fill="var(--good)"/>
+<text x="342" y="141" font-size="9.5" font-weight="700" fill="var(--ink)">knowledge</text>
+<text x="324" y="164.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">Why the models disagree; what this pattern</text><text x="324" y="177.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">usually does</text>
+<text x="614" y="184" text-anchor="end" font-size="9" fill="var(--ink-3)">LLM explains, cites, routes</text>
+<rect x="312" y="202" width="314" height="78" rx="10" fill="var(--surface)" stroke="#C2410C" stroke-width="1.4"/>
+<rect x="324" y="214" width="92" height="18" rx="9" fill="#C2410C" opacity=".14"/><circle cx="334" cy="223" r="3.5" fill="#C2410C"/>
+<text x="342" y="227" font-size="9.5" font-weight="700" fill="var(--ink)">information</text>
+<text x="324" y="250.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">Analysis, forecast fields, ensemble spread</text>
+<text x="614" y="270" text-anchor="end" font-size="9" fill="var(--ink-3)">Forecast models: IFS, AIFS</text>
+<rect x="312" y="288" width="314" height="78" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="324" y="300" width="92" height="18" rx="9" fill="var(--accent)" opacity=".14"/><circle cx="334" cy="309" r="3.5" fill="var(--accent)"/>
+<text x="342" y="313" font-size="9.5" font-weight="700" fill="var(--ink)">data</text>
+<text x="324" y="336.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">Radiosondes, satellites, radar: the atmosphere</text><text x="324" y="349.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">now</text>
+<text x="614" y="356" text-anchor="end" font-size="9" fill="var(--ink-3)">Observing networks, WMO</text>
+<text x="320" y="392" text-anchor="middle" font-size="10" fill="var(--ink-3)">every rung is worth more to the mission; the top one is never automated</text>
+</svg>

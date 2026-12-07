@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Models-as-a-Service on OpenShift AI as a stack: consumers call one gateway that handles keys, limits, metering and audit; a catalogue records which model is approved for what; KServe serves predictive models and vLLM, llm-d and the AI Inference Server serve LLMs; grounding, pipelines and evaluation sit beside them; OpenShift provides GPUs, identity, policy and lifecycle; the data stays inside the boundary."><style>:root{--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}text{font-family:"Red Hat Text",system-ui,sans-serif}</style><rect width="640" height="400" fill="var(--surface)"/>
+<rect x="14" y="14" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="39" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">IDENTITY</text>
+<text x="128" y="39" font-size="11.5" font-weight="800" fill="var(--ink)">External OIDC (GA 3.5), API keys</text>
+<text x="352" y="39" font-size="9.8" fill="var(--ink-2)">Who is calling; self-managed API keys</text>
+<rect x="14" y="58" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="83" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">ACCESS POLICY</text>
+<text x="128" y="83" font-size="11.5" font-weight="800" fill="var(--ink)">MaaSAuthPolicy (Kuadrant)</text>
+<text x="352" y="83" font-size="9.8" fill="var(--ink-2)">Which groups may reach which model; 403 without it</text>
+<rect x="14" y="102" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="127" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">QUOTA</text>
+<text x="128" y="127" font-size="11.5" font-weight="800" fill="var(--ink)">MaaSSubscription, Limitador</text>
+<text x="352" y="127" font-size="9.8" fill="var(--ink-2)">Token limits per time window; 429 when exceeded</text>
+<rect x="14" y="146" width="612" height="40" rx="8" fill="var(--accent-wash)" stroke="var(--border-strong)"/>
+<text x="24" y="171" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">GATEWAY</text>
+<text x="128" y="171" font-size="11.5" font-weight="800" fill="var(--ink)">Gateway API, Connectivity Link</text>
+<text x="352" y="171" font-size="9.8" fill="var(--ink-2)">One governed entry point; Authorino authenticates</text>
+<rect x="14" y="190" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="215" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">METERING</text>
+<text x="128" y="215" font-size="11.5" font-weight="800" fill="var(--ink)">Prometheus on Limitador; Loki</text>
+<text x="352" y="215" font-size="9.8" fill="var(--ink-2)">Showback dashboard (TP); not billing-grade metering</text>
+<rect x="14" y="234" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="259" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">GENERATIVE PATH</text>
+<text x="128" y="259" font-size="11.5" font-weight="800" fill="var(--ink)">LLMInferenceService, llm-d, vLLM</text>
+<text x="352" y="259" font-size="9.8" fill="var(--ink-2)">Token-by-token decode; prefill/decode split on GPUs</text>
+<rect x="14" y="278" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="303" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">PREDICTIVE PATH</text>
+<text x="128" y="303" font-size="11.5" font-weight="800" fill="var(--ink)">KServe InferenceService, MLServer</text>
+<text x="352" y="303" font-size="9.8" fill="var(--ink-2)">ONNX, scikit-learn, XGBoost; GPU ONNX runtime in 3.5</text>
+<rect x="14" y="322" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+<text x="24" y="347" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">BOUNDARY</text>
+<text x="128" y="347" font-size="11.5" font-weight="800" fill="var(--ink)">OpenShift AI disconnected install</text>
+<text x="352" y="347" font-size="9.8" fill="var(--ink-2)">oc-mirror v2 image mirroring; runs inside the air gap</text>
+<text x="320" y="386" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">One cluster, two paths: the forecast model keeps its own endpoint; the language model sits behind the gateway with identity, quotas and showback.</text>
+</svg>
