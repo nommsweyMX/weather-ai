@@ -120,24 +120,49 @@ The two models people mean when they say "the European" and "the American." Hold
 
 ---
 
-## AI learns the 6-hour jump instead of solving the equations
+## Why AI takes minutes and physics takes hours
 
-| | Physics | AI |
+| | Physics (IFS, GFS) | AI (GraphCast, AIFS) |
 |---|---|---|
-| Input | State now | State now |
-| Engine | Solve the equations in hundreds of small steps | Encoder → graph network → decoder, trained on 40 years of ERA5 |
-| Runtime | Hours on a supercomputer | Under a minute on one chip |
+| What it does | Solves the fluid equations | Recalls a learned 6-hour jump |
+| Steps for 10 days | Thousands of steps a few minutes long | **40 steps of 6 hours** |
+| Work per step | Physics on millions of grid points, thousands of cores | One pass through a trained network on one GPU or TPU |
+| Runtime | Hours per cycle on a supercomputer | **Under a minute** (GraphCast, one TPU) to a few minutes |
 
-- **< 1 min**: GraphCast 10-day forecast on one TPU
-- **~1,000×** less energy per forecast, ECMWF estimate for AIFS
-- **The catch:** trained on ~28 km data with a mean-error loss, it blurs extremes such as eyewalls
+**The cost moved; it didn't vanish.**
+- **Training, once:** AIFS took about a week on 64 A100 GPUs; GraphCast about 4 weeks on 32 TPUs. Both learned from ERA5, 40+ years of reconstructed weather.
+- **Starting point, every run:** AI still starts from a physics model's data assimilation (the IFS or GFS analysis). It replaces the forecast step, not the observing system.
+- **The catch:** trained on ~25–30 km data to minimise average error, it blurs extremes such as eyewalls, so intensity lags.
 
-> **What it is:** a neural network that has learned how the atmosphere evolves, run in seconds instead of hours. **Why it matters:** forecasting moves from a supercomputer queue to a GPU, or a laptop. **How an SA shows the value:** put the energy and runtime numbers beside the customer's own HPC bill and procurement cycle; the conversation becomes "what else could you run with that capacity?"
+> **What it is:** a network that has memorised how the atmosphere evolves and replays it in 40 big steps. **Why it matters:** the expensive part becomes a one-off training run plus cheap, repeatable inference, so forecasting moves from a supercomputer queue to a GPU. **How an SA shows the value:** put this beside the customer's own HPC bill and cycle time, then ask "what would you run with that capacity, and how many more ensemble members would you add?"
 
-<!-- _footer: "Sources: Lam et al., Science (2023); ECMWF AIFS announcements (2025)." -->
+<!-- _footer: "Sources: Lam et al., Science (2023); ECMWF AIFS Single v1.0 model card (Hugging Face, 2025); ECMWF (AIFS ~1,000× less energy per forecast)." -->
 
 <!--
-A physics model grinds through the equations in hundreds of small steps. An AI model like GraphCast or AIFS has learned, from 40 years of ERA5 reanalysis, what the atmosphere looks like six hours later, predicts the jump directly, then loops. The catch matters for hurricanes: trained to minimise mean squared error on 28 km data, it smears the eyewall. So AI tends to get the track right and the strength wrong. (About 1 minute 15.)
+Benedittu's question: why minutes, not hours? A physics model has to calculate its way forward: thousands of small time steps of a few minutes each, with all the physics, on millions of grid points, spread across thousands of supercomputer cores. An AI model doesn't calculate the physics. During training it looked at 40-plus years of reconstructed weather, ERA5, and learned what the atmosphere looks like six hours later. At run time it takes 40 jumps of six hours, and each jump is one pass through the network on one GPU. That's why it's minutes. But the cost moved: training took a week on 64 GPUs for AIFS, and every AI forecast still starts from the physics centre's analysis of the observations. And because it learned to minimise average error on coarse data, it smears the eyewall: track good, intensity weak. (About 1 minute 15.)
+-->
+
+---
+
+## What training creates: a weights file you can run anywhere
+
+- **Code** describes the network's shape: the mesh, the layers, how messages pass. It is small and open (Apache 2.0).
+- **Weights** are the learned numbers inside that shape. Training starts them random and nudges them, millions of times, until 6-hour predictions match decades of history.
+- **The output is a file.** AIFS Single: a checkpoint of about **1 GB** of numbers. GraphCast: 36.7M learned numbers. Download it and it runs on your hardware, with no internet needed.
+
+| Model | Where the weights live | Licence | Runs on |
+|---|---|---|---|
+| ECMWF AIFS | Hugging Face, `ecmwf/aifs-single-1.0` | CC BY 4.0 | Your GPU, cloud or air-gapped |
+| GraphCast | Google Cloud Storage | CC BY-NC-SA 4.0 (non-commercial) | Your GPU or TPU |
+| NVIDIA Earth-2 models | NGC and Hugging Face | Open models | Your GPU |
+| Google WeatherNext | Not downloadable | Commercial service | Google Cloud only |
+
+> **What it is:** a forecast model is a file of learned numbers plus open code to run it. **Why it matters:** open weights mean the agency can run the model inside its own walls, on its own schedule, even disconnected; a service means someone else's hardware and terms. **How an SA shows the value:** "The model is a 1 GB file. Where do you want it to run, and who should control it?" That is the OpenShift AI conversation.
+
+<!-- _footer: "Sources: ECMWF AIFS Single v1.0 model card (checkpoint 1.19 GB, weights only); Lam et al. (2023); Google DeepMind graphcast repository; Google Cloud WeatherNext." -->
+
+<!--
+What's a weights file? Think of the code as the empty shape of the brain and the weights as what it learned. Training starts with random numbers and adjusts them, over and over, until the model's six-hour predictions match what actually happened in 40 years of history. When training ends you save those numbers to a file. For AIFS that's about a gigabyte on Hugging Face. Download it and it runs on your own GPU, even in an air-gapped site. GraphCast weights are public too but non-commercial. Google's WeatherNext is a service, so it runs on Google's hardware. That's the platform question for every account. (About 1 minute.)
 -->
 
 ---
@@ -155,6 +180,29 @@ A physics model grinds through the equations in hundreds of small steps. An AI m
 
 <!--
 36.7 million parameters, tiny next to an LLM. Note the licence: GraphCast code is Apache 2.0 but the published weights are non-commercial. ECMWF's AIFS weights are CC BY 4.0 and NVIDIA's FourCastNet 3 is Apache 2.0. That matters for customers. (About 1 minute 15.)
+-->
+
+---
+
+## A graph neural network is not ChatGPT
+
+**A graph neural network (GNN)** covers the globe with a mesh of points (nodes) joined by edges. Each node holds the weather at its spot. In each round, every node sends a message to its neighbours and updates its own state; long edges carry signals across oceans. After 16 rounds the network outputs the next 6 hours.
+
+| | Weather model (GraphCast, AIFS) | Large language model (ChatGPT, Claude) |
+|---|---|---|
+| Learns from | Gridded weather: ERA5 and analyses | Text and code |
+| Predicts | The next 6-hour state of the atmosphere | The next word |
+| Structure | Graph over the sphere (AIFS adds a transformer in the middle) | Transformer over a sequence of words |
+| Size | Tens to hundreds of millions of parameters | Billions to trillions |
+| Output | Numbers: wind, pressure, temperature | Language |
+| Shared idea | Predict the next step, then repeat | Predict the next step, then repeat |
+
+> **What it is:** a physics emulator built from machine learning, not a chatbot. **Why it matters:** customers hear "AI" and think of LLMs, cost and hallucination; this is small, numeric and scored against observations every day. **How an SA shows the value:** correct the picture early: "It's not a chatbot; it's a 1 GB model that predicts the next six hours, checked against reality four times a day."
+
+<!-- _footer: "Sources: Lam et al., Science (2023); ECMWF AIFS Single v1.0 model card (GNN encoder and decoder, sliding-window transformer processor). Pangu-Weather is a 3D vision transformer." -->
+
+<!--
+A small correction on vocabulary. These aren't LLMs. A graph neural network puts a mesh of points over the Earth; each point passes messages to its neighbours, like the atmosphere passing energy around, and after a few rounds you get the next six hours. AIFS uses a graph to get in and out and a transformer in the middle; Pangu is a vision transformer. What they share with an LLM is one idea: predict the next step, then repeat. An LLM's next step is a word; theirs is the weather six hours later. And they're tiny by comparison: tens to hundreds of millions of parameters, not billions. (About 1 minute.)
 -->
 
 ---
