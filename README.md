@@ -172,6 +172,32 @@ gateway with identity, token quotas and showback.
 - Every number on the season slide comes from `demo/data/season.js`; every federal or product
   claim carries the page it was read from and the date.
 
+## AI Solution Showcase: the offline folder
+
+`showcase/ai-asa-bscalio.261210/` is the whole set as one folder that opens from disk with no
+account and no connection: the Red Hat AI for Intelligent Tax Administration kit (deck, labs,
+book, catalogue), this storm work (briefing site, landing page, Solution Showcase, deck, live
+demo) and the Two kinds of AI talk with its companion note and takeaways, behind one landing
+page (`index.html`). It is built by `showcase/build-showcase.py` in the kit repository
+(nommsweyMX/redhat-ai-tax-labs, branch `all-in-one-preso`) from that repository and this one,
+and copied here as built on 8 December 2026; rebuild it there and copy it again after changing
+either.
+
+- Open `showcase/ai-asa-bscalio.261210/index.html` in Chrome (on Windows, `Open-in-Chrome.cmd`
+  in that folder does it with one double-click), or
+- run `sh showcase/ai-asa-bscalio.261210.sh` on Linux or macOS (add `-x` to watch it work): it
+  unpacks to your home folder, serves it on 127.0.0.1:8765 when python3 is present, and opens
+  Chrome or the default browser, or
+- double-click `showcase/ai-asa-bscalio.261210.exe` on Windows: it unpacks into
+  `%USERPROFILE%\ai-asa-bscalio.261210` with its own zip reader (no cmd.exe or PowerShell is
+  run) and opens Chrome or the default browser. It is not code-signed, so SmartScreen may ask you
+  to confirm (More info, then Run anyway); a failure is reported in a message box and in
+  `%USERPROFILE%\ai-asa-bscalio.261210.log`.
+
+The agency marks on its landing page are typographic placeholders, not official seals. FinLEJ
+(finance, law enforcement and justice) and NAPS (North America Public Sector) are the author's
+readings of the account groupings, to confirm before quoting.
+
 ## Presentation site (GitHub Pages)
 
 `landing.html` is the landing page (bite-by-bite adoption path, who/what/why/how and cost of doing nothing, and use cases for the Fed Civ, LEJ and Financials pods); `showcase.html` is the Solution Showcase, 15 takeaways for account SAs. `index.html` at the repo root is the briefing site: tabs for the slide show, the live demo, the Simon, Trudy and Vance case study, the laptop demo, the OpenShift demo, the federal value story and every related artifact. The slides are `presentation/deck.md` (Marp); `presentation/slides.html` is built from it with

@@ -1,0 +1,19 @@
+# Run ECMWF's AIFS Single 2.0 on a laptop, inside a Red Hat UBI 9 container.
+# Uses the Hugging Face community patch that runs AIFS on any GPU or on CPU
+# (https://github.com/huggingface/AIFS-single-2.0-on-all-GPUs). Not affiliated with ECMWF,
+# not for operational or safety-critical use. Model weights: CC BY 4.0.
+#
+#   podman build -t aifs-laptop -f Containerfile.aifs .
+#   podman run --rm -v hf-cache:/opt/app-root/src/.cache/huggingface:Z \
+#       aifs-laptop --lead-time 48 --fields 2t msl z_500
+#
+# NVIDIA GPU on RHEL: add  --device nvidia.com/gpu=all  (NVIDIA Container Toolkit, CDI).
+# Apple silicon: containers run in the Podman Linux VM and use the CPU; to use the GPU (MPS),
+# run the same repo natively in a Python 3.11 or 3.12 virtual environment.
+FROM registry.access.redhat.com/ubi9/python-312:latest
+
+RUN git clone --depth 1 https://github.com/huggingface/AIFS-single-2.0-on-all-GPUs aifs \
+ && pip install --no-cache-dir -r aifs/requirements.txt
+
+WORKDIR /opt/app-root/src/aifs
+ENTRYPOINT ["python", "run_forecast.py"]

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Physics vs AI Hurricanes</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE work: a live forecast-desk demo shown to customers
+   IDEA the night shift at a hurricane centre: dark ocean chart, model "spaghetti", verification board
+   PICTURE the storm replay map, observed track vs forecasts drawing in as time runs
+   COLOUR deep sea ground, white = what happened, warm = physics models, cool = AI models, Red Hat red for the brand mark only
+   TYPE Red Hat Display + Red Hat Text + Red Hat Mono (bundled, works offline)
+   LAYOUT laptop: map 2/3 left, control + readout column right; phone: title, map, controls, readouts */
+:root{color-scheme:dark;--bg:#07111c;--sea:#0b1b2b;--sea2:#0e2236;--land:#1c2a36;--land2:#2a3a48;--line:#22384d;--ink:#e9f1f7;--mute:#8ea4b8;--rh:#ee0000;
+--obs:#ffffff;--GFS:#ff8a3d;--IFS:#ffd23f;--HAFS-A:#ff5c8a;--AIGFS:#38d8ff;--AIFS:#6dff9e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+.wrap{padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;padding-block:18px 12px;border-bottom:1px solid var(--line)}
+h1{font:700 clamp(26px,3.2vw,40px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.02em;margin:0}
+h1 small{display:block;font:500 15px/1.4 'Red Hat Text',sans-serif;color:var(--mute);letter-spacing:0;margin-top:6px}
+.mark{display:inline-block;width:12px;height:12px;background:var(--rh);border-radius:2px;margin-right:8px;vertical-align:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button,.btn{font:600 14px 'Red Hat Text',sans-serif;color:var(--ink);background:var(--sea);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button:hover,.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,nav button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--AIGFS);outline-offset:2px}
+section{padding-block:16px 28px}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:20px;align-items:stretch}
+#v-replay .fig{height:auto;min-height:560px}
+.panel{background:var(--sea);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fig{position:relative;min-height:420px;height:min(68vh,680px);border-radius:12px;overflow:hidden;background:var(--sea);border:1px solid var(--line)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.over{position:absolute;left:12px;top:10px;font:500 14px 'Red Hat Mono',monospace;color:var(--ink);text-shadow:0 1px 3px #000;pointer-events:none}
+.over b{font:700 22px 'Red Hat Display',sans-serif;display:block}
+label.f{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+select,input[type=range]{width:100%}
+select{font:16px 'Red Hat Text',sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px}
+input[type=range]{accent-color:var(--ink);height:28px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.models{display:grid;gap:6px;margin-top:12px}
+.m{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:15px;padding:3px 8px;min-height:36px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.m:hover{border-color:var(--line)}
+.m.off{opacity:.35}
+.sw{width:22px;height:4px;border-radius:2px}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)!important}
+.tag{font:600 12px 'Red Hat Mono',monospace;padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--mute)}
+.tag.ai{color:var(--AIGFS);border-color:color-mix(in srgb,var(--AIGFS) 40%,transparent)}
+.tag.phys{color:var(--GFS);border-color:color-mix(in srgb,var(--GFS) 40%,transparent)}
+.num{font:500 14px 'Red Hat Mono',monospace;white-space:nowrap;text-align:right;min-width:72px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.chart{position:relative;height:150px;margin-top:6px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px 'Red Hat Mono',monospace;fill:var(--mute)}
+h2{font:700 22px/1.15 'Red Hat Display',sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+h3{font:700 16px 'Red Hat Display',sans-serif;margin:0 0 6px}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quad .cell{position:relative;aspect-ratio:16/13;max-height:calc((100svh - 210px)/2);min-height:220px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+.quad canvas{position:absolute;inset:0;width:100%;height:100%}
+.quad .lab{position:absolute;left:10px;top:8px;font:700 16px 'Red Hat Display',sans-serif;text-shadow:0 1px 3px #000}
+.quad .pk{position:absolute;right:10px;top:8px;font:600 14px 'Red Hat Mono',monospace;text-shadow:0 1px 3px #000}
+.scale{display:flex;height:12px;border-radius:3px;overflow:hidden;margin-top:6px}
+.scale+div{display:flex;justify-content:space-between;font:12px 'Red Hat Mono',monospace;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.big{font:700 clamp(30px,4vw,48px)/1 'Red Hat Display',sans-serif;letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:16px}
+.kpis .panel p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+td.best{color:var(--bg);background:var(--ink);font-weight:700;border-radius:4px}
+.arch{width:100%;height:auto;display:block}
+.arch text{font:13px 'Red Hat Text',sans-serif;fill:var(--ink)}
+.arch .s{fill:var(--mute);font-size:12px}
+pre{background:var(--sea);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font:13px/1.5 'Red Hat Mono',monospace}
+footer{color:var(--mute);font-size:13px;padding-block:18px 28px;border-top:1px solid var(--line)}
+@media(max-width:900px){.grid,.two{grid-template-columns:minmax(0,1fr)}.fig{height:62vh;min-height:360px}}
+@media(max-width:600px){.quad{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1><span class="mark"></span>Physics vs AI: the 2026 eastern Pacific hurricanes
+    <small>Every forecast GFS, ECMWF and their AI twins made for this season's hurricanes, replayed against where the storms really went</small></h1>
+  <nav role="tablist">
+    <button role="tab" data-v="replay" aria-selected="true">Storm replay</button>
+    <button role="tab" data-v="wind" aria-selected="false">Wind fields</button>
+    <button role="tab" data-v="score" aria-selected="false">Season scorecard</button>
+    <button role="tab" data-v="arch" aria-selected="false">How it runs</button>
+  </nav>
+</header>
+
+<section id="v-replay" class="wrap">
+  <div class="grid">
+    <div class="fig" id="mapbox"><canvas id="map"></canvas><div class="over" id="clock"></div></div>
+    <div>
+      <div class="panel">
+        <label class="f" for="storm">Hurricane</label>
+        <select id="storm"></select>
+        <label class="f" for="init">Forecast made at</label>
+        <select id="init"></select>
+        <label class="f" for="lead">Forecast hour <span id="leadv"></span></label>
+        <input type="range" id="lead" min="0" max="120" step="1" value="0">
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="play">Pause</button>
+          <button class="btn" id="tour">Auto tour: on</button>
+        </div>
+        <div class="models" id="models"></div>
+        <p class="note">Distance from the real centre at this hour. White is what happened (operational NHC fixes).</p>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>Peak wind, forecast vs observed (kt)</h3>
+        <div class="chart" id="intchart"></div>
+        <p class="note" id="intnote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-wind" class="wrap" hidden>
+  <div class="grid">
+    <div>
+      <div class="quad" id="quad"></div>
+    </div>
+    <div class="panel">
+      <h2>Same storm, same starting data</h2>
+      <p class="note" style="margin-top:0">10 m wind speed from each model. AIGFS starts from the same NOAA analysis as GFS; AIFS from the same ECMWF analysis as IFS. Watch how the AI models keep the storm in the right place but blur its core.</p>
+      <label class="f" for="wstorm">Hurricane</label>
+      <select id="wstorm"></select>
+      <label class="f" for="winit">Forecast made at</label>
+      <select id="winit"></select>
+      <label class="f" for="wlead">Forecast hour <span id="wleadv"></span></label>
+      <input type="range" id="wlead" min="0" max="20" step="1" value="0">
+      <div class="row" style="margin-top:8px"><button class="btn" id="wplay">Pause</button></div>
+      <div class="scale" id="wscale"></div><div><span>0</span><span>34 TS</span><span>64 Cat 1</span><span>96 Cat 3</span><span>130+ kt</span></div>
+      <p class="note" id="wnote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="v-score" class="wrap" hidden>
+  <div class="kpis" id="kpis"></div>
+  <div class="two">
+    <div class="panel"><h3 id="teh">Track error by forecast hour</h3><div class="chart" id="techart" style="height:300px"></div><p class="note" id="tenote"></p></div>
+    <div class="panel"><h3 id="ibh">Intensity bias by forecast hour</h3><div class="chart" id="ibchart" style="height:300px"></div><p class="note">Below zero means the model forecast a weaker storm than the one that happened.</p></div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Mean 72-hour track error by storm (km, lower is better)</h3>
+    <div class="scroll"><table id="ptable"></table></div>
+    <p class="note">Highlighted cell is the best model for that storm. Blank means fewer than one verifying 72-hour forecast.</p>
+  </div>
+</section>
+
+<section id="v-arch" class="wrap" hidden>
+  <div class="two">
+    <div>
+      <h2>From open data to a demo, on any OpenShift cluster</h2>
+      <p>The same container runs on a laptop with Podman, as a scheduled Job on OpenShift, or inside an OpenShift AI workbench. Nothing here needs a GPU: the AI forecasts are published by NOAA and ECMWF. To run an AI model yourself (GraphCast, AIFS, FourCastNet), add a GPU node and serve it with OpenShift AI.</p>
+      <svg class="arch" id="archsvg" viewBox="0 0 640 430" role="img" aria-label="Architecture: open data buckets feed a pipeline Job on OpenShift that writes to a volume served by a web Deployment"></svg>
+    </div>
+    <div>
+      <h3>Run it</h3>
+<pre># laptop, no install: open demo/index.html in a browser
+# laptop with a container engine
+podman build -t wx-demo -f Containerfile .
+podman run --rm -p 8080:8080 wx-demo        # http://localhost:8080
+
+# OpenShift
+oc new-project wx-demo
+oc apply -k deploy/openshift                 # web + route
+oc create job refresh --from=cronjob/wx-refresh   # pull fresh data now</pre>
+      <h3>Why this matters for architecture</h3>
+      <p class="note" style="color:var(--ink)">Physics models need supercomputers and hours of wall-clock time. AI models run a 10-day global forecast in about a minute on one GPU, so forecasting moves from a few national centres to any team with a cluster. The hard parts become data pipelines, model serving, verification and governance, which is exactly the hybrid-cloud platform problem.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">Data: NOAA GFS and AIGFS (AWS Open Data), ECMWF IFS and AIFS open data (CC-BY-4.0), NOAA HAFS-A tracks, NHC/JTWC operational TCVitals as the observed track, Natural Earth coastlines. Tracks for GFS, AIGFS, IFS and AIFS come from one simple MSLP tracker applied identically to every model; HAFS-A tracks are NOAA's own. Generated <span id="gen"></span>. Not an official forecast.</footer>
+
+<script src="data/basemap.js"></script>
+<script src="data/season.js"></script>
+<script>
+{
+const S = window.WX.season, B = window.WX.basemap;
+const MODELS = ["GFS","IFS","HAFS-A","AIGFS","AIFS"];
+const META = {GFS:"NOAA physics",IFS:"ECMWF physics","HAFS-A":"NOAA hurricane physics",AIGFS:"NOAA AI",AIFS:"ECMWF AI"};
+const isAI = m => S.models[m] && S.models[m].family === "ai";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim();
+const COL = {}; MODELS.concat(["obs"]).forEach(m => COL[m] = css(m));
+const CITIES = [["Puerto Vallarta",20.65,-105.23],["Cabo San Lucas",22.89,-109.91],["Manzanillo",19.05,-104.32],["Acapulco",16.86,-99.88],["Mazatlán",23.25,-106.41],["Hilo",19.72,-155.08],["Honolulu",21.31,-157.86],["Zihuatanejo",17.64,-101.55]];
+const H = h => new Date(h).getTime();
+const fmtT = ms => { const d = new Date(ms); return d.toLocaleString("en-US",{timeZone:"UTC",month:"short",day:"numeric",hour:"2-digit",hour12:false}) + "Z"; };
+const cat = kt => kt>=137?5:kt>=113?4:kt>=96?3:kt>=83?2:kt>=64?1:kt>=34?0:-1;
+const CATC = ["#5ec8ff","#ffe066","#ffb14a","#ff7a3d","#ff3d5a","#ff4df0"];
+const hav = (a,b,c,d) => { const r=Math.PI/180, x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2; return 12742*Math.asin(Math.min(1,Math.sqrt(x))); };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("gen").textContent = S.generated.slice(0,10);
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll("nav button")];
+function show(v){ tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.v===v)); ["replay","wind","score","arch"].forEach(x => document.getElementById("v-"+x).hidden = x!==v); if(v==="wind") Wind.open(); if(v==="score") Score.draw(); if(v==="replay") Replay.resize(); if(v==="arch") drawArch(); }
+tabs.forEach(b => b.onclick = () => { show(b.dataset.v); try{history.replaceState(null,"","#"+b.dataset.v)}catch(e){} });
+
+/* ---------- projection shared by map + wind panels ---------- */
+function proj(box, W, Hh, pad){
+  const [la0,la1,lo0,lo1] = box, k = Math.cos((la0+la1)/2*Math.PI/180);
+  const sx = (W-2*pad)/((lo1-lo0)*k), sy = (Hh-2*pad)/(la1-la0), s = Math.min(sx,sy);
+  const ox = (W - (lo1-lo0)*k*s)/2, oy = (Hh - (la1-la0)*s)/2;
+  return {x: lo => ox + (lo-lo0)*k*s, y: la => Hh - oy - (la-la0)*s, s};
+}
+function drawBase(g, P, W, Hh, grid){
+  g.fillStyle = css("sea"); g.fillRect(0,0,W,Hh);
+  if(grid){ g.strokeStyle = "rgba(142,164,184,.12)"; g.lineWidth = 1; g.fillStyle="rgba(142,164,184,.55)"; g.font = "11px 'Red Hat Mono'";
+    for(let la=-10; la<=50; la+=5){ const y=P.y(la); if(y<0||y>Hh) continue; g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); g.fillText(la+"°N",4,y-3); }
+    for(let lo=-185; lo<=-70; lo+=5){ const x=P.x(lo); if(x<0||x>W) continue; g.beginPath(); g.moveTo(x,0); g.lineTo(x,Hh); g.stroke(); g.fillText(-lo+"°W",x+3,Hh-5); } }
+  g.fillStyle = css("land"); g.strokeStyle = css("land2"); g.lineWidth = 1;
+  B.land.forEach(r => { g.beginPath(); r.forEach(([lo,la],i) => i?g.lineTo(P.x(lo),P.y(la)):g.moveTo(P.x(lo),P.y(la))); g.closePath(); g.fill(); g.stroke(); });
+  g.strokeStyle = "rgba(142,164,184,.35)"; g.setLineDash([3,3]);
+  B.borders.forEach(r => { g.beginPath(); r.forEach(([lo,la],i) => i?g.lineTo(P.x(lo),P.y(la)):g.moveTo(P.x(lo),P.y(la))); g.stroke(); });
+  g.setLineDash([]);
+}
+function cities(g,P,W,Hh){ g.font="12px 'Red Hat Text'"; CITIES.forEach(([n,la,lo]) => { const x=P.x(lo), y=P.y(la); if(x<8||x>W-8||y<8||y>Hh-8) return; g.fillStyle="#cfe0ee"; g.beginPath(); g.arc(x,y,2.5,0,7); g.fill(); g.fillStyle="rgba(233,241,247,.8)"; g.fillText(n,x+5,y-4); }); }
+function fitCanvas(c){ const r = c.getBoundingClientRect(), d = devicePixelRatio||1; c.width = Math.max(1,r.width*d); c.height = Math.max(1,r.height*d); const g = c.getContext("2d"); g.setTransform(d,0,0,d,0,0); return [g, r.width, r.height]; }
+
+/* ---------- storm replay ---------- */
+const Replay = (() => {
+  const cv = document.getElementById("map"), sel = document.getElementById("storm"), isel = document.getElementById("init"), lead = document.getElementById("lead");
+  const playB = document.getElementById("play"), tourB = document.getElementById("tour"), clock = document.getElementById("clock");
+  const on = Object.fromEntries(MODELS.map(m => [m,true]));
+  let st, run, initMs, playing = true, tour = true, last = 0, box, P, g, W, Hh;
+  const storms = [...S.storms].sort((a,b) => H(a.obs[0][0]) - H(b.obs[0][0]));
+  sel.innerHTML = storms.map((s,i) => `<option value="${i}">${esc(s.name)} (${esc(s.id)}), peak ${s.peak_kt} kt / ${s.min_hpa} hPa</option>`).join("");
+  const simonIdx = storms.findIndex(s => s.id==="20E");
+  const obsAt = ms => { const o = st.obs.find(o => H(o[0])===ms); return o; };
+  function interpObs(ms){ const o = st.obs; for(let i=0;i<o.length-1;i++){ const a=H(o[i][0]), b=H(o[i+1][0]); if(ms>=a && ms<=b){ const f=(ms-a)/(b-a||1); return [o[i][1]+(o[i+1][1]-o[i][1])*f, o[i][2]+(o[i+1][2]-o[i][2])*f, o[i][3]]; } } return null; }
+  function interpTrack(tr, h){ if(!tr||!tr.length) return null; for(let i=0;i<tr.length-1;i++){ if(h>=tr[i][0] && h<=tr[i+1][0]){ const f=(h-tr[i][0])/(tr[i+1][0]-tr[i][0]); return [tr[i][1]+(tr[i+1][1]-tr[i][1])*f, tr[i][2]+(tr[i+1][2]-tr[i][2])*f]; } } return h===tr[0][0]?[tr[0][1],tr[0][2]]:null; }
+  function pickStorm(i, initKey){
+    st = storms[i]; const keys = Object.keys(st.runs);
+    isel.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(fmtT(H(k)))}</option>`).join("");
+    isel.value = initKey && keys.includes(initKey) ? initKey : keys[Math.floor(keys.length/3)];
+    pickInit();
+  }
+  function pickInit(){
+    run = st.runs[isel.value]; initMs = H(isel.value);
+    const pts = st.obs.filter(o => H(o[0])>=initMs-24*3600e3 && H(o[0])<=initMs+120*3600e3).map(o => [o[1],o[2]]); Object.values(run).forEach(tr => (tr||[]).forEach(p => { if(p[0]<=72) pts.push([p[1],p[2]]); }));
+    let la0=Math.min(...pts.map(p=>p[0])), la1=Math.max(...pts.map(p=>p[0])), lo0=Math.min(...pts.map(p=>p[1])), lo1=Math.max(...pts.map(p=>p[1]));
+    const padLa = Math.max(2,(la1-la0)*.15), padLo = Math.max(3,(lo1-lo0)*.15);
+    box = [la0-padLa, la1+padLa, lo0-padLo, lo1+padLo];
+    lead.value = 0; buildModels(); resize(); intChart();
+  }
+  function buildModels(){
+    const el = document.getElementById("models");
+    el.innerHTML = MODELS.map(m => `<div class="m ${on[m]?"":"off"}" data-m="${m}" role="button" tabindex="0" aria-pressed="${on[m]}"><span class="sw ${m==="HAFS-A"?"dash":""}" style="background:${COL[m]};--c:${COL[m]}"></span><span>${m} <span class="tag ${isAI(m)?"ai":"phys"}">${isAI(m)?"AI":"physics"}</span></span><span class="num" id="e-${m}">–</span></div>`).join("");
+    el.querySelectorAll(".m").forEach(d => { const t = () => { on[d.dataset.m] = !on[d.dataset.m]; d.classList.toggle("off"); d.setAttribute("aria-pressed", on[d.dataset.m]); draw(); intChart(); }; d.onclick = t; d.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); t(); } }; });
+  }
+  function resize(){ if(document.getElementById("v-replay").hidden || !st) return; [g,W,Hh] = fitCanvas(cv); P = proj(box,W,Hh,18); draw(); }
+  function line(tr, upto, col, dash, width){
+    g.strokeStyle = col; g.lineWidth = width; g.setLineDash(dash||[]); g.beginPath(); let started = false;
+    for(const p of tr){ if(p[0]>upto) break; const x=P.x(p[2]), y=P.y(p[1]); started ? g.lineTo(x,y) : (g.moveTo(x,y), started=true); }
+    const h = interpTrack(tr, upto); if(h && started) g.lineTo(P.x(h[1]),P.y(h[0]));
+    g.stroke(); g.setLineDash([]); return h;
+  }
+  function hurricaneGlyph(x,y,kt,r){
+    const c = cat(kt); g.save(); g.translate(x,y); g.fillStyle = c>=0?CATC[c]:"#9fb3c4"; g.strokeStyle="#07111c"; g.lineWidth=1.5;
+    g.beginPath(); for(let a=0;a<2;a++){ g.save(); g.rotate(a*Math.PI); g.moveTo(0,-r); g.quadraticCurveTo(r*1.3,-r*1.1,r*1.2,r*.2); g.quadraticCurveTo(r*.5,-r*.4,0,-r*.35); g.restore(); } g.fill(); g.stroke();
+    g.beginPath(); g.arc(0,0,r*.55,0,7); g.fill(); g.stroke(); g.fillStyle="#07111c"; g.font=`700 ${Math.round(r*.8)}px 'Red Hat Display'`; g.textAlign="center"; g.textBaseline="middle"; g.fillText(c>=1?c:(c===0?"S":"D"),0,1); g.restore();
+  }
+  function draw(){
+    if(!g) return; const h = +lead.value, now = initMs + h*3600e3;
+    drawBase(g,P,W,Hh,true); cities(g,P,W,Hh);
+    // observed: whole path faint, travelled part bright
+    g.strokeStyle="rgba(255,255,255,.22)"; g.lineWidth=2; g.beginPath(); st.obs.forEach((o,i) => { const x=P.x(o[2]), y=P.y(o[1]); i?g.lineTo(x,y):g.moveTo(x,y); }); g.stroke();
+    g.strokeStyle = COL.obs; g.lineWidth = 3.5; g.beginPath(); let s=false;
+    st.obs.forEach(o => { if(H(o[0])<initMs-1 || H(o[0])>now) return; const x=P.x(o[2]), y=P.y(o[1]); s?g.lineTo(x,y):(g.moveTo(x,y),s=true); });
+    const io = interpObs(now); if(io && s) g.lineTo(P.x(io[1]),P.y(io[0])); g.stroke();
+    st.obs.forEach(o => { const t=H(o[0]); if(t<initMs || t>now || (t-initMs)%(12*3600e3)) return; g.fillStyle="#fff"; g.beginPath(); g.arc(P.x(o[2]),P.y(o[1]),3,0,7); g.fill(); });
+    // models
+    MODELS.forEach(m => {
+      const tr = run[m]; const el = document.getElementById("e-"+m);
+      if(!on[m] || !tr || !tr.length){ if(el) el.textContent = tr&&tr.length?"hidden":"no run"; return; }
+      const head = line(tr, h, COL[m], m==="HAFS-A"?[7,5]:null, 2.6);
+      if(head){ const x=P.x(head[1]), y=P.y(head[0]); g.fillStyle=COL[m]; g.beginPath(); g.arc(x,y,5,0,7); g.fill();
+        if(io){ g.strokeStyle=COL[m]; g.globalAlpha=.45; g.lineWidth=1; g.setLineDash([2,3]); g.beginPath(); g.moveTo(x,y); g.lineTo(P.x(io[1]),P.y(io[0])); g.stroke(); g.setLineDash([]); g.globalAlpha=1;
+          el.textContent = Math.round(hav(head[0],head[1],io[0],io[1])) + " km"; } else el.textContent = "–";
+      } else el.textContent = h > tr[tr.length-1][0] ? `lost at ${tr[tr.length-1][0]} h` : "–";
+    });
+    if(io) hurricaneGlyph(P.x(io[1]),P.y(io[0]),io[2],13);
+    document.getElementById("leadv").textContent = `+${h} h`;
+    clock.innerHTML = `<b>${esc(st.name)} · ${esc(fmtT(now))}</b>forecast from ${esc(fmtT(initMs))}, +${h} h${io?` · observed ${io[2]} kt`:""}`;
+  }
+  function intChart(){
+    const el = document.getElementById("intchart"), W2 = el.clientWidth||320, H2 = el.clientHeight||170, ml=34, mb=20, mt=8, mr=8;
+    const obs = st.obs.filter(o => H(o[0])>=initMs && H(o[0])<=initMs+120*3600e3).map(o => [(H(o[0])-initMs)/3600e3, o[3]]);
+    const series = MODELS.filter(m => on[m] && run[m] && run[m].length).map(m => [m, run[m].map(p => [p[0],p[3]])]);
+    const all = obs.map(o=>o[1]).concat(...series.map(s=>s[1].map(p=>p[1]))), ymax = Math.max(80, Math.ceil(Math.max(...all,0)/20)*20);
+    const x = v => ml + v/120*(W2-ml-mr), y = v => mt + (1-v/ymax)*(H2-mt-mb);
+    const path = pts => pts.map((p,i) => (i?"L":"M")+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1)).join("");
+    let s = `<svg viewBox="0 0 ${W2} ${H2}">`;
+    for(let v=0; v<=ymax; v+=ymax>140?40:20){ s += `<line x1="${ml}" x2="${W2-mr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(142,164,184,.15)"/><text x="${ml-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`; }
+    [0,24,48,72,96,120].forEach(v => s += `<text x="${x(v)}" y="${H2-4}" text-anchor="middle">${v}h</text>`);
+    series.forEach(([m,p]) => s += `<path d="${path(p)}" fill="none" stroke="${COL[m]}" stroke-width="2" ${m==="HAFS-A"?'stroke-dasharray="6 4"':""}/>`);
+    s += `<path d="${path(obs)}" fill="none" stroke="#fff" stroke-width="3"/><line id="cur" x1="${x(+lead.value)}" x2="${x(+lead.value)}" y1="${mt}" y2="${H2-mb}" stroke="rgba(255,255,255,.4)"/></svg>`;
+    el.innerHTML = s;
+    const pk = obs.length ? Math.max(...obs.map(o=>o[1])) : 0;
+    const best = series.map(([m,p]) => [m, Math.max(...p.map(q=>q[1]))]).sort((a,b)=>b[1]-a[1]);
+    document.getElementById("intnote").textContent = pk ? `Real peak in this window ${pk} kt. Highest forecast peak: ${best.map(b=>`${b[0]} ${b[1]}`).slice(0,5).join(", ")} kt.` : "";
+  }
+  function moveCursor(){ const c = document.querySelector("#intchart #cur"); if(!c) return; const el=document.getElementById("intchart"), W2=el.clientWidth, X = 34 + (+lead.value)/120*(W2-42); c.setAttribute("x1",X); c.setAttribute("x2",X); }
+  function tick(ts){
+    if(playing && !document.getElementById("v-replay").hidden && st){
+      if(ts-last > 60){ last = ts; let h = +lead.value + 1;
+        if(h>120){ h = 0; if(tour){ const keys = Object.keys(st.runs), i = keys.indexOf(isel.value);
+          if(i < keys.length-1){ isel.value = keys[i+1]; pickInit(); } else { const n = (+sel.value+1) % storms.length; sel.value = n; pickStorm(n); } } }
+        lead.value = h; draw(); moveCursor(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  sel.onchange = () => pickStorm(+sel.value); isel.onchange = pickInit;
+  lead.oninput = () => { draw(); moveCursor(); };
+  playB.onclick = () => { playing = !playing; playB.textContent = playing ? "Pause" : "Play"; };
+  tourB.onclick = () => { tour = !tour; tourB.textContent = "Auto tour: " + (tour?"on":"off"); };
+  addEventListener("keydown", e => { if(document.getElementById("v-replay").hidden || e.target.tagName==="SELECT") return; if(e.key===" "){ e.preventDefault(); playB.click(); } if(e.key==="ArrowRight"){ lead.value = Math.min(120,+lead.value+6); draw(); moveCursor(); } if(e.key==="ArrowLeft"){ lead.value = Math.max(0,+lead.value-6); draw(); moveCursor(); } });
+  new ResizeObserver(() => { resize(); if(st) intChart(); }).observe(document.getElementById("mapbox"));
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ playing = false; playB.textContent = "Play"; }
+  sel.value = simonIdx>=0 ? simonIdx : 0; pickStorm(+sel.value, (window.WX.season.featured||{})["20E"]);
+  requestAnimationFrame(tick);
+  return {resize};
+})();
+
+/* ---------- wind fields ---------- */
+const WSTOPS = [[0,"#0b1b2b"],[20,"#16466e"],[34,"#2c8fc0"],[50,"#46c3a1"],[64,"#ffe066"],[83,"#ffb14a"],[96,"#ff7a3d"],[113,"#ff3d5a"],[137,"#ff4df0"],[160,"#ffffff"]];
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const LUT = (() => { const t = new Uint8Array(256*3); for(let v=0; v<256; v++){ let i=0; while(i<WSTOPS.length-2 && v>WSTOPS[i+1][0]) i++; const [a,ca]=WSTOPS[i],[b,cb]=WSTOPS[i+1], f=Math.max(0,Math.min(1,(v-a)/(b-a))), A=hex(ca), Bc=hex(cb); for(let k=0;k<3;k++) t[v*3+k]=Math.round(A[k]+(Bc[k]-A[k])*f); } return t; })();
+document.getElementById("wscale").innerHTML = Array.from({length:40},(_,i)=>{ const v=Math.round(i/39*150); return `<span style="flex:1;background:rgb(${LUT[v*3]},${LUT[v*3+1]},${LUT[v*3+2]})"></span>`; }).join("");
+const Wind = (() => {
+  const quad = document.getElementById("quad"), ssel = document.getElementById("wstorm"), isel = document.getElementById("winit"), lead = document.getElementById("wlead"), pb = document.getElementById("wplay");
+  const ORDER = ["GFS","AIGFS","IFS","AIFS"], loaded = {}; let F, sid, playing = true, last = 0, opened = false, decoded = {};
+  quad.innerHTML = ORDER.map(m => `<div class="cell"><canvas id="w-${m}"></canvas><div class="lab" style="color:${COL[m]}">${m} <span class="tag ${isAI(m)?"ai":"phys"}">${isAI(m)?"AI":"physics"}</span></div><div class="pk" id="wp-${m}"></div></div>`).join("");
+  const avail = Object.keys(S.hero_box||{});
+  ssel.innerHTML = avail.map(id => { const s = S.storms.find(x=>x.id===id); return `<option value="${esc(id)}">${esc(s?s.name:id)} (${esc(id)})</option>`; }).join("");
+  function load(id, cb){ if(loaded[id]) return cb(); const sc = document.createElement("script"); sc.src = `data/fields_${id}.js`; sc.onload = () => { loaded[id]=true; cb(); }; sc.onerror = () => { document.getElementById("wnote").textContent = "Wind-field file not found. Run the pipeline to build it."; }; document.body.appendChild(sc); }
+  function pick(){ sid = ssel.value; load(sid, () => { F = window.WX["fields_"+sid]; const ks = Object.keys(F.inits); isel.innerHTML = ks.map(k => `<option value="${esc(k)}">${esc(fmtT(H(k)))}</option>`).join(""); isel.value = ks[Math.min(1,ks.length-1)]; decoded = {};
+    const [la0,la1,lo0,lo1] = F.box, ar = ((lo1-lo0)*Math.cos((la0+la1)/2*Math.PI/180))/(la1-la0);
+    quad.querySelectorAll(".cell").forEach(c => c.style.aspectRatio = ar.toFixed(3)); draw(); }); }
+  function frame(m, i){ const key = isel.value+m+i; if(decoded[key]) return decoded[key]; const f = F.inits[isel.value][m]; if(!f || !f.frames[i]) return null; const b = atob(f.frames[i]), a = new Uint8Array(b.length); for(let k=0;k<b.length;k++) a[k]=b.charCodeAt(k); return decoded[key] = {a, ny:f.shape[0], nx:f.shape[1]}; }
+  function draw(){
+    if(!F) return; const i = +lead.value, h = F.steps[i], init = H(isel.value), st = S.storms.find(x=>x.id===sid);
+    document.getElementById("wleadv").textContent = `+${h} h · ${fmtT(init+h*3600e3)}`;
+    const ob = st && st.obs.find(o => H(o[0])===init+h*3600e3);
+    const peaks = {};
+    ORDER.forEach(m => {
+      const c = document.getElementById("w-"+m), [g,W,Hh] = fitCanvas(c), P = proj(F.box,W,Hh,0), fr = frame(m,i), pk = document.getElementById("wp-"+m);
+      g.fillStyle = css("sea"); g.fillRect(0,0,W,Hh);
+      if(fr){ const im = new ImageData(fr.nx, fr.ny); let mx = 0;
+        for(let y=0;y<fr.ny;y++) for(let x=0;x<fr.nx;x++){ const v = fr.a[y*fr.nx+x], o = ((fr.ny-1-y)*fr.nx+x)*4; mx = Math.max(mx,v); im.data[o]=LUT[v*3]; im.data[o+1]=LUT[v*3+1]; im.data[o+2]=LUT[v*3+2]; im.data[o+3]=255; }
+        const off = document.createElement("canvas"); off.width=fr.nx; off.height=fr.ny; off.getContext("2d").putImageData(im,0,0);
+        const [la0,la1,lo0,lo1] = F.box; g.imageSmoothingEnabled = true; g.drawImage(off, P.x(lo0), P.y(la1), P.x(lo1)-P.x(lo0), P.y(la0)-P.y(la1));
+        peaks[m] = mx; pk.textContent = `peak ${mx} kt`; } else pk.textContent = "no data";
+      g.strokeStyle = "rgba(233,241,247,.85)"; g.lineWidth = 1.2; B.land.forEach(r => { g.beginPath(); r.forEach(([lo,la],k) => k?g.lineTo(P.x(lo),P.y(la)):g.moveTo(P.x(lo),P.y(la))); g.closePath(); g.stroke(); });
+      cities(g,P,W,Hh);
+      if(ob){ const x=P.x(ob[2]), y=P.y(ob[1]); g.strokeStyle="#fff"; g.lineWidth=2; g.beginPath(); g.moveTo(x-7,y-7); g.lineTo(x+7,y+7); g.moveTo(x+7,y-7); g.lineTo(x-7,y+7); g.stroke(); }
+    });
+    const n = document.getElementById("wnote");
+    const pk = Object.entries(peaks).sort((a,b)=>a[1]-b[1]);
+    n.textContent = (ob ? `White ✕ marks the real centre. Observed maximum wind at this time: ${ob[3]} kt. ` : "") + (pk.length ? `Weakest here: ${pk[0][0]} (${pk[0][1]} kt), strongest: ${pk[pk.length-1][0]} (${pk[pk.length-1][1]} kt). ` : "") + "These grids are 25 km, too coarse for a hurricane's eyewall, so none of them reaches the real peak.";
+  }
+  function tick(ts){ if(playing && opened && !document.getElementById("v-wind").hidden && F){ if(ts-last>450){ last=ts; lead.value = (+lead.value+1) % (F.steps.length); draw(); } } requestAnimationFrame(tick); }
+  ssel.onchange = pick; isel.onchange = () => { decoded = {}; draw(); }; lead.oninput = draw;
+  pb.onclick = () => { playing = !playing; pb.textContent = playing ? "Pause" : "Play"; };
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ playing=false; pb.textContent="Play"; }
+  addEventListener("resize", () => { if(!document.getElementById("v-wind").hidden) draw(); });
+  return { open(){ if(!opened){ opened = true; pick(); requestAnimationFrame(tick); } else draw(); } };
+})();
+
+/* ---------- scorecard ---------- */
+const Score = (() => {
+  const CORE = ["GFS","IFS","AIGFS","AIFS"];
+  function chart(el, series, yfmt, zero){
+    const W2 = el.clientWidth||400, H2 = el.clientHeight||300, ml=46, mr=70, mt=10, mb=24;
+    const vals = series.flatMap(s => s.pts.map(p=>p[1])); let y0 = Math.min(0,...vals), y1 = Math.max(...vals,1);
+    const step = (y1-y0)>300?100:(y1-y0)>120?50:(y1-y0)>40?20:10; y0 = Math.floor(y0/step)*step; y1 = Math.ceil(y1/step)*step;
+    const x = v => ml + v/120*(W2-ml-mr), y = v => mt + (1-(v-y0)/(y1-y0))*(H2-mt-mb);
+    let s = `<svg viewBox="0 0 ${W2} ${H2}">`;
+    for(let v=y0; v<=y1; v+=step) s += `<line x1="${ml}" x2="${W2-mr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0&&zero?"rgba(233,241,247,.5)":"rgba(142,164,184,.15)"}"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+    [0,24,48,72,96,120].forEach(v => s += `<text x="${x(v)}" y="${H2-6}" text-anchor="middle">${v}h</text>`);
+    const ends = [];
+    series.forEach(se => { if(!se.pts.length) return; s += `<path d="${se.pts.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${COL[se.m]}" stroke-width="${isAI(se.m)?3:2.2}" ${se.m==="HAFS-A"?'stroke-dasharray="6 4"':""}/>`; const l = se.pts[se.pts.length-1]; ends.push([y(l[1]), se.m, x(l[0])]); });
+    ends.sort((a,b)=>a[0]-b[0]); for(let i=1;i<ends.length;i++) if(ends[i][0]-ends[i-1][0]<14) ends[i][0] = ends[i-1][0]+14;
+    ends.forEach(([yy,m,xx]) => s += `<text x="${xx+6}" y="${yy+4}" style="fill:${COL[m]};font-weight:600">${m}</text>`);
+    el.innerHTML = s + "</svg>";
+  }
+  function draw(){
+    const st = S.stats, HO = st.homogeneous, AL = st.all, steps = S.steps.filter(h => h%12===0);
+    const te = CORE.map(m => ({m, pts: steps.filter(h => HO[m][h] && HO[m][h].n>=5 && HO[m][h].track_km!=null).map(h => [h, HO[m][h].track_km])}));
+    chart(document.getElementById("techart"), te, null, false);
+    const r72 = CORE.filter(m => HO[m][72] && HO[m][72].track_km!=null).sort((a,b) => HO[a][72].track_km-HO[b][72].track_km);
+    document.getElementById("teh").textContent = r72.length ? `${r72[0]} tracked closest; each AI model beat the physics model it was built from` : "Track error by forecast hour";
+    if(r72.length && !(HO.AIGFS[72].track_km < HO.GFS[72].track_km && HO.AIFS[72].track_km < HO.IFS[72].track_km)) document.getElementById("teh").textContent = `${r72[0]} had the smallest track error at 72 hours`;
+    const n72 = HO.GFS[72] ? HO.GFS[72].n : 0, n120 = HO.GFS[120] ? HO.GFS[120].n : 0;
+    document.getElementById("tenote").textContent = `Mean distance (km) between forecast and real centre. Same cases for all four models: ${HO.GFS[24]?HO.GFS[24].n:0} forecasts at 24 h, ${n72} at 72 h, ${n120} at 120 h.`;
+    const ib = CORE.concat(["HAFS-A"]).map(m => ({m, pts: steps.filter(h => AL[m] && AL[m][h] && AL[m][h].n>=5 && h>0).map(h => [h, AL[m][h].int_bias_kt])}));
+    chart(document.getElementById("ibchart"), ib, null, true);
+    { const b48 = m => AL[m]&&AL[m][48] ? AL[m][48].int_bias_kt : null; const ai = [b48("AIGFS"),b48("AIFS")].filter(x=>x!=null), ph = [b48("GFS"),b48("IFS")].filter(x=>x!=null);
+      if(ai.length && ph.length) document.getElementById("ibh").textContent = `But AI storms were too weak: ${Math.round(-Math.max(...ai))} to ${Math.round(-Math.min(...ai))} kt short at 48 h, physics ${Math.round(-Math.max(...ph))} to ${Math.round(-Math.min(...ph))}`; }
+    // KPIs at 72 h
+    const at = (m,h) => HO[m][h] ? HO[m][h].track_km : null;
+    const best = CORE.filter(m => at(m,72)!=null).sort((a,b) => at(a,72)-at(b,72));
+    const aiBest = Math.min(at("AIGFS",72)??1e9, at("AIFS",72)??1e9), phBest = Math.min(at("GFS",72)??1e9, at("IFS",72)??1e9);
+    const bias = m => AL[m] && AL[m][48] ? AL[m][48].int_bias_kt : null;
+    const k = [
+      [best[0]||"–", `lowest 72-hour track error (${best[0]?Math.round(at(best[0],72)):"–"} km), ${S.storms.length} hurricanes`],
+      [`${Math.abs(Math.round((aiBest-phBest)/phBest*100))}% ${aiBest<phBest?"closer":"further"}`, `the best AI model's 72-hour forecast landed ${aiBest<phBest?"closer to":"further from"} the real storm than the best physics model's`],
+      [`${bias("AIFS")!=null?Math.round(bias("AIFS")):"–"} kt`, `AIFS intensity bias at 48 h (IFS ${bias("IFS")!=null?Math.round(bias("IFS")):"–"}, HAFS-A ${bias("HAFS-A")!=null?Math.round(bias("HAFS-A")):"–"})`],
+      [`${S.storms.reduce((a,s)=>a+Object.keys(s.runs).length,0)}`, `forecasts verified per model, 00 and 12 UTC runs`]];
+    document.getElementById("kpis").innerHTML = k.map(([v,t]) => `<div class="panel"><div class="big">${esc(v)}</div><p>${esc(t)}</p></div>`).join("");
+    const PS = st.per_storm, ms = CORE.concat(["HAFS-A"]);
+    let t = `<thead><tr><th>Hurricane</th><th>Peak</th>${ms.map(m=>`<th style="color:${COL[m]}">${m}</th>`).join("")}</tr></thead><tbody>`;
+    [...S.storms].sort((a,b)=>H(a.obs[0][0])-H(b.obs[0][0])).forEach(s => { const d = PS[s.id]||{}; const v = ms.map(m => d[m]&&d[m][72]&&d[m][72].n ? d[m][72].track_km : null); const b = Math.min(...v.filter(x=>x!=null));
+      t += `<tr><td>${esc(s.name)}</td><td>${s.peak_kt} kt</td>${v.map(x => `<td class="${x!=null&&x===b?"best":""}">${x==null?"":Math.round(x)}</td>`).join("")}</tr>`; });
+    document.getElementById("ptable").innerHTML = t + "</tbody>";
+  }
+  addEventListener("resize", () => { if(!document.getElementById("v-score").hidden) draw(); });
+  return {draw};
+})();
+
+/* ---------- architecture ---------- */
+function drawArch(){
+  const box = (x,y,w,h,t,s,c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c||"#0e2236"}" stroke="#2f4a63"/><text x="${x+12}" y="${y+22}" font-weight="700">${t}</text>${(s||[]).map((l,i)=>`<text class="s" x="${x+12}" y="${y+40+i*16}">${l}</text>`).join("")}`;
+  const arr = (x1,y1,x2,y2) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="#8ea4b8" stroke-width="1.5" marker-end="url(#ah)" fill="none"/>`;
+  document.getElementById("archsvg").innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8ea4b8"/></marker></defs>
+  ${box(0,0,190,96,"NOAA on AWS",["GFS · AIGFS · HAFS","TCVitals fixes"])}
+  ${box(0,112,190,80,"ECMWF open data",["IFS · AIFS (CC-BY-4.0)"])}
+  <rect x="226" y="0" width="414" height="330" rx="14" fill="none" stroke="#ee0000" stroke-dasharray="5 4"/><text x="240" y="24" font-weight="700" style="fill:#ff6b6b">Red Hat OpenShift</text>
+  ${box(246,40,180,110,"CronJob: refresh",["range-reads 3 fields/step","runs the vortex tracker","verifies vs TCVitals","UBI 9 Python image"])}
+  ${box(446,40,180,110,"PVC: data/",["season.js","fields_*.js","basemap.js"],"#132a40")}
+  ${box(246,180,180,120,"OpenShift AI",["workbench: explore runs","GPU node: serve your own","AI model (GraphCast,","AIFS, FourCastNet)"])}
+  ${box(446,180,180,120,"Deployment: web",["UBI 9 image, static files","no backend, no GPU","Route with TLS"],"#132a40")}
+  ${arr(190,48,246,80)}${arr(190,152,246,112)}${arr(426,95,446,95)}${arr(536,150,536,180)}${arr(336,150,336,180)}
+  ${box(446,350,180,72,"Browser",["laptop, kiosk, phone"])}${arr(536,300,536,350)}
+  ${box(0,350,410,72,"Same image on a laptop",["podman run -p 8080:8080 wx-demo","or just open demo/index.html"])}`;
+}
+
+addEventListener("hashchange", () => { const v = location.hash.slice(1); if(["replay","wind","score","arch"].includes(v)) show(v); });
+{ const v = location.hash.slice(1); if(["wind","score","arch"].includes(v)) show(v); }
+}
+</script>
+</body>
+</html>

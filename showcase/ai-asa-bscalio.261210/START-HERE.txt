@@ -1,0 +1,18 @@
+AI Solution Showcase (ai-asa-bscalio.261210)
+
+Open index.html in Chrome (on Windows, Open-in-Chrome.cmd does it with one double-click). Everything in this folder works from disk, with no account and no connection; the items marked 'needs internet' on the landing page are the only exceptions.
+
+What is here
+  index.html   the landing page: the kit first, then the tax and weather use cases, the other accounts, and how to run it
+  kit/         Red Hat AI for Intelligent Tax Administration: the deck (kit/index.html), the presenter console, the documentation book (kit/docs/index.html), the catalogue, the slide show, the PowerPoint export, the eight labs (kit/labs/) and the shared lab runtime (kit/bin/lib.sh)
+  weather/     the weather talk, its companion note, the takeaways and their PDF, the season screen simulation and lab, and the Forecasting the Storm site, deck, live demo, video and pipeline
+  fonts/       Red Hat Display, Text and Mono (SIL Open Font License)
+
+Running the labs
+  cd kit && bash labs/lab01-rhel-ai/run.sh      (simulate mode: needs only bash)
+  LAB_MODE=live bash labs/lab01-rhel-ai/run.sh  (runs the commands for real)
+  cd weather && bash labs/season/run.sh         (the season lab)
+
+Serving the folder (optional, makes every page behave exactly as on the web)
+  python3 -m http.server 8765 --bind 127.0.0.1   then open http://127.0.0.1:8765/
+

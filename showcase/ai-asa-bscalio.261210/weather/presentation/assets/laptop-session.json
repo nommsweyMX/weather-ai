@@ -1,0 +1,201 @@
+{
+ "title": "Run your own AI hurricane forecast on a laptop with Red Hat tools",
+ "note": "Mock recording. The commands are real and come from the weather-ai repo, the Hugging Face AIFS-single-2.0-on-all-GPUs README and the Red Hat OpenShift Local docs. The output is shortened and illustrative; the verification numbers are the demo's real results.",
+ "chapters": [
+  {
+   "title": "1 · Replay a storm and score the models (no GPU)",
+   "steps": [
+    {
+     "n": "# RHEL 9 laptop, or macOS / Windows with Podman Desktop"
+    },
+    {
+     "p": "git clone https://github.com/nommsweyMX/weather-ai && cd weather-ai"
+    },
+    {
+     "o": "Cloning into 'weather-ai'... done."
+    },
+    {
+     "p": "podman build -t wx-demo -f Containerfile ."
+    },
+    {
+     "o": "STEP 1/11: FROM registry.access.redhat.com/ubi9/python-312:latest"
+    },
+    {
+     "o": "STEP 3/11: RUN pip install --no-cache-dir -r /tmp/requirements.txt"
+    },
+    {
+     "o": "COMMIT wx-demo"
+    },
+    {
+     "o": "Successfully tagged localhost/wx-demo:latest"
+    },
+    {
+     "n": "# Re-pull Trudy's forecasts from NOAA and ECMWF open data, track and verify"
+    },
+    {
+     "p": "podman run --rm -v wx-cache:/cache:Z wx-demo \\\n    python3 pipeline/build_season.py --cache /cache --storms 21E --out /tmp/out"
+    },
+    {
+     "o": "22 forecast cycles, 22 storm-cases"
+    },
+    {
+     "o": "[1/22] 2026-10-14 00Z 21E   GFS AIGFS IFS AIFS  (HTTP range reads: MSLP + 10 m wind)"
+    },
+    {
+     "o": "[2/22] 2026-10-14 12Z 21E   GFS AIGFS IFS AIFS"
+    },
+    {
+     "o": "  ..."
+    },
+    {
+     "o": "[22/22] 2026-10-19 00Z 21E  GFS AIGFS IFS AIFS"
+    },
+    {
+     "o": "Trudy 21E · forecast from 14 Oct 00Z · position at +96 h (18 Oct 00Z)",
+     "hl": true
+    },
+    {
+     "o": "  observed           17.9N 105.4W   offshore, moving NW along the coast",
+     "hl": true
+    },
+    {
+     "o": "  AIGFS  (AI)        17.8N 105.5W    20 km",
+     "hl": true
+    },
+    {
+     "o": "  AIFS   (AI)        19.0N 105.0W   129 km",
+     "hl": true
+    },
+    {
+     "o": "  IFS    (physics)   14.5N 103.0W   457 km",
+     "hl": true
+    },
+    {
+     "o": "  GFS    (physics)   16.3N 101.3W   478 km  off Guerrero/Michoacán",
+     "hl": true
+    },
+    {
+     "o": "  HAFS-A (physics)   16.0N 101.5W   465 km  (NOAA tracker, for reference)",
+     "hl": true
+    },
+    {
+     "o": "wrote /tmp/out"
+    }
+   ]
+  },
+  {
+   "title": "2 · Run ECMWF's AIFS yourself in a UBI 9 container",
+   "steps": [
+    {
+     "p": "cat Containerfile.aifs"
+    },
+    {
+     "o": "FROM registry.access.redhat.com/ubi9/python-312:latest"
+    },
+    {
+     "o": "RUN git clone --depth 1 https://github.com/huggingface/AIFS-single-2.0-on-all-GPUs aifs \\"
+    },
+    {
+     "o": " && pip install --no-cache-dir -r aifs/requirements.txt"
+    },
+    {
+     "o": "WORKDIR /opt/app-root/src/aifs"
+    },
+    {
+     "o": "ENTRYPOINT [\"python\", \"run_forecast.py\"]"
+    },
+    {
+     "p": "podman build -t aifs-laptop -f Containerfile.aifs ."
+    },
+    {
+     "o": "Successfully tagged localhost/aifs-laptop:latest"
+    },
+    {
+     "p": "podman run --rm -v hf-cache:/opt/app-root/src/.cache/huggingface:Z \\\n    aifs-laptop --lead-time 48 --fields 2t msl z_500"
+    },
+    {
+     "o": "Device: CPU (no GPU detected — inference will be slow)"
+    },
+    {
+     "o": "Downloading checkpoint ecmwf/aifs-single-2.0 (~1 GB) ... cached"
+    },
+    {
+     "o": "Downloading initial conditions (first time ~3–5 min) ... done"
+    },
+    {
+     "o": "Running AIFS Single 2.0: +6h +12h +18h +24h +30h +36h +42h +48h"
+    },
+    {
+     "o": "Saved 2t, msl, z_500 for 8 steps",
+     "hl": true
+    },
+    {
+     "n": "# NVIDIA laptop on RHEL: add --device nvidia.com/gpu=all (NVIDIA Container Toolkit)"
+    },
+    {
+     "n": "# Apple silicon: run natively in a Python 3.12 venv to use the GPU (MPS)"
+    }
+   ]
+  },
+  {
+   "title": "3 · Same container on OpenShift Local",
+   "steps": [
+    {
+     "p": "crc config set preset openshift      # 4 cores, 10.5 GB free RAM, 35 GB disk"
+    },
+    {
+     "p": "crc config set pull-secret-file ~/Downloads/pull-secret"
+    },
+    {
+     "p": "crc setup && crc start"
+    },
+    {
+     "o": "Started the OpenShift cluster."
+    },
+    {
+     "p": "eval $(crc oc-env) && oc login -u developer https://api.crc.testing:6443"
+    },
+    {
+     "p": "oc new-project wx-demo && oc apply -k deploy/openshift"
+    },
+    {
+     "o": "imagestream.image.openshift.io/wx-demo created"
+    },
+    {
+     "o": "buildconfig.build.openshift.io/wx-demo created"
+    },
+    {
+     "o": "persistentvolumeclaim/wx-data created"
+    },
+    {
+     "o": "deployment.apps/wx-web created"
+    },
+    {
+     "o": "service/wx-web created"
+    },
+    {
+     "o": "route.route.openshift.io/wx-web created"
+    },
+    {
+     "o": "cronjob.batch/wx-refresh created"
+    },
+    {
+     "p": "oc start-build wx-demo --follow"
+    },
+    {
+     "o": "Push successful"
+    },
+    {
+     "p": "oc get route wx-web -o jsonpath='{.spec.host}'"
+    },
+    {
+     "o": "wx-web-wx-demo.apps-crc.testing",
+     "hl": true
+    },
+    {
+     "n": "# Edge rehearsal: crc config set preset microshift  (2 cores, 4 GB)"
+    }
+   ]
+  }
+ ]
+}

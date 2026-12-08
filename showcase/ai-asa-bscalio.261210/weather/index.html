@@ -1,0 +1,1502 @@
+<meta charset="utf-8">
+<title>Forecasting the Storm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE work: a technical briefing portal for account SAs
+   IDEA a Red Hat product-docs page: black masthead, red rule, tabs, ruled tables
+   PICTURE the head-start chart: each storm's forecast error per model, AI in red, physics in grey
+   COLOUR white / #151515 ink, Red Hat red #EE0000 leads, link blue #0066CC, greys; dark = #151515 ground
+   TYPE Red Hat Display + Red Hat Text, Red Hat Mono for terminals
+   LAYOUT sticky black tab bar; overview = finding left, chart right; phone stacks title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;color:#e0e0e0;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-4px;min-height:48px}
+.tabs button:hover{color:#fff;background:#292929}.tabs button[aria-selected=true]{color:#fff;font-weight:700;border-bottom-color:#fff}
+.tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+[hidden]{display:none!important}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin:24px 0}
+.fig-n{font:700 clamp(30px,3.6vw,44px)/1 "Red Hat Display",sans-serif;white-space:nowrap}.fig-n.red{color:var(--red)}
+.fig-l{font-size:14px;color:var(--muted);margin-top:6px}
+.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid var(--redsolid);background:var(--soft);margin:24px 0}
+.sa div{padding:16px 18px}.sa div+div{border-left:1px solid var(--line)}
+.sa b{display:block;font:700 15px "Red Hat Display",sans-serif;margin-bottom:4px}.sa p{margin:0;font-size:15px}
+.sa div:last-child b{color:var(--red)}
+.chart{border:1px solid var(--line);padding:18px 18px 10px;background:var(--card)}
+.storm{margin-bottom:18px}.storm h3{font-size:17px;margin:0 0 6px}.storm h3 small{font:400 14px "Red Hat Text";color:var(--muted)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:3px 0}
+.row .bar{height:14px;background:var(--grey)}.row.ai .bar{background:var(--redsolid)}.row.ai .nm{font-weight:700}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding-block:28px;border-top:1px solid var(--line)}
+.case img{width:100%;border:1px solid var(--line);background:#dceaf4}
+.case ul{padding-left:20px;margin:0 0 12px}.case li{margin:4px 0}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.term{background:#151515;color:#e0e0e0;border-radius:6px;overflow:hidden;border:1px solid #3d3d3d}
+.term-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#292929;font:500 14px "Red Hat Text",sans-serif;color:#fff}
+.term-bar .dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#4d4d4d;margin-right:5px}
+.term-bar .sp{flex:1}
+.term-bar button,.term-bar select{font:500 14px "Red Hat Text",sans-serif;background:#151515;color:#fff;border:1px solid #707070;border-radius:3px;padding:6px 10px;min-height:36px;cursor:pointer}
+.term-bar button[aria-pressed=true]{background:var(--redsolid);border-color:var(--redsolid)}
+.term-screen{height:440px;overflow-y:auto;padding:12px 16px;font:14px/1.5 "Red Hat Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.t-chap{display:inline-block;background:var(--redsolid);color:#fff;font-weight:500;padding:0 8px;margin:8px 0 4px}
+.t-prompt{color:#f9a8a8}.t-note{color:#a3a3a3}.t-hl{color:#ffe072}
+.t-caret{display:inline-block;width:8px;height:16px;background:#e0e0e0;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+pre{background:#151515;color:#e0e0e0;padding:14px 16px;border-radius:4px;overflow-x:auto;font:14px/1.5 "Red Hat Mono",ui-monospace,monospace;margin:12px 0}
+code{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.92em}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.card .th{aspect-ratio:16/10;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .th span{font:700 22px "Red Hat Display";color:var(--muted);padding:16px;text-align:center}
+.card .bd{padding:14px 16px;flex:1;display:flex;flex-direction:column}.card .bd p{font-size:15px;color:var(--muted);flex:1}
+.card .tag{font-size:13px;color:var(--muted);margin-bottom:4px}
+.card h3{font-size:18px;margin-bottom:6px}
+.slides{display:grid;gap:22px}
+.embed169{aspect-ratio:16/9;width:100%;border:1px solid var(--line);background:#151515}.embed169 iframe,.embeddemo iframe{width:100%;height:100%;border:0;display:block}
+.embeddemo{height:min(86vh,920px);min-height:560px;border:1px solid var(--line);background:#151515}
+.slide{border:1px solid var(--line);background:var(--card);padding:clamp(18px,3vw,36px);position:relative;overflow:hidden}
+.slide.dark{background:#151515;color:#fff;border-color:#151515}.slide.dark h1,.slide.dark h2,.slide.dark h3{color:#fff}
+.slide h2{border-bottom:4px solid var(--redsolid);padding-bottom:8px}
+.slide .pg{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--grey)}
+.slide img{max-width:100%}.slide img.bg{float:right;width:44%;margin:0 0 12px 20px;border:1px solid var(--line)}
+.slide blockquote{margin:14px 0 0;border-left:6px solid var(--redsolid);background:var(--soft);padding:10px 14px;font-size:15px}
+.slide.dark blockquote{background:#292929}.slide.dark a{color:#92c5f9}
+.slide .ft{clear:both;font-size:13px;color:var(--muted);margin-top:12px}.slide.dark .ft{color:#c7c7c7}
+.slide details{clear:both;margin-top:12px;font-size:14px}.slide details summary{cursor:pointer;color:var(--blue)}
+.slide table{font-size:14px}
+.deckbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+@media(max-width:900px){.grid2,.case{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.slide img.bg{float:none;width:100%;margin:0 0 12px}.term-screen{height:380px;font-size:12.5px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:45%}.row{grid-template-columns:6.8em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){.t-caret{animation:none}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Forecasting the storm</b><span>AI weather forecasting, the 2026 eastern Pacific hurricanes, and the platform behind it · briefing kit for account SAs · December 2026 · <a href="landing.html" style="color:#92c5f9">Start here</a> · <a href="showcase.html" style="color:#92c5f9">Solution Showcase</a></span></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+<button role="tab" id="t-overview" aria-controls="overview" aria-selected="true">Overview</button>
+<button role="tab" id="t-deck" aria-controls="deck" aria-selected="false">Deck</button>
+<button role="tab" id="t-demo" aria-controls="demo" aria-selected="false">Live demo</button>
+<button role="tab" id="t-cases" aria-controls="cases" aria-selected="false">Simon, Trudy, Vance</button>
+<button role="tab" id="t-laptop" aria-controls="laptop" aria-selected="false">Laptop demo</button>
+<button role="tab" id="t-openshift" aria-controls="openshift" aria-selected="false">OpenShift demo</button>
+<button role="tab" id="t-federal" aria-controls="federal" aria-selected="false">Federal value</button>
+<button role="tab" id="t-artifacts" aria-controls="artifacts" aria-selected="false">Artifacts</button>
+</div></nav>
+
+<main>
+<!-- OVERVIEW -->
+<section role="tabpanel" id="overview" aria-labelledby="t-overview" class="band"><div class="wrap">
+<div class="grid2">
+<div>
+<h1>AI saw where Simon, Trudy and Vance were going 3 to 4 days before the physics models did</h1>
+<p class="lead">Same forecast cycle, same starting data, same tracker. The AI models placed each storm far closer to where it really went, while the physics guidance pointed at the Mexican coast. They were badly wrong on strength, so the lesson is hybrid: AI for where, physics for how strong.</p>
+<div class="figs">
+<div><div class="fig-n red">89 km</div><div class="fig-l">AIFS mean 72-h track error, 2026 season</div></div>
+<div><div class="fig-n">143 km</div><div class="fig-l">GFS, same 145 cases</div></div>
+<div><div class="fig-n red">~1 GB</div><div class="fig-l">AIFS weights; runs on a laptop</div></div>
+</div>
+<p><a class="btn primary" href="#laptop" data-go="laptop">Run it on a laptop</a><a class="btn" href="#cases" data-go="cases">See the three storms</a></p>
+</div>
+<div class="chart" aria-label="Forecast position error by model for three storms">
+<div id="headchart"></div>
+<div class="legend"><span><i style="background:var(--redsolid)"></i>AI model</span><span><i style="background:var(--grey)"></i>Physics model</span><span>Distance from the real centre at the lead time shown</span></div>
+</div>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>A replay of every forecast GFS, AIGFS, IFS, AIFS and HAFS-A made for the 2026 eastern Pacific hurricanes, scored against NHC's real-time fixes, packaged as a container that runs on a laptop and on OpenShift.</p></div>
+<div><b>Why it matters</b><p>Evacuations, port closures and asset moves are decided 3 to 5 days out. That is exactly where the AI models were hundreds of kilometres better, and US studies put each day of better warning in the tens of millions of dollars per storm.</p></div>
+<div><b>How an account SA shows the value</b><p>Replay the customer's own worst storm from your laptop, ask what they did on day 4, cost one day of that decision, then move the same container to their cluster.</p></div>
+</div>
+<h2>What's in each tab</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tab</th><th>What you get</th></tr></thead><tbody>
+<tr><td data-l="Tab"><a href="#deck" data-go="deck">Deck</a></td><td data-l="What">The full talk as Markdown slides (Marp), 48 slides with speaker notes. Download it or present from this page</td></tr>
+<tr><td data-l="Tab"><a href="#cases" data-go="cases">Simon, Trudy, Vance</a></td><td data-l="What">Maps, per-model errors, what NHC said at the time and what a day of warning is worth</td></tr>
+<tr><td data-l="Tab"><a href="#laptop" data-go="laptop">Laptop demo</a></td><td data-l="What">Mock terminal recording and the real steps to run AIFS yourself on RHEL or Podman Desktop</td></tr>
+<tr><td data-l="Tab"><a href="#openshift" data-go="openshift">OpenShift demo</a></td><td data-l="What">Six commands from repo to URL, what gets deployed, hardware tiers, Mexico and remote sites</td></tr>
+<tr><td data-l="Tab"><a href="#federal" data-go="federal">Federal value</a></td><td data-l="What">The same story for DHS, IRS, DoD and others, plus the account SA playbook</td></tr>
+<tr><td data-l="Tab"><a href="#artifacts" data-go="artifacts">Artifacts</a></td><td data-l="What">Every Simon and Vallarta page, the slide deck, the demo and the walkthrough video</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- DECK -->
+<section role="tabpanel" id="deck" aria-labelledby="t-deck" class="band" hidden><div class="wrap">
+<h1>The deck, in Markdown</h1>
+<div class="deckbar"><a class="btn primary" href="presentation/slides.html">Present full screen</a><a class="btn" href="presentation/deck.md" download>Download deck.md</a><span class="note">Slide show: arrow keys to move, F for full screen, P for presenter view with notes. Marp format: present it with the Marp extension for VS Code, or <code>npx @marp-team/marp-cli deck.md --pdf</code>. Images are in <code>assets/</code>. Speaker notes are under each slide.</span></div>
+<div class="embed169"><iframe src="presentation/slides.html" title="Forecasting the storm slide show" loading="lazy" allowfullscreen></iframe></div>
+<h2 style="margin-top:32px">Every slide, with speaker notes</h2>
+<div id="slides" class="slides"><p id="deckload" class="note">Loading slides…</p></div>
+</div></section>
+
+<!-- LIVE DEMO -->
+<section role="tabpanel" id="demo" aria-labelledby="t-demo" class="band" hidden><div class="wrap">
+<div class="deckbar"><h1 style="margin:0;flex:1 1 20em">Physics vs AI: the 2026 eastern Pacific hurricanes</h1><a class="btn primary" href="demo/index.html">Open full screen</a></div>
+<p class="lead">The live demo replays every forecast GFS, AIGFS, IFS, AIFS and HAFS-A made for the season's twelve hurricanes. It opens on Simon, 9 Oct 00Z. Space pauses, arrows step six hours.</p>
+<div class="embeddemo"><iframe src="demo/index.html" title="Physics vs AI hurricane demo" loading="lazy"></iframe></div>
+</div></section>
+
+<!-- CASES -->
+<section role="tabpanel" id="cases" aria-labelledby="t-cases" class="band" hidden><div class="wrap">
+<h1>We knew days ahead: Simon, Trudy and Vance</h1>
+<p class="lead">For each storm, one forecast cycle 3 to 4 days before the outcome. Black is where the storm really went; red lines are AI models, dashed lines are physics models, drawn to the lead time scored.</p>
+<div class="sa">
+<div><b>What it is</b><p>Five models from the same cycle, run through one tracker, scored against NHC's operational fixes (TCVitals).</p></div>
+<div><b>Why it matters</b><p>Each storm threatened ports, resorts and fishing fleets from Guerrero to Sinaloa. The physics tracks pointed at the coast; the storms slid past.</p></div>
+<div><b>How an account SA shows the value</b><p>Put the map on screen and ask: "On this date, what did you start moving, and what would this AI track have told you to hold?"</p></div>
+</div>
+<h2>Puerto Vallarta's view: what the city was told on Saturday</h2>
+<div class="case" style="border-top:0;padding-top:0">
+<div><img src="presentation/assets/simon-pv.svg" alt="Map of Banderas Bay: NHC advisory 14 track coming ashore near Puerto Vallarta, AIFS track staying off Cabo Corrientes, HAFS-A and IFS to the north, and the observed track stalling offshore and turning west" loading="lazy"></div>
+<div>
+<p><b>NHC advisory 14, 3 PM CST Sat 10 Oct</b>, as captured by the vallarta-weather project: Category 4, 150 mph, 932 mb, 325 km SSE of Cabo Corrientes, moving north at 7 km/h. Hurricane warning from Punta San Telmo to El Roblito and the Islas Marías.</p>
+<ul>
+<li>Official track: <b>"on the coast"</b> by Sunday noon, then <b>inland at 20.8N 105.2W by Sunday midnight, 20 km from Puerto Vallarta</b>.</li>
+<li>Chance of winds in the city: 63% tropical-storm force, 22% 50 kt, 4% hurricane force.</li>
+<li>Rain at Amapas, Sat noon to Mon noon: 12 models from 4 mm (GEM) to 195 mm (IFS). AIFS ensemble median 40 mm, IFS ensemble 143 mm.</li>
+<li>What happened: Simon <b>stalled offshore</b>, closest about 118 km south-west of the city at Sunday 6 PM CST, then drifted west.</li>
+</ul>
+<div class="scroll"><table><thead><tr><th>Forecast, for Sunday midnight CST</th><th>Position</th><th class="num">From PV</th><th class="num">Error</th></tr></thead><tbody>
+<tr><td><b>NHC official</b>, adv 14</td><td>20.8N 105.2W, inland</td><td class="num"><b>20 km</b></td><td class="num">137 km</td></tr>
+<tr><td><b>AIFS (AI)</b>, 6 AM CST Sat run</td><td>20.5N 106.0W</td><td class="num">81 km</td><td class="num"><b>68 km</b></td></tr>
+<tr><td>IFS (physics), same run</td><td>21.0N 106.25W</td><td class="num">114 km</td><td class="num">123 km</td></tr>
+<tr><td>HAFS-A (physics), same run</td><td>21.9N 105.9W</td><td class="num">158 km</td><td class="num">223 km</td></tr>
+<tr><td><b>Observed</b></td><td>19.9N 106.1W</td><td class="num"><b>121 km</b></td><td class="num"></td></tr>
+</tbody></table></div>
+<p class="note">Sources: vallarta-weather <code>hurricane-simon/data/forecast.json</code> (NHC TCP/TCM/PWS advisory 14, Open-Meteo, generated 10 Oct 22:31Z); weather-ai model runs; NHC TCVitals. NHC's track is a blend of guidance, not one model.</p>
+</div></div>
+<h2>Why each model did, or didn't, do well</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Track</th><th>Strength</th><th>Why (our reading)</th></tr></thead><tbody>
+<tr><td data-l="Model"><b>AIFS, AIGFS</b> (AI, 25 km)</td><td data-l="Track"><b>Best</b>, kept Simon off Cabo Corrientes</td><td data-l="Strength"><b>Worst</b>, 42 kt vs 134 kt</td><td data-l="Why">Where a storm goes depends on the large-scale steering pattern, which AI learned well from 40 years of ERA5. The smoothing that blurs the eyewall keeps the storm shallow, so it followed the low-level flow, as the real, weakening Simon did.</td></tr>
+<tr><td data-l="Model"><b>HAFS-A</b> (hurricane physics, 2 km)</td><td data-l="Track"><b>Worst</b>, north into Nayarit</td><td data-l="Strength"><b>Best</b>, 112 kt</td><td data-l="Why">Right strength, but a deep, intense vortex is steered by winds higher up, which pulled it north. The real storm weakened from 134 to 99 kt near the coast and stopped feeling that pull.</td></tr>
+<tr><td data-l="Model"><b>IFS, GFS</b> (global physics)</td><td data-l="Track">In between, north bias</td><td data-l="Strength">Too weak, 80–90 kt</td><td data-l="Why">Hydrostatic 9–13 km grids only partly resolve the core; in a stall's weak steering, small vortex differences send it different ways.</td></tr>
+<tr><td data-l="Model"><b>NHC official</b></td><td data-l="Track">Followed the consensus north and inland</td><td data-l="Strength">Close until it went inland</td><td data-l="Why">A blend of all of the above; the consensus inherited the physics models' northward pull.</td></tr>
+</tbody></table></div>
+<p class="note"><b>The pattern:</b> the models that made Simon strongest sent it furthest north. This is our reading of the forecasts, consistent with the data, not a published diagnosis.</p>
+<h2>Why track is the number that pays for advance planning</h2>
+<div class="grid2">
+<div class="scroll" style="margin:0"><table class="stack"><thead><tr><th>When</th><th>Decisions that move money</th><th>Depends on</th></tr></thead><tbody>
+<tr><td data-l="When"><b>5 to 4 days</b></td><td data-l="Decisions">Close ports, fleets to sea or dock, stage supplies and crews, cancel bookings</td><td data-l="Depends on"><b>Where</b></td></tr>
+<tr><td data-l="When"><b>3 to 2 days</b></td><td data-l="Decisions">Evacuation orders, shelter tourists, close schools</td><td data-l="Depends on"><b>Where</b>, then how strong</td></tr>
+<tr><td data-l="When"><b>36 to 12 h</b></td><td data-l="Decisions">Hurricane warning, final shelters, power crews</td><td data-l="Depends on">Where and how strong</td></tr>
+</tbody></table></div>
+<ul style="margin:0">
+<li><b>Track sets the size of the area you move.</b> Every 100 km of extra coast warned is more people, ports and roads; pre-landfall evacuations alone can cost tens of millions per hurricane.</li>
+<li><b>Strength can be fixed late; track can't.</b> Inside the warned area you prepare for a major hurricane anyway, and strength is refined in the last 48 hours by HAFS, recon flights and AI corrections. Once ports close and buses move, the money is spent.</li>
+<li><b>AI's lead sits in that 3 to 5 day window.</b> Simon: 36 h out, AIFS kept the centre about 80 km offshore while the official track came ashore. Trudy and Vance: 4 days out, AI was 300 to 450 km closer than the physics models.</li>
+</ul>
+</div>
+<h2 style="margin-top:32px">Three storms, one forecast cycle each</h2>
+<div id="casebox"></div>
+<h2>Be straight about what this shows</h2>
+<ul>
+<li><b>These are selected runs.</b> Over the season (145 cases) mean 72-h track error was AIFS 89 km, IFS 114, AIGFS 121, GFS 143. AI won on average, not every run.</li>
+<li><b>AI was badly wrong on strength.</b> At 48 h the AI models were 30 to 41 kt too weak; HAFS-A about 5 kt. AIFS forecast a 42 kt peak for Simon's 134 kt.</li>
+<li><b>We compare model guidance, not NHC's forecast.</b> NHC's official track followed the HCCA consensus and Google's aid, and some Google ensemble members did show a Trudy landfall.</li>
+<li><b>Landfall details and costs</b> for these storms are not confirmed until NHC's Tropical Cyclone Reports are out. No 2026 cost figures have been published.</li>
+</ul>
+<h2>What a day of warning is worth</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Evidence</th><th>Figure</th><th>Source</th></tr></thead><tbody>
+<tr><td data-l="Evidence">Forecast improvements since 2007 cut total hurricane costs</td><td data-l="Figure"><b>23%, about $2 billion per hurricane</b></td><td data-l="Source">Molina &amp; Rudik, NBER w32548 (2024, rev. 2026), 31 US landfalls</td></tr>
+<tr><td data-l="Evidence">Pre-landfall evacuation cost</td><td data-l="Figure"><b>Can exceed tens of millions per hurricane</b></td><td data-l="Source">Same paper, citing Beatty et al. (2019)</td></tr>
+<tr><td data-l="Evidence">Under-forecasting wind by 10 m/s</td><td data-l="Figure"><b>+$177M damages, +$23M recovery per county</b></td><td data-l="Source">Same paper</td></tr>
+<tr><td data-l="Evidence">Value of an accurate forecast vs its cost</td><td data-l="Figure"><b>6.2×</b></td><td data-l="Source">NOAA, via the HFIP flyer</td></tr>
+<tr><td data-l="Evidence">A warning of 515 km instead of 645 km</td><td data-l="Figure"><b>About $80M per storm (2005 $)</b></td><td data-l="Source">R. Pielke Jr., IEEE Spectrum (2005); the "$1M per mile" rule he calls an underestimate</td></tr>
+</tbody></table></div>
+<p class="note">Illustration, not a measurement. Use these as ranges with the customer, then cost their own decision.</p>
+</div></section>
+
+<!-- LAPTOP -->
+<section role="tabpanel" id="laptop" aria-labelledby="t-laptop" class="band" hidden><div class="wrap">
+<h1>Run your own AI weather model on a laptop, with Red Hat tools</h1>
+<p class="lead">What took a supercomputer queue now fits in a UBI container: replay and score a storm with no GPU, run ECMWF's AIFS yourself, then move the same container to OpenShift Local.</p>
+<div class="term" id="term">
+<div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>Mock session recording</span><span class="sp"></span>
+<button data-chap="0" aria-pressed="true">1 · Replay</button><button data-chap="1" aria-pressed="false">2 · AIFS</button><button data-chap="2" aria-pressed="false">3 · OpenShift Local</button>
+<button data-act="play" aria-pressed="false">Play</button><button data-act="restart">Restart</button>
+<select data-act="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<div class="term-screen" aria-live="off"></div>
+</div>
+<p class="note">Mock recording: the commands are real (weather-ai README, the Hugging Face AIFS-single-2.0-on-all-GPUs README, Red Hat OpenShift Local docs); output is shortened and illustrative. The Trudy numbers are the demo's real verification. Downloads: <a href="presentation/assets/laptop-session.cast" download>asciinema .cast</a> · <a href="presentation/assets/laptop-session.mp4" download>.mp4</a> · <a href="presentation/assets/laptop-session.json" download>script .json</a> · <a href="presentation/assets/Containerfile.aifs" download>Containerfile.aifs</a></p>
+<div class="sa">
+<div><b>What it is</b><p>A forecast-and-verify workflow on RHEL, Podman, UBI 9 and OpenShift Local, with ECMWF's open AIFS model (CC BY 4.0).</p></div>
+<div><b>Why it matters</b><p>An analyst, a state emergency office or a ship can rerun the comparison and a new forecast without an HPC allocation.</p></div>
+<div><b>How an account SA shows the value</b><p>Run steps 1 and 3 live in the meeting for the customer's region. The same container then moves to their cluster unchanged.</p></div>
+</div>
+<div class="grid2">
+<div>
+<h2>The steps</h2>
+<ol class="steps">
+<li><b>Get the tools.</b> RHEL 9 with a free Red Hat Developer subscription, or macOS / Windows with Podman Desktop. 16 GB RAM is enough for steps 1 and 2; OpenShift Local needs 4 physical cores and 10.5 GB free.</li>
+<li><b>Replay and score a storm (no GPU).</b> Build the weather-ai container on UBI 9 and rerun one storm: about 3 minutes, pulling only pressure and wind from NOAA and ECMWF open data.</li>
+<li><b>Run AIFS yourself.</b> Build <code>Containerfile.aifs</code> (UBI 9 + the Hugging Face patch that runs AIFS on any GPU or on CPU). The ~1 GB checkpoint and the initial conditions download once; first initial-conditions fetch takes 3 to 5 minutes.</li>
+<li><b>Use a GPU if you have one.</b> NVIDIA on RHEL: add <code>--device nvidia.com/gpu=all</code>. Apple silicon: run natively in a Python 3.12 venv; Hugging Face reports a few seconds per 6-h step on an M5 Pro. CPU works, 10 to 100 times slower.</li>
+<li><b>Move it to a cluster.</b> <code>crc start</code>, then the same <code>oc apply -k deploy/openshift</code> you would run on a production cluster.</li>
+<li><b>Rehearse the edge.</b> <code>crc config set preset microshift</code> needs 2 cores and 4 GB.</li>
+</ol>
+</div>
+<div>
+<h2>What runs where, honestly</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>Used to need</th><th>Now</th></tr></thead><tbody>
+<tr><td data-l="Job">Make the starting state (data assimilation)</td><td data-l="Used to need">Supercomputer</td><td data-l="Now">Still a supercomputer at ECMWF and NOAA; open data publishes the result</td></tr>
+<tr><td data-l="Job">Run a global AI forecast</td><td data-l="Used to need">Hours on HPC</td><td data-l="Now">AIFS on a laptop GPU in minutes; ~10 min for 48 h on a $0.40/h T4</td></tr>
+<tr><td data-l="Job">Compare models, verify a season</td><td data-l="Used to need">A research group and an HPC allocation</td><td data-l="Now">A laptop container: 30 to 60 min for the season, ~3 min per storm</td></tr>
+<tr><td data-l="Job">Serve it to decision makers</td><td data-l="Used to need">A data centre</td><td data-l="Now">A Route on OpenShift, or MicroShift at the edge</td></tr>
+</tbody></table></div>
+<pre>FROM registry.access.redhat.com/ubi9/python-312:latest
+RUN git clone --depth 1 \
+    https://github.com/huggingface/AIFS-single-2.0-on-all-GPUs aifs \
+ &amp;&amp; pip install --no-cache-dir -r aifs/requirements.txt
+WORKDIR /opt/app-root/src/aifs
+ENTRYPOINT ["python", "run_forecast.py"]</pre>
+<p class="note">The Hugging Face patch is a community project, not affiliated with ECMWF and not for operational or safety-critical use. Its attention path is not bit-identical to ECMWF's.</p>
+</div>
+</div>
+</div></section>
+
+<!-- OPENSHIFT -->
+<section role="tabpanel" id="openshift" aria-labelledby="t-openshift" class="band" hidden><div class="wrap">
+<h1>OpenShift demo: from Git repo to a live URL in six commands</h1>
+<p class="lead">Any OpenShift 4.x cluster, no GPU. About 5 minutes to build and roll out; the page works at once with the season's data baked into the image.</p>
+<div class="grid2">
+<div>
+<pre>oc login https://api.&lt;cluster&gt;:6443
+oc new-project wx-demo
+oc apply -k deploy/openshift
+oc start-build wx-demo --follow
+oc rollout status deploy/wx-web
+oc get route wx-web
+# optional: refresh from live open data (30-60 min first run)
+oc create job refresh-now --from=cronjob/wx-refresh</pre>
+<p class="note"><b>Before you start:</b> the BuildConfig builds the <code>main</code> branch of github.com/nommsweyMX/weather-ai. Merge the demo branch first, or point the BuildConfig's git ref at it.</p>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Object</th><th>What it does</th><th>Resources</th></tr></thead><tbody>
+<tr><td data-l="Object">ImageStream, BuildConfig</td><td data-l="Does">Builds the Containerfile on UBI 9 Python 3.12</td><td data-l="Resources">Build pod only while building</td></tr>
+<tr><td data-l="Object">Deployment wx-web</td><td data-l="Does">Serves the demo on port 8080, non-root</td><td data-l="Resources">50m CPU, 64 MiB</td></tr>
+<tr><td data-l="Object">CronJob wx-refresh</td><td data-l="Does">06:00 UTC daily: pull, track, re-verify</td><td data-l="Resources">1 CPU, 1 GiB</td></tr>
+<tr><td data-l="Object">PVC wx-data</td><td data-l="Does">Shared data and download cache</td><td data-l="Resources">10 GiB</td></tr>
+<tr><td data-l="Object">Service, Route</td><td data-l="Does">HTTPS URL with edge TLS</td><td data-l="Resources">None</td></tr>
+</tbody></table></div>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>The laptop container, built and run by OpenShift: BuildConfig, Deployment, CronJob, Route.</p></div>
+<div><b>Why it matters</b><p>The step from "a scientist's notebook" to "a service with TLS, schedules and a rollback" is where forecast projects stall.</p></div>
+<div><b>How an account SA shows the value</b><p>Run the six commands on the customer's cluster in the meeting, then show the next step: AIFS on a GPU node with OpenShift AI model serving.</p></div>
+</div>
+<h2>Hardware tiers</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tier</th><th>Runs</th><th>Minimum</th><th>Recommended</th></tr></thead><tbody>
+<tr><td data-l="Tier">1 · Laptop</td><td data-l="Runs">Demo offline, Podman container, AIFS on CPU or GPU</td><td data-l="Minimum">16 GB RAM</td><td data-l="Recommended">32 GB, Apple silicon or NVIDIA GPU</td></tr>
+<tr><td data-l="Tier">2 · Single-node OpenShift</td><td data-l="Runs">Full OpenShift demo</td><td data-l="Minimum">4 vCPU, 16 GB, 120 GB</td><td data-l="Recommended">8–16 cores, 32–64 GB, 500 GB NVMe</td></tr>
+<tr><td data-l="Tier">3 · Edge site</td><td data-l="Runs">MicroShift, last forecast, local alerts</td><td data-l="Minimum">2 cores, 2 GB, 10 GB</td><td data-l="Recommended">Fanless, 4 cores, 8 GB, UPS, LTE or satellite</td></tr>
+<tr><td data-l="Tier">4 · AI model node</td><td data-l="Runs">AIFS ensemble with OpenShift AI</td><td data-l="Minimum">24 GB GPU, chunked</td><td data-l="Recommended">48 GB L40S or 80 GB A100/H100</td></tr>
+</tbody></table></div>
+<h2>Why it matters in Mexico and at remote sites</h2>
+<div class="grid3">
+<div><h3>Sovereignty</h3><p>Data that must stay in Mexico runs on premises or in AWS Mexico Central, Azure or Google in Querétaro.</p></div>
+<div><h3>Disconnected</h3><p>Install from a local mirror with oc-mirror. Single-node OpenShift or MicroShift keeps serving when the hurricane takes the link.</p></div>
+<div><h3>Local scale</h3><p>Global models see 25 km. Puerto Vallarta's flood risk lives in the Pitillal, Cuale and Ameca basins.</p></div>
+</div>
+</div></section>
+
+<!-- FEDERAL -->
+<section role="tabpanel" id="federal" aria-labelledby="t-federal" class="band" hidden><div class="wrap">
+<h1>Beyond NOAA: every agency that moves things before a storm is a forecast customer</h1>
+<p class="lead">The pitch is the same everywhere: earlier certainty about where, on a platform the agency already runs. These are discovery ideas to test with each account, not claims about what agencies do today.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Agency</th><th>The decision 3–5 days out</th><th>What a better track changes</th><th>Red Hat angle</th></tr></thead><tbody>
+<tr><td data-l="Agency"><b>NOAA / NWS / NHC</b></td><td data-l="Decision">Watches, warnings, cones</td><td data-l="Changes">Cheaper, faster guidance; more ensemble members</td><td data-l="Red Hat">OpenShift AI model serving next to HPC</td></tr>
+<tr><td data-l="Agency"><b>DHS · FEMA</b></td><td data-l="Decision">Pre-position supplies, teams, generators</td><td data-l="Changes">Stage to the right states; fewer double moves</td><td data-l="Red Hat">Hybrid cloud; edge kits at incident sites</td></tr>
+<tr><td data-l="Agency"><b>DHS · US Coast Guard</b></td><td data-l="Decision">Set port conditions; move cutters and aircraft</td><td data-l="Changes">Close the right ports, keep others open</td><td data-l="Red Hat">Disconnected OpenShift and MicroShift afloat and ashore</td></tr>
+<tr><td data-l="Agency"><b>DHS · CBP</b></td><td data-l="Decision">Ports of entry; air and marine assets</td><td data-l="Changes">Protect assets, keep trade moving</td><td data-l="Red Hat">Edge, Ansible for site failover</td></tr>
+<tr><td data-l="Agency"><b>DHS · CISA</b></td><td data-l="Decision">Warn critical-infrastructure owners</td><td data-l="Changes">Earlier, narrower sector notices</td><td data-l="Red Hat">Streaming data, shared risk dashboards</td></tr>
+<tr><td data-l="Agency"><b>Treasury · IRS</b></td><td data-l="Decision">Disaster filing relief; contact-centre and campus continuity</td><td data-l="Changes">Relief notices and staffing ready before landfall</td><td data-l="Red Hat">One OpenShift AI platform for tax AI and demand models</td></tr>
+<tr><td data-l="Agency"><b>DoD</b></td><td data-l="Decision">Sortie ships and aircraft from threatened bases</td><td data-l="Changes">Fewer unnecessary sorties</td><td data-l="Red Hat">Air-gapped and tactical edge OpenShift</td></tr>
+<tr><td data-l="Agency"><b>USDA, DOE, HHS, VA, USACE</b></td><td data-l="Decision">Crops, grid, hospitals, dams and levees</td><td data-l="Changes">Earlier, more local action</td><td data-l="Red Hat">One model-serving pattern reused across missions</td></tr>
+</tbody></table></div>
+<div class="grid2" style="margin-top:28px">
+<div>
+<h2>DHS: the clearest second customer after NOAA</h2>
+<ul>
+<li><b>FEMA:</b> pre-positioning is a multi-day logistics bet. A track 450 km better at 96 hours, as with Trudy, decides which state gets the trucks.</li>
+<li><b>US Coast Guard:</b> hurricane port conditions are set days ahead and close ports to traffic. Better tracks close the right ports.</li>
+<li><b>CBP and CISA:</b> protect ports of entry and assets; give infrastructure owners earlier, narrower warnings.</li>
+<li><b>Platform:</b> MicroShift on a cutter or at an incident site holds the last forecast; a regional cluster runs the AI ensemble; Ansible scales both when an advisory drops.</li>
+</ul>
+<div class="sa" style="grid-template-columns:minmax(0,1fr)"><div><b>How an account SA shows the value</b><p>Replay Trudy and Vance against the account's own staging plan: "On 14 October, which ports and depots would you have activated, and which would AIGFS have told you to hold?"</p></div></div>
+</div>
+<div>
+<h2>IRS: a forecast consumer that doesn't know it yet</h2>
+<ul>
+<li><b>Disaster relief:</b> the IRS postpones filing and payment deadlines for taxpayers in FEMA-declared disaster areas. Earlier certainty gets notices, systems and scripts ready on day one.</li>
+<li><b>Contact-centre demand:</b> storms drive call spikes about relief, lost records and refunds. A forecast-driven staffing model moves capacity before the surge.</li>
+<li><b>Campus continuity:</b> processing sites in storm-prone regions can trigger plans on a forecast, not on landfall.</li>
+<li><b>Platform:</b> the OpenShift AI platform for tax AI (case selection, document understanding, demand forecasting) also serves a weather-driven demand model.</li>
+</ul>
+<div class="sa" style="grid-template-columns:minmax(0,1fr)"><div><b>How an account SA shows the value</b><p>Pair it with the account's AI roadmap (see <a href="https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL">Red Hat AI for Intelligent Tax Administration</a>) and propose one forecast-driven staffing pilot for next hurricane season.</p></div></div>
+</div>
+</div>
+<h2>The account SA playbook</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>What you do</th><th>Proof you leave behind</th></tr></thead><tbody>
+<tr><td data-l="Step"><b>1 · Discover</b></td><td data-l="Do">Which decisions do you make 3–5 days before a storm, and what did last season's cost?</td><td data-l="Proof">Three decisions, each with an owner and a cost per day</td></tr>
+<tr><td data-l="Step"><b>2 · Show</b></td><td data-l="Do">Replay Simon, Trudy and Vance, then their own region, from your laptop</td><td data-l="Proof">The scored comparison for their storms</td></tr>
+<tr><td data-l="Step"><b>3 · Prove</b></td><td data-l="Do">Run the container on OpenShift Local, then on their cluster</td><td data-l="Proof">A working Route inside their network</td></tr>
+<tr><td data-l="Step"><b>4 · Value</b></td><td data-l="Do">Cost one day of one decision × days of head start</td><td data-l="Proof">A one-page business case, ranges not points</td></tr>
+<tr><td data-l="Step"><b>5 · Expand</b></td><td data-l="Do">OpenShift AI for AIFS serving, MicroShift at the edge, Ansible for burst</td><td data-l="Proof">A roadmap across NOAA, DHS, Treasury and DoD</td></tr>
+</tbody></table></div>
+<p class="note">Related: <a href="https://claude.ai/artifact/SCEDF95Ny89hMdj9ym77wU">AWIPS to CIRRUS/HIVE</a> for the NOAA platform story. IRS disaster postponements follow FEMA declarations (irs.gov, "Tax relief in disaster situations"); the staffing and continuity points are discovery ideas.</p>
+</div></section>
+
+<!-- ARTIFACTS -->
+<section role="tabpanel" id="artifacts" aria-labelledby="t-artifacts" class="band" hidden><div class="wrap">
+<h1>Everything built for Simon and the 2026 season</h1>
+<p class="lead">Each card opens the page. The demo and slide show are hosted here; the claude.ai pages open for people they have been shared with. Thumbnails are screenshots taken on 7 and 8 December 2026.</p>
+<div class="gal" id="gal"></div>
+<h2 style="margin-top:36px">Walkthrough video</h2>
+<p class="note">The silent two-minute walkthrough, a backup for the live demo.</p>
+<video src="presentation/media/ai-weather-demo-walkthrough.mp4" controls muted playsinline preload="metadata" poster="presentation/thumbs/deck.jpg" style="width:100%;max-width:900px;border:1px solid var(--line);margin-bottom:28px"></video>
+<h2>Laptop session recording</h2>
+<video src="presentation/assets/laptop-session.mp4" controls muted playsinline preload="metadata" style="width:100%;max-width:900px;border:1px solid var(--line)"></video>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Styled per the Red Hat brand standards for an internal briefing. Not affiliated with or endorsed by Red Hat, Inc. Source: <a href="https://github.com/nommsweyMX/weather-ai">github.com/nommsweyMX/weather-ai</a>. Not an official forecast: follow NHC, SMN-CONAGUA and Protección Civil. Data: NOAA open data on AWS (public domain); ECMWF open data (CC BY 4.0). Verification from the weather-ai demo, 20 Jul–28 Oct 2026.</div></footer>
+
+<script src="vendor/marked.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---- head-start chart ---- */
+const CASES=[
+ {name:'Simon',sub:'forecast 9 Oct 00Z · error at 72 h',rows:[['AIFS',34,1],['IFS',119,0],['GFS',206,0],['HAFS-A',259,0]],
+  map:'presentation/assets/case-simon.svg',title:'Simon: AI held it off Cabo Corrientes; physics brought it ashore',
+  pts:['Observed at +72 h (12 Oct 00Z): <b>19.7N 105.8W</b>, offshore south-west of Cabo Corrientes.','AIFS: 20.0N 105.75W, <b>34 km</b>. IFS 119 km and GFS 206 km to the north; <b>HAFS-A 259 km, inland in Nayarit</b>.','Jalisco Civil Protection called preventive evacuations on 8 Oct; tourism businesses had guests sheltered by 9 Oct afternoon (Out &amp; About Puerto Vallarta).','Simon passed about 120 km south-west of the city and stalled; the city saw little wind and rain.'],
+  honest:'AIFS forecast a 42 kt peak for a 134 kt storm. Sheltering was the right call; the AI head start was on where, not how strong.'},
+ {name:'Trudy',sub:'forecast 14 Oct 00Z · error at 96 h',rows:[['AIGFS',20,1],['AIFS',129,1],['IFS',457,0],['HAFS-A',465,0],['GFS',478,0]],
+  map:'presentation/assets/case-trudy.svg',title:'Trudy: four days out, NOAA\u2019s AI saw it slide past',
+  pts:['Observed at +96 h (18 Oct 00Z): <b>17.9N 105.4W</b>, moving north-west, offshore.','AIGFS: <b>20 km</b>. AIFS: 129 km. GFS 478 km and HAFS-A 465 km lingering off Guerrero; IFS 457 km far to the south.','NHC, 13 Oct: \u201cConfidence in the track forecast is low, especially beyond day 3\u201d; several Google DeepMind ensemble members showed landfall.','NHC, 18 Oct: \u201cthe hurricane will move away from southwest and west-central Mexico.\u201d'],
+  honest:'Port closures after Trudy were reported by Latin Times citing Vallarta Daily; not verified.'},
+ {name:'Vance',sub:'forecast 24 Oct 12Z · error at 96 h',rows:[['AIFS',189,1],['AIGFS',296,1],['HAFS-A',327,0],['IFS',369,0],['GFS',582,0]],
+  map:'presentation/assets/case-vance.svg',title:'Vance: everyone was too far east; AI was least wrong, first',
+  pts:['Observed at +96 h (28 Oct 12Z): <b>18.8N 109.2W</b>, well offshore, weakening.','AIFS: <b>189 km</b>, already west of every physics model. IFS 369 km and HAFS-A 327 km off Colima and Jalisco; GFS 582 km far to the south-east.','NHC, 24 Oct 9 PM CST, 15 hours after that run\u2019s start: guidance \u201cshifted significantly to the west\u201d, including the GDMI and HCCA aids.','NHC, 28 Oct: landfall forecast north of Mazatl\u00e1n; \u201cthreat of tropical storm conditions over land remains low.\u201d'],
+  honest:'Fishing fleets were docked and hotel cancellations piled up while the track was uncertain (Latin Times, no figures). Intensity sources disagree.'}];
+const MAX=600;
+document.getElementById('headchart').innerHTML=CASES.map(c=>`<div class="storm"><h3>${c.name} <small>${c.sub}</small></h3>${c.rows.map(r=>`<div class="row${r[2]?' ai':''}"><span class="nm">${r[0]}${r[2]?' (AI)':''}</span><span><span class="bar" style="display:block;width:${(r[1]/MAX*100).toFixed(1)}%"></span></span><span class="v">${r[1]} km</span></div>`).join('')}</div>`).join('');
+document.getElementById('casebox').innerHTML=CASES.map(c=>`<article class="case"><div><img src="${c.map}" alt="Map of ${c.name}'s observed track against AI and physics forecasts" loading="lazy"></div><div><h2>${c.title}</h2><p class="note">${c.sub}</p><ul>${c.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="scroll"><table><thead><tr><th>Model</th><th>Kind</th><th class="num">Error</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[2]?'AI':'Physics'}</td><td class="num">${r[1]} km</td></tr>`).join('')}</tbody></table></div><p class="q">${c.honest}</p></div></article>`).join('');
+
+/* ---- gallery ---- */
+const G=[
+ ['Physics vs AI Hurricanes','The live demo: every 2026 forecast from GFS, AIGFS, IFS, AIFS and HAFS-A, replayed and scored.','demo/index.html','presentation/thumbs/physics-ai.jpg','Demo'],
+ ['Forecasting the storm (slide show)','The full 48-slide deck as a slide show, with presenter notes.','presentation/slides.html','presentation/thumbs/deck.jpg','Deck'],
+ ['Two kinds of AI: weather, chat assistants and one platform','A 26-minute talk: what the forecast AI models use, what a chat assistant predicts, why AI wins on where and not on how strong, the data-to-judgement ladder, and one OpenShift AI cluster: a forecast model on KServe, a language model behind Models-as-a-Service. Fits a phone.','presentation/two-kinds-of-ai/index.html','presentation/thumbs/two-kinds.jpg','Deck'],
+ ['Two kinds of AI: the companion note','The talk in prose: one card per section with a recap at the end of each, every figure with a full-size pop-out, and a verify-before-quoting list.','presentation/two-kinds-of-ai/companion.html','','Deck'],
+ ['Two kinds of AI: the takeaways','One card per section, the headline and the points to carry into a room; prints to a PDF.','presentation/two-kinds-of-ai/takeaways.html','','Deck'],
+ ['Two kinds of AI: the season as a screen simulation','A self-playing demo in eleven scenes: the query tool over season.js, the three ways a chat assistant answers, the cluster behind the tool, and the desk where a person decides. Every pane labelled real, representative or scripted.','presentation/two-kinds-of-ai/demo.html','presentation/thumbs/season-demo.jpg','Demo'],
+ ['Simon \u2013 NHC track evolution','How the Hurricane Center\u2019s forecast track moved from 7 to 10 October.','https://claude.ai/artifact/TFUqMm18wvsrzZTNvKCNgs','presentation/thumbs/nhc-track.jpg','Simon'],
+ ['Simon Hour by Hour','Rain and wind forecast for three Puerto Vallarta addresses from 12 models and NHC.','https://claude.ai/artifact/WAUVzfERh1R4M9mawwRoKt','presentation/thumbs/hour-by-hour.jpg','Simon'],
+ ['Simon and Vallarta, street by street','GOES-18 loop, NHC track and model rain by neighbourhood, in English and Spanish.','https://claude.ai/artifact/8nN9cLcj6DWw4FGycv9xyj','presentation/thumbs/simon-vallarta.jpg','Simon'],
+ ['Simon \u00b7 Puerto Vallarta','The Simon page for Puerto Vallarta: pass distance, stall and what the city saw.','https://claude.ai/artifact/Xw3VMEvngPTbxLXkRDNvYd','','Simon'],
+ ['Hurac\u00e1n Simon \u2013 PV hora por hora','Hour-by-hour conditions for Puerto Vallarta addresses, in Spanish.','https://claude.ai/artifact/VBL1zQgBCt3MNyBCYcCkNX','presentation/thumbs/pv-hora.jpg','Simon'],
+ ['Bah\u00eda de Banderas: GFS scenario vs Kenna','A 27 Oct GFS scenario measured against Hurricane Kenna (2002), with surge reach bands.','https://claude.ai/artifact/6EYqBobBK2k4A2P6wskoJ5','presentation/thumbs/kenna.jpg','Vallarta'],
+ ['Vallarta Weather','The Vallarta weather and hazards page: tides, marine and 16-day forecast.','https://claude.ai/artifact/2K7aBZ3sTXZhvkvtWxXjhT','presentation/thumbs/vallarta-weather.jpg','Vallarta'],
+ ['Pron\u00f3stico del oleaje','Wave forecast design.','https://claude.ai/artifact/2LEZLx8wJERaLaWssBaKmv','','Vallarta'],
+ ['Red Hat AI for Intelligent Tax Administration','The IRS AI story to pair with the federal section.','https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL','','Federal'],
+ ['AWIPS to CIRRUS/HIVE','The NOAA forecaster-platform story.','https://claude.ai/artifact/SCEDF95Ny89hMdj9ym77wU','','Federal'],
+ ['Simon hour by hour (vallarta-weather site)','The public GitHub Pages version of the Simon rain and wind page.','https://nommsweymx.github.io/vallarta-weather/hurricane-simon/','presentation/thumbs/hour-by-hour.jpg','Simon'],
+ ['Simon over Vallarta, street map (vallarta-weather site)','GOES-18 eye fixes, NHC track and street-level threats for three buildings.','https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/','presentation/thumbs/simon-vallarta.jpg','Simon'],
+ ['vallarta-weather repo','Source for the Simon pages, GOES-18 frames and NHC advisory data.','https://github.com/nommsweyMX/vallarta-weather','','Code'],
+ ['weather-ai repo','Source for the demo, the pipeline and the OpenShift manifests.','https://github.com/nommsweyMX/weather-ai','','Code']];
+document.getElementById('gal').innerHTML=G.map(g=>`<a class="card" href="${g[2]}" style="text-decoration:none;color:inherit"><div class="th">${g[3]?`<img src="${g[3]}" alt="" loading="lazy">`:`<span>${esc(g[0])}</span>`}</div><div class="bd"><div class="tag">${g[4]}</div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p><span style="color:var(--blue);font-weight:500">Open \u2192</span></div></a>`).join('');
+
+/* ---- tabs ---- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(id,push){const t=tabs.find(b=>b.getAttribute('aria-controls')===id)||tabs[0];id=t.getAttribute('aria-controls');
+ tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});
+ if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ if(id==='deck')loadDeck(); if(id==='laptop')initTerm(); if(id==='demo'){const f=document.querySelector('#demo iframe');if(f&&!f.dataset.on){f.dataset.on=1;}}
+ const w=t.parentElement;w.scrollTo({left:Math.max(0,t.offsetLeft-24)});}
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.getAttribute('aria-controls'),true);window.scrollTo({top:0})});
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go,true);window.scrollTo({top:0})}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---- deck ---- */
+let deckDone=false;
+async function loadDeck(){if(deckDone)return;deckDone=true;const box=document.getElementById('slides');
+ try{let md=document.getElementById('embedded-deck-md').textContent;
+  md=md.replace(/^---\n[\s\S]*?\n---\n/,'');
+  const parts=md.split(/\n---\n/);
+  box.innerHTML=parts.map((p,i)=>{let notes='',foot='';const lead=/_class:\s*lead/.test(p);
+   p=p.replace(/<!--\s*_footer:\s*"([\s\S]*?)"\s*-->/g,(m,t)=>{foot=t;return ''});
+   p=p.replace(/<!--([\s\S]*?)-->/g,(m,t)=>{t=t.trim();if(!/^_/.test(t))notes+=t+'\n';return ''});
+   let html=window.marked?marked.parse(p,{mangle:false,headerIds:false}):'<pre>'+esc(p)+'</pre>';
+   html=html.replace(/src="(assets|media)\//g,'src="presentation/$1/').replace(/<img src="([^"]+)" alt="bg[^"]*"\s*\/?>/g,'<img class="bg" src="$1" alt="" loading="lazy">').replace(/<img src="([^"]+)" alt="w:\d+ center"\s*\/?>/g,'<img src="$1" alt="" loading="lazy">');
+   return `<article class="slide${lead?' dark':''}" id="slide-${i+1}">${html}${foot?`<div class="ft">${esc(foot)}</div>`:''}${notes?`<details><summary>Speaker notes</summary><p>${esc(notes)}</p></details>`:''}<span class="pg">${i+1} / ${parts.length}</span></article>`}).join('');
+ }catch(e){box.innerHTML='<p class="note">The slides could not be loaded here. Download <a href="presentation/deck.md">deck.md</a> instead.</p>';}}
+
+/* ---- terminal ---- */
+let termDone=false;
+async function initTerm(){if(termDone)return;termDone=true;const root=document.getElementById('term');
+ try{const d=JSON.parse(document.getElementById('embedded-laptop-session').textContent);mountTerm(root,d,{});}
+ catch(e){root.querySelector('.term-screen').textContent='The session script could not be loaded. Download laptop-session.cast below.';}}
+/* Mock terminal player: types commands and prints output from a session script. */
+function mountTerm(root, data, opt) {
+  opt = opt || {};
+  const screen = root.querySelector('.term-screen');
+  const chapBtns = root.querySelectorAll('[data-chap]');
+  const playBtn = root.querySelector('[data-act=play]');
+  const speedSel = root.querySelector('[data-act=speed]');
+  let chap = 0, step = 0, char = 0, timer = null, playing = false, speed = 1;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PROMPT = '<span class="t-prompt">[dev@rhel-laptop ~]$</span> ';
+  function line(cls, html) { const d = document.createElement('div'); d.className = 't-line ' + cls; d.innerHTML = html; screen.appendChild(d); screen.scrollTop = screen.scrollHeight; return d; }
+  function header() { line('t-chap', esc(data.chapters[chap].title)); }
+  function markChap() { chapBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.chap === chap))); }
+  let cur = null;
+  function tick() {
+    const ch = data.chapters[chap];
+    if (!ch) { stop(); if (opt.loop) { setTimeout(() => { reset(0); play(); }, 2500); } return; }
+    const s = ch.steps[step];
+    if (!s) { chap++; step = 0; char = 0; cur = null; if (data.chapters[chap]) { if (opt.single) { stop(); return; } markChap(); header(); } return sched(1100); }
+    if (s.p) {
+      if (!cur) { cur = line('t-cmd', PROMPT + '<span class="t-typed"></span><span class="t-caret"></span>'); }
+      const typed = cur.querySelector('.t-typed');
+      if (char < s.p.length) { char += 1; typed.textContent = s.p.slice(0, char); return sched(s.p[char - 1] === ' ' ? 45 : 26); }
+      cur.querySelector('.t-caret').remove(); cur = null; char = 0; step++; return sched(520);
+    }
+    if (s.n) { line('t-note', esc(s.n)); step++; return sched(650); }
+    line(s.hl ? 't-out t-hl' : 't-out', esc(s.o)); step++; return sched(s.hl ? 380 : 140);
+  }
+  function sched(ms) { if (playing) timer = setTimeout(tick, ms / speed); }
+  function play() { if (playing) return; playing = true; if (playBtn) { playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed', 'true'); } tick(); }
+  function stop() { playing = false; clearTimeout(timer); if (playBtn) { playBtn.textContent = 'Play'; playBtn.setAttribute('aria-pressed', 'false'); } }
+  function reset(c) { stop(); chap = c; step = 0; char = 0; cur = null; screen.innerHTML = ''; markChap(); header(); }
+  if (playBtn) playBtn.addEventListener('click', () => playing ? stop() : play());
+  chapBtns.forEach(b => b.addEventListener('click', () => { reset(+b.dataset.chap); play(); }));
+  if (speedSel) speedSel.addEventListener('change', () => { speed = +speedSel.value || 1; });
+  const rst = root.querySelector('[data-act=restart]');
+  if (rst) rst.addEventListener('click', () => { reset(0); play(); });
+  reset(0);
+  /* static first frame so the box is never empty */
+  if (!opt.autoplay) {
+    const ch = data.chapters[0];
+    ch.steps.forEach(s => { if (s.p) line('t-cmd', PROMPT + esc(s.p)); else if (s.n) line('t-note', esc(s.n)); else line(s.hl ? 't-out t-hl' : 't-out', esc(s.o)); });
+    step = ch.steps.length; screen.scrollTop = 0;
+  } else play();
+  return { play, stop, reset, get playing() { return playing; } };
+}
+
+show(location.hash.slice(1)||'overview');
+window.scrollTo(0,0);
+}
+</script>
+<script type="text/plain" id="embedded-deck-md">---
+marp: true
+title: Forecasting the storm
+description: AI weather forecasting, the 2026 eastern Pacific hurricanes, and the platform behind it
+paginate: true
+size: 16:9
+style: |
+  700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono&display=swap');
+  section { font-family: 'Red Hat Text', Helvetica, Arial, sans-serif; font-size: 22px; color: #151515; background: #fff; padding: 48px 64px; }
+  h1, h2, h3 { font-family: 'Red Hat Display', Helvetica, Arial, sans-serif; color: #151515; letter-spacing: -0.01em; }
+  h1 { font-size: 52px; } h2 { font-size: 34px; border-bottom: 4px solid #EE0000; padding-bottom: 8px; }
+  strong { color: #151515; } a { color: #0066CC; }
+  code, pre { font-family: 'Red Hat Mono', monospace; } pre { background: #151515; color: #E0E0E0; font-size: 14px; line-height: 1.35; border-radius: 4px; }
+  table { font-size: 16px; } td, th { padding: 4px 10px; } th { background: #151515; color: #fff; }
+  blockquote { border-left: 6px solid #EE0000; background: #F2F2F2; color: #151515; padding: 8px 16px; font-size: 16px; margin-top: 10px; }
+  section.lead { background: #151515; color: #fff; } section.lead h1, section.lead h2, section.lead strong { color: #fff; } section.lead h2 { border-color: #EE0000; }
+  section.lead blockquote { background: #292929; color: #fff; }
+  footer { font-size: 13px; color: #6A6E73; }
+  img[alt~="center"] { display: block; margin: 0 auto; }
+  section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
+---
+
+<!-- _class: lead -->
+<!-- _paginate: false -->
+
+# Forecasting the storm
+
+### How AI is rewriting numerical weather prediction, how it handled the record 2026 Pacific hurricane season, and what it asks of the platforms we build
+
+[Presenter name] · Solution Architecture · December 2026
+
+> **How to read this deck.** Every section ends with three lines: **What it is**, **Why it matters**, and **How an account SA shows the value**. The last section takes the story past NOAA to DHS, IRS and other federal accounts.
+
+<!--
+Open with the spiral on screen and don't rush. One line: a hundred years ago forecasting was a physics problem worked by hand; in 2026 the best hurricane track forecast in the world came from a neural network. In the next 15 minutes: how we got here, how it did on Simon, Trudy and Vance, how you run it on a laptop with Red Hat tools, and why this lands on our desks as architects. (About 30 seconds.)
+-->
+
+---
+
+## Case study · Hurricane Simon: Category 4, 65 miles off Cabo Corrientes
+
+![bg right:45% fit](assets/simon_ir_loop.webp)
+
+- **140 mph** sustained winds, 11 Oct 2026
+- **30 inches** of rain possible in Jalisco, Colima and Michoacán
+- The physics models and the AI models told different stories. **Which one should Puerto Vallarta have trusted?**
+
+GOES-18 infrared, 20:00–00:00 UTC, 10 Oct 2026. White line: NHC advisory 14 track. Dot: Puerto Vallarta.
+
+<!-- _footer: "Satellite: NOAA GOES-18 via the vallarta-weather project. Storm facts: Associated Press, 11 Oct 2026." -->
+
+<!--
+Start with a real storm. Hurricane Simon on the night of 10 October, a Category 4 about 65 miles off Cabo Corrientes, moving north toward Banderas Bay. The loop is real GOES-18 infrared; the white line is the Hurricane Center's track. Here's the tension: the AI models and the physics models disagreed, in a very specific way. Hold that question; we come back to it with numbers, and with two more storms, Trudy and Vance. (About 45 seconds.)
+-->
+
+---
+
+<!-- _class: lead -->
+
+# Part 1 · Why forecasting changed
+
+---
+
+## A century in eight steps: from hand calculation to neural networks
+
+| Year | Milestone |
+|---|---|
+| 1904 | Bjerknes: weather is a physics problem with seven equations |
+| 1922 | Richardson works a 6-hour forecast by hand. It takes about six weeks |
+| 1950 | ENIAC runs the first computer forecast (Charney, von Neumann) |
+| 1960 | TIROS-1, the first weather satellite |
+| 1979 | ECMWF issues its first operational medium-range forecast |
+| 1980–2020 | The "quiet revolution": about one day of extra skill per decade |
+| 2023 | GraphCast beats ECMWF's flagship on 90% of 1,380 test targets |
+| 2025–26 | AI goes operational at ECMWF, NOAA and the Hurricane Center |
+
+<!-- _footer: "Sources: Bauer, Thorpe & Brunet, Nature (2015); Lam et al., Science (2023); ECMWF; NOAA." -->
+
+<!--
+Ninety seconds on history, because the pattern matters. Forty years of steady gains, about a day of forecast skill per decade, bought with bigger supercomputers. Then in 2023 a neural network beats the best physics model on most metrics, and by 2025 and 2026 these models are in operations. (About 1 minute 15.)
+-->
+
+---
+
+## Physics models solve the atmosphere, one time step at a time
+
+1. **Observe.** Satellites, balloons, aircraft and buoys.
+2. **Assimilate.** 4D-Var blends them into a starting state.
+3. **Integrate.** Step the primitive equations forward on a 3D grid.
+4. **Perturb.** Rerun 30 to 50 times as an ensemble.
+
+**The hydrostatic shortcut:** ∂p/∂z = −ρg. Assume vertical pressure balances gravity. It is cheap and stable on grids of about 10 km, and both GFS and ECMWF's IFS still use it. It breaks down in thunderstorms and eyewalls, so hurricane models like NOAA's HAFS go non-hydrostatic at about 2 km.
+
+> **What it is:** numerical weather prediction (NWP), the physics engine every forecast still starts from. **Why it matters:** it is the most compute-hungry workload in government, and its data assimilation is what feeds the AI models too. **How an SA shows the value:** ask the account where their NWP runs, how long a cycle takes and what it costs; that is the baseline every AI and platform conversation is measured against.
+
+<!--
+How a physics model works, in four verbs. Hydrostatic: the global models assume the vertical pressure gradient balances gravity. That works at 9 to 13 km, but inside a hurricane eyewall air accelerates vertically and the assumption fails; that's why we need separate non-hydrostatic hurricane models like HAFS. Remember that; it's why intensity is hard. (About 1 minute.)
+-->
+
+---
+
+## ECMWF and GFS: same physics, different bets
+
+| | ECMWF IFS (Europe) | NOAA GFS (United States) |
+|---|---|---|
+| Dynamical core | Spectral, hydrostatic | FV3 cubed-sphere, hydrostatic |
+| Grid spacing | About 9 km | About 13 km |
+| Data assimilation | 4D-Var | Hybrid 4D ensemble-variational |
+| Ensemble | ENS, 51 members to 15 days | GEFS, 31 members to 16 days |
+| Compute | Atos supercomputer, Bologna | WCOSS2 supercomputers |
+| 2025 eastern Pacific, 72-h track error | 71 nm | 78 nm |
+
+Both are millions of lines of Fortran, run four times a day, and take **hours per cycle on a supercomputer**.
+
+<!-- _footer: "Track errors: NHC 2025 verification (early-model versions EMXI, GFSI), eastern Pacific, as tabulated by Horizon Search Institute." -->
+
+<!--
+The two models people mean when they say "the European" and "the American." Hold the 71 and 78 nautical miles: in a few slides you'll see an AI model at 45. The architectural point is the last line: monolithic HPC codes, hours per run, on dedicated supercomputers. (About 1 minute.)
+-->
+
+---
+
+## AI learns the 6-hour jump instead of solving the equations
+
+| | Physics | AI |
+|---|---|---|
+| Input | State now | State now |
+| Engine | Solve the equations in hundreds of small steps | Encoder → graph network → decoder, trained on 40 years of ERA5 |
+| Runtime | Hours on a supercomputer | Under a minute on one chip |
+
+- **< 1 min**: GraphCast 10-day forecast on one TPU
+- **~1,000×** less energy per forecast, ECMWF estimate for AIFS
+- **The catch:** trained on ~28 km data with a mean-error loss, it blurs extremes such as eyewalls
+
+> **What it is:** a neural network that has learned how the atmosphere evolves, run in seconds instead of hours. **Why it matters:** forecasting moves from a supercomputer queue to a GPU, or a laptop. **How an SA shows the value:** put the energy and runtime numbers beside the customer's own HPC bill and procurement cycle; the conversation becomes "what else could you run with that capacity?"
+
+<!-- _footer: "Sources: Lam et al., Science (2023); ECMWF AIFS announcements (2025)." -->
+
+<!--
+A physics model grinds through the equations in hundreds of small steps. An AI model like GraphCast or AIFS has learned, from 40 years of ERA5 reanalysis, what the atmosphere looks like six hours later, predicts the jump directly, then loops. The catch matters for hurricanes: trained to minimise mean squared error on 28 km data, it smears the eyewall. So AI tends to get the track right and the strength wrong. (About 1 minute 15.)
+-->
+
+---
+
+## Inside GraphCast: a graph network that passes weather around the globe
+
+![bg right:42% fit](assets/mesh_loop2.webp)
+
+- **Encode.** Two states, 6 hours apart: 227 variables on a 0.25° grid of about 1 million points.
+- **Process.** 16 rounds of message passing on a 40,962-node icosahedral multi-mesh. Long edges carry signals across oceans.
+- **Decode.** Predict the 6-hour change and repeat 40 times for 10 days.
+- **Size.** 36.7M parameters, trained on 1979–2017 ERA5 in about 4 weeks on 32 TPUs.
+
+<!-- _footer: "Lam et al., Science (2023). Code: Apache 2.0, built on JAX. Weights: CC BY-NC-SA 4.0, non-commercial." -->
+
+<!--
+36.7 million parameters, tiny next to an LLM. Note the licence: GraphCast code is Apache 2.0 but the published weights are non-commercial. ECMWF's AIFS weights are CC BY 4.0 and NVIDIA's FourCastNet 3 is Apache 2.0. That matters for customers. (About 1 minute 15.)
+-->
+
+---
+
+## The AI weather model family
+
+| Builder | Model | What it is |
+|---|---|---|
+| Google DeepMind · 2023 | **GraphCast** | Graph neural network, 0.25°, 10 days |
+| Google DeepMind · 2024 | GenCast | Diffusion model that generates ensembles |
+| Google DeepMind · 2025–26 | **WeatherNext Cyclones** | Track and intensity, 50 to 1,000 members, fed to NHC |
+| Huawei · 2023 | Pangu-Weather | 3D vision transformer, published in Nature |
+| NVIDIA · 2022–26 | FourCastNet, Earth-2 | Neural operators; open Earth-2 models in January 2026 |
+| ECMWF · 2025 | **AIFS** | Operational in February 2025; ensemble from July 2025 |
+| NOAA · 2025 | **AIGFS, AIGEFS** | GraphCast-based, operational December 2025 |
+| Microsoft · 2025 | Aurora | Foundation model for weather, air quality and waves |
+
+Bold: in operations or feeding official forecasts in 2026.
+
+<!-- _footer: "Sources: Google DeepMind; ECMWF; NOAA (Dec 2025); NVIDIA (Jan 2026); Nature (2023–26)." -->
+
+---
+
+## From paper to the operations floor in 30 months
+
+| When | What |
+|---|---|
+| Nov 2023 | GraphCast published in Science |
+| Feb 2025 | ECMWF makes AIFS operational |
+| Jun 2025 | Google Weather Lab publishes live cyclone forecasts |
+| Jul 2025 | NOAA–Google agreement; AIFS ensemble goes live |
+| Dec 2025 | NOAA makes AIGFS and AIGEFS operational |
+| Jan 2026 | NVIDIA releases Earth-2 open models |
+| Aug 2026 | ECMWF adds an AI intensity correction, cutting error about 3× |
+| Oct 2026 | NHC's Isaias forecast follows the Google and ECMWF AI aids |
+
+AI isn't replacing physics. It runs **alongside** it, starting from the analyses the physics systems produce.
+
+> **What it is:** AI forecasting is already operational at the two biggest forecast centres. **Why it matters:** "is this real?" is settled; the open question is who can operate it. **How an SA shows the value:** use the timeline to move the account from "pilot someday" to "what is your operating model for AI forecasts this season?"
+
+<!-- _footer: "Sources: NOAA; ECMWF; Google DeepMind; NVIDIA; M. Lowry (Sep, Oct 2026); Horizon Search Institute (Oct 2026)." -->
+
+---
+
+## Show it live: Google DeepMind Weather Lab
+
+**deepmind.google.com/science/weatherlab**
+
+- **Cyclones:** WeatherNext Cyclones tracks and intensity against ECMWF ENS and HRES, with observed NHC tracks
+- **Ensembles:** up to 1,000 members per storm since August 2026. A 15-day run takes under a minute on one TPU
+- **Archive:** forecasts since about 2023, downloadable as CSV or ATCF. Data older than 1 hour is CC BY 4.0
+- **Open source:** code and weights for WeatherNext 2 and Cyclones on GitHub since August 2026
+- **The caveat:** experimental research forecasts, not official warnings
+
+<!-- _footer: "Sources: Google DeepMind blog (Jun 2025, Aug 2026); WeatherNext developer guide." -->
+
+---
+
+<!-- _class: lead -->
+
+# Part 2 · The test: the 2026 Pacific hurricane season
+
+---
+
+## The most active Pacific season on record
+
+![bg right:48% fit](assets/season_loop.webp)
+
+- **359.5** accumulated cyclone energy, a record (old record 318, 2018)
+- **20** named storms in the eastern Pacific (average 15)
+- **8** major hurricanes, twice the average
+- **892 mb** in Hurricane Polo, second-lowest on record after Patricia
+
+Every named storm, June to November, replayed from NOAA HAFS-A analyses on AWS open data (not official best tracks).
+
+<!-- _footer: "Combined eastern and central Pacific. Source: NOAA season summary, 24 Nov 2026." -->
+
+---
+
+## Hurricane Rachel: the eighth major hurricane, and a forecast that held
+
+![bg right:45% fit](assets/rachel_loop.webp)
+
+- **120 mph** peak, Category 3, 1–2 Oct
+- **6.1 inches** of rain in Lincoln, Nebraska, a record day
+- Rachel stayed offshore, but its moisture and Polo's remnants flooded the central US
+- Orange: Rachel's track. Cyan: one HAFS-A 5-day forecast per day, 28 Sep to 11 Oct
+
+<!-- _footer: "Storm facts: AP, Fox Weather, NHC advisory 36 (Sep–Oct 2026). Tracks: NOAA HAFS-A open data on AWS." -->
+
+---
+
+## Google's AI beat every track forecast, even NHC's
+
+Average 5-day (120-hour) track error, eastern Pacific 2025 season, nautical miles
+
+| Forecast | 120 h | 72 h |
+|---|---|---|
+| **Google DeepMind AI** | **87** | **45** |
+| NHC official forecast | 112 | 53 |
+| Consensus aid (HCCA) | 121 | 57 |
+| ECMWF physics | 136 | 71 |
+| GFS physics | 159 | 78 |
+
+2026, through September: lowest average track error in the Atlantic, eastern and central Pacific, beating NHC by up to about 30% at five days. **But on intensity, AI only keeps pace;** hurricane-specific physics still leads.
+
+<!-- _footer: "Sources: NHC 2025 verification (early-model versions), via Horizon Search Institute, Oct 2026; M. Lowry, citing J. Franklin, Sep 2026." -->
+
+---
+
+<!-- _class: lead -->
+
+# Part 3 · We knew days ahead: Simon, Trudy and Vance
+
+> Same forecast cycle, same starting data, same tracker for every model. The AI models placed the storm far better, 3 to 4 days out, while the physics guidance pointed at the coast.
+
+---
+
+## Three storms, three early warnings
+
+| Storm | Forecast made | Lead | AI error | Physics errors | What the physics guidance said | What happened |
+|---|---|---|---|---|---|---|
+| **Simon** 20E, 134 kt | 9 Oct 00Z | 72 h | **AIFS 34 km** | IFS 119, GFS 206, HAFS-A 259 km | North across Banderas Bay toward Nayarit; HAFS-A inland | Stalled off Cabo Corrientes, ~120 km SW of Puerto Vallarta, then drifted west |
+| **Trudy** 21E, 105 kt | 14 Oct 00Z | 96 h | **AIGFS 20 km**, AIFS 129 km | IFS 457, GFS 478, HAFS-A 465 km | Slow, lingering off Guerrero; IFS far to the south | Ran northwest parallel to the coast and moved away from Mexico |
+| **Vance** 22E, 99 kt | 24 Oct 12Z | 96 h | **AIFS 189 km** | IFS 369, GFS 582, HAFS-A 327 km | Slowing off Colima and Jalisco | Turned north well offshore, weakened, toward Sinaloa |
+
+Errors are the distance between the forecast and the observed centre at that lead time.
+
+> **What it is:** a replay of every forecast four global models made, scored against NHC's operational fixes. **Why it matters:** decisions to evacuate, close ports or move ships are made 3 to 5 days out, exactly where these gaps were largest. **How an SA shows the value:** replay the customer's own worst storm and ask "what did you do on day 4, and what would you have done with this?"
+
+<!-- _footer: "Source: weather-ai demo verification (NOAA GFS, AIGFS, HAFS-A and TCVitals on AWS open data; ECMWF IFS and AIFS open data, CC BY 4.0). Not an official verification." -->
+
+<!--
+This is the slide the brief asked for. Three storms, the same method each time. Read the AI column, then the physics column. Simon: 72 hours out, AIFS put the storm 34 km from where it really was; the physics models carried it north toward Nayarit, and HAFS-A took it inland. Trudy: four days out, NOAA's own AI model, AIGFS, was 20 km off; all three physics models were about 460 km off, lingering near the Guerrero and Michoacán coast. Vance: everyone was too far east, but AIFS was the least wrong, and it already leaned west hours before the Hurricane Center's discussion said the guidance had shifted west. (About 1 minute.)
+-->
+
+---
+
+<!-- _class: small -->
+
+## Simon: AI held it off Cabo Corrientes; physics brought it ashore
+
+![bg right:50% fit](assets/case-simon.svg)
+
+**Forecast made 9 Oct 00Z, verified 12 Oct 00Z (72 h)**
+
+- Observed: **19.7N 105.8W**, offshore SW of Cabo Corrientes
+- AIFS: 20.0N 105.75W, **34 km**
+- IFS 119 km and GFS 206 km to the north; **HAFS-A 259 km, inland in Nayarit**
+- Jalisco Civil Protection called preventive evacuations on 8 Oct; tourism businesses had guests sheltered by 9 Oct afternoon
+- Simon passed ~120 km SW of the city and stalled. The city saw little wind and rain
+
+**The honest part:** AIFS forecast a 42 kt peak for a 134 kt storm. Sheltering was right; AI's value was **where**, not **how strong**.
+
+<!-- _footer: "Evacuations: Out & About Puerto Vallarta, 8 Oct 2026. Pass distance: the person's Simon · Puerto Vallarta page. Landfall details unconfirmed until NHC's Tropical Cyclone Report." -->
+
+---
+
+<!-- _class: small -->
+
+## Puerto Vallarta's view: what the city was told on Saturday
+
+![bg right:42% fit](assets/simon-pv.svg)
+
+**NHC advisory 14, 3 PM CST Sat 10 Oct** (from the vallarta-weather project)
+
+- Category 4, **150 mph, 932 mb**, 325 km SSE of Cabo Corrientes, moving north at 7 km/h
+- Hurricane warning from Punta San Telmo to El Roblito and the Islas Marías
+- Official track: **"on the coast"** at 19.4N 105.1W by Sunday noon, then **inland at 20.8N 105.2W by Sunday midnight, 20 km from Puerto Vallarta**
+- Chance of winds in the city: **63%** tropical-storm force, 22% 50 kt, **4%** hurricane force; most likely Sunday noon to midnight
+- Rain at Amapas, Sat noon to Mon noon: 12 models ranged **4 mm (GEM) to 195 mm (IFS)**. 212 ensemble members: median 49 mm. **AIFS ensemble median 40 mm vs IFS ensemble 143 mm**
+- What happened: Simon **stalled offshore**, closest about **118 km SW** of the city on 12 Oct 00Z, then drifted west
+
+<!-- _footer: "vallarta-weather repo, hurricane-simon/data/forecast.json (generated 10 Oct 22:31Z from NHC TCP/TCM/PWS advisory 14 and Open-Meteo) and hurricane-simon/map (GOES-18 eye fixes). Observed positions: NHC TCVitals." -->
+
+<!--
+This is the view from the ground, from the vallarta-weather pages we built that weekend. On Saturday afternoon the official forecast brought a Category 4 onto the coast by Sunday noon and inland right over Banderas Bay by midnight, 20 km from the city. The probabilities were more cautious: 63% for tropical-storm winds, only 4% for hurricane-force. And the rain forecasts for one address ranged from 4 mm to 195 mm. Then Simon stalled offshore and drifted west. The map shows where each forecast said the centre would be at Sunday midnight.
+-->
+
+---
+
+<!-- _class: small -->
+
+## 36 hours out: the official track came ashore at Vallarta; the AI track did not
+
+![bg right:42% fit](assets/simon-pv.svg)
+
+Where each forecast put Simon at **12 Oct 06Z (Sunday midnight CST)**
+
+| Forecast | Position | From Puerto Vallarta | Error |
+|---|---|---|---|
+| **NHC official**, adv 14 (3 PM CST Sat) | 20.8N 105.2W, inland (52 km off 12 h earlier) | **20 km** | 137 km |
+| **AIFS (AI)**, run from 6 AM CST Sat | 20.5N 106.0W (19 km off 12 h earlier) | 81 km | **68 km** |
+| IFS (physics), same run | 21.0N 106.25W | 114 km | 123 km |
+| HAFS-A (hurricane physics), same run | 21.9N 105.9W, toward San Blas | 158 km (43 km 12 h earlier) | 223 km |
+| **Observed** | 19.9N 106.1W, offshore | **121 km** | |
+
+> **Why it matters:** 100 km decides whether a city of about 290,000 evacuates its coast or watches the storm pass. **SA move:** ask which line the customer's plan followed, and what it cost.
+
+<!-- _footer: "Official forecast: NHC advisory 14 via the vallarta-weather project. Model runs: weather-ai demo (10 Oct 12Z cycle). NHC's track is a blend of guidance, not a single model; AIFS and IFS share the same ECMWF starting data." -->
+
+---
+
+<!-- _class: small -->
+
+## Why each model did, or didn't, do well with Simon
+
+| Model | Track | Strength | Why (our reading) |
+|---|---|---|---|
+| **AIFS, AIGFS** (AI, 25 km) | **Best.** Kept Simon off Cabo Corrientes | **Worst.** Peak 42 kt vs 134 kt | Where a storm goes depends on the large-scale steering pattern, which AI learned well from 40 years of ERA5. The same smoothing that blurs the eyewall keeps the storm shallow, so it followed the low-level flow, as the real, weakening Simon did |
+| **HAFS-A** (hurricane physics, 2 km) | **Worst.** North across the bay into Nayarit | **Best.** 112 kt | Right strength, but a deep, intense vortex is steered by winds higher up, which pulled it north. The real storm weakened from 134 to 99 kt near the coast and stopped feeling that pull |
+| **IFS, GFS** (global physics, 9–13 km) | In between, biased north | Too weak, 80–90 kt | Hydrostatic grids only partly resolve the core. In the weak steering of a stall, small differences in the vortex send it different ways |
+| **NHC official** | Followed the consensus north and inland | Close (110 kt vs 115 kt on Sunday noon) until its track took Simon inland | A blend of all of the above. The consensus inherited the physics models' northward pull |
+
+**The pattern:** the models that made Simon strongest sent it furthest north. Strength and track trade off, so you need both kinds of model.
+
+<!-- _footer: "Explanations are our reading of the forecasts, consistent with the data (strongest vortex = furthest north; Simon weakened 134 → 99 kt between 11 Oct 06Z and 12 Oct 06Z), not a published diagnosis. Check against NHC's Tropical Cyclone Report." -->
+
+<!--
+Why did they do what they did? Our reading, and say it's our reading. AI models are good at the large-scale steering pattern, the ridge and the weakness, because that's exactly what 40 years of reanalysis teaches. Their weakness is the eyewall, so their Simon was a shallow, weak storm, and a shallow storm follows low-level winds. That turned out to be right, because the real Simon weakened fast near the coast. HAFS-A got the strength right, and a deep, strong storm feels winds higher up that pulled it north into Nayarit. Notice: the stronger each model made Simon, the further north it went. That's why the answer is hybrid.
+-->
+
+---
+
+## Why track is the number that pays for advance planning
+
+| When | Decisions that move money | Depends on |
+|---|---|---|
+| **5 to 4 days out** | Close ports, send fleets to sea or dock them, stage supplies and crews, cancel bookings | **Where** |
+| **3 to 2 days out** | Evacuation orders, shelter tourists, close schools | **Where**, then how strong |
+| **36 to 12 hours** | Hurricane warning, final shelters, power crews | Where and how strong |
+
+- **Track sets the size of the area you move.** Every 100 km of extra coastline warned is more people, ports and roads. Pre-landfall evacuations alone can cost tens of millions per hurricane (NBER w32548)
+- **Strength can be fixed late, track can't.** Inside the warned area you prepare for a major hurricane anyway; strength is refined in the last 48 hours by HAFS, recon flights and AI corrections (ECMWF's cut error about 3×). Once ports close and buses move, the money is spent
+- **AI's lead sits exactly in the 3 to 5 day window.** Simon: 36 h out, AIFS kept the centre ~80 km offshore while the official track came ashore. Trudy and Vance: 4 days out, AI was 300 to 450 km closer than the physics models
+
+> **What it is:** a planning timeline mapped to forecast skill. **Why it matters:** most of the cost of a storm is committed before its strength is known. **How an SA shows the value:** put the customer's own decisions on this ladder, mark which depend on "where", and show the AI track skill at those lead times.
+
+<!-- _footer: "Cost figure: Molina & Rudik, NBER w32548. Intensity correction: ECMWF (Aug 2026). Hybrid use (AI for where, physics for how strong) is our recommendation, not an official NHC practice." -->
+
+---
+
+<!-- _class: small -->
+
+## Trudy: four days out, NOAA's AI saw it slide past
+
+![bg right:50% fit](assets/case-trudy.svg)
+
+**Forecast made 14 Oct 00Z, verified 18 Oct 00Z (96 h)**
+
+- Observed: **17.9N 105.4W**, moving northwest, offshore
+- AIGFS: **20 km**. AIFS: 129 km
+- GFS 478 km and HAFS-A 465 km, lingering off **Guerrero**, south-east of Lázaro Cárdenas; IFS 457 km, far to the south
+- NHC, 13 Oct: "Confidence in the track forecast is low, especially beyond day 3"; several Google DeepMind ensemble members showed landfall
+- NHC, 18 Oct: "the hurricane will move away from southwest and west-central Mexico"
+
+Four days out, the physics tracks pointed at the Guerrero and Michoacán coast and its ports. AI had the storm sliding past to the north-west.
+
+<!-- _footer: "NHC Trudy discussions 1 (13 Oct), 7 (14 Oct), 22 (18 Oct). Port closures after Trudy reported by Latin Times citing Vallarta Daily; not verified." -->
+
+---
+
+<!-- _class: small -->
+
+## Vance: everyone was too far east; AI was least wrong, first
+
+![bg right:50% fit](assets/case-vance.svg)
+
+**Forecast made 24 Oct 12Z, verified 28 Oct 12Z (96 h)**
+
+- Observed: **18.8N 109.2W**, well offshore, weakening
+- AIFS: **189 km**, already west of every physics model
+- IFS 369 km and HAFS-A 327 km off **Colima and Jalisco**; GFS 582 km, far to the south-east
+- NHC, 24 Oct 9 PM CST, 15 hours after that run's start time: guidance "shifted significantly to the west", including the GDMI and HCCA aids
+- NHC, 28 Oct: forecast landfall north of Mazatlán; "threat of tropical storm conditions over land remains low"
+
+Fishing fleets were docked across Guerrero and Michoacán and hotel cancellations piled up while the track was still uncertain.
+
+<!-- _footer: "NHC Vance discussions 3, 15, 28. Impacts: Latin Times, 24 Oct 2026 (journalist description, no figures). Intensity sources disagree (AccuWeather: briefly major; NHC discussion 15: 80 kt)." -->
+
+---
+
+## Be straight about what this shows
+
+- **These are selected runs.** Over the whole season (145 cases, all four models), mean 72-h track error was **AIFS 89 km, IFS 114, AIGFS 121, GFS 143**. AI won on average, not every run.
+- **AI was badly wrong on strength.** At 48 h the AI models were 30 to 41 kt too weak; HAFS-A about 5 kt.
+- **The official forecast is a blend.** NHC's track followed the HCCA consensus and the Google aid. We compare model guidance, not NHC's forecast.
+- **Observed positions** are NHC's real-time fixes (TCVitals). NHC's final best tracks will differ slightly.
+- **Ensembles matter.** Some Google ensemble members did show a Trudy landfall. Probabilities, not single lines, drive decisions.
+
+
+<!-- _footer: "weather-ai demo verification, 20 Jul–28 Oct 2026. Not an official forecast: follow NHC, SMN-CONAGUA and Protección Civil." -->
+
+---
+
+## What a day of warning is worth
+
+| Evidence | Figure | Source |
+|---|---|---|
+| Forecast improvements since 2007 cut total hurricane costs | **23%, about $2 billion per hurricane** | Molina & Rudik, NBER w32548 (2024, rev. 2026), 31 US landfalls |
+| Pre-landfall evacuation cost | **Can exceed tens of millions of dollars per hurricane** | same, citing Beatty et al. (2019) |
+| Under-forecasting wind by 10 m/s | **+$177M damages, +$23M recovery** per county | same |
+| Value of an accurate forecast vs its cost | **6.2×** | NOAA, via the HFIP flyer |
+| A narrower warning: 515 km instead of 645 km | **about $80M saved per storm** (2005 dollars) | R. Pielke Jr., in IEEE Spectrum (2005) |
+
+**Illustration, not a measurement:** if a 96-hour AI track had let one state hold off moving fleets, closing ports or evacuating one stretch of coast for a day, US figures put that in the **tens of millions per storm**. No 2026 cost figures for Simon, Trudy or Vance have been published.
+
+> **What it is:** published economics of forecast skill. **Why it matters:** it turns "better model" into budget language. **How an SA shows the value:** pick one decision the customer makes every storm (a port closure, a convoy, a call-centre surge), cost one day of it, and multiply by the days the AI head start would have saved.
+
+<!-- _footer: "The “$1 million per mile of coast” evacuation rule of thumb is widely quoted but critiqued as an underestimate (Pielke, 2005). Use the ranges, not a single number." -->
+
+---
+
+<!-- _class: lead -->
+
+# Part 4 · On a laptop, what used to take a supercomputer
+
+---
+
+## What runs where, honestly
+
+| Job | Used to need | Now |
+|---|---|---|
+| **Make the starting state** (data assimilation) | Supercomputer | Still a supercomputer, at ECMWF and NOAA. Open data publishes the result |
+| **Run a 10-day global forecast** | Hours on an HPC cluster | **AIFS Single 2.0, ~1 GB of weights**: a few seconds per 6-h step on an Apple M5 Pro; ~10 min for 48 h on a $0.40/h T4 GPU; CPU works but is 10–100× slower |
+| **Compare models and verify a season** | A research group and an HPC allocation | **A laptop container:** 30–60 min for the full season, ~3 min for one storm |
+| **Serve it to decision makers** | A data centre | A Route on OpenShift, or MicroShift at the edge |
+
+The laptop doesn't replace the supercomputer. It removes the queue between a new forecast and a decision.
+
+<!-- _footer: "Sources: Hugging Face blog “ECMWF's AI forecasting model is open source” (Jul 2026) and AIFS-single-2.0-on-all-GPUs README; Anemoi Inference optimisation docs; weather-ai README. Community patch: not affiliated with ECMWF, not for operational use." -->
+
+---
+
+## Run your own AI weather model on a laptop, with Red Hat tools
+
+**You need:** RHEL 9 (free Red Hat Developer subscription) or macOS/Windows with **Podman Desktop** · 16 GB RAM · a **UBI 9** base image · optional **OpenShift Local** for the cluster step
+
+```bash
+# 1 · Replay a storm and score the models (no GPU)
+git clone https://github.com/nommsweyMX/weather-ai && cd weather-ai
+podman build -t wx-demo -f Containerfile .
+podman run --rm -v wx-cache:/cache:Z wx-demo \
+  python3 pipeline/build_season.py --cache /cache --storms 21E --out /tmp/out
+
+# 2 · Run ECMWF's AIFS yourself (UBI 9 + Hugging Face patch, CPU or any GPU)
+podman build -t aifs-laptop -f Containerfile.aifs .
+podman run --rm -v hf-cache:/opt/app-root/src/.cache/huggingface:Z \
+  aifs-laptop --lead-time 48 --fields 2t msl z_500
+
+# 3 · Same container on OpenShift Local (4 cores, 10.5 GB free RAM, 35 GB disk)
+crc config set preset openshift && crc setup && crc start
+oc new-project wx-demo && oc apply -k deploy/openshift && oc start-build wx-demo --follow
+```
+
+`Containerfile.aifs` is in `assets/`. NVIDIA on RHEL: add `--device nvidia.com/gpu=all`. Apple silicon: run natively in a Python 3.12 venv to use the GPU.
+
+<!-- _footer: "Commands: weather-ai README; huggingface/AIFS-single-2.0-on-all-GPUs README; Red Hat OpenShift Local 2.44 docs. The weather-ai demo branch must be merged to main before the OpenShift build." -->
+
+---
+
+## Mock session recording
+
+![w:980 center](assets/laptop-session.gif)
+
+Mock recording: commands are real; output is shortened and illustrative. The Trudy numbers are the demo's real verification. Also in `assets/laptop-session.cast` (asciinema) and `.mp4`.
+
+> **What it is:** a forecast-and-verify workflow that fits in a backpack, built on RHEL, Podman, UBI and OpenShift Local. **Why it matters:** an analyst, a state emergency office or a ship can rerun the comparison without waiting for an HPC allocation. **How an SA shows the value:** run steps 1 and 3 live in the meeting, on your own laptop, for the customer's region; the same container then moves to their cluster unchanged.
+
+---
+
+## Laptop to edge: OpenShift Local and MicroShift
+
+| Preset | Minimum | Use it for |
+|---|---|---|
+| `crc config set preset openshift` | 4 physical cores, 10.5 GB free memory, 35 GB disk | The full demo: BuildConfig, CronJob, Route |
+| `crc config set preset microshift` | 2 physical cores, 4 GB free memory, 35 GB disk | Rehearse an edge site: serve the last forecast and alerts |
+
+Both run on AMD64, Intel 64 and Apple silicon. Needs a free Red Hat Developer account and a pull secret from console.redhat.com. Podman Desktop has an OpenShift Local extension; run `crc setup` once from the shell first.
+
+<!-- _footer: "Red Hat OpenShift Local 2.44 Getting Started Guide; Red Hat Developer, “How to run MicroShift with OpenShift Local and Podman Desktop” (Mar 2025)." -->
+
+---
+
+<!-- _class: lead -->
+
+# Part 5 · The platform
+
+## Forecast skill is becoming a software delivery problem
+
+The edge now goes to whoever can retrain, correct, ensemble and ship models fastest, not only to whoever owns the biggest supercomputer.
+
+---
+
+## Reference architecture: an AI forecasting pipeline, end to end
+
+| 1 · Data | 2 · Train and adapt | 3 · Serve | 4 · Act |
+|---|---|---|---|
+| ERA5 reanalysis, petabytes | Start from open foundation models | GPU inference in minutes | APIs and alerts |
+| Live satellites and observations | Fine-tune on regional data | 50 to 1,000 ensemble members on demand | City hazard dashboards |
+| Open ECMWF and NOAA output | Add intensity correctors | Physics HPC runs alongside | Edge sites: ports, utilities, civil protection |
+| Storm history (IBTrACS) | Downscale to km scale | | Insurers and energy traders |
+
+**Across it all:** MLOps and verification against observations · model provenance and licences · data sovereignty · burst capacity in storm season · vendor concentration risk
+
+> **What it is:** the four layers every AI forecasting customer ends up building. **Why it matters:** the model is the smallest part; data, verification and delivery are most of the work. **How an SA shows the value:** draw these four boxes on the whiteboard and have the customer mark what they own, what they rent and what is missing.
+
+---
+
+## One HTTP call pulls AI and physics models side by side
+
+```bash
+curl "https://api.open-meteo.com/v1/forecast?latitude=20.62&longitude=-105.23&\
+hourly=precipitation,wind_gusts_10m&\
+models=gfs_graphcast025,ecmwf_aifs025_single,ncep_aigfs025,ecmwf_ifs,gfs_global"
+```
+
+- **15+ models:** GraphCast, AIFS and AIGFS beside ECMWF, GFS, ICON and more
+- **10,000 calls a day** free for non-commercial use; paid plans add a commercial licence
+- **AGPLv3 server:** run it yourself, on your own cluster, near your data
+
+<!-- _footer: "Open-Meteo pricing and licence pages. Data CC BY 4.0. The project's Simon pages pull 13 models and 212 ensemble members this way." -->
+
+---
+
+## Ingest and edge: the network fails exactly when you need it
+
+| Ingest | Process | Edge |
+|---|---|---|
+| **Streams, not files.** Satellite scans every 1–10 min, model runs 4×/day, local sensors. Land them in Kafka so every consumer replays the same truth | **Compute next to the data.** Reanalysis is petabytes. Fine-tune and run GPU inference where the data lives; burst when a storm forms | **Keep working offline.** At a port or civil-protection office, a small node keeps the last forecast, downscales it and raises alerts when the link drops |
+| Streams for Apache Kafka · Camel | OpenShift AI · GPUs | Device Edge · MicroShift |
+
+> **What it is:** the data path from satellite to siren. **Why it matters:** landfall is when backhaul fails. **How an SA shows the value:** ask "what still works at your port office when the fibre is cut?" and show MicroShift serving the last forecast offline.
+
+---
+
+## Where Red Hat fits: making forecast models operable
+
+| The need | Red Hat building block |
+|---|---|
+| Run physics HPC and AI GPU work on one platform, on premises or in any cloud | Red Hat OpenShift on Red Hat Enterprise Linux |
+| Fine-tune, version, verify and serve forecast models | Red Hat OpenShift AI: pipelines, distributed training, KServe model serving |
+| Keep alerts running where the storm is when links fail | Red Hat Device Edge with MicroShift |
+| Add burst capacity the moment an advisory is issued | Ansible Automation Platform with Event-Driven Ansible |
+| Develop and test on a laptop, ship the same container | RHEL, Podman Desktop, UBI, OpenShift Local |
+| Use open models and frameworks without lock-in | ECMWF Anemoi, NVIDIA Earth-2 and the rest run as containers |
+
+It doesn't build the model. It gives you **one open hybrid platform** from the laptop to the supercomputer to the civil-protection office.
+
+---
+
+## What it costs: upstream is free to download, operations are not
+
+| Layer | Upstream | Commercial or Red Hat |
+|---|---|---|
+| AI models | GraphCast code Apache 2.0, weights non-commercial. AIFS CC BY 4.0. FourCastNet 3 Apache 2.0 | $0 to use AIFS or FourCastNet 3 commercially |
+| Data API | Open-Meteo free tier, non-commercial. Self-host AGPLv3 for $0 | Paid plans from about $29 a month |
+| Platform | Kubernetes or OKD: $0, you support it | ROSA: $0.171 per 4 vCPU-hour, or $667 a year on a 3-year term, plus control plane and EC2 |
+| MLOps | Kubeflow, KServe, Ray, vLLM: $0 | OpenShift AI: quoted |
+| Edge and automation | MicroShift, Ansible: $0 | Device Edge, Ansible Automation Platform: quoted |
+
+The subscription buys security patches, a supported lifecycle, certified GPU drivers, 24x7 support and IP indemnity.
+
+<!-- _footer: "Sources: AWS ROSA pricing (Nov 2026); Red Hat AI subscription guide (Jul 2026); Open-Meteo; Hugging Face model cards. Check current quotes." -->
+
+---
+
+## Live demo: physics vs AI on all 12 hurricanes of 2026
+
+![bg right:48% fit](assets/demo-replay.png)
+
+222 forecasts from GFS, AIGFS, IFS and AIFS, each run through the same tracker and scored against NHC's fixes. **AIFS 89 km** 72-h track error (IFS 114, GFS 143).
+
+1. **Storm replay** opens on Simon, 9 Oct 00Z
+2. **Peak wind:** Simon hits 134 kt; AIFS 42 kt, HAFS-A 112 kt
+3. **Auto tour,** or pick Trudy 14 Oct 00Z and Vance 24 Oct 12Z
+4. **Wind fields:** AI keeps the storm in place but smears the core
+5. **Season scorecard:** AI lower on track error, further below zero on intensity
+6. **How it runs:** the same container on a laptop and on OpenShift
+
+<!-- _footer: "Repo: github.com/nommsweyMX/weather-ai. Results 20 Jul–28 Oct 2026, 145 homogeneous cases. Not an official forecast." -->
+
+---
+
+## OpenShift demo: from Git repo to a live URL in six commands
+
+```bash
+oc login https://api.<cluster>:6443                       # 0 · any OpenShift 4.x cluster
+oc new-project wx-demo                                    # 1 · project and all objects
+oc apply -k deploy/openshift
+oc start-build wx-demo --follow                           # 2 · build the image in the cluster
+oc rollout status deploy/wx-web && oc get route wx-web    # 3 · wait, get the URL
+oc create job refresh-now --from=cronjob/wx-refresh       # 4 · optional: refresh from live open data
+```
+
+| Object | What it does | Resources |
+|---|---|---|
+| ImageStream, BuildConfig | Builds the Containerfile from GitHub on UBI 9 Python 3.12 | Build pod only while building |
+| Deployment wx-web | Serves the demo on port 8080, non-root | 50m CPU, 64 MiB, limit 256 MiB |
+| CronJob wx-refresh | 06:00 UTC daily: pulls, tracks, re-verifies | 1 CPU, 1 GiB, limit 3 GiB |
+| PVC wx-data | Shared data and download cache | 10 GiB |
+| Service, Route | HTTPS URL with edge TLS | None |
+
+About 5 minutes to build and roll out; 30 to 60 minutes for a first full refresh (about 20 GB). The BuildConfig builds `main`: merge the demo branch first.
+
+---
+
+## Beyond the US: why it matters in Mexico and at remote sites
+
+| | |
+|---|---|
+| **Sovereignty** | Government and utility data often must stay in Mexico: on premises, AWS Mexico Central (Jan 2025), Azure and Google in Querétaro |
+| **Independence** | US agency feeds and budgets can change. Mirror the open data and keep a model you can run yourself, such as AIFS |
+| **Disconnected** | Install from a local mirror with oc-mirror. Single-node OpenShift or MicroShift keeps serving at a port, a dam or a municipal office |
+| **Local scale** | Global models see 25 km. Puerto Vallarta's flood risk lives in the Pitillal, Cuale and Ameca basins |
+| **Cost** | AI forecasts run on one GPU, so a state or a municipality can afford its own |
+| **Skills** | The same OpenShift from Mexico City to the coast, run by a small team with Ansible |
+
+<!-- _footer: "Official warnings in Mexico: SMN-CONAGUA and Protección Civil." -->
+
+---
+
+## Hardware: from a laptop to a GPU node
+
+| Tier | Runs | Minimum | Recommended |
+|---|---|---|---|
+| 1 · Laptop | Demo page offline, Podman container, AIFS on CPU or GPU | 16 GB RAM; OpenShift Local needs 4 cores and 10.5 GB free | 32 GB RAM, Apple silicon or an NVIDIA GPU |
+| 2 · Single-node OpenShift | Full OpenShift demo | 4 vCPU, 16 GB, 120 GB | 8–16 cores, 32–64 GB, 500 GB NVMe |
+| 3 · Edge site | MicroShift, last forecast, local alerts | 2 cores, 2 GB, 10 GB | Fanless box, 4 cores, 8 GB, UPS, LTE or satellite |
+| 4 · AI model node | AIFS ensemble with OpenShift AI | 24 GB GPU (chunked) | 48 GB L40S or 80 GB A100/H100 |
+
+The demo itself needs no GPU.
+
+<!-- _footer: "Sources: Red Hat SNO docs (minimum profile); MicroShift docs; ECMWF aifs-ens-1.0 card; OpenShift Local 2.44 docs." -->
+
+---
+
+<!-- _class: lead -->
+
+# Part 6 · Beyond NOAA: the same pattern across federal accounts
+
+> Every agency that moves people, money, ships or inventory ahead of a storm is a forecast consumer. The pitch is the same: **earlier certainty about where, on a platform they already run.** These are discovery ideas to test with each account, not claims about what agencies do today.
+
+---
+
+## The federal map: who acts on a forecast, and what earlier certainty buys
+
+| Agency | The decision 3–5 days out | What a better track changes | Red Hat angle |
+|---|---|---|---|
+| **NOAA / NWS / NHC** | Watches, warnings, cones | Faster, cheaper guidance; more ensemble members | OpenShift AI for model serving next to HPC |
+| **DHS · FEMA** | Pre-position supplies, teams and generators | Stage to the right states, fewer double moves | Hybrid cloud; edge kits for incident sites |
+| **DHS · US Coast Guard** | Set port conditions, move cutters and aircraft | Close the right ports, keep others open | Disconnected OpenShift and MicroShift on cutters and stations |
+| **DHS · CBP** | Ports of entry, air and marine assets | Protect assets and keep trade moving | Edge, Ansible for site failover |
+| **DHS · CISA** | Warn critical infrastructure owners | Targeted, earlier sector notices | Streaming data, shared risk dashboards |
+| **Treasury · IRS** | Disaster filing relief, contact-centre and campus continuity | Plan staffing and relief notices before landfall | Same platform for forecasting demand and the tax AI they already run |
+| **DoD** | Sortie ships and aircraft from threatened bases | Fewer unnecessary sorties | Air-gapped and tactical edge OpenShift |
+| **USDA, DOE, HHS, VA, USACE** | Crops, grid, hospitals, dams and levees | Earlier, more local action | One model-serving pattern reused across missions |
+
+---
+
+<!-- _class: small -->
+
+## DHS: the clearest second customer after NOAA
+
+- **FEMA:** pre-positioning is a multi-day logistics bet. A track that is 400 km better at 96 hours, as with Trudy, decides which state gets the trucks.
+- **US Coast Guard:** hurricane port conditions are set days ahead and close ports to traffic. Better tracks mean the right ports close, and the rest keep moving.
+- **CBP and CISA:** protect ports of entry and air and marine assets, and give critical-infrastructure owners earlier, narrower warnings.
+- **Platform fit:** the same pattern as the laptop demo, but disconnected. A cutter or an incident site runs MicroShift with the last forecast; a regional OpenShift cluster runs the AI ensemble; Ansible scales both when an advisory drops.
+
+> **What it is:** AI forecasts feeding DHS logistics and port decisions. **Why it matters:** DHS spends its money moving assets before landfall; every unnecessary move is cost and readiness lost. **How an SA shows the value:** replay Trudy and Vance against the account's own staging plan: "on 14 October, which ports and depots would you have activated, and which would AIGFS have told you to hold?"
+
+---
+
+<!-- _class: small -->
+
+## IRS: a forecast consumer that doesn't know it yet
+
+- **Disaster relief:** the IRS routinely postpones filing and payment deadlines for taxpayers in FEMA-declared disaster areas. Earlier track certainty lets relief notices, systems changes and call-centre scripts be ready on day one.
+- **Contact-centre demand:** storms drive spikes in calls about relief, lost records and refunds. A forecast-driven staffing model shifts capacity before the surge.
+- **Campus and data-centre continuity:** processing sites and staff in storm-prone regions need continuity plans that trigger on a forecast, not on landfall.
+- **Platform fit:** the same OpenShift AI platform the IRS would use for tax AI (case selection, document understanding, demand forecasting) also serves a weather-driven demand model. One MLOps practice, many models.
+
+> **What it is:** weather as an input to tax operations. **Why it matters:** disaster periods are when service, fraud risk and public trust peak together. **How an SA shows the value:** pair this with the account's existing AI roadmap (see the Intelligent Tax Administration artifact) and propose one forecast-driven staffing pilot for next hurricane season.
+
+<!-- _footer: "IRS disaster relief postponements follow FEMA declarations (irs.gov, “Tax relief in disaster situations”). Staffing and continuity points are discovery ideas, not described IRS programmes." -->
+
+---
+
+## The account SA playbook
+
+| Step | What you do | Proof you leave behind |
+|---|---|---|
+| **1 · Discover** | Ask: which decisions do you make 3–5 days before a storm, and what did last season's cost? | A list of 3 decisions with an owner and a cost per day |
+| **2 · Show** | Replay Simon, Trudy and Vance, then the customer's own region, from your laptop | The scored comparison table for their storms |
+| **3 · Prove** | Run the same container on OpenShift Local, then on their cluster | A working Route inside their network |
+| **4 · Value** | Cost one day of one decision × days of head start | A one-page business case, ranges not points |
+| **5 · Expand** | Add OpenShift AI for AIFS serving, MicroShift at the edge, Ansible for burst | A roadmap across NOAA, DHS, Treasury and DoD accounts |
+
+> **What it is:** the motion that turns a weather demo into an account plan. **Why it matters:** every federal agency in the map has a storm-season decision and a platform team. **How an SA shows the value:** leave each meeting with a cost per day of delay, signed off by the person who owns the decision.
+
+---
+
+## Recorded walkthrough: two minutes, backup for the live demo
+
+<video src="media/ai-weather-demo-walkthrough.mp4" controls muted playsinline width="720"></video>
+
+Silent walkthrough ([media/ai-weather-demo-walkthrough.mp4](media/ai-weather-demo-walkthrough.mp4)). It covers GraphCast's internals, Weather Lab, the Open-Meteo call, the 2026 storm replay, Rachel, track skill, Simon, the architecture, ingest and edge, Red Hat building blocks and pricing.
+
+---
+
+<!-- _class: lead -->
+
+## Three things to remember
+
+1. **AI won the track, and track is what pays for advance planning.** For Simon, Trudy and Vance the AI models placed the storm better 1.5 to 4 days out, while the official and physics tracks pointed at the coast. Physics still owns intensity; hybrids win both.
+2. **It runs on a laptop now.** What took a supercomputer queue now runs in a UBI container on RHEL or Podman Desktop, and moves unchanged to OpenShift.
+3. **The bottleneck is the platform, and it's every agency's problem.** NOAA, DHS, IRS and DoD all act days before landfall. That's where account SAs and Red Hat come in.
+
+# Questions?
+
+<!--
+Close with three points. If asked about risk: name the concentration risk of relying on one vendor's model, AI's weakness on intensity and record extremes, and that these are research comparisons, not official verification.
+-->
+</script>
+<script type="application/json" id="embedded-laptop-session">{
+ "title": "Run your own AI hurricane forecast on a laptop with Red Hat tools",
+ "note": "Mock recording. The commands are real and come from the weather-ai repo, the Hugging Face AIFS-single-2.0-on-all-GPUs README and the Red Hat OpenShift Local docs. The output is shortened and illustrative; the verification numbers are the demo's real results.",
+ "chapters": [
+  {
+   "title": "1 · Replay a storm and score the models (no GPU)",
+   "steps": [
+    {
+     "n": "# RHEL 9 laptop, or macOS / Windows with Podman Desktop"
+    },
+    {
+     "p": "git clone https://github.com/nommsweyMX/weather-ai && cd weather-ai"
+    },
+    {
+     "o": "Cloning into 'weather-ai'... done."
+    },
+    {
+     "p": "podman build -t wx-demo -f Containerfile ."
+    },
+    {
+     "o": "STEP 1/11: FROM registry.access.redhat.com/ubi9/python-312:latest"
+    },
+    {
+     "o": "STEP 3/11: RUN pip install --no-cache-dir -r /tmp/requirements.txt"
+    },
+    {
+     "o": "COMMIT wx-demo"
+    },
+    {
+     "o": "Successfully tagged localhost/wx-demo:latest"
+    },
+    {
+     "n": "# Re-pull Trudy's forecasts from NOAA and ECMWF open data, track and verify"
+    },
+    {
+     "p": "podman run --rm -v wx-cache:/cache:Z wx-demo \\\n    python3 pipeline/build_season.py --cache /cache --storms 21E --out /tmp/out"
+    },
+    {
+     "o": "22 forecast cycles, 22 storm-cases"
+    },
+    {
+     "o": "[1/22] 2026-10-14 00Z 21E   GFS AIGFS IFS AIFS  (HTTP range reads: MSLP + 10 m wind)"
+    },
+    {
+     "o": "[2/22] 2026-10-14 12Z 21E   GFS AIGFS IFS AIFS"
+    },
+    {
+     "o": "  ..."
+    },
+    {
+     "o": "[22/22] 2026-10-19 00Z 21E  GFS AIGFS IFS AIFS"
+    },
+    {
+     "o": "Trudy 21E · forecast from 14 Oct 00Z · position at +96 h (18 Oct 00Z)",
+     "hl": true
+    },
+    {
+     "o": "  observed           17.9N 105.4W   offshore, moving NW along the coast",
+     "hl": true
+    },
+    {
+     "o": "  AIGFS  (AI)        17.8N 105.5W    20 km",
+     "hl": true
+    },
+    {
+     "o": "  AIFS   (AI)        19.0N 105.0W   129 km",
+     "hl": true
+    },
+    {
+     "o": "  IFS    (physics)   14.5N 103.0W   457 km",
+     "hl": true
+    },
+    {
+     "o": "  GFS    (physics)   16.3N 101.3W   478 km  off Guerrero/Michoacán",
+     "hl": true
+    },
+    {
+     "o": "  HAFS-A (physics)   16.0N 101.5W   465 km  (NOAA tracker, for reference)",
+     "hl": true
+    },
+    {
+     "o": "wrote /tmp/out"
+    }
+   ]
+  },
+  {
+   "title": "2 · Run ECMWF's AIFS yourself in a UBI 9 container",
+   "steps": [
+    {
+     "p": "cat Containerfile.aifs"
+    },
+    {
+     "o": "FROM registry.access.redhat.com/ubi9/python-312:latest"
+    },
+    {
+     "o": "RUN git clone --depth 1 https://github.com/huggingface/AIFS-single-2.0-on-all-GPUs aifs \\"
+    },
+    {
+     "o": " && pip install --no-cache-dir -r aifs/requirements.txt"
+    },
+    {
+     "o": "WORKDIR /opt/app-root/src/aifs"
+    },
+    {
+     "o": "ENTRYPOINT [\"python\", \"run_forecast.py\"]"
+    },
+    {
+     "p": "podman build -t aifs-laptop -f Containerfile.aifs ."
+    },
+    {
+     "o": "Successfully tagged localhost/aifs-laptop:latest"
+    },
+    {
+     "p": "podman run --rm -v hf-cache:/opt/app-root/src/.cache/huggingface:Z \\\n    aifs-laptop --lead-time 48 --fields 2t msl z_500"
+    },
+    {
+     "o": "Device: CPU (no GPU detected — inference will be slow)"
+    },
+    {
+     "o": "Downloading checkpoint ecmwf/aifs-single-2.0 (~1 GB) ... cached"
+    },
+    {
+     "o": "Downloading initial conditions (first time ~3–5 min) ... done"
+    },
+    {
+     "o": "Running AIFS Single 2.0: +6h +12h +18h +24h +30h +36h +42h +48h"
+    },
+    {
+     "o": "Saved 2t, msl, z_500 for 8 steps",
+     "hl": true
+    },
+    {
+     "n": "# NVIDIA laptop on RHEL: add --device nvidia.com/gpu=all (NVIDIA Container Toolkit)"
+    },
+    {
+     "n": "# Apple silicon: run natively in a Python 3.12 venv to use the GPU (MPS)"
+    }
+   ]
+  },
+  {
+   "title": "3 · Same container on OpenShift Local",
+   "steps": [
+    {
+     "p": "crc config set preset openshift      # 4 cores, 10.5 GB free RAM, 35 GB disk"
+    },
+    {
+     "p": "crc config set pull-secret-file ~/Downloads/pull-secret"
+    },
+    {
+     "p": "crc setup && crc start"
+    },
+    {
+     "o": "Started the OpenShift cluster."
+    },
+    {
+     "p": "eval $(crc oc-env) && oc login -u developer https://api.crc.testing:6443"
+    },
+    {
+     "p": "oc new-project wx-demo && oc apply -k deploy/openshift"
+    },
+    {
+     "o": "imagestream.image.openshift.io/wx-demo created"
+    },
+    {
+     "o": "buildconfig.build.openshift.io/wx-demo created"
+    },
+    {
+     "o": "persistentvolumeclaim/wx-data created"
+    },
+    {
+     "o": "deployment.apps/wx-web created"
+    },
+    {
+     "o": "service/wx-web created"
+    },
+    {
+     "o": "route.route.openshift.io/wx-web created"
+    },
+    {
+     "o": "cronjob.batch/wx-refresh created"
+    },
+    {
+     "p": "oc start-build wx-demo --follow"
+    },
+    {
+     "o": "Push successful"
+    },
+    {
+     "p": "oc get route wx-web -o jsonpath='{.spec.host}'"
+    },
+    {
+     "o": "wx-web-wx-demo.apps-crc.testing",
+     "hl": true
+    },
+    {
+     "n": "# Edge rehearsal: crc config set preset microshift  (2 cores, 4 GB)"
+    }
+   ]
+  }
+ ]
+}</script>

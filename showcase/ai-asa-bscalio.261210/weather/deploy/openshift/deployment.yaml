@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wx-web
+  annotations:
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"wx-demo:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"web\")].image"}]'
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate  # RWO volume
+  selector:
+    matchLabels: {app: wx-web}
+  template:
+    metadata:
+      labels: {app: wx-web}
+    spec:
+      containers:
+        - name: web
+          image: wx-demo:latest
+          env:
+            - {name: DATA_DIR, value: /data}
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: wx-data}

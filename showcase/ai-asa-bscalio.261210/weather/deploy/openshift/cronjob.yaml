@@ -1,0 +1,38 @@
+# Re-pulls every forecast and re-verifies the season once a day (06:00 UTC).
+# Run it now:  oc create job refresh-now --from=cronjob/wx-refresh
+# It shares the RWO volume with the web pod, so both must land on the same node
+# (the podAffinity below). With RWX storage you can drop the affinity.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wx-refresh
+  annotations:
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"wx-demo:latest"},"fieldPath":"spec.jobTemplate.spec.template.spec.containers[?(@.name==\"pipeline\")].image"}]'
+spec:
+  schedule: "0 6 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 10800
+      template:
+        spec:
+          restartPolicy: Never
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector: {matchLabels: {app: wx-web}}
+                  topologyKey: kubernetes.io/hostname
+          containers:
+            - name: pipeline
+              image: wx-demo:latest
+              command: [python3, pipeline/build_season.py, --cache, /data/.cache, --out, /data, --workers, "12"]
+              workingDir: /opt/app-root/src
+              resources:
+                requests: {cpu: "1", memory: 1Gi}
+                limits: {memory: 3Gi}
+              volumeMounts:
+                - {name: data, mountPath: /data}
+          volumes:
+            - name: data
+              persistentVolumeClaim: {claimName: wx-data}

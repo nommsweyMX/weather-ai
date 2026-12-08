@@ -1,0 +1,20 @@
+# Builds the Containerfile straight from GitHub inside the cluster:
+#   oc start-build wx-demo --follow
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: wx-demo
+spec:
+  source:
+    git:
+      uri: https://github.com/nommsweyMX/weather-ai
+      ref: main
+  strategy:
+    dockerStrategy:
+      dockerfilePath: Containerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: wx-demo:latest
+  triggers:
+    - type: ConfigChange

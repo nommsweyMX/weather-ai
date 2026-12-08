@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Season Replay Demo</title>
+<meta name="description" content="A self-playing screen simulation of the 2026 eastern Pacific hurricane season: terminal, chat assistant, cluster and judgement desk, every number from this repository's verification.">
+<link rel="stylesheet" href="__FONT_HREF__">
+<style>
+:root{--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--term-amber:#E6B45A;--term-red:#F08A80;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28);--sea:#EAF2F6;--land:#F1EBE7}
+:root[data-theme="dark"]{--ground:#0F141A;--surface:#161D25;--surface-2:#1E2731;--border:#2B3642;--border-strong:#41505F;--ink:#ECF0F4;--ink-2:#B9C3CE;--ink-3:#8E9AA7;--accent:#F0564F;--accent-ink:#FF8C85;--accent-wash:#3A1E1C;--steel:#6FB3D3;--steel-wash:#1C2E36;--amber:#E0A94E;--amber-wash:#352A17;--good:#5BC48F;--good-wash:#17301F;--violet:#B592E3;--violet-wash:#2A1F3A;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -14px rgba(0,0,0,.7);--sea:#1A2328;--land:#241C19}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,select{font:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.brand .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
+.brand b{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;font-size:1.05rem}
+.brand .sub{color:var(--ink-3);font-size:.82rem}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.controls button,.controls select{border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;line-height:1}
+.controls button:hover{background:var(--surface-2)}
+.controls #play{min-width:72px;font-weight:700;background:var(--accent);color:#fff;border-color:var(--accent)}
+.controls #play:hover{background:var(--accent-ink)}
+.progress{display:flex;gap:4px;padding:8px 20px 0;background:var(--surface)}
+.progress span{flex:1;height:5px;border-radius:3px;background:var(--border);cursor:pointer;position:relative;overflow:hidden}
+.progress span.done{background:var(--ink-3)}
+.progress span.active{background:var(--accent)}
+.progress span i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:var(--accent);display:block}
+.progress span.active i{transform:scaleX(1);transition:transform linear}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;padding:18px 20px 10px;max-width:1440px;margin:0 auto}
+.screen{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);background:var(--surface);height:min(780px,calc(100vh - 150px));min-height:480px}
+.screen .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface-2);font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.72rem;color:var(--ink-3);letter-spacing:.03em}
+.screen .bar .lights{display:inline-flex;gap:5px;margin-right:4px}
+.screen .bar .lights i{width:9px;height:9px;border-radius:50%;background:var(--border-strong);display:block}
+.screen .bar .kind{text-transform:uppercase;font-weight:700;color:var(--ink-2)}
+.screen .bar .stitle{color:var(--ink);font-family:"Red Hat Text",sans-serif;font-size:.85rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.chip{display:inline-block;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap;line-height:1.5}
+.chip.real{color:var(--good);background:var(--good-wash);border-color:var(--good)}
+.chip.representative{color:var(--amber);background:var(--amber-wash);border-color:var(--amber)}
+.chip.scripted{color:var(--violet);background:var(--violet-wash);border-color:var(--violet)}
+.chip.derived{color:var(--steel);background:var(--steel-wash);border-color:var(--steel)}
+.screen .bar .pan{display:none;font-size:.62rem;color:var(--ink-3);letter-spacing:.04em}
+@media (max-width:900px){.screen.pans .bar .pan{display:inline}}
+.body{flex:1;min-height:0;overflow:auto;padding:14px 16px 18px;scroll-behavior:smooth;overscroll-behavior:contain}
+.body.terminal{background:var(--term-bg);color:var(--term-ink);font-family:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;line-height:1.5}
+.body.terminal .chip{float:right;margin:2px 0 0 8px}
+.body.terminal .chip.real{background:transparent}
+.body.terminal .chip.representative{background:transparent}
+.term-line{white-space:pre;min-height:1.2em}
+.term-line.cmd{color:#fff;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.term-line.cmd .ps1{color:var(--term-green);margin-right:8px}
+.term-line.cmd .caret{display:inline-block;width:.6em;height:1.05em;background:var(--term-ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-line.dim{color:var(--term-dim)}
+.term-line.ok{color:var(--term-green)}
+.term-line.key{color:var(--term-blue)}
+.term-line.warn{color:var(--term-amber)}
+.term-line.err{color:var(--term-red)}
+.term-line.head{color:var(--term-red);font-weight:700}
+.term-line.note{color:var(--term-amber);margin-top:6px;white-space:pre-wrap}
+.term-line.wrap{white-space:pre-wrap;word-break:break-all}
+.term-line.note::before{content:"# "}
+.body.chat{background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.turn{max-width:min(92%,720px);display:flex;flex-direction:column;gap:4px}
+.turn.user{align-self:flex-end;align-items:flex-end}
+.turn .who{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.turn .bubble{padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);font-size:.95rem;line-height:1.5;word-break:break-word}
+.turn.user .bubble{background:var(--steel-wash);border-color:var(--steel);border-bottom-right-radius:4px}
+.turn.assistant .bubble{border-bottom-left-radius:4px}
+.turn.tool .bubble{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.76rem;background:var(--term-bg);color:var(--term-ink);border-color:var(--term-border);white-space:pre-wrap}
+.turn.tool .bubble .call{color:var(--term-blue)}
+.turn .bubble .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink-3);margin-right:4px;animation:bounce 1s infinite}
+.turn .bubble .dots i:nth-child(2){animation-delay:.15s}.turn .bubble .dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.body.desk{background:var(--surface-2);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.card.in{opacity:1;transform:none}
+.card h4{margin:0 0 6px;font-family:"Red Hat Display",sans-serif;font-size:.95rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--ink-2)}
+.card li{margin:3px 0}
+.card .form{margin-top:10px;border-top:1px dashed var(--border-strong);padding-top:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.85rem}
+.card .form b{color:var(--ink-3);font-weight:500;font-family:"Red Hat Mono",monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.card .form .sig{font-family:"Red Hat Display",sans-serif;font-weight:900;color:var(--accent);font-size:1.1rem}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.narr{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.eyebrow{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eyebrow .rung{padding:1px 8px;border-radius:999px;color:#fff;font-weight:700}
+.narr h2{margin:6px 0 6px;font-family:"Red Hat Display",sans-serif;font-size:1.15rem;letter-spacing:-.01em;line-height:1.25}
+.narr p{margin:0;color:var(--ink-2);font-size:.92rem}
+.ladder{display:grid;gap:4px}
+.ladder .r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:.8rem;color:var(--ink-3);opacity:.7}
+.ladder .r b{font-family:"Red Hat Mono",monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.ladder .r.on{opacity:1;border-color:var(--c);box-shadow:inset 4px 0 0 var(--c);color:var(--ink-2)}
+.ladder .r.on b{color:var(--c)}
+.mapwrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.mapwrap svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--sea)}
+.mapwrap .legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-family:"Red Hat Mono",monospace;font-size:.66rem;color:var(--ink-3)}
+.mapwrap .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.mapwrap .legend .cap{flex-basis:100%}
+.honesty{max-width:1440px;margin:0 auto;padding:6px 20px 28px;color:var(--ink-3);font-size:.8rem;line-height:1.5;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:flex-start}
+.honesty .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.honesty p{margin:0;flex:1 1 420px}
+.honesty a{color:var(--ink-2)}
+@media (max-width:900px){
+  body{font-size:14px}
+  .top{padding:10px 14px;gap:8px}
+  .brand .sub{display:none}
+  .controls{width:100%;justify-content:space-between}
+  .controls button,.controls select{padding:8px 10px}
+  .progress{padding:8px 14px 0}
+  .stage{grid-template-columns:1fr;gap:12px;padding:12px 14px 6px}
+  .side{order:-1;gap:10px}
+  .ladder{display:none}
+  .screen{min-height:0;height:auto}
+  .body{max-height:62vh;padding:12px}
+  .body.terminal{font-size:.72rem}
+  .body.desk{grid-template-columns:1fr}
+  .turn{max-width:100%}
+  .mapwrap{order:2}
+  .honesty{padding:6px 14px 24px}
+}
+@media (max-width:900px) and (orientation:landscape){.body{max-height:70vh}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span><b>__TITLE__</b><span class="sub" id="subtitle"></span></div>
+  <div class="controls">
+    <button id="restart" title="Restart (R)" aria-label="Restart">&#8634;</button>
+    <button id="prev" title="Previous scene (left arrow)" aria-label="Previous scene">&#8249;</button>
+    <button id="play" title="Play or pause (space)">Play</button>
+    <button id="next" title="Next scene (right arrow)" aria-label="Next scene">&#8250;</button>
+    <select id="speed" title="Speed"><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option><option value="8">8x</option></select>
+    <button id="theme" title="Light or dark (D)" aria-label="Toggle theme">&#9680;</button>
+  </div>
+</header>
+<nav class="progress" id="progress" aria-label="Scenes"></nav>
+<main class="stage">
+  <section class="screen" aria-live="polite">
+    <div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="kind" id="kind">terminal</span><span class="stitle" id="stitle"></span><span class="pan">pans sideways</span><span class="chip" id="truth"></span></div>
+    <div class="body terminal" id="body"></div>
+  </section>
+  <aside class="side">
+    <div class="narr">
+      <div class="eyebrow">Scene <span id="snum"></span><span class="rung" id="srung"></span></div>
+      <h2 id="stitle2"></h2>
+      <p id="narration"></p>
+    </div>
+    <div class="ladder" id="ladder"></div>
+    <div class="mapwrap"><svg id="map" viewBox="0 0 340 300" role="img" aria-label="Map of the storm track and the model forecasts"></svg><div class="legend" id="legend"></div></div>
+  </aside>
+</main>
+<footer class="honesty">
+  <div class="chips"><span class="chip real">real</span><span class="chip derived">derived</span><span class="chip representative">representative</span><span class="chip scripted">scripted</span></div>
+  <p id="honesty"></p>
+</footer>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const N = D.scenes.length;
+let cur = 0, playing = false, speed = 1, token = 0, timer = null, done = false;
+const sleep = ms => new Promise(r => { timer = setTimeout(r, ms / speed); });
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+$('subtitle').textContent = D.subtitle;
+$('honesty').textContent = D.meta.honesty;
+$('progress').innerHTML = D.scenes.map((s, i) => `<span data-i="${i}" title="${esc(s.title)}"><i></i></span>`).join('');
+$('progress').addEventListener('click', e => { const t = e.target.closest('span[data-i]'); if (t) go(+t.dataset.i); });
+$('ladder').innerHTML = D.rungs.map(r => `<div class="r" data-r="${esc(r.id)}" style="--c:${esc(r.colour)}"><b>${esc(r.label)}</b><span>${esc(r.weather)}</span></div>`).join('');
+
+function setMeta(i) {
+  const s = D.scenes[i];
+  const rung = D.rungs.find(r => r.id === s.rung) || {};
+  $('snum').textContent = `${i + 1} of ${N}`;
+  $('srung').textContent = s.rung; $('srung').style.background = rung.colour || 'var(--ink-3)';
+  $('stitle').textContent = s.title; $('stitle2').textContent = s.title;
+  $('narration').textContent = s.narration;
+  $('kind').textContent = s.kind === 'desk' ? 'judgement desk' : s.kind === 'chat' ? 'chat assistant' : 'terminal';
+  const truths = [...new Set(s.steps.map(t => t.truth))];
+  $('truth').className = 'chip ' + truths[0]; $('truth').textContent = truths.join(' + ');
+  document.querySelectorAll('.ladder .r').forEach(el => el.classList.toggle('on', el.dataset.r === s.rung));
+  document.querySelectorAll('.progress span').forEach((el, j) => { el.classList.toggle('done', j < i); el.classList.toggle('active', j === i); });
+  drawMap(s.map);
+}
+
+// ---------------------------------------------------------------- map
+function drawMap(m) {
+  const svg = $('map'); const M = D.map; const [lat0, lat1, lon0, lon1] = M.box;
+  const W = 340, H = 300;
+  const X = lon => (lon - lon0) / (lon1 - lon0) * W, Y = lat => (lat1 - lat) / (lat1 - lat0) * H;
+  const show = new Set(m.show || []);
+  let out = '';
+  const grid = [];
+  for (let la = Math.ceil(lat0); la <= lat1; la += 2) if (Y(la) < H - 12) grid.push(`<line x1="0" x2="${W}" y1="${Y(la)}" y2="${Y(la)}"/><text x="3" y="${Y(la) - 2}">${la}N</text>`);
+  for (let lo = Math.ceil(lon0); lo <= lon1; lo += 4) grid.push(`<line y1="0" y2="${H}" x1="${X(lo)}" x2="${X(lo)}"/><text x="${X(lo) + 2}" y="${H - 3}">${Math.abs(lo)}W</text>`);
+  out += `<g stroke="var(--border)" stroke-width=".6" font-family="Red Hat Mono,monospace" font-size="7" fill="var(--ink-3)">${grid.join('')}</g>`;
+  if (show.has('coast')) {
+    const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + X(p[1]).toFixed(1) + ' ' + Y(p[0]).toFixed(1)).join(' ');
+    out += `<path d="${path(M.coast)} L ${W} 0 L ${W} ${Y(M.coast[0][0])} Z" fill="var(--land)" stroke="none"/>`;
+    out += `<path d="${path(M.coast)}" fill="none" stroke="var(--ink-3)" stroke-width="1.1"/>`;
+    out += `<path d="${path(M.baja)} Z" fill="var(--land)" stroke="var(--ink-3)" stroke-width="1.1"/>`;
+    out += `<text x="${W - 4}" y="12" text-anchor="end" font-family="Red Hat Mono,monospace" font-size="7" fill="var(--ink-3)">coast sketched by hand</text>`;
+  }
+  if (show.has('obs')) {
+    const o = M.obs;
+    out += `<polyline points="${o.map(p => X(p[2]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--ink-2)" stroke-width="1.6" stroke-linejoin="round"/>`;
+    out += o.map(p => `<circle cx="${X(p[2])}" cy="${Y(p[1])}" r="${Math.max(1.2, p[3] / 45)}" fill="var(--ink-2)" opacity=".85"><title>${esc(p[0])} ${p[3]} kt</title></circle>`).join('');
+    const first = o[0], last = o[o.length - 1];
+    out += `<text x="${X(first[2]) + 4}" y="${Y(first[1]) + 12}" font-family="Red Hat Mono,monospace" font-size="7" fill="var(--ink-2)">${first[0].slice(5, 10)} first fix</text>`;
+    out += `<text x="${X(last[2]) - 4}" y="${Y(last[1]) - 5}" text-anchor="end" font-family="Red Hat Mono,monospace" font-size="7" fill="var(--ink-2)">${last[0].slice(5, 10)}</text>`;
+  }
+  if (show.has('fcst')) {
+    const keyRows = [];
+    for (const [model, track] of Object.entries(M.fcst)) {
+      const c = M.colours[model] || 'var(--ink-3)';
+      const lim = m.lead != null ? m.lead : 72;
+      const tr = track.filter(p => p[0] <= lim);
+      out += `<polyline points="${tr.map(p => X(p[2]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="${model === 'AIFS' || model === 'AIGFS' ? '' : '4 2'}" opacity=".9"/>`;
+      out += tr.filter(p => p[0] % 24 === 0).map(p => `<circle cx="${X(p[2])}" cy="${Y(p[1])}" r="1.8" fill="${c}"/>`).join('');
+      if (m.lead != null) {
+        const p = track.find(q => q[0] === m.lead);
+        if (p) { out += `<circle cx="${X(p[2])}" cy="${Y(p[1])}" r="4.5" fill="none" stroke="${c}" stroke-width="1.6"/>`; keyRows.push([c, model, p]); }
+      }
+    }
+    let obsAt = null;
+    if (m.lead != null && show.has('obs')) {
+      const t0 = Date.parse(D.meta.init.replace('Z', ':00Z')), valid = new Date(t0 + m.lead * 3600e3).toISOString().slice(0, 16) + 'Z';
+      obsAt = M.obs.find(q => q[0] === valid);
+      if (obsAt) out += `<circle cx="${X(obsAt[2])}" cy="${Y(obsAt[1])}" r="5.5" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+    }
+    const s0 = M.fcst.AIFS[0];
+    out += `<text x="${X(s0[2]) + 8}" y="${Y(s0[1]) + 13}" font-family="Red Hat Mono,monospace" font-size="7" fill="var(--ink-3)">start ${D.meta.init.slice(5, 13)}Z</text>`;
+    if (m.lead != null) {
+      const km = (a, b) => { const R = 6371, r = Math.PI / 180, dp = (b[0] - a[0]) * r, dl = (b[1] - a[1]) * r, x = Math.sin(dp / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dl / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(x))); };
+      const rows = keyRows.map(([c, model, p]) => [c, `${model.padEnd(6)} ${String(p[3]).padStart(3)} kt` + (obsAt ? `  ${String(km([p[1], p[2]], [obsAt[1], obsAt[2]])).padStart(3)} km off` : '')]);
+      if (obsAt) rows.push(['var(--ink)', `obs    ${String(obsAt[3]).padStart(3)} kt`]);
+      const bh = 12 + rows.length * 10 + 4, bw = obsAt ? 118 : 86, bx = 6, by = H - bh - 14;
+      out += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="var(--surface)" stroke="var(--border)" opacity=".94"/>`;
+      out += `<text x="${bx + 6}" y="${by + 9}" font-family="Red Hat Mono,monospace" font-size="6.5" font-weight="700" fill="var(--ink-2)">+${m.lead} h, rings on the map</text>`;
+      rows.forEach(([c, t], i) => { out += `<circle cx="${bx + 9}" cy="${by + 16 + i * 10}" r="2.6" fill="none" stroke="${c}" stroke-width="1.4"/><text x="${bx + 15}" y="${by + 18.5 + i * 10}" font-family="Red Hat Mono,monospace" font-size="6.5" fill="${c}" xml:space="preserve">${t}</text>`; });
+    }
+  }
+  if (show.has('place')) {
+    const p = M.place;
+    out += `<g><path d="M${X(p.lon)} ${Y(p.lat) - 6} l2 4 4 .5 -3 3 .8 4.2 -3.8 -2 -3.8 2 .8 -4.2 -3 -3 4 -.5z" fill="var(--accent)"/><text x="${X(p.lon) + 7}" y="${Y(p.lat) - 4}" font-family="Red Hat Display,sans-serif" font-size="8" font-weight="700" fill="var(--accent-ink)">${esc(p.name)}</text></g>`;
+  }
+  svg.innerHTML = out;
+  const leg = [];
+  if (show.has('obs')) leg.push(`<span><i style="background:var(--ink-2)"></i>observed fixes, dot size by wind</span>`);
+  if (show.has('fcst')) for (const [model, c] of Object.entries(M.colours)) if (M.fcst[model]) leg.push(`<span><i style="background:${esc(c)}"></i>${esc(model)} (${esc((D.meta.models[model] || {}).family || '')})</span>`);
+  if (m.lead != null) leg.push(`<span class="cap">rings mark +${m.lead} h from cycle ${D.meta.init}; tracks drawn to that hour</span>`);
+  else if (show.has('fcst')) leg.push(`<span class="cap">forecast tracks drawn to +72 h from cycle ${D.meta.init}</span>`);
+  if (!show.size) leg.push(`<span class="cap">the cluster scene has no map; the storm is unchanged</span>`);
+  $('legend').innerHTML = leg.join('');
+}
+
+// ---------------------------------------------------------------- panes
+function line(parent, cls, text) {
+  const el = document.createElement('div'); el.className = 'term-line ' + cls + (text.length > 100 && !/^\S+(\s{2,}\S+){2,}/.test(text) ? ' wrap' : ''); el.textContent = text; parent.appendChild(el); return el;
+}
+async function typeInto(el, text, perChar, tok) {
+  if (perChar <= 0) { el.textContent = text; return; }
+  for (let i = 1; i <= text.length; i++) { if (tok !== token) return; el.textContent = text.slice(0, i); await sleep(perChar); }
+}
+function scrollEnd(body) { body.scrollTop = body.scrollHeight; }
+
+async function playTerminal(s, body, tok, animate) {
+  for (const st of s.steps) {
+    panHint();
+    const cmd = line(body, 'cmd', '');
+    const ps1 = document.createElement('span'); ps1.className = 'ps1'; ps1.textContent = '$'; cmd.appendChild(ps1);
+    const txt = document.createElement('span'); cmd.appendChild(txt);
+    const chip = document.createElement('span'); chip.className = 'chip ' + st.truth; chip.textContent = st.truth; cmd.appendChild(chip);
+    if (animate) { const caret = document.createElement('span'); caret.className = 'caret'; cmd.appendChild(caret); await typeInto(txt, st.cmd, 22, tok); caret.remove(); if (tok !== token) return; await sleep(380); }
+    else txt.textContent = st.cmd;
+    const per = animate ? Math.min(55, 1500 / Math.max(1, st.out.length)) : 0;
+    for (const [cls, text] of st.out) { if (tok !== token) return; line(body, cls, text); scrollEnd(body); if (per) await sleep(per); }
+    if (st.note) { if (animate) await sleep(250); if (tok !== token) return; line(body, 'note', st.note); scrollEnd(body); }
+    if (animate) await sleep(1300);
+    if (tok !== token) return;
+  }
+}
+
+async function playChat(s, body, tok, animate) {
+  for (const st of s.steps) {
+    const t = document.createElement('div'); t.className = 'turn ' + st.role;
+    const who = document.createElement('div'); who.className = 'who';
+    who.innerHTML = `<span>${st.role === 'user' ? 'you' : st.role === 'tool' ? esc(st.label || 'tool') : 'assistant'}</span><span class="chip ${esc(st.truth)}">${esc(st.truth)}</span>`;
+    const b = document.createElement('div'); b.className = 'bubble';
+    t.appendChild(who); t.appendChild(b); body.appendChild(t); scrollEnd(body);
+    if (st.role === 'user') {
+      if (animate) { await typeInto(b, st.text, 16, tok); if (tok !== token) return; await sleep(500); } else b.textContent = st.text;
+    } else if (st.role === 'tool') {
+      if (st.call) { const c = document.createElement('div'); c.className = 'call'; b.appendChild(c); if (animate) { await typeInto(c, st.call, 8, tok); if (tok !== token) return; } else c.textContent = st.call; }
+      if (st.result) {
+        const r = document.createElement('div'); b.appendChild(r);
+        if (st.call && animate) await sleep(450);
+        const rows = st.result.split('\n'); const per = animate ? Math.min(45, 1400 / rows.length) : 0;
+        for (let i = 0; i < rows.length; i++) { if (tok !== token) return; r.textContent = rows.slice(0, i + 1).join('\n'); scrollEnd(body); if (per) await sleep(per); }
+      }
+      if (animate) await sleep(900);
+    } else {
+      if (animate) { b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; await sleep(900); if (tok !== token) return; b.innerHTML = ''; }
+      if (animate) {
+        const words = st.text.split(' ');
+        for (let i = 0; i < words.length; i++) { if (tok !== token) return; b.textContent = words.slice(0, i + 1).join(' '); scrollEnd(body); await sleep(Math.min(42, 5200 / words.length)); }
+        if (st.label) { const l = document.createElement('div'); l.className = 'who'; l.style.marginTop = '2px'; l.textContent = st.label; t.appendChild(l); }
+        await sleep(1600);
+      } else { b.textContent = st.text; if (st.label) { const l = document.createElement('div'); l.className = 'who'; l.textContent = st.label; t.appendChild(l); } }
+    }
+    scrollEnd(body);
+    if (tok !== token) return;
+  }
+}
+
+async function playDesk(s, body, tok, animate) {
+  for (const st of s.steps) {
+    const c = document.createElement('div'); c.className = 'card';
+    let html = `<h4>${esc(st.title)}<span class="chip ${esc(st.truth)}">${esc(st.truth)}</span></h4><ul>${st.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+    if (st.form) html += `<div class="form">${st.form.map(([k, v]) => `<b>${esc(k)}</b><span class="${v === '✓' ? 'sig' : ''}">${esc(v)}</span>`).join('')}</div>`;
+    c.innerHTML = html; body.appendChild(c);
+    if (animate) { await sleep(60); c.classList.add('in'); scrollEnd(body); await sleep(1900); } else c.classList.add('in');
+    if (tok !== token) return;
+  }
+}
+
+async function renderScene(i, animate) {
+  const tok = ++token; clearTimeout(timer);
+  if (!Number.isFinite(i)) i = 0;
+  cur = i; done = false; setMeta(i);
+  const s = D.scenes[i]; const body = $('body');
+  body.className = 'body ' + s.kind; body.innerHTML = ''; body.scrollTop = 0;
+  if (s.kind === 'terminal') await playTerminal(s, body, tok, animate);
+  else if (s.kind === 'chat') await playChat(s, body, tok, animate);
+  else await playDesk(s, body, tok, animate);
+  if (tok !== token) return;
+  panHint();
+  if (playing) {
+    await sleep(animate ? 2200 : 3200); if (tok !== token) return;
+    if (i + 1 < N) renderScene(i + 1, true); else { setPlaying(false); done = true; }
+  }
+}
+function panHint() { const b = $('body'); document.querySelector('.screen').classList.toggle('pans', b.scrollWidth > b.clientWidth + 2); }
+function setPlaying(p) { playing = p; $('play').textContent = p ? 'Pause' : 'Play'; document.body.classList.toggle('playing', p); }
+function go(i, animate) { i = Math.max(0, Math.min(N - 1, i)); renderScene(i, animate === undefined ? playing : animate); window.scrollTo({ top: 0 }); }
+function play() { if (playing) return; setPlaying(true); renderScene(done ? 0 : cur, true); }
+function pause() { setPlaying(false); token++; clearTimeout(timer); renderScene(cur, false); }
+
+$('play').onclick = () => playing ? pause() : play();
+$('prev').onclick = () => go(cur - 1);
+$('next').onclick = () => go(cur + 1);
+$('restart').onclick = () => { setPlaying(true); renderScene(0, true); };
+$('speed').onchange = e => { speed = +e.target.value; e.target.blur(); };
+$('theme').onclick = () => { const h = document.documentElement; const t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; h.setAttribute('data-theme', t); try { localStorage.setItem('wx-theme', t); } catch (e) {} };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); playing ? pause() : play(); }
+  else if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1);
+  else if (e.key === 'r' || e.key === 'R') $('restart').onclick(); else if (e.key === 'd' || e.key === 'D') $('theme').onclick();
+});
+(function swipe() { let x0 = null, y0 = null; const st = document.querySelector('.stage');
+  st.addEventListener('touchstart', e => { const b = e.target.closest('.body'); if (b && b.scrollWidth > b.clientWidth + 2) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  st.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true }); })();
+try { if (localStorage.getItem('wx-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+window.__demo = { go: i => go(i, false), play, pause, finish: () => renderScene(cur, false), scene: () => cur, count: N, setSpeed: v => { speed = v; $('speed').value = String(v); } };
+const start = new URLSearchParams(location.search);
+const still = start.get('autoplay') === '0' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const want = parseInt(start.get('scene'), 10);
+if (Number.isFinite(want)) go(want - 1, false); else if (still) renderScene(0, false); else play();
+</script>
+</body>
+</html>
