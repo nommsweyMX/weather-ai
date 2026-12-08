@@ -5,7 +5,8 @@
  "total_minutes": 23.0,
  "leave_behind": [
   "presentation/two-kinds-of-ai/companion.html",
-  "docs/two-kinds-of-ai.md"
+  "docs/two-kinds-of-ai.md",
+  "presentation/two-kinds-of-ai/demo.html"
  ],
  "graphic_data": {
   "wxchain": [
@@ -253,7 +254,7 @@
   ],
   "hurricanes_meta": {
    "season": "2026 eastern Pacific, 12 hurricanes, forecasts verified against NHC fixes",
-   "cases": "145 homogeneous cases at 72 h, 182 at 48 h",
+   "cases": "145 homogeneous cases at 72 h; 48 h bias on all cases, n = 175 to 195",
    "source": "demo/data/season.js, generated 2026-12-04"
   }
  },
@@ -414,13 +415,14 @@
    "bullets": [
     "**Same start, different engine.** Each AI model is paired with the physics model that shares its analysis: AIGFS with GFS at NOAA, AIFS with IFS at ECMWF; the comparison isolates the forecast engine",
     "**AI wins on where.** Mean 72-hour track error on the same 145 cases: AIFS 89 km, IFS 114 km, AIGFS 121 km, GFS 143 km; each AI model beat its physics sibling from 12 hours on",
-    "**AI loses on how strong.** At 48 hours the AI models ran 41 and 30 kt too weak against about 21 kt for the physics pair and 5 kt for HAFS-A, the 2 km hurricane model",
+    "**AI loses on how strong.** At 48 hours the AI models ran 41 and 30 kt too weak against about 20 kt for the physics pair and 5 kt for HAFS-A, the 2 km hurricane model",
     "**Hurricane Simon, 9 October 00Z:** AIFS 34 km off at 72 hours against 119 km for IFS and 206 km for GFS, while forecasting a 42 kt peak for a storm that reached 134 kt",
-    "**The lesson is hybrid, not replacement:** the learned model for the track, physics or a corrected model for intensity, and a person reading both before anything is issued"
+    "**The lesson is hybrid, not replacement:** the learned model for the track, physics or a corrected model for intensity, and a person reading both before anything is issued",
+    "**See it run:** demo.html beside this talk replays these numbers as a self-playing screen simulation: terminal, chat assistant, cluster, judgement desk; labs/season/run.sh is the same thing as a lab"
    ],
    "graphic": "hurricanes",
    "graphic_key": "hurricanes",
-   "notes": "This is the slide that makes the abstract concrete, and every number on it comes from this repository's own pipeline: pipeline/build_season.py pulls the open model output and the NHC fixes, tracks every forecast with the same code, and writes demo/data/season.js, which the chart reads. Say what the pairing means: AIGFS is NOAA's GraphCast-architecture model started from the same NOAA analysis as GFS, and AIFS is ECMWF's learned model started from the same ECMWF analysis as IFS, so the only thing that differs inside each pair is the forecast engine. Then read the two charts. On the left the AI bars are shorter at every lead time, and AIFS had the smallest 72-hour error for ten of the twelve hurricanes. On the right the AI bars are far below zero: a 25 km grid trained on smoothed reanalysis blurs the eyewall, so the models see the storm in the right place and call it a tropical storm when it is a category four. HAFS-A, the 2 km physics nest, gets the strength. Land it on the hybrid line and on the demo: the Storm replay tab shows Simon drawing in, forecast by forecast.",
+   "notes": "This is the slide that makes the abstract concrete, and every number on it comes from this repository's own pipeline: pipeline/build_season.py pulls the open model output and the NHC fixes, tracks every forecast with the same code, and writes demo/data/season.js, which the chart reads. Say what the pairing means: AIGFS is NOAA's GraphCast-architecture model started from the same NOAA analysis as GFS, and AIFS is ECMWF's learned model started from the same ECMWF analysis as IFS, so the only thing that differs inside each pair is the forecast engine. Then read the two charts. On the left the AI bars are shorter at every lead time, and AIFS had the smallest 72-hour error for ten of the twelve hurricanes. On the right the AI bars are far below zero: a 25 km grid trained on smoothed reanalysis blurs the eyewall, so the models see the storm in the right place and call it a tropical storm when it is a category four. HAFS-A, the 2 km physics nest, gets the strength. Land it on the hybrid line and on the demo: the Storm replay tab shows Simon drawing in, forecast by forecast. If there is time, open demo.html beside this talk: it replays the same numbers as a screen simulation, first the query tool over season.js, then the three ways a chat assistant answers the crew question, then the cluster resources behind the tool, then the desk where a person decides, and last the lab you can run yourself. Every pane carries a label saying whether its lines are real tool output, numbers derived from the data, representative pipeline or cluster output, or scripted assistant words.",
    "sources": [
     "demo/data/season.js (generated 2026-12-04)",
     "pipeline/build_season.py",

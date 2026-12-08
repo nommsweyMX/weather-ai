@@ -143,6 +143,19 @@ gateway with identity, token quotas and showback.
   swipe on a phone).
 - `presentation/two-kinds-of-ai/companion.html` and `docs/two-kinds-of-ai.md`: the same arc in
   prose, with every figure, the sources read and a verify-before-quoting list.
+- `presentation/two-kinds-of-ai/demo.html`: the season as a self-playing screen simulation in
+  eleven scenes (terminal, chat assistant, cluster, judgement desk), every pane labelled real,
+  derived, representative or scripted. Space plays, arrows move, D is dark; it fits a phone, where
+  terminal tables pan sideways.
+- `labs/season/run.sh`: the same scenes as a lab in the kit's format. `LAB_MODE=simulate` (the
+  default) prints them anywhere. `LAB_MODE=live` runs `tools/ask.py` for real against
+  `demo/data/season.js`; the pipeline rebuild is only ever shown; the cluster steps run only when
+  `oc` is on the path and logged in (they post `labs/season/question.json`), and are shown
+  otherwise. `LAB_PACE=step` waits for Enter between commands when a terminal is attached.
+- `tools/ask.py`: the query tool the demo calls (`--season`, `--scorecard`, `--storm 20E --init
+  2026-10-09T00:00Z --lead 72 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23`, `--json`).
+- `tools/build-season-demo.py`: regenerates `demo/season-demo.json`, the lab and the player from
+  season.js; `--check` fails when a committed real line no longer matches the data.
 - `presentation/two-kinds-of-ai/talk.json` and `companion.json`: the sources of truth. Edit them,
   then run `python3 tools/build-brief.py --outline presentation/two-kinds-of-ai/talk.json --out presentation/two-kinds-of-ai/index.html --font-css ../../demo/fonts/fonts.css`
   and the matching `--essay` command (see the top of `tools/build-brief.py`).

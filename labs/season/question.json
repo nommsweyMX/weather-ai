@@ -1,0 +1,50 @@
+{
+ "model": "agency-assistant",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Will Hurricane Simon hit Puerto Vallarta this weekend? I have a crew to position."
+  }
+ ],
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "get_forecast_guidance",
+    "description": "Model guidance for a named storm from the season archive: positions, winds and distance to a place at one lead time. Not an official forecast.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "storm": {
+       "type": "string",
+       "description": "storm id, for example 20E"
+      },
+      "init": {
+       "type": "string",
+       "description": "forecast cycle, for example 2026-10-09T00:00Z"
+      },
+      "lead_h": {
+       "type": "integer",
+       "description": "lead time in hours"
+      },
+      "place": {
+       "type": "string"
+      },
+      "lat": {
+       "type": "number"
+      },
+      "lon": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "storm",
+      "init",
+      "lead_h"
+     ]
+    }
+   }
+  }
+ ],
+ "tool_choice": "auto"
+}
