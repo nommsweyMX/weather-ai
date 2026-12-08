@@ -60,6 +60,7 @@ button,select{font:inherit}
 .term-line.err{color:var(--term-red)}
 .term-line.head{color:var(--term-red);font-weight:700}
 .term-line.note{color:var(--term-amber);margin-top:6px;white-space:pre-wrap}
+.term-line.wrap{white-space:pre-wrap;word-break:break-all}
 .term-line.note::before{content:"# "}
 .body.chat{background:var(--surface);display:flex;flex-direction:column;gap:12px}
 .turn{max-width:min(92%,720px);display:flex;flex-direction:column;gap:4px}
@@ -257,7 +258,7 @@ function drawMap(m) {
 
 // ---------------------------------------------------------------- panes
 function line(parent, cls, text) {
-  const el = document.createElement('div'); el.className = 'term-line ' + cls; el.textContent = text; parent.appendChild(el); return el;
+  const el = document.createElement('div'); el.className = 'term-line ' + cls + (text.length > 100 && !/^\S+(\s{2,}\S+){2,}/.test(text) ? ' wrap' : ''); el.textContent = text; parent.appendChild(el); return el;
 }
 async function typeInto(el, text, perChar, tok) {
   if (perChar <= 0) { el.textContent = text; return; }
