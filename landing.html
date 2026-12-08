@@ -45,14 +45,25 @@ footer.site a{color:#92c5f9}
 .five div{padding:16px 18px}.five div+div{border-left:1px solid var(--line)}
 .five b{display:block;font:700 18px "Red Hat Display",sans-serif;margin-bottom:6px}
 .five p{margin:0;font-size:15px}.five div:last-child{background:light-dark(#fce3e3,#2a1515)}.five div:last-child b{color:var(--red)}
-.bites{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:b}
-.bites li{border:1px solid var(--line);border-top:6px solid var(--grey);padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px}
-.bites li+li{border-left:0}
-.bites li:nth-child(1){border-top-color:#f9a8a8}.bites li:nth-child(2){border-top-color:#f56e6e}.bites li:nth-child(3){border-top-color:#ee0000}.bites li:nth-child(4){border-top-color:#a60000}.bites li:nth-child(5){border-top-color:#5f0000}
+.bites{list-style:none;padding:0;margin:24px 0;display:grid;gap:16px}
+.bites>li{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,1.4fr);border:1px solid var(--line);border-left:8px solid var(--grey);background:var(--card)}
+.bites>li>*{padding:16px 18px}
+.bites>li:nth-child(1){border-left-color:#f9a8a8}.bites>li:nth-child(2){border-left-color:#f56e6e}.bites>li:nth-child(3){border-left-color:#ee0000}.bites>li:nth-child(4){border-left-color:#a60000}.bites>li:nth-child(5){border-left-color:#5f0000}
+.bh{display:flex;flex-direction:column;gap:6px}
 .bites .n{font:700 13px "Red Hat Text";color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.bites h3{font-size:19px;margin:0}
+.bites h3{font-size:20px;margin:0}
 .bites .t{font:500 14px "Red Hat Mono",monospace;color:var(--red)}
-.bites dl{margin:0;font-size:14px}.bites dt{font-weight:700;margin-top:6px}.bites dd{margin:0;color:var(--muted)}
+.bites dl{margin:0;font-size:14px}.bites dt{font-weight:700;margin-top:6px}.bites dt:first-child{margin-top:0}.bites dd{margin:0;color:var(--muted)}
+.bites dd.say{color:var(--ink);font-style:italic}
+.land{background:light-dark(#fce3e3,#2a1515);font-size:14px}
+.land>b{display:block;font:700 16px "Red Hat Display",sans-serif;color:var(--red);margin-bottom:6px}
+.land p{margin:0 0 6px;display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:8px}
+.land p span{font-weight:700}
+.land p.vr{border-top:1px solid color-mix(in srgb,var(--red) 35%,transparent);padding-top:6px;margin:6px 0 0}
+.vkey{border-top:4px solid var(--redsolid);background:var(--soft);padding:16px 18px;margin:8px 0 0}
+.vkey h3{font-size:18px}
+.vk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:12px}
+.vk4 b{font-family:"Red Hat Display",sans-serif;display:block;margin-bottom:4px}.vk4 p{margin:0;font-size:14px}
 .pod{border-top:1px solid var(--line)}
 .podhead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
 .podhead .tag{font:700 13px "Red Hat Text";background:#151515;color:#fff;padding:3px 10px;text-transform:uppercase;letter-spacing:.06em}
@@ -75,9 +86,9 @@ footer.site a{color:#92c5f9}
 .fig-n{font:700 clamp(28px,3.4vw,42px)/1 "Red Hat Display",sans-serif;white-space:nowrap}.fig-n.red{color:var(--red)}
 .fig-l{font-size:14px;color:var(--muted);margin-top:6px}
 .alt{background:var(--soft)}
-@media(max-width:1000px){.bites{grid-template-columns:minmax(0,1fr)}.bites li+li{border-left:1px solid var(--line);border-top-width:6px}.five{grid-template-columns:minmax(0,1fr)}.five div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:1000px){.bites>li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bites>li>.land{grid-column:1/-1}.vk4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.five{grid-template-columns:minmax(0,1fr)}.five div+div{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:900px){.hero,.lead-uc,.calc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.w5 div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:700px){.bites>li,.vk4{grid-template-columns:minmax(0,1fr)}.land p{grid-template-columns:minmax(0,1fr);gap:0}.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.w5 div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;max-width:40%}}
 </style>
 
@@ -115,36 +126,80 @@ footer.site a{color:#92c5f9}
 <div><b>Who</b><p>Agencies that must commit people, ships, money or supplies three to five days before landfall. The buyer is the mission owner who makes that call; the user is the platform team that already runs OpenShift.</p></div>
 <div><b>What</b><p>Open AI weather models (ECMWF AIFS, NOAA AIGFS, Google GraphCast) in a UBI container on Red Hat OpenShift AI, scored against physics models for the agency's own storms and wired into the decisions it already makes.</p></div>
 <div><b>Why</b><p>Track decides where to move things, and this season AI tracks were 3 to 20 times closer at three to four days out. A good "where" a day earlier is a day more to act calmly. It is decision support beside NHC, never a replacement for official warnings.</p></div>
-<div><b>How</b><p>Bite by bite. A laptop replay in an hour, the agency's own storm in a day, the same container inside their walls in two weeks, a shadow season, then production and edge. Every bite leaves proof and has a clear exit.</p></div>
+<div><b>How</b><p>Bite by bite. A laptop replay in an hour, the agency's own storm in a day, the same container inside their walls in two weeks, a shadow season, then production and edge. Every bite leaves proof, has a clear exit, and lands value for life, property and commerce.</p></div>
 <div><b>Cost of doing nothing</b><p>Decisions keep waiting for certainty that arrives late, so the costliest moves happen in a rush, in the wrong place, or twice. And the agency ends up buying AI weather later as someone else's black box instead of running it on its own platform.</p></div>
 </div>
 </div></section>
 
 <section class="band" id="bites"><div class="wrap">
 <h2>The bite-by-bite approach</h2>
-<p class="lead">Nobody buys a forecast platform on the first call. Each bite is small, proves one thing, and earns the next. Stop after any bite and the customer still keeps something useful.</p>
+<p class="lead">Nobody buys a forecast platform on the first call. Each bite is small, proves one thing, and earns the next. Stop after any bite and the customer still keeps something useful. Each bite has a line to say and a "Land it": why it matters for life, property and commerce, and the value it realizes.</p>
 <ol class="bites">
-<li><span class="n">Bite 1</span><h3>Replay a storm</h3><span class="t">1 hour · a laptop</span>
-<dl><dt>What you run</dt><dd>Podman Desktop and the UBI demo image, or just the HTML demo. Replay Simon, Trudy and Vance.</dd>
+<li><div class="bh"><span class="n">Bite 1</span><h3>Replay a storm</h3><span class="t">1 hour · a laptop</span></div>
+<dl class="bd"><dt>What you run</dt><dd>Podman Desktop and the UBI demo image, or just the HTML demo. Replay Simon, Trudy and Vance.</dd>
 <dt>Proof left behind</dt><dd>A scored AI vs physics comparison on screen.</dd>
-<dt>Exit when</dt><dd>The mission owner says "show me ours".</dd></dl></li>
-<li><span class="n">Bite 2</span><h3>Their storm, their sites</h3><span class="t">1–2 days · laptop or OpenShift Local</span>
-<dl><dt>What you run</dt><dd>Replay a storm that hit their region, with their ports, depots or facilities on the map.</dd>
+<dt>Exit when</dt><dd>The mission owner says "show me ours".</dd>
+<dt>Say it</dt><dd class="say">"Three days before Simon, the open AI track was 34 km off. The best physics model was 119 km off."</dd></dl>
+<div class="land"><b>Land it</b>
+<p><span>Life</span>A better "where" three days out is time to move the people who take longest to move: patients, the elderly, people in custody.</p>
+<p><span>Property</span>Tropical cyclones are the costliest US disaster type: $23.0B per billion-dollar event since 1980.</p>
+<p><span>Commerce</span>Ports, plants and offices close on the track. A track 85 km closer closes fewer of them.</p>
+<p class="vr"><span>Value realized</span>Moves the conversation from models to money: the account starts counting what a storm costs it.</p></div></li>
+
+<li><div class="bh"><span class="n">Bite 2</span><h3>Their storm, their sites</h3><span class="t">1–2 days · laptop or OpenShift Local</span></div>
+<dl class="bd"><dt>What you run</dt><dd>Replay a storm that hit their region, with their ports, depots or facilities on the map.</dd>
 <dt>Proof left behind</dt><dd>Their decision timeline next to the AI and physics tracks.</dd>
-<dt>Exit when</dt><dd>One named decision, its owner and its cost per day.</dd></dl></li>
-<li><span class="n">Bite 3</span><h3>Inside their walls</h3><span class="t">1–2 weeks · their dev cluster</span>
-<dl><dt>What you run</dt><dd>The same container on OpenShift Local, then their cluster, with a mirror of NOAA and ECMWF open data or a disconnected bundle.</dd>
+<dt>Exit when</dt><dd>One named decision, its owner and its cost per day.</dd>
+<dt>Say it</dt><dd class="say">"On the storm you remember, here is the day you could have known where it was going."</dd></dl>
+<div class="land"><b>Land it</b>
+<p><span>Life</span>Shows which of their sites, and the people in them, would have had an extra day.</p>
+<p><span>Property</span>Assets moved or protected before landfall, not repaired after.</p>
+<p><span>Commerce</span>Closures and service cuts limited to the sites actually in the path.</p>
+<p class="vr"><span>Value realized</span>Their own baseline: staff-days lost, resources pulled from other missions, services interrupted, on one real storm.</p></div></li>
+
+<li><div class="bh"><span class="n">Bite 3</span><h3>Inside their walls</h3><span class="t">1–2 weeks · their dev cluster</span></div>
+<dl class="bd"><dt>What you run</dt><dd>The same container on OpenShift Local, then their cluster, with a mirror of NOAA and ECMWF open data or a disconnected bundle.</dd>
 <dt>Proof left behind</dt><dd>A working Route inside their network on a UBI base.</dd>
-<dt>Exit when</dt><dd>The platform team signs off on running it.</dd></dl></li>
-<li><span class="n">Bite 4</span><h3>Shadow season</h3><span class="t">1 season · OpenShift AI + a GPU</span>
-<dl><dt>What you run</dt><dd>Serve the AIFS ensemble every cycle, publish beside official guidance, score every storm automatically.</dd>
+<dt>Exit when</dt><dd>The platform team signs off on running it.</dd>
+<dt>Say it</dt><dd class="say">"It runs on the platform you already accredit. No new vendor in the middle of a storm."</dd></dl>
+<div class="land"><b>Land it</b>
+<p><span>Life</span>The forecast stays available to decision makers when links fail mid-storm.</p>
+<p><span>Property</span>Mission data and services stay on their own accredited platform.</p>
+<p><span>Commerce</span>No dependence on an outside service at the moment it is busiest.</p>
+<p class="vr"><span>Value realized</span>Removes an impediment to services and reuses a platform they have paid for, so new spend stays near zero.</p></div></li>
+
+<li><div class="bh"><span class="n">Bite 4</span><h3>Shadow season</h3><span class="t">1 season · OpenShift AI + a GPU</span></div>
+<dl class="bd"><dt>What you run</dt><dd>Serve the AIFS ensemble every cycle, publish beside official guidance, score every storm automatically.</dd>
 <dt>Proof left behind</dt><dd>A season scorecard against their own decisions.</dd>
-<dt>Exit when</dt><dd>The decision owner asks for it in the ops brief.</dd></dl></li>
-<li><span class="n">Bite 5</span><h3>Operate and extend</h3><span class="t">Next fiscal year · fleet and edge</span>
-<dl><dt>What you run</dt><dd>MicroShift at ports, ships and incident sites; Ansible to burst on an advisory; Advanced Cluster Management for the fleet. Reuse for heat, flood and winter storms.</dd>
+<dt>Exit when</dt><dd>The decision owner asks for it in the ops brief.</dd>
+<dt>Say it</dt><dd class="say">"Let's count, storm by storm, the decisions an earlier track would have changed."</dd></dl>
+<div class="land"><b>Land it</b>
+<p><span>Life</span>Counts evacuations and moves that could have started a day earlier, or been avoided.</p>
+<p><span>Property</span>Scores staging done once, in the right place.</p>
+<p><span>Commerce</span>Scores closures and service cuts that weren't needed.</p>
+<p class="vr"><span>Value realized</span>A scorecard in all four value terms. Disaster costs land on every level: FEMA Public Assistance pays at least 75%, and state and local budgets carry the rest.</p></div></li>
+
+<li><div class="bh"><span class="n">Bite 5</span><h3>Operate and extend</h3><span class="t">Next fiscal year · fleet and edge</span></div>
+<dl class="bd"><dt>What you run</dt><dd>MicroShift at ports, ships and incident sites; Ansible to burst on an advisory; Advanced Cluster Management for the fleet. Reuse for heat, flood and winter storms.</dd>
 <dt>Proof left behind</dt><dd>A line in the continuity plan.</dd>
-<dt>Exit when</dt><dd>It is how they plan, not a project.</dd></dl></li>
+<dt>Exit when</dt><dd>It is how they plan, not a project.</dd>
+<dt>Say it</dt><dd class="say">"Build it once for hurricanes and every mission that watches the weather uses it."</dd></dl>
+<div class="land"><b>Land it</b>
+<p><span>Life</span>Earlier, calmer evacuation and sheltering calls every season, at edge sites too.</p>
+<p><span>Property</span>Supplies and equipment staged once, in the right place.</p>
+<p><span>Commerce</span>Ports, trade and services reopen sooner; fewer closures that weren't needed.</p>
+<p class="vr"><span>Value realized</span>Recurring, budgeted value in the continuity plan, reused for heat, flood and winter storms.</p></div></li>
 </ol>
+<div class="vkey">
+<h3>Value realization: the four numbers to ask every account for</h3>
+<div class="vk4">
+<div><b>Lost productivity</b><p>Staff-days and operating days lost to closures, evacuations and moves. Ask: how many people were out, for how long?</p></div>
+<div><b>Government costs</b><p>Municipal, state and federal. FEMA Public Assistance pays at least 75% of eligible costs; the 25% non-federal share falls on state and local budgets.</p></div>
+<div><b>Disruption to services</b><p>Hours that ports, offices, payments, courts or contact centres were down or degraded, and the backlog after.</p></div>
+<div><b>Diversion of resources</b><p>People, aircraft, vehicles and money pulled from other missions to respond, including moves made twice.</p></div>
+</div>
+<p class="note">Sources: NOAA NCEI billion-dollar disasters, 1980–2024 (tropical cyclones: $1,543.2B total, $23.0B per event, 7,211 deaths, CPI-adjusted), via <a href="https://www.climate.gov/news-features/blogs/beyond-data/2024-active-year-us-billion-dollar-weather-and-climate-disasters">climate.gov</a>. FEMA Public Assistance cost share (<a href="https://www.fema.gov/print/txt/node/331617">fema.gov</a>). Evacuation alone cost North Carolina ocean counties about $1M to $50M per storm depending on intensity and policy, less than the often-quoted "$1 million per mile" (<a href="https://appstate.figshare.com/articles/journal_contribution/One_Million_Dollars_per_Mile_The_Opportunity_Costs_of_Hurricane_Evacuation/29869358">Whitehead, 2003</a>). "A track 85 km closer" is Simon at 72 h, AIFS vs IFS, one cycle.</p>
+</div>
 <div class="sa">
 <div><b>What it is</b><p>A five-step adoption path from a laptop demo to an operational, edge-ready forecast service.</p></div>
 <div><b>Why it matters</b><p>Each bite fits a budget someone already has. No procurement until bite 4, and each step de-risks the next.</p></div>
