@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Will it rain tomorrow? The takeaways</title>
+<link rel="stylesheet" href="../../demo/fonts/fonts.css">
+<style>
+:root{--vw:min(1vw,14.4px);--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--info:#C2410C;--blue:#1D4ED8;--gold:#D99A00;--amber-ink:#7F5207;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E4EFF5;--amber:#96620A;--amber-wash:#FAF1DC;--good:#1E7A55;--good-wash:#E3F2EA;--violet:#5B2E91;--violet-wash:#EEE7F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
+:root[data-theme="dark"]:not([data-wx-theme="light"]),:root[data-wx-theme="dark"]{--ground:#0F141A;--surface:#161D25;--surface-2:#1E2731;--border:#2B3642;--border-strong:#41505F;--ink:#ECF0F4;--ink-2:#B9C3CE;--ink-3:#8E9AA7;--accent:#FF5747;--info:#F08A5C;--blue:#8FB0FF;--gold:#F2C14E;--amber-ink:#E5AB4B;--accent-ink:#FF7A6B;--accent-wash:#3A1613;--steel:#6FBCD8;--steel-wash:#132A34;--amber:#E5AB4B;--amber-wash:#33260F;--good:#4FC1A0;--good-wash:#12352A;--violet:#A78BDA;--violet-wash:#251438;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px -14px rgba(0,0,0,.8);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Red Hat Text","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+h1,h2,h3,h4{font-family:"Red Hat Display","Red Hat Text",system-ui,sans-serif;margin:0;line-height:1.08;letter-spacing:-.018em;text-wrap:balance}
+p{margin:0}a{color:var(--accent-ink)}
+.mono,code,kbd{font-family:"Red Hat Mono",ui-monospace,monospace}
+.eyebrow{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-3)}
+.wrap{flex:1;display:flex;flex-direction:column;padding:22px 28px 12px;gap:12px;max-width:1260px;margin:0 auto;width:100%}
+.stage{width:100%;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:clamp(26px,calc(3.2*var(--vw)),50px);display:none;flex-direction:column;overflow:hidden}
+.slide[data-active="true"]{display:flex}
+.rule{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--accent)}
+.head{display:flex;flex-direction:column;gap:7px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.head .meta{display:flex;align-items:center;gap:12px}
+.head .min{font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;color:var(--accent-ink);border:1px solid var(--accent);border-radius:100px;padding:1px 8px}
+.slide h2{font-size:clamp(1.35rem,calc(2.3*var(--vw)),2.2rem);font-weight:800;max-width:30ch}
+.lede{color:var(--ink-2);font-size:clamp(.88rem,var(--vw),1.05rem);max-width:84ch;margin-top:2px}
+.body{flex:1;min-height:0;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(14px,calc(1.8*var(--vw)),30px);align-items:stretch}
+.body.nogfx{grid-template-columns:1fr}
+.body.wide{grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr)}
+ul.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+ul.pts li{position:relative;padding-left:18px;font-size:clamp(.8rem,calc(.92*var(--vw)),.98rem);color:var(--ink-2);line-height:1.42}
+ul.pts li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+ul.pts li b{color:var(--ink)}
+.gfx{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.gfx svg{width:100%;height:auto;max-height:100%;display:block}
+.gfx svg text{font-family:"Red Hat Text",system-ui,sans-serif}
+.slidenum{position:absolute;right:clamp(26px,calc(3.2*var(--vw)),50px);top:calc(clamp(26px,calc(3.2*var(--vw)),50px) + 2px);font-family:"Red Hat Mono",monospace;font-size:.62rem;color:var(--ink-3);letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:"Red Hat Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid;border-radius:100px;padding:2px 9px 2px 7px;white-space:nowrap;line-height:1.5}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.red{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-wash)}
+.chip.green{color:var(--good);border-color:var(--good);background:var(--good-wash)}
+.chip.violet{color:var(--violet);border-color:var(--violet);background:var(--violet-wash)}
+.chip.steel{color:var(--steel);border-color:var(--steel);background:var(--steel-wash)}
+.title-slide{justify-content:center}
+.title-slide h2{font-size:clamp(1.6rem,calc(3.1*var(--vw)),2.8rem);font-weight:900;letter-spacing:-.03em;max-width:22ch}
+.title-slide .kicker{color:var(--ink-2);font-size:clamp(.9rem,calc(1.1*var(--vw)),1.05rem);max-width:70ch;margin-top:12px}
+.title-slide .hosts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.title-slide .host{border:1px solid var(--border-strong);border-radius:100px;padding:5px 14px;font-family:"Red Hat Mono",monospace;font-size:.72rem;font-weight:600;color:var(--ink-2)}
+.title-slide .host:first-child{border-color:var(--accent);color:var(--accent-ink)}
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;margin-top:18px;max-width:1000px}
+.agenda div{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:baseline;font-size:.78rem;color:var(--ink-2);border-bottom:1px solid var(--border);padding:4px 0}
+.agenda i{font-style:normal;font-family:"Red Hat Mono",monospace;font-size:.68rem;color:var(--accent)}
+.agenda span.m{font-family:"Red Hat Mono",monospace;font-size:.64rem;color:var(--ink-3)}
+.agenda.four{grid-template-columns:repeat(4,1fr);max-width:none;gap:0 14px;margin-top:12px}.agenda.four div{font-size:.7rem;padding:2px 0;line-height:1.3}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.checklist div{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface-2);font-size:.84rem;color:var(--ink-2);display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}
+.checklist div::before{content:"✓";font-family:"Red Hat Mono",monospace;font-weight:700;color:var(--good)}
+.notes{border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;background:var(--surface);padding:12px 16px;font-size:.86rem;color:var(--ink-2);max-height:28vh;overflow:auto}
+.notes b{font-family:"Red Hat Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px}
+.notes .src{display:block;margin-top:8px;font-family:"Red Hat Mono",monospace;font-size:.66rem;color:var(--ink-3);word-break:break-all}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:"Red Hat Mono",monospace;font-size:.68rem;color:var(--ink-3)}
+.bar .grp{display:flex;gap:6px;align-items:center}
+button.ghost{appearance:none;background:transparent;border:1px solid var(--border);color:var(--ink-2);border-radius:5px;padding:5px 9px;font-family:"Red Hat Mono",monospace;font-size:.68rem;cursor:pointer}
+button.ghost:hover{border-color:var(--border-strong);color:var(--ink)}
+kbd{border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font-size:.66rem;color:var(--ink-2);background:var(--surface)}
+.stage:fullscreen{border:0;border-radius:0}
+.stage::backdrop{background:var(--ground)}
+.verify{margin-top:10px;border:1px dashed var(--border-strong);border-radius:8px;padding:8px 12px;font-size:.76rem;color:var(--ink-2);background:var(--surface-2)}
+.verify b{color:var(--amber);font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+/* Small or short screens: the 16:9 stage becomes a scrolling card, graphics pan sideways, swipe moves between slides. */
+@media (max-width:900px),(max-height:560px){
+.wrap{padding:10px 16px 8px;gap:8px}
+.stage{aspect-ratio:auto;height:auto;min-height:calc(100vh - 70px)}
+.slide{position:relative;inset:auto;padding:18px 16px 24px;overflow:visible;min-height:calc(100vh - 70px)}
+.slide h2{max-width:none;font-size:clamp(1.25rem,5.2vw,1.9rem)}
+.lede{font-size:.95rem;max-width:none}
+.head{padding-right:54px}
+.title-slide .eyebrow{display:block;padding-right:54px}
+.body,.body.wide{display:flex;flex-direction:column;gap:14px;padding-top:12px}
+ul.pts li{font-size:.93rem}
+.gfx{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:6px 6px 2px}
+.gfx svg{width:620px;min-width:620px;max-height:none}
+.gfx::after{content:"drag sideways to pan the graphic";display:block;position:sticky;left:0;text-align:center;font-family:"Red Hat Mono",monospace;font-size:.6rem;letter-spacing:.08em;color:var(--ink-3);padding:4px 0 2px}
+.title-slide{justify-content:flex-start}
+.title-slide h2{font-size:clamp(1.45rem,6.6vw,2.4rem);max-width:none}
+.title-slide .kicker{font-size:.95rem}
+.agenda,.agenda.four{grid-template-columns:1fr;gap:0;max-width:none}
+.agenda div,.agenda.four div{font-size:.8rem;padding:6px 0}
+.checklist{grid-template-columns:1fr}
+.slidenum{top:12px;right:14px}
+.notes{max-height:none}
+.verify{font-size:.8rem}
+.bar{flex-wrap:wrap;justify-content:center;gap:8px}.bar .hint{display:none}
+button.ghost{padding:10px 16px;font-size:.8rem}
+}
+@media (max-width:420px){.gfx svg{width:560px;min-width:560px}}
+
+/* layout: one quiet column of white cards on a cool grey ground; red only as a small mark, steel for emphasis, green for the recap */
+.essay{width:100%;max-width:920px;min-width:0;margin:0 auto;padding-block:26px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.essay .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:16px}
+.essay .crumbs{display:flex;gap:6px;flex-wrap:wrap}
+.essay .crumbs a,.essay .themebtn{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;color:var(--ink-2);text-decoration:none;border:1px solid var(--border);border-radius:100px;padding:5px 12px;background:var(--surface);line-height:1.6}
+.essay .crumbs a:hover,.essay .themebtn:hover,.essay .crumbs a:focus-visible,.essay .themebtn:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.essay .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 2px rgba(23,30,39,.04)}
+.essay header.hero{padding:clamp(22px,4vw,40px);margin-bottom:16px;border-top:5px solid var(--accent)}
+.essay h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:900;letter-spacing:-.03em;max-width:22ch;margin-top:10px}
+.essay .standfirst{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--ink-2);max-width:62ch;margin-top:14px;line-height:1.55}
+.essay .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.7rem;color:var(--ink-3);letter-spacing:.04em}
+.essay nav.toc{padding:16px 20px 14px;margin:0 0 22px}
+.essay nav.toc b{display:block;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.essay nav.toc ol{margin:0;padding-left:1.5em;columns:2;column-gap:28px;font-size:.92rem;color:var(--ink-2)}
+.essay nav.toc li{padding:2px 0;break-inside:avoid}
+.essay nav.toc a{color:var(--ink-2);text-decoration:none}.essay nav.toc a:hover{color:var(--accent-ink)}
+.essay section.sec{padding:clamp(18px,3vw,32px);margin:0 0 22px;scroll-margin-top:16px}
+.essay .sec-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.essay .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-wash);color:var(--accent-ink);font-family:"Red Hat Mono",ui-monospace,monospace;font-weight:700;font-size:.92rem;display:grid;place-items:center;letter-spacing:.02em}
+.essay h2{font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:800;max-width:30ch;line-height:1.12}
+.essay .sec-meta{margin-top:7px;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.essay .sec-body p{max-width:68ch;font-size:1.04rem;line-height:1.66;margin:0 0 15px;color:var(--ink)}
+.essay figure{margin:20px 0 22px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);padding:0;overflow:hidden;max-width:100%}
+.essay .fig-bar{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
+.essay .fig-bar b{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.essay .fig-acts{display:flex;gap:6px;flex-wrap:wrap}
+.essay .fig-acts a,.essay .fig-acts button{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.06em;text-decoration:none;color:var(--ink-2);border:1px solid var(--border-strong);border-radius:100px;padding:3px 10px;background:var(--surface);cursor:pointer;line-height:1.6}
+.essay .fig-acts a:hover,.essay .fig-acts button:hover,.essay .fig-acts a:focus-visible,.essay .fig-acts button:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.essay .figwrap{padding:12px;background:var(--surface);overflow-x:auto}
+.essay .figwrap svg{width:100%;height:auto;display:block}
+.essay figure svg text{font-family:"Red Hat Text",system-ui,sans-serif}
+.essay figcaption{padding:10px 14px 12px;font-size:.84rem;color:var(--ink-2);line-height:1.45}
+.essay aside.pull{margin:20px 0;padding:16px 18px 16px 54px;position:relative;border-radius:12px;background:var(--steel-wash);border-left:4px solid var(--steel);max-width:100%}
+.essay aside.pull .q{position:absolute;left:16px;top:4px;font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:3rem;line-height:1;color:var(--steel);opacity:.55}
+.essay aside.pull p{font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:clamp(1.08rem,1.7vw,1.32rem);font-weight:700;line-height:1.32;margin:0;color:var(--ink);max-width:42ch;letter-spacing:-.01em}
+.essay aside.recap{margin:22px 0 0;border:1px solid var(--border);border-left:5px solid var(--good);border-radius:12px;background:var(--good-wash);padding:16px 18px 14px}
+.essay .recap-head .eyebrow{color:var(--good)}
+.essay .recap-head b{display:block;font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:1.08rem;font-weight:800;margin:6px 0 10px;line-height:1.3;max-width:52ch;letter-spacing:-.01em}
+.essay .recap ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.essay .recap li{position:relative;padding-left:26px;font-size:.95rem;line-height:1.5;color:var(--ink);max-width:70ch}
+.essay .recap li::before{content:"";position:absolute;left:5px;top:.42em;width:6px;height:11px;border:solid var(--good);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.essay section.takeaways{border-top:5px solid var(--steel)}
+.essay section.takeaways .num{font-size:1.25rem;background:var(--good-wash);color:var(--good)}
+.essay .lines{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:ln}
+.essay .lines li{counter-increment:ln;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)}
+.essay .lines li::before{content:counter(ln,decimal-leading-zero);flex:none;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.72rem;font-weight:700;color:var(--steel);margin-top:.25em;min-width:2ch}
+.essay .lines a{color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.45}
+.essay .lines a b{color:var(--ink);font-weight:800}
+.essay .lines a:hover b{color:var(--accent-ink)}
+.essay .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.essay .btn{font-family:"Red Hat Text",system-ui,sans-serif;font-weight:700;font-size:.92rem;text-decoration:none;border-radius:100px;padding:9px 18px;background:var(--accent);color:var(--ground);border:1px solid var(--accent)}
+.essay .btn.ghost{background:var(--surface);color:var(--accent-ink)}
+.essay .btn:hover,.essay .btn:focus-visible{filter:brightness(.92);outline:none}
+.essay .appendix h2{font-size:1.25rem}
+.essay .appendix p{max-width:70ch;font-size:.96rem;line-height:1.6;color:var(--ink-2);margin:0 0 12px}
+.essay .verifybox{border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--ink-2);background:var(--amber-wash);max-width:100%}
+.essay .verifybox ul{margin:6px 0 0;padding-left:1.2em}.essay .verifybox li{margin:4px 0;max-width:80ch}
+.essay .verifybox b{color:var(--amber-ink);font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+.essay ul.srcs{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.7rem;color:var(--ink-3);padding-left:1.2em;word-break:break-all;margin-top:14px}.essay ul.srcs a{color:var(--ink-3)}
+.essay table{border-collapse:collapse;width:100%;min-width:760px;font-size:.8rem;margin:10px 0 6px}
+.essay th,.essay td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.essay th{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.essay td.n,.essay th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.74rem;white-space:nowrap}
+.essay td.s{color:var(--ink-2)}
+.essay .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:4px 10px}
+.essay footer{margin-top:28px;padding:16px 20px;font-size:.84rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.essay footer a{color:var(--accent-ink);text-decoration:none;font-weight:700}
+.tk-intro{max-width:68ch;font-size:1.04rem;line-height:1.6;color:var(--ink-2);margin:0 0 18px}
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0 0 22px}
+.tk{border:1px solid var(--border);border-top:4px solid var(--steel);border-radius:12px;padding:14px 16px 12px;background:var(--surface);min-width:0;break-inside:avoid}
+.tk .n{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:700}
+.tk h3{font-size:1.02rem;font-weight:800;margin:6px 0 4px;line-height:1.25}
+.tk .line{font-size:.92rem;color:var(--ink-2);line-height:1.45;margin:0 0 10px}
+.tk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.tk li{position:relative;padding-left:20px;font-size:.88rem;line-height:1.45;color:var(--ink)}
+.tk li::before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:2px;border:2px solid var(--good)}
+.tk-q{border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:12px;background:var(--amber-wash);padding:16px 18px 14px;margin:0 0 22px}
+.tk-q .eyebrow{color:var(--amber-ink)}
+.tk-q ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:.96rem;line-height:1.5}
+.tk-print{font-size:.86rem;color:var(--ink-3);margin:0 0 18px}
+@media print{
+  :root[data-theme="dark"],:root[data-wx-theme="dark"]{--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E4EFF5;--amber:#96620A;--amber-wash:#FAF1DC;--amber-ink:#7F5207;--good:#1E7A55;--good-wash:#E3F2EA;--violet:#5B2E91;--violet-wash:#EEE7F7;--info:#C2410C;--blue:#1D4ED8;--gold:#D99A00}
+  html,body{background:#fff!important}
+  .essay .num,.tk,.tk-q,.essay aside.recap,.essay aside.pull,.essay .verifybox,.essay figure{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .essay footer a[href$=".html"],.essay .crumbs{display:none}
+  .essay{max-width:none;padding:0}
+  .essay .card,.essay section.sec,.tk{box-shadow:none}
+  .essay figure,.essay aside.recap,.tk,.tk-q,.essay .lines li{break-inside:avoid}
+  .essay .topbar,.essay nav.toc,.essay .fig-acts,.essay .cta,.tk-print,.lb,.essay .sec-meta{display:none!important}
+  .essay .card,.essay section.sec{border:0;border-radius:0;padding:0;margin:0 0 10px}
+  .essay header.hero{border-top:3px solid var(--accent);padding:8px 0 10px;margin-bottom:8px}
+  .essay h1{font-size:1.6rem;margin-top:6px}.essay .standfirst{font-size:.92rem;margin-top:8px}.essay .meta{margin-top:8px}
+  .essay .sec-head{margin-bottom:8px;padding-bottom:6px;gap:10px}.essay .num{width:30px;height:30px;font-size:.78rem}.essay h2{font-size:1.2rem}
+  .tk-intro{font-size:.9rem;margin-bottom:10px}
+  .tk-grid{display:block;column-count:2;column-gap:8px}
+  .tk{padding:7px 9px 5px;border-top-width:3px;display:inline-block;width:100%;margin:0 0 8px;box-sizing:border-box}.tk h3{font-size:.86rem;margin:3px 0 2px}.tk .line{font-size:.76rem;margin-bottom:4px;line-height:1.3}.tk ul{gap:2px}.tk li{font-size:.72rem;line-height:1.3;padding-left:13px}.tk li::before{width:5px;height:5px;top:.42em}.tk .n{font-size:.58rem}
+  .tk-q{padding:8px 12px;margin:0 0 8px}.tk-q ol{font-size:.84rem;gap:3px}
+  .essay footer{padding:8px 0;font-size:.76rem}
+  a{color:inherit;text-decoration:none}
+}
+@page{size:Letter;margin:14mm}
+@media (max-width:640px){.essay nav.toc ol{columns:1}.essay .sec-body p{font-size:1rem}.essay .figwrap svg{min-width:560px}.essay .num{width:38px;height:38px}.essay .sec-head{gap:12px}}
+
+.pop{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.06em;color:var(--ink-2);background:var(--surface);border:1px solid var(--border-strong);border-radius:100px;padding:3px 10px;cursor:pointer;line-height:1.6}
+.pop:hover,.pop:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.head .meta .pop{margin-left:auto;font-size:.62rem;padding:1px 9px;line-height:1.5}
+.lb{border:0;border-radius:14px;padding:0;width:min(96vw,1400px);max-width:96vw;max-height:94vh;background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(6,10,16,.4);margin:auto;flex-direction:column}
+.lb[open]{display:flex}
+.lb::backdrop{background:rgba(8,12,18,.62)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.lb-bar b{font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:.95rem;font-weight:800}
+.lb-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lb-acts a,.lb-acts button{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;text-decoration:none;color:var(--ink-2);border:1px solid var(--border-strong);border-radius:100px;padding:4px 11px;background:var(--surface-2);cursor:pointer;line-height:1.6}
+.lb-acts a:hover,.lb-acts button:hover,.lb-acts a:focus-visible,.lb-acts button:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.lb-body{padding:14px;overflow:auto;flex:1;min-height:0;background:var(--surface)}
+.lb-body svg{width:100%;height:auto;display:block;min-width:640px}
+@media (max-width:640px){.lb-body svg{min-width:960px}}
+.lb-body svg text{font-family:"Red Hat Text",system-ui,sans-serif}
+.lb-note{padding:8px 14px 12px;font-size:.8rem;color:var(--ink-3);border-top:1px solid var(--border);flex:none}
+@media (prefers-reduced-motion:no-preference){.lb[open]{animation:lbin .18s ease-out}}
+@keyframes lbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="essay">
+  <div class="topbar"><nav class="crumbs"><a href="index.html">The talk</a><a href="demo.html">The demo</a><a href="companion.html">The companion note</a></nav><a href="#" id="theme" class="themebtn">Dark / light</a></div>
+  <header class="hero card">
+    <span class="eyebrow">Red Hat · weather, two kinds of AI, one platform · the takeaways</span>
+    <h1>Will it rain tomorrow? The takeaways</h1>
+    <p class="standfirst">One card per section of the companion note: the headline, then the points to carry into a room. Every point restates the note, which carries the sources and the verify-before-quoting list.</p>
+    <div class="meta"><span>13 sections</span><span>December 2026</span><span>companion to a 26-minute talk</span></div>
+  </header>
+  <section class="sec card takeaways">
+    <div class="sec-head"><span class="num" aria-label="Takeaways"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2>Takeaways</h2><div class="sec-meta">one card per section · the headline, then the points</div></div></div>
+    <p class="tk-intro">Thirteen sections, thirteen cards. Read the headline for the point, the bullets for what backs it, and the companion note for the quotes and the sources.</p>
+    <p class="tk-print">To keep a copy, use your browser's print command and choose "Save as PDF". <a href="../../docs/two-kinds-of-ai-takeaways.pdf" target="_blank" rel="noopener">Download it as a PDF</a>.</p>
+    <div class="tk-grid"><article class="tk" id="tk-the_question"><span class="n">01</span><h3>The question everyone asks</h3><p class="line">Weather is the cleanest test of predictive against generative AI, because tomorrow checks the answer.</p><ul><li>Ask a room of federal technologists who has typed &quot;will it rain tomorrow&quot; into a chat assistant this month, and most hands go up; public agencies have published forecasts and verification scores for decades.</li><li>Those agencies now run learned models in production beside their physics models.</li><li>The platform question: can an agency run both kinds of model, governed, on one cluster?</li><li>Every fact in this note was read on a primary page on 7 or 8 December 2026; what was not is in the verify list.</li></ul></article><article class="tk" id="tk-the_chain"><span class="n">02</span><h3>What a forecast actually is</h3><p class="line">A forecast is the last link of a documented chain, and the warning is a human act by instruction.</p><ul><li>Observe: NWS radiosondes at 92 stations, over 800 upper-air stations worldwide, twice a day, 365 days a year.</li><li>Assimilate: the analysis combines observations with a short-range forecast and becomes the initial condition. A chat assistant has no equivalent.</li><li>Model, ensemble, blend: GFS at 13 km four times a day; ECMWF&#x27;s ENS runs 51 forecasts; the National Blend of Models is meant as a consistent starting point for the gridded forecast.</li><li>Review and warn: forecasters weigh models that disagree, &quot;WFO forecasters issue TORs&quot;, and a tornado emergency is &quot;a team decision&quot;.</li></ul></article><article class="tk" id="tk-what_the_models_use"><span class="n">03</span><h3>What the forecast AI models choose and use</h3><p class="line">The learned models take the model step: an analysis in, gridded fields out, no language anywhere.</p><ul><li>AIFS has been fully operational at ECMWF since 25 February 2025; NOAA put AIGFS, AIGEFS and HGEFS into operations on 17 December 2025.</li><li>Trained on decades of reanalysis (AIFS: ERA5, 1979 to 2022) and started from the same analysis as the physics model.</li><li>Cheap to run: a 10-day forecast in about 2 minutes 30 seconds on a single A100 GPU; an AIGFS run uses 0.3% of the operational GFS&#x27;s computing.</li><li>Licences differ: AIFS CC BY 4.0, NOAA&#x27;s products CC0, Pangu-Weather non-commercial, FastNet not for operational forecasting.</li></ul></article><article class="tk" id="tk-the_season_replayed"><span class="n">04</span><h3>The 2026 season, replayed</h3><p class="line">The AI models won on where the storm went and lost on how strong it got.</p><ul><li>222 forecasts from four models, 20 July to 28 October 2026, scored against the fixes NHC sent to the models in real time.</li><li>Track at 72 hours on 145 cases: AIFS 89 km, IFS 114, AIGFS 121, GFS 143. Each AI model beat its physics sibling from 12 hours on.</li><li>Intensity at 48 hours: the AI models 41 and 30 kt too weak, the physics pair about 20 kt, HAFS-A 5 kt.</li><li>Use the learned model for the track, physics or a corrected model for intensity, and keep a person reading both.</li><li>Two caveats: the observed track is the operational TCVitals, not the final best track, and the tracker is simpler than the operational ones, so absolute errors run a little high while the comparison between models stays fair.</li></ul></article><article class="tk" id="tk-a_matter_of_scale"><span class="n">05</span><h3>A matter of scale: why the learned models win on where and lose on how strong</h3><p class="line">A grid resolves only what is many times wider than its spacing: the steering flow yes, the eyewall no, a tornado never.</p><ul><li>Track rides the steering flow, thousands of kilometres across, which a quarter-degree grid (28 km for AIFS) sees whole.</li><li>Intensity lives in the eyewall, with sharp gradients over a few kilometres; NOAA&#x27;s HAFS moves a nest of about 2 km with the storm.</li><li>A prototype correction from ECMWF and Cambridge cut the AIFS intensity error &quot;by roughly a factor of three&quot; on 2025 test data; not yet operational.</li><li>Tornadoes are &quot;way too small for nationwide computer models to resolve&quot;: radar, 3 km models, ProbSevere&#x27;s trees over radar, and a forecaster who issues the warning.</li></ul></article><article class="tk" id="tk-next_token"><span class="n">06</span><h3>What a chat assistant predicts</h3><p class="line">A chat assistant predicts the next token; a real forecast reaches you only through a search or a tool call.</p><ul><li>The vendor&#x27;s own report: &quot;pre-trained to predict the next token&quot;, &quot;can also be confidently wrong&quot;, and post-training &quot;hurts calibration significantly&quot;.</li><li>Training rewards &quot;guessing over acknowledging uncertainty&quot;; a model asked to forecast rainfall on its own reverted to historical averages.</li><li>Three paths: the model alone, a web search that relays a page, or a tool call that the assistant&#x27;s own code must execute.</li><li>In a replay of 117 frozen cases, an assistant with no alert feed gave implicit false reassurance in 37.7% (26 of 69) of alert cases; a disclosure instruction did not help, real alerts did. The answer is wiring, not prompting.</li></ul></article><article class="tk" id="tk-two_engines"><span class="n">07</span><h3>Two kinds of AI, the kit&#x27;s framing</h3><p class="line">Predictive gives a number, generative gives language; they fail differently, so govern them differently.</p><ul><li>A forecast model turns an analysis into fields and probabilities: &quot;there is a 70% chance&quot;, data to information.</li><li>A language model turns context into fluent text for explaining, drafting and routing, and is &quot;still capable of being wrong&quot;.</li><li>The forecast model is governed by skill scores and WMO-standard verification; the language model by grounding, citation, quotas and an audit trail of what it was shown.</li><li>Chain them in one direction only: forecast model to language model to forecaster, never in reverse.</li></ul></article><article class="tk" id="tk-right_tool"><span class="n">08</span><h3>The right tool at the right time</h3><p class="line">The language model explains and routes, the forecast model forecasts, the forecaster decides.</p><ul><li>Data rung: the instruments and the observing network. Information rung: the forecast model, physics or learned; NHC values both because their errors differ.</li><li>Knowledge rung: a language model grounded on the forecast fields and the forecast discussion, explaining why models disagree, summarising, routing.</li><li>Judgement rung: the forecaster. Asked whether AI will replace the human hurricane forecaster, the NHC&#x27;s science operations officer says the answer is &quot;a resounding &#x27;no&#x27;&quot;.</li><li>The failure mode is the knowledge rung inventing the information rung: a 2026 benchmark on NWS forecast discussions found language models &quot;hallucinate numerical values&quot; in high-stakes meteorological text. The forecast comes from the forecast model; the sentence cites it; the person signs.</li></ul></article><article class="tk" id="tk-one_platform"><span class="n">09</span><h3>One platform: Models-as-a-Service on OpenShift AI</h3><p class="line">A forecast model on KServe and a language model behind the MaaS gateway, on one cluster. Promise what is GA.</p><ul><li>Models-as-a-Service is Generally Available in OpenShift AI 3.4; 3.5 (GA 27 August 2026, Full Support until 29 March 2027) is the release to deploy.</li><li>Predictive workloads keep InferenceService with ServingRuntime (ONNX on MLServer, OpenVINO or Triton); generative workloads use LLMInferenceService behind MaaS.</li><li>The gateway is the Gateway API with Connectivity Link: Authorino and Limitador, a MaaSSubscription and a MaaSAuthPolicy per model, API keys, 429 without a quota and 403 without access.</li><li>The observability dashboard is for showback, not billing-grade metering, and in 3.5 it, the vLLM runtime on MaaS and routing to external providers are all Technology Preview.</li></ul></article><article class="tk" id="tk-inside_the_boundary"><span class="n">10</span><h3>Inside the boundary</h3><p class="line">Bring the model to the mission: the data, the weights and the products are open, and the platform installs disconnected.</p><ul><li>ECMWF&#x27;s open data is CC BY 4.0 and may be used commercially; NOAA Open Data Dissemination puts NOAA&#x27;s data on commercial clouds at no net cost to the taxpayer.</li><li>The operational weights are open: AIFS Single under CC BY 4.0, the Anemoi framework under Apache 2.0, NOAA&#x27;s GraphCast-based products under CC0.</li><li>OpenShift AI 3.5 documents a disconnected install with the oc-mirror plugin v2, and a MaaS dashboard fix for disconnected clusters shows MaaS is tested there.</li><li>Be exact: OpenShift Service on AWS in GovCloud holds FedRAMP High; no Red Hat page claims an authorization for OpenShift AI itself, and ATO scope is the agency&#x27;s question.</li></ul></article><article class="tk" id="tk-why_it_matters"><span class="n">11</span><h3>Why it matters, and every agency&#x27;s own weather</h3><p class="line">Ask of any AI system in your agency: where is its daily score against reality?</p><ul><li>Four lessons from the weather: a verification culture, sovereignty (the whole chain can be open and self-hosted), cost (minutes on one GPU beside a 10-year, $505 million supercomputing contract, according to the contractor), judgement (a team decision).</li><li>The stakes: three to six percent of US GDP variability attributed to weather, on 2011 to 2014 figures; flag the vintage. NAO 216-128 requires data provenance and continuous monitoring and auditing.</li><li>Every agency&#x27;s returns, claims, tickets and logs are its observations; a model that scores a case or forecasts a load is its forecast model, held to the weather standard: initialised from your data, scored against your outcomes, skill published.</li><li>The language model explains the score, drafts, routes and cites, grounded on your records behind your gateway; the examiner, the adjudicator and the on-call engineer decide. The kit&#x27;s rule: a score is not a determination.</li></ul></article><article class="tk" id="tk-the_other_accounts"><span class="n">12</span><h3>The other FinLEJ accounts: the same two scales</h3><p class="line">Every mission has a steering current a predictive model can forecast, and a tornado that needs a detector and a person.</p><ul><li>Tax: filing-season volume and call demand are the current. Lab 03 rehearses capacity for the April peak; Lab 08&#x27;s tabular scorer, 180 days of features with its AUC published, says which systems fail next.</li><li>The tornado: a new refund scheme, one unusual return, Lab 07&#x27;s incident at 14:20. Retrieval proposes a probable cause with citations; Lab 05&#x27;s rulebook and Lab 08&#x27;s alert event are the unprompted detectors, each behind a person.</li><li>Finance, law enforcement and justice (the author&#x27;s reading of FinLEJ; confirm with the account team): typologies, seasonal demand and dockets are forecastable; one network, one tip, one case are not, and no model decides liberty.</li><li>The platform: both kinds of model on one cluster, alerts to the person on duty, NAO 216-128&#x27;s provenance and monitoring, and a daily score for the model and the detector alike.</li></ul></article><article class="tk" id="tk-how_this_was_made"><span class="n">13</span><h3>How this was made, and where to check it</h3><p class="line">Every quoted page fetched, each load-bearing claim attacked by independent checkers, and whatever did not survive moved to the verify list.</p><ul><li>Research agents fetched primary pages through an allow-listed proxy and recorded every host that refused.</li><li>Independent checkers tried to refute each load-bearing claim; two were corrected, the FedRAMP framing and the claim that all three NOAA models are GraphCast-based.</li><li>The scale and other-accounts sections followed the same method on 8 December 2026: every quote re-fetched by a second agent and compared byte for byte.</li><li>The standing rules held: no model names for the language model, public and open sources only, a verify list on every page, judgement human.</li></ul></article></div>
+    <div class="tk-q"><span class="eyebrow">Four questions to take into any room</span><ol><li>At what scale does the thing you are predicting live? Days and millions of records, or minutes and one case?</li><li>Which sensor sees it at that scale, and how often does it update?</li><li>Where is its daily score against what actually happened?</li><li>Who signs, and what does the record say the signature rested on?</li></ol></div>
+  </section>
+  <footer class="card">
+    <a href="companion.html">The companion note</a> <a href="index.html">The talk</a> <a href="demo.html">The demo</a> <a href="../../docs/two-kinds-of-ai-takeaways.pdf" target="_blank" rel="noopener">Takeaways PDF</a> <a href="https://github.com/nommsweyMX/weather-ai">The repository</a>
+    <span>Every point restates the companion note, which carries the sources and the verify-before-quoting list.</span>
+  </footer>
+</main>
+<script>
+(function(){
+  var r=document.documentElement;
+  function set(t){ if(t==='dark') r.setAttribute('data-wx-theme','dark'); else r.removeAttribute('data-wx-theme'); try{ localStorage.setItem('wx-theme', t); }catch(e){} }
+  try{ if(localStorage.getItem('wx-theme')==='dark') r.setAttribute('data-wx-theme','dark'); }catch(e){}
+  window.__toggleTheme=function(){ set(r.getAttribute('data-wx-theme')==='dark'?'light':'dark'); };
+  var b=document.getElementById('theme'); if(b) b.addEventListener('click', function(e){ e.preventDefault(); window.__toggleTheme(); });
+})();
+</script>
+</body>
+</html>

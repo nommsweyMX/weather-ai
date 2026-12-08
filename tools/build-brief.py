@@ -22,8 +22,8 @@ from pathlib import Path
 E = html.escape
 
 CSS = r"""
-:root{--vw:min(1vw,14.4px);--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
-:root[data-theme="dark"]{--ground:#141010;--surface:#1E1817;--surface-2:#271F1D;--border:#382B28;--border-strong:#4E3C38;--ink:#F1E9E7;--ink-2:#C4B1AC;--ink-3:#A08E88;--accent:#FF5747;--accent-ink:#FF7A6B;--accent-wash:#3A1613;--steel:#6FBCD8;--steel-wash:#132A34;--amber:#E5AB4B;--amber-wash:#33260F;--good:#4FC1A0;--good-wash:#12352A;--violet:#A78BDA;--violet-wash:#251438;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px -14px rgba(0,0,0,.8)}
+:root{--vw:min(1vw,14.4px);--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--info:#C2410C;--blue:#1D4ED8;--gold:#D99A00;--amber-ink:#7F5207;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E4EFF5;--amber:#96620A;--amber-wash:#FAF1DC;--good:#1E7A55;--good-wash:#E3F2EA;--violet:#5B2E91;--violet-wash:#EEE7F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
+:root[data-theme="dark"]:not([data-wx-theme="light"]),:root[data-wx-theme="dark"]{--ground:#0F141A;--surface:#161D25;--surface-2:#1E2731;--border:#2B3642;--border-strong:#41505F;--ink:#ECF0F4;--ink-2:#B9C3CE;--ink-3:#8E9AA7;--accent:#FF5747;--info:#F08A5C;--blue:#8FB0FF;--gold:#F2C14E;--amber-ink:#E5AB4B;--accent-ink:#FF7A6B;--accent-wash:#3A1613;--steel:#6FBCD8;--steel-wash:#132A34;--amber:#E5AB4B;--amber-wash:#33260F;--good:#4FC1A0;--good-wash:#12352A;--violet:#A78BDA;--violet-wash:#251438;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px -14px rgba(0,0,0,.8);color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:"Red Hat Text","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
@@ -58,7 +58,7 @@ ul.pts li b{color:var(--ink)}
 .chip.green{color:var(--good);border-color:var(--good);background:var(--good-wash)}
 .chip.violet{color:var(--violet);border-color:var(--violet);background:var(--violet-wash)}
 .chip.steel{color:var(--steel);border-color:var(--steel);background:var(--steel-wash)}
-.title-slide{justify-content:center;background:radial-gradient(120% 90% at 88% 8%,var(--accent-wash) 0%,transparent 56%)}
+.title-slide{justify-content:center}
 .title-slide h2{font-size:clamp(1.6rem,calc(3.1*var(--vw)),2.8rem);font-weight:900;letter-spacing:-.03em;max-width:22ch}
 .title-slide .kicker{color:var(--ink-2);font-size:clamp(.9rem,calc(1.1*var(--vw)),1.05rem);max-width:70ch;margin-top:12px}
 .title-slide .hosts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -81,18 +81,18 @@ button.ghost{appearance:none;background:transparent;border:1px solid var(--borde
 button.ghost:hover{border-color:var(--border-strong);color:var(--ink)}
 kbd{border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font-size:.66rem;color:var(--ink-2);background:var(--surface)}
 .stage:fullscreen{border:0;border-radius:0}
-.stage::backdrop{background:#FBF9F8}
-:root[data-theme="dark"] .stage::backdrop{background:#141010}
-.verify{margin-top:10px;border:1px dashed var(--border-strong);border-radius:8px;padding:8px 12px;font-size:.76rem;color:var(--ink-3);background:var(--surface-2)}
+.stage::backdrop{background:var(--ground)}
+.verify{margin-top:10px;border:1px dashed var(--border-strong);border-radius:8px;padding:8px 12px;font-size:.76rem;color:var(--ink-2);background:var(--surface-2)}
 .verify b{color:var(--amber);font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
 /* Small or short screens: the 16:9 stage becomes a scrolling card, graphics pan sideways, swipe moves between slides. */
 @media (max-width:900px),(max-height:560px){
-.wrap{padding:10px 10px 8px;gap:8px}
+.wrap{padding:10px 16px 8px;gap:8px}
 .stage{aspect-ratio:auto;height:auto;min-height:calc(100vh - 70px)}
 .slide{position:relative;inset:auto;padding:18px 16px 24px;overflow:visible;min-height:calc(100vh - 70px)}
 .slide h2{max-width:none;font-size:clamp(1.25rem,5.2vw,1.9rem)}
 .lede{font-size:.95rem;max-width:none}
 .head{padding-right:54px}
+.title-slide .eyebrow{display:block;padding-right:54px}
 .body,.body.wide{display:flex;flex-direction:column;gap:14px;padding-top:12px}
 ul.pts li{font-size:.93rem}
 .gfx{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:6px 6px 2px}
@@ -325,14 +325,14 @@ def g_pyramid() -> str:
     return """<svg viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid beside three rules: solve a problem someone has; keep judgement human; right tool, right time.">
 <g><polygon points="160,30 300,330 20,330" fill="none" stroke="var(--border-strong)"/>
 <polygon points="160,32 221,164 99,164" fill="var(--violet)"/>
-<polygon points="97,168 223,168 231,186 89,186" fill="#1D4ED8"/>
+<polygon points="97,168 223,168 231,186 89,186" fill="var(--blue)"/>
 <polygon points="88,190 232,190 262,254 58,254" fill="var(--good)"/>
-<polygon points="56,258 264,258 271,272 49,272" fill="#D99A00"/>
-<polygon points="48,276 272,276 291,316 29,316" fill="#C2410C"/>
+<polygon points="56,258 264,258 271,272 49,272" fill="var(--gold)"/>
+<polygon points="48,276 272,276 291,316 29,316" fill="var(--info)"/>
 <polygon points="27,320 293,320 298,330 22,330" fill="var(--accent)"/>
-<text x="160" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">04</text>
-<text x="160" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">03</text>
-<text x="160" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">02</text>
+<text x="160" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">04</text>
+<text x="160" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">03</text>
+<text x="160" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">02</text>
 <text x="160" y="352" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--ink-3)">DATA · INFORMATION · KNOWLEDGE · JUDGEMENT</text></g>
 <g font-size="12" fill="var(--ink-2)">
 <rect x="330" y="40" width="296" height="90" rx="10" fill="var(--accent-wash)" stroke="var(--accent)"/>
@@ -687,7 +687,7 @@ def g_trace() -> str:
         x, y = 14 + col * 312, 14 + row * 58
         out.append(f'<rect x="{x}" y="{y}" width="300" height="50" rx="8" fill="var(--surface)" stroke="var(--border)"/>')
         out.append(f'<circle cx="{x + 20}" cy="{y + 25}" r="12" fill="{colour}"/>')
-        out.append(f'<text x="{x + 20}" y="{y + 29}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">{i + 1}</text>')
+        out.append(f'<text x="{x + 20}" y="{y + 29}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)">{i + 1}</text>')
         out.append(f'<text x="{x + 40}" y="{y + 19}" font-size="11" font-weight="800" fill="var(--ink)">{E(tool)}</text>')
         out.append(f'<text x="{x + 40 + len(tool) * 7 + 8}" y="{y + 19}" font-size="8.5" font-weight="700" letter-spacing="1" fill="{colour}">{E(kind.upper())}</text>')
         out.append(_lines(x + 40, y + 33, _wrap(text, 50)[:2], 9.3, 'var(--ink-2)', 11.5))
@@ -792,7 +792,7 @@ def g_fanout() -> str:
 
 DATA: dict = {}
 
-RUNG_COLOUR = {'data': 'var(--accent)', 'information': '#C2410C', 'knowledge': 'var(--good)', 'judgement': 'var(--violet)'}
+RUNG_COLOUR = {'data': 'var(--accent)', 'information': 'var(--info)', 'knowledge': 'var(--good)', 'judgement': 'var(--violet)'}
 
 
 def _rung_colour(rung: str) -> str:
@@ -855,7 +855,7 @@ def g_newlab() -> str:
         colour = 'var(--steel)' if i < 4 else ('var(--good)' if i < 7 else 'var(--violet)')
         out.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="10" fill="var(--surface)" stroke="{colour}" stroke-width="1.4"/>')
         out.append(f'<circle cx="{x + 18}" cy="{y + 18}" r="11" fill="{colour}"/>')
-        out.append(f'<text x="{x + 18}" y="{y + 22}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">{i + 1}</text>')
+        out.append(f'<text x="{x + 18}" y="{y + 22}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--surface)">{i + 1}</text>')
         out.append(_lines(x + 10, y + 46, _wrap(s, 19)[:4], 9.8, 'var(--ink)', 13.5, weight='600'))
         nxt = i + 1
         if nxt < len(steps):
@@ -975,11 +975,11 @@ def g_wxchain() -> str:
         c = _rung_colour(r['rung'])
         out.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>')
         out.append(f'<path d="M{x + 10} {y} H{x + bw - 10} A10 10 0 0 1 {x + bw} {y + 10} V{y + 6} H{x} V{y + 10} A10 10 0 0 1 {x + 10} {y} Z" fill="{c}"/>')
-        out.append(f'<circle cx="{x + 16}" cy="{y + 24}" r="9" fill="{c}"/><text x="{x + 16}" y="{y + 27.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">{i + 1}</text>')
-        out.append(f'<text x="{x + 31}" y="{y + 28}" font-size="11.5" font-weight="800" fill="var(--ink)">{E(r["stage"])}</text>')
+        out.append(f'<circle cx="{x + 16}" cy="{y + 24}" r="9" fill="{c}"/><text x="{x + 16}" y="{y + 27.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">{i + 1}</text>')
+        out.append(f'<text x="{x + 31}" y="{y + 28}" font-size="{10.5 if len(r["stage"]) > 14 else 11.5}" font-weight="800" fill="var(--ink)">{E(r["stage"])}</text>')
         out.append(_lines(x + 12, y + 50, _wrap(r['what'], 24)[:4], 9.6, 'var(--ink-2)', 12.5))
         out.append(_lines(x + 12, y + 112, _wrap(r['who_or_what'], 26)[:2], 9, 'var(--ink-3)', 11.5))
-        out.append(f'<text x="{x + bw - 10}" y="{y + bh - 8}" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="{c}">{E(r["rung"].upper())}</text>')
+        out.append(f'<text x="{x + bw - 10}" y="{y + bh - 8}" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="{c}">{E(r["rung"].upper())}</text>')
         if i + 1 < len(rows):
             nx, ny = pos[i + 1]
             if ny == y:
@@ -1035,7 +1035,7 @@ def g_askbot() -> str:
         x, y, w, h = 14 + i * 204, 42, 196, 300
         c = colours[i % 3]
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="var(--surface)" stroke="{c}" stroke-width="1.5"/>')
-        out.append(f'<circle cx="{x + 24}" cy="{y + 26}" r="13" fill="{c}"/><text x="{x + 24}" y="{y + 31}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">{i + 1}</text>')
+        out.append(f'<circle cx="{x + 24}" cy="{y + 26}" r="13" fill="{c}"/><text x="{x + 24}" y="{y + 31}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">{i + 1}</text>')
         out.append(_lines(x + 14, y + 62, _wrap(r['path'], 24)[:2], 12.5, 'var(--ink)', 15, weight='800'))
         out.append(_lines(x + 14, y + 104, _wrap(r['what_happens'], 32)[:6], 10, 'var(--ink-2)', 14))
         tl = _wrap(r['trust'], 30)[:2]
@@ -1066,11 +1066,12 @@ def g_maas() -> str:
     for r in rows:
         fill = tones.get(r['layer'], 'var(--surface)')
         out.append(f'<rect x="14" y="{y}" width="612" height="{rh - 4}" rx="8" fill="{fill}" stroke="var(--border-strong)"/>')
-        out.append(f'<text x="24" y="{y + 25}" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">{E(r["layer"].upper())}</text>')
+        out.append(f'<text x="24" y="{y + 25}" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">{E(r["layer"].upper())}</text>')
         out.append(f'<text x="128" y="{y + 25}" font-size="11.5" font-weight="800" fill="var(--ink)">{E(r["component"])}</text>')
         out.append(f'<text x="352" y="{y + 25}" font-size="9.8" fill="var(--ink-2)">{E(r["role"])}</text>')
         y += rh
-    out.append(f'<text x="320" y="{y + 20}" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">One cluster, two paths: the forecast model keeps its own endpoint; the language model sits behind the gateway with identity, quotas and showback.</text>')
+    out.append(f'<text x="320" y="{y + 12}" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">One cluster, two paths: the forecast model keeps its own endpoint;</text>')
+    out.append(f'<text x="320" y="{y + 24}" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">the language model sits behind the gateway with identity, quotas and showback.</text>')
     out.append('</svg>')
     return '\n'.join(out)
 
@@ -1085,11 +1086,11 @@ def g_wxladder() -> str:
     ])[:4]
     out = ['<svg viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid with weather examples: data is observations and reanalysis, information is the model\'s forecast fields, knowledge is warning criteria and local guidance, judgement is the forecaster issuing the warning.">']
     out.append('<g><polygon points="150,30 290,330 10,330" fill="none" stroke="var(--border-strong)"/>'
-               '<polygon points="150,32 211,164 89,164" fill="var(--violet)"/><polygon points="87,168 213,168 221,186 79,186" fill="#1D4ED8"/>'
-               '<polygon points="78,190 222,190 252,254 48,254" fill="var(--good)"/><polygon points="46,258 254,258 261,272 39,272" fill="#D99A00"/>'
-               '<polygon points="38,276 262,276 281,316 19,316" fill="#C2410C"/><polygon points="17,320 283,320 288,330 12,330" fill="var(--accent)"/>'
-               '<text x="150" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">04</text><text x="150" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">03</text>'
-               '<text x="150" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">02</text>'
+               '<polygon points="150,32 211,164 89,164" fill="var(--violet)"/><polygon points="87,168 213,168 221,186 79,186" fill="var(--blue)"/>'
+               '<polygon points="78,190 222,190 252,254 48,254" fill="var(--good)"/><polygon points="46,258 254,258 261,272 39,272" fill="var(--gold)"/>'
+               '<polygon points="38,276 262,276 281,316 19,316" fill="var(--info)"/><polygon points="17,320 283,320 288,330 12,330" fill="var(--accent)"/>'
+               '<text x="150" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">04</text><text x="150" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">03</text>'
+               '<text x="150" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">02</text>'
                '<text x="150" y="352" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--ink-3)">DATA · INFORMATION · KNOWLEDGE · JUDGEMENT</text></g>')
     y = 30
     for r in rows:
@@ -1146,9 +1147,9 @@ def g_hurricanes() -> str:
     ai, phys = 'var(--steel)', 'var(--ink-3)'
     out = ['<svg viewBox="0 0 640 400" role="img" aria-label="Two charts from the season replay: mean 72-hour track error per model, where the AI models beat the physics models they start from, and 48-hour intensity bias, where the AI models forecast storms far too weak and only the hurricane-specific physics model comes close.">']
     out.append('<text x="14" y="24" font-size="12.5" font-weight="800" fill="var(--ink)">Where the storm goes</text>')
-    out.append('<text x="14" y="40" font-size="9.5" fill="var(--ink-3)">mean 72-hour track error, km, lower is better</text>')
+    out.append('<text x="14" y="40" font-size="9" fill="var(--ink-3)">mean 72-hour track error, km, lower is better</text>')
     out.append('<text x="334" y="24" font-size="12.5" font-weight="800" fill="var(--ink)">How strong it gets</text>')
-    out.append('<text x="334" y="40" font-size="9.5" fill="var(--ink-3)">48-hour peak-wind bias, kt, zero is best</text>')
+    out.append('<text x="334" y="40" font-size="9" fill="var(--ink-3)">48-hour peak-wind bias, kt, zero is best</text>')
     # left: track bars
     tr = [r for r in rows if r.get('track72_km')]
     tmax = max(float(r['track72_km']) for r in tr) or 1
@@ -1157,7 +1158,7 @@ def g_hurricanes() -> str:
         v = float(r['track72_km']); w = 200 * v / (tmax * 1.05)
         c = ai if r['family'].lower().startswith('ai') else phys
         out.append(f'<text x="14" y="{y + 15}" font-size="11" font-weight="800" fill="var(--ink)">{E(r["model"])}</text>')
-        out.append(f'<text x="14" y="{y + 29}" font-size="8.5" fill="var(--ink-3)">{E(r["org"])} · {E(r["family"])}</text>')
+        out.append(f'<text x="14" y="{y + 29}" font-size="9" fill="var(--ink-3)">{E(r["org"])} · {E(r["family"])}</text>')
         out.append(f'<rect x="88" y="{y + 4}" width="{w:.1f}" height="22" rx="0" fill="{c}"/><rect x="{88 + w - 4:.1f}" y="{y + 4}" width="4" height="22" rx="2" fill="{c}"/>')
         out.append(f'<text x="{88 + w + 6:.1f}" y="{y + 19}" font-size="11" font-weight="700" fill="var(--ink)">{E(r["track72_km"])} km</text>')
         y += 46
@@ -1171,19 +1172,19 @@ def g_hurricanes() -> str:
         v = float(r['bias48_kt']); w = 200 * abs(v) / (bmax * 1.05)
         c = ai if r['family'].lower().startswith('ai') else phys
         out.append(f'<text x="334" y="{y + 15}" font-size="11" font-weight="800" fill="var(--ink)">{E(r["model"])}</text>')
-        out.append(f'<text x="334" y="{y + 29}" font-size="8.5" fill="var(--ink-3)">{E(r["org"])} · {E(r["family"])}</text>')
+        out.append(f'<text x="334" y="{y + 29}" font-size="9" fill="var(--ink-3)">{E(r["org"])} · {E(r["family"])}</text>')
         out.append(f'<rect x="{zero - w:.1f}" y="{y + 4}" width="{w:.1f}" height="22" fill="{c}"/><rect x="{zero - w:.1f}" y="{y + 4}" width="4" height="22" rx="2" fill="{c}"/>')
         out.append(f'<text x="{zero - w - 6:.1f}" y="{y + 19}" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">{E(r["bias48_kt"])} kt</text>')
         y += 46
     out.append(f'<line x1="{zero}" y1="58" x2="{zero}" y2="{y}" stroke="var(--border-strong)" stroke-width="1"/>')
-    out.append(f'<text x="{zero}" y="{y + 12}" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">0</text>')
+    out.append(f'<text x="{zero}" y="{y + 12}" text-anchor="middle" font-size="9" fill="var(--ink-3)">0</text>')
     # legend + footer
     ly = 340
-    out.append(f'<rect x="14" y="{ly}" width="10" height="10" rx="2" fill="{ai}"/><text x="30" y="{ly + 9}" font-size="9.5" fill="var(--ink-2)">AI model, started from the same analysis as its physics sibling</text>')
-    out.append(f'<rect x="14" y="{ly + 16}" width="10" height="10" rx="2" fill="{phys}"/><text x="30" y="{ly + 25}" font-size="9.5" fill="var(--ink-2)">physics model (numerical weather prediction)</text>')
-    out.append(f'<text x="320" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">AI for where; physics, or AI with a correction, for how strong. Hybrid, not replacement.</text>')
-    out.append(f'<text x="320" y="390" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">{E(meta["season"])} · {E(meta["cases"])}</text>')
-    out.append(f'<text x="320" y="399" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">{E(meta["source"])}</text>')
+    out.append(f'<rect x="14" y="{ly}" width="10" height="10" rx="2" fill="{ai}"/><text x="30" y="{ly + 9}" font-size="9" fill="var(--ink-2)">AI model, started from the same analysis as its physics sibling</text>')
+    out.append(f'<rect x="14" y="{ly + 16}" width="10" height="10" rx="2" fill="{phys}"/><text x="30" y="{ly + 25}" font-size="9" fill="var(--ink-2)">physics model (numerical weather prediction)</text>')
+    out.append(f'<text x="320" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">AI for where; physics, or AI with a correction, for how strong. Hybrid, not replacement.</text>')
+    out.append(f'<text x="320" y="387" text-anchor="middle" font-size="9" fill="var(--ink-3)">{E(meta["season"])} · {E(meta["cases"])}</text>')
+    out.append(f'<text x="320" y="396" text-anchor="middle" font-size="9" fill="var(--ink-3)">{E(meta["source"])}</text>')
     out.append('</svg>')
     return '\n'.join(out)
 
@@ -1206,7 +1207,7 @@ def g_wxscales() -> str:
     out.append(f'<line x1="24" y1="{ay}" x2="616" y2="{ay}" stroke="var(--ink-3)" stroke-width="1.2"/>')
     for km, lab in [(0.1, '100 m'), (1, '1 km'), (10, '10 km'), (100, '100 km'), (1000, '1,000 km'), (10000, '10,000 km')]:
         out.append(f'<line x1="{X(km):.1f}" y1="{ay - 4}" x2="{X(km):.1f}" y2="{ay + 4}" stroke="var(--ink-3)"/>')
-        out.append(f'<text x="{X(km):.1f}" y="{ay + 16}" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">{lab}</text>')
+        out.append(f'<text x="{X(km):.1f}" y="{ay + 16}" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">{lab}</text>')
     out.append('<text x="24" y="18" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">HORIZONTAL SCALE OF WHAT YOU ARE PREDICTING</text>')
     for i, b in enumerate(reversed(bands)):
         x0, x1 = X(b['lo_km']), X(b['hi_km'])
@@ -1220,7 +1221,7 @@ def g_wxscales() -> str:
         x = X(t['km'])
         out.append(f'<polygon points="{x:.1f},{ay + 24} {x - 5:.1f},{ay + 34} {x + 5:.1f},{ay + 34}" fill="var(--ink-2)"/>')
         tlabel = t.get('label') or f"{t['name']} {t['km']} km"
-        out.append(f'<text x="{x:.1f}" y="{ay + 46 + (j % 2) * 11}" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">{E(tlabel)}</text>')
+        out.append(f'<text x="{x:.1f}" y="{ay + 46 + (j % 2) * 11}" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">{E(tlabel)}</text>')
     y = 164
     for b in bands:
         out.append(f'<rect x="14" y="{y}" width="612" height="64" rx="10" fill="var(--surface)" stroke="{b["colour"]}" stroke-width="1.4"/>')
@@ -1249,8 +1250,8 @@ def g_wxaccounts() -> str:
     cols = [('ACCOUNT', 14, 118, None), ('THE STEERING CURRENT', 136, 186, 'var(--steel)'), ('THE TORNADO', 326, 186, 'var(--amber)'), ('WHO DECIDES', 516, 110, 'var(--accent)')]
     for name, x, w, c in cols:
         out.append(f'<text x="{x + 8}" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="{c or "var(--ink-3)"}">{name}</text>')
-    out.append('<text x="144" y="36" font-size="8.5" fill="var(--ink-3)">large, slow, well sampled: a predictive model</text>')
-    out.append('<text x="334" y="36" font-size="8.5" fill="var(--ink-3)">small, fast, rare: a detector and a person</text>')
+    out.append('<text x="144" y="36" font-size="9" fill="var(--ink-3)">large, slow, well sampled: a predictive model</text>')
+    out.append('<text x="334" y="36" font-size="9" fill="var(--ink-3)">small, fast, rare: a detector and a person</text>')
     out.append('<rect x="136" y="44" width="186" height="330" rx="10" fill="var(--steel-wash)" opacity=".55"/>')
     out.append('<rect x="326" y="44" width="186" height="330" rx="10" fill="var(--amber-wash)" opacity=".55"/>')
     y = 50
@@ -1293,7 +1294,6 @@ def render_bullets(bullets: list[str]) -> str:
 def render_slide(s: dict, i: int, total: int, outline: dict) -> str:
     n = i + 1
     notes = E(s.get('notes', ''))
-    srcs = ''.join(f'<span class="src">{E(u)}</span>' for u in s.get('sources', []))
     kind = s.get('kind', 'standard')
     if kind == 'title':
         timed = [x for x in outline['slides'] if x.get('kind') != 'title' and x.get('minutes', 0) > 0]
@@ -1318,14 +1318,15 @@ def render_slide(s: dict, i: int, total: int, outline: dict) -> str:
         cols = content
     else:
         body_cls = 'body' + ('' if gfx else ' nogfx') + (' wide' if s.get('wide') else '')
-        cols = f'<ul class="pts">{render_bullets(s["bullets"])}</ul>' + (f'<div class="gfx">{gfx}</div>' if gfx else '')
+        cols = f'<ul class="pts">{render_bullets(s["bullets"])}</ul>' + (f'<div class="gfx" id="gfx-{n}" data-gfx="{E(gfx_key)}" data-title="{E(s["title"])}">{gfx}</div>' if gfx else '')
+    popbtn = f'<button class="pop" type="button" data-pop="gfx-{n}" title="Open the graphic full size (G)">graphic full size</button>' if gfx else ''
     verify = ''
     if s.get('verify'):
         verify = '<div class="verify"><b>Verify before quoting</b> · ' + E(s['verify']) + '</div>'
     return f'''<article class="slide" data-title="{E(s['title'])}" data-notes="{notes}" data-sources="{E(" ".join(s.get('sources', [])))}">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">{E(s.get('eyebrow', ''))}</span><span class="min">{s['minutes']:g} min</span></div>
+            <div class="meta"><span class="eyebrow">{E(s.get('eyebrow', ''))}</span><span class="min">{s['minutes']:g} min</span>{popbtn}</div>
             <h2>{E(s['title'])}</h2>
             {f'<p class="lede">{E(s["lede"])}</p>' if s.get('lede') else ''}
           </div>
@@ -1343,9 +1344,12 @@ def font_link(font_css: str | None) -> str:
     return f'<link rel="stylesheet" href="{E(font_css)}">' if font_css else FONT_LINK
 
 
-def build(outline: dict, font_css: str | None = None) -> str:
+def build(outline: dict, font_css: str | None = None, svg_base: str | None = None, png_base: str | None = None, downloads: bool = True) -> str:
     global DATA
     DATA = outline.get('graphic_data', {}) or {}
+    links = outline.get('links', {}) or {}
+    svg_base = svg_base or links.get('svg_base', 'graphics/')
+    png_base = png_base or links.get('png_base', '../../docs/img/two-kinds/')
     slides = outline['slides']
     total = len(slides)
     arts = '\n'.join(render_slide(s, i, total, outline) for i, s in enumerate(slides))
@@ -1357,20 +1361,23 @@ def build(outline: dict, font_css: str | None = None) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 {font_link(font_css)}
-<style>{CSS}</style>
+<style>{CSS}{LB_CSS}</style>
 </head>
 <body>
 <div class="wrap">
   <div class="stage" id="stage" tabindex="0">
 {arts}
   </div>
-  <div class="notes" id="notes" hidden><b>Presenter notes</b><span id="notes-text"></span><span id="notes-src"></span></div>
+  <div class="notes" id="notes" hidden><b>Presenter notes</b><span id="notes-text"></span><span id="notes-src" class="src"></span></div>
   <div class="bar">
-    <span class="hint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>F</kbd> full screen · <kbd>D</kbd> dark · {outline['total_minutes']} minutes</span>
+    <span class="hint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>G</kbd> graphic full size · <kbd>F</kbd> full screen · <kbd>D</kbd> dark · {outline['total_minutes']:g} minutes</span>
     <span class="grp"><button class="ghost" id="prev">← Prev</button><span id="pos"></span><button class="ghost" id="next">Next →</button></span>
   </div>
 </div>
+{LB_HTML}
 <script>
+{THEME_JS}
+{lb_js(svg_base, png_base, downloads)}
 (function(){{
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var cur = 0, notes = document.getElementById('notes'), nt = document.getElementById('notes-text'), ns = document.getElementById('notes-src'), pos = document.getElementById('pos');
@@ -1386,11 +1393,14 @@ def build(outline: dict, font_css: str | None = None) -> str:
   document.getElementById('prev').addEventListener('click', function(){{ go(cur - 1); }});
   document.getElementById('next').addEventListener('click', function(){{ go(cur + 1); }});
   document.addEventListener('keydown', function(e){{
+    if (e.target && e.target.closest && e.target.closest('button,a,input,select,textarea')) return;
+    if (window.__lbOpen && window.__lbOpen()) return;
+    if (e.key === 'g' || e.key === 'G') {{ var h = slides[cur].querySelector('[data-gfx]'); if (h) window.__popGraphic(h); return; }}
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {{ e.preventDefault(); go(cur + 1); }}
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {{ e.preventDefault(); go(cur - 1); }}
     else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
     else if (e.key === 'n' || e.key === 'N') notes.hidden = !notes.hidden;
-    else if (e.key === 'd' || e.key === 'D') document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    else if (e.key === 'd' || e.key === 'D') window.__toggleTheme();
     else if (e.key === 'f' || e.key === 'F') {{ var st = document.getElementById('stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); }}
   }});
   var m = /^#slide-(\\d+)$/.exec(location.hash || '');
@@ -1404,7 +1414,6 @@ def build(outline: dict, font_css: str | None = None) -> str:
     var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) {{ go(cur + (dx < 0 ? 1 : -1)); window.scrollTo(0, 0); }}
   }}, {{passive: true}});
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
 }})();
 </script>
 </body>
@@ -1412,47 +1421,174 @@ def build(outline: dict, font_css: str | None = None) -> str:
 '''
 
 
+# --------------------------------------------------------------------------- graphic pop-out (deck and essay)
+LB_CSS = r"""
+.pop{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.06em;color:var(--ink-2);background:var(--surface);border:1px solid var(--border-strong);border-radius:100px;padding:3px 10px;cursor:pointer;line-height:1.6}
+.pop:hover,.pop:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.head .meta .pop{margin-left:2px;font-size:.62rem;padding:1px 9px;line-height:1.5}
+.lb{border:0;border-radius:14px;padding:0;width:min(96vw,1400px);max-width:96vw;max-height:94vh;background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(6,10,16,.4);margin:auto;flex-direction:column}
+.lb[open]{display:flex}
+.lb::backdrop{background:rgba(8,12,18,.62)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.lb-bar b{font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:.95rem;font-weight:800}
+.lb-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lb-acts a,.lb-acts button{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;text-decoration:none;color:var(--ink-2);border:1px solid var(--border-strong);border-radius:100px;padding:4px 11px;background:var(--surface-2);cursor:pointer;line-height:1.6}
+.lb-acts a:hover,.lb-acts button:hover,.lb-acts a:focus-visible,.lb-acts button:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.lb-body{padding:14px;overflow:auto;flex:1;min-height:0;background:var(--surface)}
+.lb-body svg{width:100%;height:auto;display:block;min-width:640px}
+@media (max-width:640px){.lb-body svg{min-width:960px}}
+.lb-body svg text{font-family:"Red Hat Text",system-ui,sans-serif}
+.lb-note{padding:8px 14px 12px;font-size:.8rem;color:var(--ink-3);border-top:1px solid var(--border);flex:none}
+@media (prefers-reduced-motion:no-preference){.lb[open]{animation:lbin .18s ease-out}}
+@keyframes lbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+"""
+
+LB_HTML = """<dialog class="lb" id="lb" aria-label="Graphic, full size">
+  <div class="lb-bar"><b id="lb-title"></b><span class="lb-acts"><a id="lb-svg" href="#" target="_blank" rel="noopener">Open SVG</a><a id="lb-png" href="#" target="_blank" rel="noopener">Open PNG</a><a id="lb-svg-dl" href="#">Save SVG</a><a id="lb-png-dl" href="#">Save PNG</a><button type="button" id="lb-close">Close</button></span></div>
+  <div class="lb-body" id="lb-body"></div>
+  <div class="lb-note" id="lb-note"></div>
+</dialog>"""
+
+
+def lb_js(svg_base: str, png_base: str, downloads: bool = True) -> str:
+    return """(function(){
+  var lb=document.getElementById('lb'); if(!lb) return;
+  var body=document.getElementById('lb-body'), ttl=document.getElementById('lb-title'), aS=document.getElementById('lb-svg'), aP=document.getElementById('lb-png'), dS=document.getElementById('lb-svg-dl'), dP=document.getElementById('lb-png-dl'), cl=document.getElementById('lb-close'), note=document.getElementById('lb-note');
+  var SVG_BASE=%s, PNG_BASE=%s, DL=%s;
+  if(!DL){ dS.hidden=true; dP.hidden=true; }
+  note.textContent = DL ? 'Open shows the graphic in a new tab; Save downloads the file. The SVG carries its own font; the PNG is the same graphic rendered at 1280 pixels.' : 'Open shows the graphic in a new tab; save it from there. The SVG carries its own font; the PNG is the same graphic rendered at 1280 pixels.';
+  function shut(){ if(lb.close) lb.close(); else lb.removeAttribute('open'); }
+  function open(host){
+    var svg=host&&host.querySelector('svg'); if(!svg) return;
+    body.innerHTML=''; var c=svg.cloneNode(true); c.removeAttribute('width'); c.removeAttribute('height'); body.appendChild(c);
+    ttl.textContent=host.getAttribute('data-title')||'Graphic';
+    var key=host.getAttribute('data-gfx');
+    if(key){ aS.href=SVG_BASE+key+'.svg'; aP.href=PNG_BASE+key+'.png'; aS.hidden=false; aP.hidden=false; dS.href=aS.href; dP.href=aP.href; dS.setAttribute('download',key+'.svg'); dP.setAttribute('download',key+'.png'); if(DL){ dS.hidden=false; dP.hidden=false; } }
+    else { aS.hidden=true; aP.hidden=true; dS.hidden=true; dP.hidden=true; }
+    if(lb.showModal) lb.showModal(); else lb.setAttribute('open','');
+    cl.focus();
+  }
+  cl.addEventListener('click', shut);
+  lb.addEventListener('click', function(e){ if(e.target===lb) shut(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pop]'), function(b){ b.addEventListener('click', function(e){ e.preventDefault(); var id=b.getAttribute('data-pop'); open(id ? document.getElementById(id) : b.closest('[data-gfx]')); }); });
+  window.__popGraphic=open; window.__lbOpen=function(){ return !!lb.open; };
+})();""" % (json.dumps(svg_base), json.dumps(png_base), 'true' if downloads else 'false')
+
+
+THEME_JS = """(function(){
+  var r=document.documentElement;
+  function set(t){ if(t==='dark') r.setAttribute('data-wx-theme','dark'); else r.removeAttribute('data-wx-theme'); try{ localStorage.setItem('wx-theme', t); }catch(e){} }
+  try{ if(localStorage.getItem('wx-theme')==='dark') r.setAttribute('data-wx-theme','dark'); }catch(e){}
+  window.__toggleTheme=function(){ set(r.getAttribute('data-wx-theme')==='dark'?'light':'dark'); };
+  var b=document.getElementById('theme'); if(b) b.addEventListener('click', function(e){ e.preventDefault(); window.__toggleTheme(); });
+})();"""
+
+
 # --------------------------------------------------------------------------- essay, AsciiDoc and standalone graphics
 
 ESSAY_CSS = r"""
-.essay{width:100%;max-width:860px;min-width:0;margin:0 auto;padding:36px 24px 64px}
-.essay header{padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:28px}
-.essay h1{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;letter-spacing:-.03em;max-width:24ch;margin-top:10px}
-.essay .standfirst{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--ink-2);max-width:64ch;margin-top:14px;line-height:1.5}
-.essay .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-family:"Red Hat Mono",monospace;font-size:.7rem;color:var(--ink-3);letter-spacing:.04em}
-.essay nav.toc{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:14px 18px;margin:0 0 30px;box-shadow:var(--shadow)}
-.essay nav.toc b{display:block;font-family:"Red Hat Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-.essay nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px;font-size:.9rem;color:var(--ink-2)}
+/* layout: one quiet column of white cards on a cool grey ground; red only as a small mark, steel for emphasis, green for the recap */
+.essay{width:100%;max-width:920px;min-width:0;margin:0 auto;padding-block:26px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.essay .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:16px}
+.essay .crumbs{display:flex;gap:6px;flex-wrap:wrap}
+.essay .crumbs a,.essay .themebtn{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;color:var(--ink-2);text-decoration:none;border:1px solid var(--border);border-radius:100px;padding:5px 12px;background:var(--surface);line-height:1.6}
+.essay .crumbs a:hover,.essay .themebtn:hover,.essay .crumbs a:focus-visible,.essay .themebtn:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.essay .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 2px rgba(23,30,39,.04)}
+.essay header.hero{padding:clamp(22px,4vw,40px);margin-bottom:16px;border-top:5px solid var(--accent)}
+.essay h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:900;letter-spacing:-.03em;max-width:22ch;margin-top:10px}
+.essay .standfirst{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--ink-2);max-width:62ch;margin-top:14px;line-height:1.55}
+.essay .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.7rem;color:var(--ink-3);letter-spacing:.04em}
+.essay nav.toc{padding:16px 20px 14px;margin:0 0 22px}
+.essay nav.toc b{display:block;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.essay nav.toc ol{margin:0;padding-left:1.5em;columns:2;column-gap:28px;font-size:.92rem;color:var(--ink-2)}
 .essay nav.toc li{padding:2px 0;break-inside:avoid}
 .essay nav.toc a{color:var(--ink-2);text-decoration:none}.essay nav.toc a:hover{color:var(--accent-ink)}
-.essay section{margin:0 0 40px;scroll-margin-top:16px}
-.essay h2{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:800;max-width:30ch;margin-bottom:14px}
-.essay h2 small{display:block;font-family:"Red Hat Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px}
-.essay p{max-width:70ch;font-size:1.02rem;line-height:1.62;margin:0 0 14px;color:var(--ink)}
-.essay figure{margin:22px 0 24px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:14px 16px 10px;box-shadow:var(--shadow)}
-.essay figure svg{width:100%;height:auto;display:block}
+.essay section.sec{padding:clamp(18px,3vw,32px);margin:0 0 22px;scroll-margin-top:16px}
+.essay .sec-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.essay .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-wash);color:var(--accent-ink);font-family:"Red Hat Mono",ui-monospace,monospace;font-weight:700;font-size:.92rem;display:grid;place-items:center;letter-spacing:.02em}
+.essay h2{font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:800;max-width:30ch;line-height:1.12}
+.essay .sec-meta{margin-top:7px;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.essay .sec-body p{max-width:68ch;font-size:1.04rem;line-height:1.66;margin:0 0 15px;color:var(--ink)}
+.essay figure{margin:20px 0 22px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);padding:0;overflow:hidden;max-width:100%}
+.essay .fig-bar{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
+.essay .fig-bar b{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.essay .fig-acts{display:flex;gap:6px;flex-wrap:wrap}
+.essay .fig-acts a,.essay .fig-acts button{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.06em;text-decoration:none;color:var(--ink-2);border:1px solid var(--border-strong);border-radius:100px;padding:3px 10px;background:var(--surface);cursor:pointer;line-height:1.6}
+.essay .fig-acts a:hover,.essay .fig-acts button:hover,.essay .fig-acts a:focus-visible,.essay .fig-acts button:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.essay .figwrap{padding:12px;background:var(--surface);overflow-x:auto}
+.essay .figwrap svg{width:100%;height:auto;display:block}
 .essay figure svg text{font-family:"Red Hat Text",system-ui,sans-serif}
-.essay figcaption{margin-top:10px;font-size:.84rem;color:var(--ink-2);line-height:1.45}
-.essay figcaption b{font-family:"Red Hat Mono",monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
-.essay blockquote.pull{margin:22px 0;padding:6px 0 6px 20px;border-left:4px solid var(--accent);font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);max-width:40ch}
+.essay figcaption{padding:10px 14px 12px;font-size:.84rem;color:var(--ink-2);line-height:1.45}
+.essay aside.pull{margin:20px 0;padding:16px 18px 16px 54px;position:relative;border-radius:12px;background:var(--steel-wash);border-left:4px solid var(--steel);max-width:100%}
+.essay aside.pull .q{position:absolute;left:16px;top:4px;font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:3rem;line-height:1;color:var(--steel);opacity:.55}
+.essay aside.pull p{font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:clamp(1.08rem,1.7vw,1.32rem);font-weight:700;line-height:1.32;margin:0;color:var(--ink);max-width:42ch;letter-spacing:-.01em}
+.essay aside.recap{margin:22px 0 0;border:1px solid var(--border);border-left:5px solid var(--good);border-radius:12px;background:var(--good-wash);padding:16px 18px 14px}
+.essay .recap-head .eyebrow{color:var(--good)}
+.essay .recap-head b{display:block;font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:1.08rem;font-weight:800;margin:6px 0 10px;line-height:1.3;max-width:52ch;letter-spacing:-.01em}
+.essay .recap ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.essay .recap li{position:relative;padding-left:26px;font-size:.95rem;line-height:1.5;color:var(--ink);max-width:70ch}
+.essay .recap li::before{content:"";position:absolute;left:5px;top:.42em;width:6px;height:11px;border:solid var(--good);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.essay section.takeaways{border-top:5px solid var(--steel)}
+.essay section.takeaways .num{font-size:1.25rem;background:var(--good-wash);color:var(--good)}
+.essay .lines{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:ln}
+.essay .lines li{counter-increment:ln;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-2)}
+.essay .lines li::before{content:counter(ln,decimal-leading-zero);flex:none;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.72rem;font-weight:700;color:var(--steel);margin-top:.25em;min-width:2ch}
+.essay .lines a{color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.45}
+.essay .lines a b{color:var(--ink);font-weight:800}
+.essay .lines a:hover b{color:var(--accent-ink)}
+.essay .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.essay .btn{font-family:"Red Hat Text",system-ui,sans-serif;font-weight:700;font-size:.92rem;text-decoration:none;border-radius:100px;padding:9px 18px;background:var(--accent);color:var(--ground);border:1px solid var(--accent)}
+.essay .btn.ghost{background:var(--surface);color:var(--accent-ink)}
+.essay .btn:hover,.essay .btn:focus-visible{filter:brightness(.92);outline:none}
+.essay .appendix h2{font-size:1.25rem}
+.essay .appendix p{max-width:70ch;font-size:.96rem;line-height:1.6;color:var(--ink-2);margin:0 0 12px}
+.essay .verifybox{border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--ink-2);background:var(--amber-wash);max-width:100%}
+.essay .verifybox ul{margin:6px 0 0;padding-left:1.2em}.essay .verifybox li{margin:4px 0;max-width:80ch}
+.essay .verifybox b{color:var(--amber-ink);font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+.essay ul.srcs{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.7rem;color:var(--ink-3);padding-left:1.2em;word-break:break-all;margin-top:14px}.essay ul.srcs a{color:var(--ink-3)}
 .essay table{border-collapse:collapse;width:100%;min-width:760px;font-size:.8rem;margin:10px 0 6px}
 .essay th,.essay td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-.essay th{font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
-.essay td.n,.essay th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:"Red Hat Mono",monospace;font-size:.74rem;white-space:nowrap}
+.essay th{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.essay td.n,.essay th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.74rem;white-space:nowrap}
 .essay td.s{color:var(--ink-2)}
 .essay .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:4px 10px}
-.essay .appendix{border-top:1px solid var(--border);padding-top:24px}
-.essay .appendix h2{font-size:1.25rem}
-.essay footer{border-top:1px solid var(--border);margin-top:40px;padding-top:18px;font-size:.84rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.essay footer a{color:var(--accent-ink);text-decoration:none;font-weight:600}
-.essay .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.essay .topbar a{font-family:"Red Hat Mono",monospace;font-size:.7rem;color:var(--ink-3);text-decoration:none}
-.essay .topbar a:hover{color:var(--accent-ink)}
-.essay .verifybox{border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px;font-size:.86rem;color:var(--ink-2);background:var(--surface-2);max-width:70ch}
-.essay .verifybox ul{margin:6px 0 0;padding-left:1.2em}.essay .verifybox li{margin:3px 0}.essay ul.srcs{font-family:"Red Hat Mono",monospace;font-size:.7rem;color:var(--ink-3);padding-left:1.2em;word-break:break-all}.essay ul.srcs a{color:var(--ink-3)}
-.essay .verifybox b{color:var(--amber);font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
-@media print{.essay{max-width:none;padding:0}.essay figure,.essay section{break-inside:avoid}.essay .topbar,.essay nav.toc{display:none}body{background:#fff}}
-@media (max-width:640px){.essay nav.toc ol{columns:1}.essay p{font-size:.98rem}}
+.essay footer{margin-top:28px;padding:16px 20px;font-size:.84rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.essay footer a{color:var(--accent-ink);text-decoration:none;font-weight:700}
+.tk-intro{max-width:68ch;font-size:1.04rem;line-height:1.6;color:var(--ink-2);margin:0 0 18px}
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0 0 22px}
+.tk{border:1px solid var(--border);border-top:4px solid var(--steel);border-radius:12px;padding:14px 16px 12px;background:var(--surface);min-width:0;break-inside:avoid}
+.tk .n{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:700}
+.tk h3{font-size:1.02rem;font-weight:800;margin:6px 0 4px;line-height:1.25}
+.tk .line{font-size:.92rem;color:var(--ink-2);line-height:1.45;margin:0 0 10px}
+.tk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.tk li{position:relative;padding-left:20px;font-size:.88rem;line-height:1.45;color:var(--ink)}
+.tk li::before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:2px;border:2px solid var(--good)}
+.tk-q{border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:12px;background:var(--amber-wash);padding:16px 18px 14px;margin:0 0 22px}
+.tk-q .eyebrow{color:var(--amber-ink)}
+.tk-q ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:.96rem;line-height:1.5}
+.tk-print{font-size:.86rem;color:var(--ink-3);margin:0 0 18px}
+@media print{
+  :root[data-theme="dark"],:root[data-wx-theme="dark"]{--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E4EFF5;--amber:#96620A;--amber-wash:#FAF1DC;--amber-ink:#7F5207;--good:#1E7A55;--good-wash:#E3F2EA;--violet:#5B2E91;--violet-wash:#EEE7F7;--info:#C2410C;--blue:#1D4ED8;--gold:#D99A00}
+  html,body{background:#fff!important}
+  .essay .num,.tk,.tk-q,.essay aside.recap,.essay aside.pull,.essay .verifybox,.essay figure{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .essay footer a[href$=".html"],.essay .crumbs{display:none}
+  .essay{max-width:none;padding:0}
+  .essay .card,.essay section.sec,.tk{box-shadow:none}
+  .essay figure,.essay aside.recap,.tk,.tk-q,.essay .lines li{break-inside:avoid}
+  .essay .topbar,.essay nav.toc,.essay .fig-acts,.essay .cta,.tk-print,.lb,.essay .sec-meta{display:none!important}
+  .essay .card,.essay section.sec{border:0;border-radius:0;padding:0;margin:0 0 10px}
+  .essay header.hero{border-top:3px solid var(--accent);padding:8px 0 10px;margin-bottom:8px}
+  .essay h1{font-size:1.6rem;margin-top:6px}.essay .standfirst{font-size:.92rem;margin-top:8px}.essay .meta{margin-top:8px}
+  .essay .sec-head{margin-bottom:8px;padding-bottom:6px;gap:10px}.essay .num{width:30px;height:30px;font-size:.78rem}.essay h2{font-size:1.2rem}
+  .tk-intro{font-size:.9rem;margin-bottom:10px}
+  .tk-grid{display:block;column-count:2;column-gap:8px}
+  .tk{padding:7px 9px 5px;border-top-width:3px;display:inline-block;width:100%;margin:0 0 8px;box-sizing:border-box}.tk h3{font-size:.86rem;margin:3px 0 2px}.tk .line{font-size:.76rem;margin-bottom:4px;line-height:1.3}.tk ul{gap:2px}.tk li{font-size:.72rem;line-height:1.3;padding-left:13px}.tk li::before{width:5px;height:5px;top:.42em}.tk .n{font-size:.58rem}
+  .tk-q{padding:8px 12px;margin:0 0 8px}.tk-q ol{font-size:.84rem;gap:3px}
+  .essay footer{padding:8px 0;font-size:.76rem}
+  a{color:inherit;text-decoration:none}
+}
+@page{size:Letter;margin:14mm}
+@media (max-width:640px){.essay nav.toc ol{columns:1}.essay .sec-body p{font-size:1rem}.essay .figwrap svg{min-width:560px}.essay .num{width:38px;height:38px}.essay .sec-head{gap:12px}}
 """
 
 
@@ -1476,82 +1612,219 @@ def history_table_html(rows: list[dict]) -> str:
     return f'<div class="tablewrap"><table><thead>{head}</thead><tbody>{body}</tbody></table></div>'
 
 
-def build_essay(essay: dict, links: dict, font_css: str | None = None) -> str:
-    words = essay.get('word_count') or _word_count(essay)
-    toc = ''.join(f'<li><a href="#{E(s["id"])}">{E(s["heading"])}</a></li>' for s in essay['sections'])
-    parts = []
-    for i, s in enumerate(essay['sections']):
-        paras = ''.join(f'<p>{inline(p)}</p>' for p in s['paragraphs'])
-        fig = ''
-        key = s.get('graphic') or ''
-        if key in GRAPHICS:
-            fig = f'<figure>{GRAPHICS[key]()}<figcaption><b>Figure {i + 1}</b>{E(s.get("graphic_caption", ""))}</figcaption></figure>'
-        pull = f'<blockquote class="pull">{E(s["pullquote"])}</blockquote>' if s.get('pullquote') else ''
-        # put the figure after the first two paragraphs where there are enough, else at the end
-        ps = [f'<p>{inline(p)}</p>' for p in s['paragraphs']]
-        if len(ps) >= 4:
-            body = ''.join(ps[:2]) + fig + ''.join(ps[2:4]) + pull + ''.join(ps[4:])
-        else:
-            body = ''.join(ps) + fig + pull
-        parts.append(f'<section id="{E(s["id"])}"><h2><small>{i + 1:02d}</small>{E(s["heading"])}</h2>{body}</section>')
-    states = [c for c in history() if c.get('first_parent', True)]
-    rests_on = essay.get('rests_on') or 'Dates, counts and sizes come from the repository and can be re-derived. The account of what the agent did, where it ran and what hurt is the builder\'s recollection of the session, written down the same week. Where the essay repeats a federal or product claim it uses only the wording of the 15-minute briefing and its handout, which were limited to what was read on the model vendor\'s own pages (Anthropic\'s) on 19 November 2026.'
-    vbq = essay.get('verify_before_quoting') or []
-    vbq_html = ('<ul>' + ''.join(f'<li>{E(v)}</li>' for v in vbq) + '</ul>') if vbq else 'The briefing\'s appendix lists the claims that could not be read from a primary page that week. Re-check them from a workstation with normal egress before repeating them to a customer.'
-    srcs = essay.get('sources_read') or []
-    srcs_html = ('<p>Pages read while writing, with the date in the text:</p><ul class="srcs">' + ''.join(f'<li><a href="{E(u)}">{E(u)}</a></li>' for u in srcs) + '</ul>') if srcs else ''
-    appendix_a = '' if essay.get('history_table') is False else f'''<section class="appendix" id="appendix-history">
-      <h2><small>Appendix A</small>The numbers, from the git log</h2>
-      <p>The growth figures above are drawn from this table: the state of the main branch after each of its {len(states)} commits, read from the git tree by <code>bin/mine-history.py</code>. Times are UTC. ES is the count of Spanish strings, SVG the count of inline vector graphics in the deck, Console the sections in the presenter console.</p>
-      {history_table_html(states)}
-    </section>'''
-    appendix = appendix_a + f'''
-    <section class="appendix" id="appendix-sources">
-      <h2><small>{'Appendix B' if appendix_a else 'Appendix'}</small>{E(essay.get('rests_on_heading', 'What this essay rests on'))}</h2>
-      <p>{E(rests_on)}</p>
-      <div class="verifybox"><b>Verify before quoting</b>{vbq_html}</div>
-      {srcs_html}
-    </section>'''
-    return f'''<!doctype html>
+def _recap(s: dict) -> dict | None:
+    r = s.get('recap')
+    if not r or not r.get('points'):
+        return None
+    return r
+
+
+TICK = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def _figure_html(num: int, s: dict, key: str, svg_base: str, png_base: str, downloads: bool = True) -> str:
+    cap = E(s.get('graphic_caption', ''))
+    svg, png = E(svg_base + key + '.svg'), E(png_base + key + '.png')
+    save = (f'<a href="{svg}" download="{E(key)}.svg">save SVG</a><a href="{png}" download="{E(key)}.png">save PNG</a>') if downloads else ''
+    return (f'<figure data-gfx="{E(key)}" data-title="Figure {num}: {E(s["heading"])}">'
+            f'<div class="fig-bar"><b>Figure {num}</b><span class="fig-acts">'
+            f'<button type="button" data-pop title="Open the graphic full size">full size</button>'
+            f'<a href="{svg}" target="_blank" rel="noopener">SVG</a><a href="{png}" target="_blank" rel="noopener">PNG</a>{save}</span></div>'
+            f'<div class="figwrap">{GRAPHICS[key]()}</div><figcaption>{cap}</figcaption></figure>')
+
+
+def _recap_html(s: dict, label: str) -> str:
+    r = _recap(s)
+    if not r:
+        return ''
+    pts = ''.join(f'<li>{inline(p)}</li>' for p in r['points'])
+    return f'<aside class="recap"><div class="recap-head"><span class="eyebrow">{E(label)}</span><b>{inline(r.get("line", ""))}</b></div><ul>{pts}</ul></aside>'
+
+
+def _links(essay: dict, links: dict, svg_base: str | None, png_base: str | None, takeaways_url: str | None, pdf_url: str | None) -> dict:
+    out = dict(links)
+    out['svg_base'] = svg_base or links.get('svg_base', 'graphics/')
+    out['png_base'] = png_base or links.get('png_base', '../../docs/img/two-kinds/')
+    out['takeaways'] = takeaways_url or links.get('takeaways', 'takeaways.html')
+    out['pdf'] = pdf_url or links.get('pdf', '')
+    out['companion'] = links.get('companion', 'companion.html')
+    return out
+
+
+def _page_head(title: str, font_css: str | None) -> str:
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(essay['title'])}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>{E(title)}</title>
 {font_link(font_css)}
-<style>{CSS}{ESSAY_CSS}</style>
-</head>
+<style>{CSS}{ESSAY_CSS}{LB_CSS}</style>
+</head>"""
+
+
+def _crumbs(l: dict, here: str) -> str:
+    items = [('talk', l.get('talk_label', 'The talk')), ('demo', 'The demo'), ('companion', 'The companion note'), ('takeaways', 'Takeaways')]
+    out = []
+    for key, label in items:
+        if key == here or not l.get(key):
+            continue
+        out.append(f'<a href="{E(l[key])}">{E(label)}</a>')
+    return '<nav class="crumbs">' + ''.join(out) + '</nav>'
+
+
+def build_essay(essay: dict, links: dict, font_css: str | None = None, svg_base: str | None = None, png_base: str | None = None,
+                takeaways_url: str | None = None, pdf_url: str | None = None, downloads: bool = True) -> str:
+    l = _links(essay, links, svg_base, png_base, takeaways_url, pdf_url)
+    words = essay.get('word_count') or _word_count(essay)
+    recap_label = essay.get('recap_label', 'Recap, bite by bite')
+    toc = ''.join(f'<li><a href="#{E(s["id"])}">{E(s["heading"])}</a></li>' for s in essay['sections'])
+    toc += '<li><a href="#takeaways">Takeaways</a></li>'
+    parts = []
+    fig_no = 0
+    for i, s in enumerate(essay['sections']):
+        key = s.get('graphic') or ''
+        if key in GRAPHICS:
+            fig_no += 1
+        fig = _figure_html(fig_no, s, key, l['svg_base'], l['png_base'], downloads) if key in GRAPHICS else ''
+        pull = f'<aside class="pull"><span class="q" aria-hidden="true">“</span><p>{E(s["pullquote"])}</p></aside>' if s.get('pullquote') else ''
+        ps = [f'<p>{inline(p)}</p>' for p in s['paragraphs']]
+        if len(ps) >= 4:
+            body = ''.join(ps[:2]) + fig + ''.join(ps[2:4]) + pull + ''.join(ps[4:])
+        elif len(ps) == 3:
+            body = ''.join(ps[:2]) + fig + ps[2] + pull
+        else:
+            body = ps[0] + fig + ''.join(ps[1:]) + pull if ps else fig + pull
+        meta = []
+        if fig:
+            meta.append(f'Figure {fig_no}')
+        meta.append(f'{max(1, round(sum(len(p.split()) for p in s["paragraphs"]) / 230))} min')
+        if _recap(s):
+            meta.append('recap at the end')
+        parts.append(f'<section class="sec card" id="{E(s["id"])}"><div class="sec-head"><span class="num">{i + 1:02d}</span><div><h2>{E(s["heading"])}</h2>'
+                     f'<div class="sec-meta">{E(" · ".join(meta))}</div></div></div><div class="sec-body">{body}{_recap_html(s, recap_label)}</div></section>')
+    lines = ''.join(f'<li><a href="#{E(s["id"])}"><b>{E(s["heading"])}.</b> {inline(s["recap"].get("line", ""))}</a></li>'
+                    for s in essay['sections'] if _recap(s))
+    n_lines = sum(1 for s in essay['sections'] if _recap(s))
+    tk = essay.get('takeaways', {}) or {}
+    cta = f'<a class="btn" href="{E(l["takeaways"])}">Open the takeaways page</a>'
+    if l.get('pdf'):
+        cta += f'<a class="btn ghost" href="{E(l["pdf"])}" target="_blank" rel="noopener">Download the PDF</a>'
+    takeaways = (f'<section class="sec card takeaways" id="takeaways"><div class="sec-head"><span class="num" aria-label="Takeaways">{TICK}</span><div><h2>{E(tk.get("heading", "Takeaways"))}</h2>'
+                 f'<div class="sec-meta">{n_lines} lines · one per section · the full cards on the takeaways page</div></div></div><div class="sec-body">'
+                 f'<p>{inline(tk.get("intro", "The note in one line per section. Each line links back to its section; the takeaways page carries the full recap cards and prints to a PDF."))}</p>'
+                 f'<ol class="lines">{lines}</ol><div class="cta">{cta}</div></div></section>')
+    states = [c for c in history() if c.get('first_parent', True)]
+    rests_on = essay.get('rests_on') or 'Dates, counts and sizes come from the repository and can be re-derived.'
+    vbq = essay.get('verify_before_quoting') or []
+    vbq_html = ('<ul>' + ''.join(f'<li>{E(v)}</li>' for v in vbq) + '</ul>') if vbq else 'See the talk\'s appendix for the claims that could not be read from a primary page.'
+    srcs = essay.get('sources_read') or []
+    srcs_html = ('<p>Pages read while writing, with the date in the text:</p><ul class="srcs">' + ''.join(f'<li><a href="{E(u)}">{E(u)}</a></li>' for u in srcs) + '</ul>') if srcs else ''
+    appendix_a = '' if essay.get('history_table') is False else f"""<section class="sec card appendix" id="appendix-history">
+      <div class="sec-head"><span class="num">A</span><div><h2>The numbers, from the git log</h2></div></div>
+      <p>The growth figures above are drawn from this table: the state of the main branch after each of its {len(states)} commits, read from the git tree by <code>bin/mine-history.py</code>. Times are UTC.</p>
+      {history_table_html(states)}
+    </section>"""
+    appendix = appendix_a + f"""
+    <section class="sec card appendix" id="appendix-sources">
+      <div class="sec-head"><span class="num">{'B' if appendix_a else '§'}</span><div><h2>{E(essay.get('rests_on_heading', 'What this note rests on'))}</h2></div></div>
+      <p>{E(rests_on)}</p>
+      <div class="verifybox"><b>Verify before quoting</b>{vbq_html}</div>
+      {srcs_html}
+    </section>"""
+    foot = [f'<a href="{E(l.get("talk", "index.html"))}">{E(l.get("talk_label", "The talk"))}</a>']
+    if l.get('demo'):
+        foot.append(f'<a href="{E(l["demo"])}">The demo</a>')
+    foot.append(f'<a href="{E(l["takeaways"])}">Takeaways</a>')
+    if l.get('pdf'):
+        foot.append(f'<a href="{E(l["pdf"])}" target="_blank" rel="noopener">Takeaways PDF</a>')
+    foot.append(f'<a href="{E(l.get("repo", "https://github.com/nommsweyMX/weather-ai"))}">The repository</a>')
+    return f"""{_page_head(essay['title'], font_css)}
 <body>
 <main class="essay">
-  <div class="topbar"><a href="{E(links.get('talk', 'how-it-was-built-talk.html'))}">← {E(links.get('talk_label', 'the talk').lower())}</a><a href="#" id="theme">dark / light</a></div>
-  <header>
-    <span class="eyebrow">{E(essay.get('eyebrow', 'Red Hat · how it was built · the long form'))}</span>
+  <div class="topbar">{_crumbs(l, 'companion')}<a href="#" id="theme" class="themebtn">Dark / light</a></div>
+  <header class="hero card">
+    <span class="eyebrow">{E(essay.get('eyebrow', 'Red Hat · the companion note'))}</span>
     <h1>{E(essay['title'])}</h1>
     <p class="standfirst">{inline(essay['standfirst'])}</p>
-    <div class="meta"><span>{words:,} words</span><span>about {_reading_minutes(words)} minute{'' if _reading_minutes(words) == 1 else 's'}</span><span>{E(essay.get('dateline', 'November 2026'))}</span><span>companion to a {links.get('talk_minutes', 28)}-minute talk</span></div>
+    <div class="meta"><span>{words:,} words</span><span>about {_reading_minutes(words)} minute{'' if _reading_minutes(words) == 1 else 's'}</span><span>{E(essay.get('dateline', 'December 2026'))}</span><span>companion to a {l.get('talk_minutes', 26)}-minute talk</span></div>
   </header>
-  <nav class="toc"><b>Contents</b><ol>{toc}</ol></nav>
+  <nav class="toc card"><b>Contents</b><ol>{toc}</ol></nav>
   {''.join(parts)}
+  {takeaways}
   {appendix}
-  <footer>
-    <a href="{E(links.get('talk', 'how-it-was-built-talk.html'))}">{E(links.get('talk_label', 'The talk'))}</a>
-    {f'<a href="{E(links["brief"])}">The 15-minute briefing</a>' if links.get('brief') else ''}
-    {f'<a href="{E(links["handout"])}">The handout</a>' if links.get('handout') else ''}
-    <a href="{E(links.get('repo', 'https://github.com/nommsweyMX/redhat-ai-tax-labs'))}">The repository</a>
-    <span>MIT. Generated by bin/build-brief.py from the essay's JSON.</span>
+  <footer class="card">
+    {' '.join(foot)}
+    <span>MIT. Generated by tools/build-brief.py from the note's JSON.</span>
   </footer>
 </main>
+{LB_HTML}
 <script>
-(function(){{
-  var r=document.documentElement;
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) r.setAttribute('data-theme','dark');
-  document.getElementById('theme').addEventListener('click',function(e){{e.preventDefault();r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');}});
-}})();
+{THEME_JS}
+{lb_js(l['svg_base'], l['png_base'], downloads)}
 </script>
 </body>
 </html>
-'''
+"""
 
+
+def build_takeaways(essay: dict, links: dict, font_css: str | None = None, takeaways_url: str | None = None, pdf_url: str | None = None,
+                    companion_url: str | None = None) -> str:
+    """A one-page recap of every section: the headline and its bite-sized points, with print styles for a PDF."""
+    l = _links(essay, links, None, None, takeaways_url, pdf_url)
+    if companion_url:
+        l['companion'] = companion_url
+    tk = essay.get('takeaways', {}) or {}
+    title = tk.get('title') or f'{essay["title"].split("?")[0]}? The takeaways'
+    cards = []
+    n = 0
+    for i, s in enumerate(essay['sections']):
+        r = _recap(s)
+        if not r:
+            continue
+        n += 1
+        pts = ''.join(f'<li>{inline(p)}</li>' for p in r['points'])
+        cards.append(f'<article class="tk" id="tk-{E(s["id"])}"><span class="n">{i + 1:02d}</span><h3>{E(s["heading"])}</h3><p class="line">{inline(r.get("line", ""))}</p><ul>{pts}</ul></article>')
+    qs = tk.get('questions') or []
+    qbox = ''
+    if qs:
+        qbox = f'<div class="tk-q"><span class="eyebrow">{E(tk.get("questions_heading", "Four questions to take into any room"))}</span><ol>' + ''.join(f'<li>{inline(q)}</li>' for q in qs) + '</ol></div>'
+    pdf = f' <a href="{E(l["pdf"])}" target="_blank" rel="noopener">Download it as a PDF</a>.' if l.get('pdf') else ''
+    foot = [f'<a href="{E(l["companion"])}">The companion note</a>', f'<a href="{E(l.get("talk", "index.html"))}">{E(l.get("talk_label", "The talk"))}</a>']
+    if l.get('demo'):
+        foot.append(f'<a href="{E(l["demo"])}">The demo</a>')
+    if l.get('pdf'):
+        foot.append(f'<a href="{E(l["pdf"])}" target="_blank" rel="noopener">Takeaways PDF</a>')
+    foot.append(f'<a href="{E(l.get("repo", "https://github.com/nommsweyMX/weather-ai"))}">The repository</a>')
+    return f"""{_page_head(title, font_css)}
+<body>
+<main class="essay">
+  <div class="topbar">{_crumbs(l, 'takeaways')}<a href="#" id="theme" class="themebtn">Dark / light</a></div>
+  <header class="hero card">
+    <span class="eyebrow">{E(tk.get('eyebrow', essay.get('eyebrow', 'Red Hat · takeaways')))}</span>
+    <h1>{E(title)}</h1>
+    <p class="standfirst">{inline(tk.get('standfirst', essay['standfirst']))}</p>
+    <div class="meta"><span>{n} sections</span><span>{E(essay.get('dateline', 'December 2026'))}</span><span>companion to a {l.get('talk_minutes', 26)}-minute talk</span></div>
+  </header>
+  <section class="sec card takeaways">
+    <div class="sec-head"><span class="num" aria-label="Takeaways">{TICK}</span><div><h2>{E(tk.get('heading', 'The talk, bite by bite'))}</h2><div class="sec-meta">one card per section · the headline, then the points</div></div></div>
+    <p class="tk-intro">{inline(tk.get('intro_page', tk.get('intro', 'One card per section of the companion note: the headline, then the points to carry into a room.')))}</p>
+    <p class="tk-print">To keep a copy, use your browser's print command and choose "Save as PDF".{pdf}</p>
+    <div class="tk-grid">{''.join(cards)}</div>
+    {qbox}
+  </section>
+  <footer class="card">
+    {' '.join(foot)}
+    <span>Every point restates the companion note, which carries the sources and the verify-before-quoting list.</span>
+  </footer>
+</main>
+<script>
+{THEME_JS}
+</script>
+</body>
+</html>
+"""
 
 def _adoc_inline(text: str) -> str:
     """**bold** → *bold*; escape nothing else (the essay is plain prose)."""
@@ -1610,6 +1883,15 @@ def build_essay_md(essay: dict, image_prefix: str) -> str:
             out += [ps[0], '', ps[1], ''] + fig + [ps[2], '', ps[3], ''] + pull + [q + '\n' for q in ps[4:]]
         else:
             out += [q + '\n' for q in ps] + fig + pull
+        r = _recap(s)
+        if r:
+            out += [f'**Recap: {r.get("line", "")}**', ''] + [f'- {p}' for p in r['points']] + ['']
+    lines = [(s['heading'], s['recap'].get('line', '')) for s in essay['sections'] if _recap(s)]
+    if lines:
+        out += ['## Takeaways', ''] + [f'{k + 1}. **{h}.** {ln}' for k, (h, ln) in enumerate(lines)] + ['']
+        tk = essay.get('takeaways', {}) or {}
+        if tk.get('questions'):
+            out += [f'**{tk.get("questions_heading", "Four questions to take into any room")}**', ''] + [f'{k + 1}. {q}' for k, q in enumerate(tk['questions'])] + ['']
     if essay.get('verify_before_quoting'):
         out += ['## Verify before quoting', ''] + [f'- {v}' for v in essay['verify_before_quoting']] + ['']
     if essay.get('sources_read'):
@@ -1617,20 +1899,32 @@ def build_essay_md(essay: dict, image_prefix: str) -> str:
     return '\n'.join(out).replace('\n\n\n', '\n\n')
 
 
-def standalone_svg(key: str) -> str:
-    """The graphic as a file of its own: namespace, the light-theme tokens, a surface background."""
+EMBED_FONT = Path(__file__).resolve().parent.parent / 'demo' / 'fonts' / 'redhattext-RrQXbohi_ic6B3yVSzGBrMxQaKct.woff2'
+
+
+def _font_face(path: Path | None) -> str:
+    """An @font-face for Red Hat Text (the latin variable face, 300 to 700) as a data URI, so the SVG reads the same anywhere."""
+    if not path or not path.is_file():
+        return ''
+    import base64
+    b64 = base64.b64encode(path.read_bytes()).decode('ascii')
+    return f'@font-face{{font-family:"Red Hat Text";font-style:normal;font-weight:300 700;src:url(data:font/woff2;base64,{b64}) format("woff2")}}'
+
+
+def standalone_svg(key: str, font: Path | None = None) -> str:
+    """The graphic as a file of its own: namespace, the light-theme tokens, a surface background, its text face embedded."""
     tokens = re.search(r':root\{([^}]*)\}', CSS).group(1)
     svg = GRAPHICS[key]()
-    style = f'<style>:root{{{tokens}}}text{{font-family:"Red Hat Text",system-ui,sans-serif}}</style><rect width="640" height="400" fill="var(--surface)"/>'
+    style = f'<style>{_font_face(font)}:root{{{tokens}}}text{{font-family:"Red Hat Text",system-ui,sans-serif}}</style><rect width="640" height="400" fill="var(--surface)"/>'
     return svg.replace('<svg viewBox', '<svg xmlns="http://www.w3.org/2000/svg" viewBox', 1).replace('>', '>' + style, 1)
 
 
-def write_svgs(folder: Path) -> list[Path]:
+def write_svgs(folder: Path, keys: list[str] | None = None, font: Path | None = None) -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
     written = []
-    for key in GRAPHICS:
+    for key in (keys or list(GRAPHICS)):
         p = folder / f'{key}.svg'
-        p.write_text(standalone_svg(key) + '\n', encoding='utf-8')
+        p.write_text(standalone_svg(key, font) + '\n', encoding='utf-8')
         written.append(p)
     return written
 
@@ -1640,29 +1934,50 @@ def main() -> int:
     ap.add_argument('--essay', type=Path, help='essay JSON → a long-form page')
     ap.add_argument('--adoc', type=Path, help='with --essay: also write this AsciiDoc chapter')
     ap.add_argument('--image-prefix', default='built/', help='with --adoc: path prefix for the figure PNGs, relative to imagesdir')
-    ap.add_argument('--svg-dir', type=Path, help='write every graphic as a standalone SVG into this folder')
+    ap.add_argument('--svg-dir', type=Path, help='write the graphics as standalone SVGs into this folder (with --outline or --essay: only the graphics that page uses)')
+    ap.add_argument('--svg-all', action='store_true', help='with --svg-dir: every graphic the tool knows, not only the ones the page uses')
+    ap.add_argument('--embed-font', default=str(EMBED_FONT), help='woff2 of Red Hat Text to embed in standalone SVGs (empty string: none)')
+    ap.add_argument('--no-download-links', action='store_true', help='omit the Save links (for a host that blocks downloads, such as a shared page viewer)')
+    ap.add_argument('--takeaways', type=Path, help='with --essay: also write the takeaways page here')
+    ap.add_argument('--svg-base', help='URL prefix for the Open SVG links (default: the JSON links.svg_base, else graphics/)')
+    ap.add_argument('--png-base', help='URL prefix for the Open PNG links (default: the JSON links.png_base, else ../../docs/img/two-kinds/)')
+    ap.add_argument('--takeaways-url', help='where the companion links to the takeaways page (default: the JSON links.takeaways, else takeaways.html)')
+    ap.add_argument('--companion-url', help='where the takeaways page links back to the companion (default: the JSON links.companion, else companion.html)')
+    ap.add_argument('--pdf-url', help='where both pages link to the takeaways PDF (default: the JSON links.pdf)')
     ap.add_argument('--history', type=Path, help='per-commit metrics JSON from bin/mine-history.py')
     ap.add_argument('--font-css', help='relative stylesheet for the Red Hat fonts instead of the Google Fonts link')
     ap.add_argument('--md', type=Path, help='with --essay: also write this Markdown rendering')
     ap.add_argument('--out', type=Path, help='output HTML')
     a = ap.parse_args()
+    if (a.takeaways or a.md or a.adoc) and not a.essay:
+        ap.error('--takeaways, --md and --adoc need --essay')
     global HISTORY_PATH
     if a.history:
         HISTORY_PATH = a.history
     did = False
     global DATA
     if a.svg_dir:
-        if a.outline and a.outline.exists():
-            DATA = json.loads(a.outline.read_text(encoding='utf-8')).get('graphic_data', {}) or {}
-        for p in write_svgs(a.svg_dir):
+        keys = None
+        src = a.outline if a.outline and a.outline.exists() else (a.essay if a.essay and a.essay.exists() else None)
+        if src:
+            doc = json.loads(src.read_text(encoding='utf-8'))
+            DATA = doc.get('graphic_data', {}) or {}
+            used = [x.get('graphic_key') or x.get('graphic') for x in (doc.get('slides') or doc.get('sections') or [])]
+            keys = None if a.svg_all else [k for k in GRAPHICS if k in used]
+        font = Path(a.embed_font) if a.embed_font not in ('', '-') else None
+        for p in write_svgs(a.svg_dir, keys, font):
             print(f'Wrote {p}')
         did = True
     if a.essay:
         essay = json.loads(a.essay.read_text(encoding='utf-8'))
         out = a.out or Path('slides/how-it-was-built-essay.html')
         DATA = essay.get('graphic_data', {}) or {}
-        out.write_text(build_essay(essay, essay.get('links', {}), a.font_css), encoding='utf-8')
+        out.write_text(build_essay(essay, essay.get('links', {}), a.font_css, a.svg_base, a.png_base, a.takeaways_url, a.pdf_url, not a.no_download_links), encoding='utf-8')
         print(f'Wrote {out} ({out.stat().st_size:,} bytes, {len(essay["slides"]) if "slides" in essay else len(essay["sections"])} sections, {essay.get("word_count") or _word_count(essay):,} words)')
+        if a.takeaways:
+            a.takeaways.parent.mkdir(parents=True, exist_ok=True)
+            a.takeaways.write_text(build_takeaways(essay, essay.get('links', {}), a.font_css, a.takeaways_url, a.pdf_url, a.companion_url), encoding='utf-8')
+            print(f'Wrote {a.takeaways} ({a.takeaways.stat().st_size:,} bytes)')
         if a.adoc:
             a.adoc.write_text(build_essay_adoc(essay, a.image_prefix), encoding='utf-8')
             print(f'Wrote {a.adoc}')
@@ -1674,7 +1989,7 @@ def main() -> int:
         outline_path = a.outline or Path('slides/how-it-was-built.json')
         out = a.out or Path('slides/how-it-was-built.html')
         outline = json.loads(outline_path.read_text(encoding='utf-8'))
-        out.write_text(build(outline, a.font_css), encoding='utf-8')
+        out.write_text(build(outline, a.font_css, a.svg_base, a.png_base, not a.no_download_links), encoding='utf-8')
         print(f'Wrote {out} ({out.stat().st_size:,} bytes, {len(outline["slides"])} slides)')
     return 0
 

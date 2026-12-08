@@ -54,7 +54,7 @@
   {
    "id": "information",
    "label": "information",
-   "colour": "#C2410C",
+   "colour": "var(--info)",
    "weather": "analysis, forecast fields, verification tables"
   },
   {

@@ -7,9 +7,8 @@
 <meta name="description" content="A self-playing screen simulation of the 2026 eastern Pacific hurricane season: terminal, chat assistant, cluster and judgement desk, every number from this repository's verification.">
 <link rel="stylesheet" href="__FONT_HREF__">
 <style>
-:root{--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--term-amber:#E6B45A;--term-red:#F08A80;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28);--sea:#EAF2F6;--land:#F1EBE7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#15100F;--surface:#1E1715;--surface-2:#271E1B;--border:#3A2D29;--border-strong:#55443F;--ink:#F3ECE9;--ink-2:#CDBDB7;--ink-3:#9A867F;--accent:#F0564F;--accent-ink:#FF8C85;--accent-wash:#3A1E1C;--steel:#6FB3D3;--steel-wash:#1C2E36;--amber:#E0A94E;--amber-wash:#352A17;--good:#5BC48F;--good-wash:#17301F;--violet:#B592E3;--violet-wash:#2A1F3A;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -14px rgba(0,0,0,.7);--sea:#1A2328;--land:#241C19}}
-:root[data-theme="dark"]{--ground:#15100F;--surface:#1E1715;--surface-2:#271E1B;--border:#3A2D29;--border-strong:#55443F;--ink:#F3ECE9;--ink-2:#CDBDB7;--ink-3:#9A867F;--accent:#F0564F;--accent-ink:#FF8C85;--accent-wash:#3A1E1C;--steel:#6FB3D3;--steel-wash:#1C2E36;--amber:#E0A94E;--amber-wash:#352A17;--good:#5BC48F;--good-wash:#17301F;--violet:#B592E3;--violet-wash:#2A1F3A;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -14px rgba(0,0,0,.7);--sea:#1A2328;--land:#241C19}
+:root{--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--term-amber:#E6B45A;--term-red:#F08A80;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28);--sea:#EAF2F6;--land:#F1EBE7}
+:root[data-theme="dark"]{--ground:#0F141A;--surface:#161D25;--surface-2:#1E2731;--border:#2B3642;--border-strong:#41505F;--ink:#ECF0F4;--ink-2:#B9C3CE;--ink-3:#8E9AA7;--accent:#F0564F;--accent-ink:#FF8C85;--accent-wash:#3A1E1C;--steel:#6FB3D3;--steel-wash:#1C2E36;--amber:#E0A94E;--amber-wash:#352A17;--good:#5BC48F;--good-wash:#17301F;--violet:#B592E3;--violet-wash:#2A1F3A;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px -14px rgba(0,0,0,.7);--sea:#1A2328;--land:#241C19}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ground);color:var(--ink);font-family:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
 button,select{font:inherit}
@@ -353,7 +352,7 @@ $('prev').onclick = () => go(cur - 1);
 $('next').onclick = () => go(cur + 1);
 $('restart').onclick = () => { setPlaying(true); renderScene(0, true); };
 $('speed').onchange = e => { speed = +e.target.value; e.target.blur(); };
-$('theme').onclick = () => { const h = document.documentElement; h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
+$('theme').onclick = () => { const h = document.documentElement; const t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; h.setAttribute('data-theme', t); try { localStorage.setItem('wx-theme', t); } catch (e) {} };
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'SELECT') return;
   if (e.key === ' ') { e.preventDefault(); playing ? pause() : play(); }
@@ -364,7 +363,7 @@ document.addEventListener('keydown', e => {
   st.addEventListener('touchstart', e => { const b = e.target.closest('.body'); if (b && b.scrollWidth > b.clientWidth + 2) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   st.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true }); })();
-if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+try { if (localStorage.getItem('wx-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
 window.__demo = { go: i => go(i, false), play, pause, finish: () => renderScene(cur, false), scene: () => cur, count: N, setSpeed: v => { speed = v; $('speed').value = String(v); } };
 const start = new URLSearchParams(location.search);
 const still = start.get('autoplay') === '0' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

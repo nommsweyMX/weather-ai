@@ -145,7 +145,12 @@ gateway with identity, token quotas and showback.
 - `presentation/two-kinds-of-ai/index.html`: the talk (arrows, N for notes, F full screen, D dark;
   swipe on a phone).
 - `presentation/two-kinds-of-ai/companion.html` and `docs/two-kinds-of-ai.md`: the same arc in
-  prose, with every figure, the sources read and a verify-before-quoting list.
+  prose, one card per section with a recap at the end of each, every figure with a full-size
+  pop-out and links to its SVG and PNG, the sources read and a verify-before-quoting list.
+- `presentation/two-kinds-of-ai/takeaways.html`: the recaps alone, one card per section, with a
+  print layout; `docs/two-kinds-of-ai-takeaways.pdf` is the same page as a three-page PDF.
+- All three pages open light; the Dark / light button (D in the talk and the demo) switches and
+  is remembered in the browser. The talk's G key opens the current graphic full size.
 - `presentation/two-kinds-of-ai/demo.html`: the season as a self-playing screen simulation in
   eleven scenes (terminal, chat assistant, cluster, judgement desk), every pane labelled real,
   derived, representative or scripted. Space plays, arrows move, D is dark; it fits a phone, where
@@ -161,7 +166,9 @@ gateway with identity, token quotas and showback.
   season.js; `--check` fails when a committed real line no longer matches the data.
 - `presentation/two-kinds-of-ai/talk.json` and `companion.json`: the sources of truth. Edit them,
   then run `python3 tools/build-brief.py --outline presentation/two-kinds-of-ai/talk.json --out presentation/two-kinds-of-ai/index.html --font-css ../../demo/fonts/fonts.css`
-  and the matching `--essay` command (see the top of `tools/build-brief.py`).
+  and the matching `--essay` command with `--takeaways` (see the top of `tools/build-brief.py`);
+  `--svg-dir` writes the figures as standalone SVGs with the text face embedded, and
+  `tools/render-graphics.js` renders the PNGs.
 - Every number on the season slide comes from `demo/data/season.js`; every federal or product
   claim carries the page it was read from and the date.
 

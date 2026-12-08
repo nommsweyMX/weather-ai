@@ -6,8 +6,8 @@
 <title>Will it rain tomorrow? Two kinds of AI and one platform</title>
 <link rel="stylesheet" href="../../demo/fonts/fonts.css">
 <style>
-:root{--vw:min(1vw,14.4px);--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
-:root[data-theme="dark"]{--ground:#141010;--surface:#1E1817;--surface-2:#271F1D;--border:#382B28;--border-strong:#4E3C38;--ink:#F1E9E7;--ink-2:#C4B1AC;--ink-3:#A08E88;--accent:#FF5747;--accent-ink:#FF7A6B;--accent-wash:#3A1613;--steel:#6FBCD8;--steel-wash:#132A34;--amber:#E5AB4B;--amber-wash:#33260F;--good:#4FC1A0;--good-wash:#12352A;--violet:#A78BDA;--violet-wash:#251438;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px -14px rgba(0,0,0,.8)}
+:root{--vw:min(1vw,14.4px);--ground:#F3F5F8;--surface:#FFFFFF;--surface-2:#EAEEF3;--border:#D7DEE6;--border-strong:#AEBAC8;--ink:#171E27;--ink-2:#3F4B59;--ink-3:#5A6773;--accent:#CC0000;--info:#C2410C;--blue:#1D4ED8;--gold:#D99A00;--amber-ink:#7F5207;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E4EFF5;--amber:#96620A;--amber-wash:#FAF1DC;--good:#1E7A55;--good-wash:#E3F2EA;--violet:#5B2E91;--violet-wash:#EEE7F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
+:root[data-theme="dark"]:not([data-wx-theme="light"]),:root[data-wx-theme="dark"]{--ground:#0F141A;--surface:#161D25;--surface-2:#1E2731;--border:#2B3642;--border-strong:#41505F;--ink:#ECF0F4;--ink-2:#B9C3CE;--ink-3:#8E9AA7;--accent:#FF5747;--info:#F08A5C;--blue:#8FB0FF;--gold:#F2C14E;--amber-ink:#E5AB4B;--accent-ink:#FF7A6B;--accent-wash:#3A1613;--steel:#6FBCD8;--steel-wash:#132A34;--amber:#E5AB4B;--amber-wash:#33260F;--good:#4FC1A0;--good-wash:#12352A;--violet:#A78BDA;--violet-wash:#251438;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px -14px rgba(0,0,0,.8);color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:"Red Hat Text","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
@@ -42,7 +42,7 @@ ul.pts li b{color:var(--ink)}
 .chip.green{color:var(--good);border-color:var(--good);background:var(--good-wash)}
 .chip.violet{color:var(--violet);border-color:var(--violet);background:var(--violet-wash)}
 .chip.steel{color:var(--steel);border-color:var(--steel);background:var(--steel-wash)}
-.title-slide{justify-content:center;background:radial-gradient(120% 90% at 88% 8%,var(--accent-wash) 0%,transparent 56%)}
+.title-slide{justify-content:center}
 .title-slide h2{font-size:clamp(1.6rem,calc(3.1*var(--vw)),2.8rem);font-weight:900;letter-spacing:-.03em;max-width:22ch}
 .title-slide .kicker{color:var(--ink-2);font-size:clamp(.9rem,calc(1.1*var(--vw)),1.05rem);max-width:70ch;margin-top:12px}
 .title-slide .hosts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -65,18 +65,18 @@ button.ghost{appearance:none;background:transparent;border:1px solid var(--borde
 button.ghost:hover{border-color:var(--border-strong);color:var(--ink)}
 kbd{border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:4px;padding:1px 5px;font-size:.66rem;color:var(--ink-2);background:var(--surface)}
 .stage:fullscreen{border:0;border-radius:0}
-.stage::backdrop{background:#FBF9F8}
-:root[data-theme="dark"] .stage::backdrop{background:#141010}
-.verify{margin-top:10px;border:1px dashed var(--border-strong);border-radius:8px;padding:8px 12px;font-size:.76rem;color:var(--ink-3);background:var(--surface-2)}
+.stage::backdrop{background:var(--ground)}
+.verify{margin-top:10px;border:1px dashed var(--border-strong);border-radius:8px;padding:8px 12px;font-size:.76rem;color:var(--ink-2);background:var(--surface-2)}
 .verify b{color:var(--amber);font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
 /* Small or short screens: the 16:9 stage becomes a scrolling card, graphics pan sideways, swipe moves between slides. */
 @media (max-width:900px),(max-height:560px){
-.wrap{padding:10px 10px 8px;gap:8px}
+.wrap{padding:10px 16px 8px;gap:8px}
 .stage{aspect-ratio:auto;height:auto;min-height:calc(100vh - 70px)}
 .slide{position:relative;inset:auto;padding:18px 16px 24px;overflow:visible;min-height:calc(100vh - 70px)}
 .slide h2{max-width:none;font-size:clamp(1.25rem,5.2vw,1.9rem)}
 .lede{font-size:.95rem;max-width:none}
 .head{padding-right:54px}
+.title-slide .eyebrow{display:block;padding-right:54px}
 .body,.body.wide{display:flex;flex-direction:column;gap:14px;padding-top:12px}
 ul.pts li{font-size:.93rem}
 .gfx{display:block;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:6px 6px 2px}
@@ -95,6 +95,25 @@ ul.pts li{font-size:.93rem}
 button.ghost{padding:10px 16px;font-size:.8rem}
 }
 @media (max-width:420px){.gfx svg{width:560px;min-width:560px}}
+
+.pop{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.06em;color:var(--ink-2);background:var(--surface);border:1px solid var(--border-strong);border-radius:100px;padding:3px 10px;cursor:pointer;line-height:1.6}
+.pop:hover,.pop:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.head .meta .pop{margin-left:2px;font-size:.62rem;padding:1px 9px;line-height:1.5}
+.lb{border:0;border-radius:14px;padding:0;width:min(96vw,1400px);max-width:96vw;max-height:94vh;background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(6,10,16,.4);margin:auto;flex-direction:column}
+.lb[open]{display:flex}
+.lb::backdrop{background:rgba(8,12,18,.62)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.lb-bar b{font-family:"Red Hat Display","Red Hat Text",sans-serif;font-size:.95rem;font-weight:800}
+.lb-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lb-acts a,.lb-acts button{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;text-decoration:none;color:var(--ink-2);border:1px solid var(--border-strong);border-radius:100px;padding:4px 11px;background:var(--surface-2);cursor:pointer;line-height:1.6}
+.lb-acts a:hover,.lb-acts button:hover,.lb-acts a:focus-visible,.lb-acts button:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.lb-body{padding:14px;overflow:auto;flex:1;min-height:0;background:var(--surface)}
+.lb-body svg{width:100%;height:auto;display:block;min-width:640px}
+@media (max-width:640px){.lb-body svg{min-width:960px}}
+.lb-body svg text{font-family:"Red Hat Text",system-ui,sans-serif}
+.lb-note{padding:8px 14px 12px;font-size:.8rem;color:var(--ink-3);border-top:1px solid var(--border);flex:none}
+@media (prefers-reduced-motion:no-preference){.lb[open]{animation:lbin .18s ease-out}}
+@keyframes lbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -127,7 +146,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="A forecast is a chain, from balloon launch to signed warning" data-notes="Walk the chain left to right and name the rung as you go. Observation is physical and international: the NWS fact sheet counts 92 NWS radiosonde stations and over 800 worldwide, launched twice a day, 365 days a year, with data exchanged under international agreements. Assimilation is the step no chat assistant has: ECMWF&#x27;s 2025 fact sheet defines the analysis as the combination of the latest observations with a short-range forecast, done by 4D-Var since 1997, with satellites making the biggest contribution to skill. The model steps the state forward; the ensemble runs it many times so the spread shows uncertainty. The National Blend of Models is a calibrated blend of NWS and non-NWS output and the starting point for the gridded forecast. Then people: forecasters review models that disagree, and NWS Instruction 10-511 puts the warning in a forecaster&#x27;s hands and makes the tornado emergency a team decision. Verification closes the loop: ECMWF publishes headline scores and an annual report, compared across centres under WMO procedures." data-sources="https://www.weather.gov/upperair/factsheet https://www.ecmwf.int/en/about/media-centre/focus/2025/fact-sheet-earth-system-data-assimilation https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php https://www.ecmwf.int/en/forecasts/documentation-and-support/medium-range-forecasts https://vlab.noaa.gov/web/mdl/nbm https://www.weather.gov/about/forecast-process https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf https://www.ecmwf.int/en/forecasts/quality-our-forecasts">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">02 · The chain</span><span class="min">2 min</span></div>
+            <div class="meta"><span class="eyebrow">02 · The chain</span><span class="min">2 min</span><button class="pop" type="button" data-pop="gfx-3" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>A forecast is a chain, from balloon launch to signed warning</h2>
             <p class="lede">Seven links, each documented by the agencies that run them. Data becomes information in the model, knowledge in the forecaster, judgement in the warning.</p>
           </div>
@@ -135,63 +154,63 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Assimilate:</b> ECMWF: data assimilation &quot;combines the latest observations with a short-range forecast&quot; to produce the analysis, &quot;the initial conditions on which weather forecasts are based&quot;.</li>
 <li><b>Model and ensemble:</b> GFS runs at 13 km, four times a day, to 16 days; ECMWF&#x27;s ENS is &quot;an ensemble of 51 forecasts&quot; at about 9 km, and the greater the spread, the greater the uncertainty.</li>
 <li><b>Blend and review:</b> the National Blend of Models is &quot;a consistent starting point for the gridded forecast&quot;; forecasters &quot;determine which models perform best for the given situation&quot;.</li>
-<li><b>Warn:</b> NWS Instruction 10-511: &quot;WFO forecasters issue TORs&quot; on &quot;radar indication and/or reliable reports&quot;; a tornado emergency &quot;should never be a single forecaster&#x27;s choice&quot;.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="The forecasting chain from observations through data assimilation, the analysis, the forecast model, scored fields and guidance to a warning a person issues; each stage sits on a rung of the data-to-judgement ladder.">
+<li><b>Warn:</b> NWS Instruction 10-511: &quot;WFO forecasters issue TORs&quot; on &quot;radar indication and/or reliable reports&quot;; a tornado emergency &quot;should never be a single forecaster&#x27;s choice&quot;.</li></ul><div class="gfx" id="gfx-3" data-gfx="wxchain" data-title="A forecast is a chain, from balloon launch to signed warning"><svg viewBox="0 0 640 400" role="img" aria-label="The forecasting chain from observations through data assimilation, the analysis, the forecast model, scored fields and guidance to a warning a person issues; each stage sits on a rung of the data-to-judgement ladder.">
 <defs><marker id="wxl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/></marker></defs>
 <rect x="14" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
 <path d="M24 14 H148 A10 10 0 0 1 158 24 V20 H14 V24 A10 10 0 0 1 24 14 Z" fill="var(--accent)"/>
-<circle cx="30" cy="38" r="9" fill="var(--accent)"/><text x="30" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">1</text>
+<circle cx="30" cy="38" r="9" fill="var(--accent)"/><text x="30" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">1</text>
 <text x="45" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Observe</text>
 <text x="26" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Balloons, satellites,</text><text x="26" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">aircraft, ships, buoys,</text><text x="26" y="89.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">radar</text>
 <text x="26" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">92 NWS sites; 800+</text><text x="26" y="137.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">worldwide</text>
-<text x="148" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="var(--accent)">DATA</text>
+<text x="148" y="156" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--accent)">DATA</text>
 <line x1="158" y1="89.0" x2="168" y2="89.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
 <rect x="170" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-<path d="M180 14 H304 A10 10 0 0 1 314 24 V20 H170 V24 A10 10 0 0 1 180 14 Z" fill="#C2410C"/>
-<circle cx="186" cy="38" r="9" fill="#C2410C"/><text x="186" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">2</text>
+<path d="M180 14 H304 A10 10 0 0 1 314 24 V20 H170 V24 A10 10 0 0 1 180 14 Z" fill="var(--info)"/>
+<circle cx="186" cy="38" r="9" fill="var(--info)"/><text x="186" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">2</text>
 <text x="201" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Assimilate</text>
 <text x="182" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Observations plus a</text><text x="182" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">short-range forecast</text>
 <text x="182" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">~60M observations every 6</text><text x="182" y="137.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">hours</text>
-<text x="304" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<text x="304" y="156" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--info)">INFORMATION</text>
 <line x1="314" y1="89.0" x2="324" y2="89.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
 <rect x="326" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-<path d="M336 14 H460 A10 10 0 0 1 470 24 V20 H326 V24 A10 10 0 0 1 336 14 Z" fill="#C2410C"/>
-<circle cx="342" cy="38" r="9" fill="#C2410C"/><text x="342" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">3</text>
+<path d="M336 14 H460 A10 10 0 0 1 470 24 V20 H326 V24 A10 10 0 0 1 336 14 Z" fill="var(--info)"/>
+<circle cx="342" cy="38" r="9" fill="var(--info)"/><text x="342" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">3</text>
 <text x="357" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Analysis</text>
 <text x="338" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">The gridded state now:</text><text x="338" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">the initial condition</text>
 <text x="338" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">4D-Var at ECMWF; GDAS at</text><text x="338" y="137.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">NOAA</text>
-<text x="460" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<text x="460" y="156" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--info)">INFORMATION</text>
 <line x1="470" y1="89.0" x2="480" y2="89.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
 <rect x="482" y="14" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-<path d="M492 14 H616 A10 10 0 0 1 626 24 V20 H482 V24 A10 10 0 0 1 492 14 Z" fill="#C2410C"/>
-<circle cx="498" cy="38" r="9" fill="#C2410C"/><text x="498" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">4</text>
+<path d="M492 14 H616 A10 10 0 0 1 626 24 V20 H482 V24 A10 10 0 0 1 492 14 Z" fill="var(--info)"/>
+<circle cx="498" cy="38" r="9" fill="var(--info)"/><text x="498" y="41.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">4</text>
 <text x="513" y="42" font-size="11.5" font-weight="800" fill="var(--ink)">Model</text>
 <text x="494" y="64.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Step the state forward:</text><text x="494" y="76.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">physics or learned</text>
 <text x="494" y="126.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">IFS, GFS; AIFS, AIGFS</text>
-<text x="616" y="156" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<text x="616" y="156" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--info)">INFORMATION</text>
 <line x1="554.0" y1="164" x2="554.0" y2="212" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
 <rect x="326" y="214" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-<path d="M336 214 H460 A10 10 0 0 1 470 224 V220 H326 V224 A10 10 0 0 1 336 214 Z" fill="#C2410C"/>
-<circle cx="342" cy="238" r="9" fill="#C2410C"/><text x="342" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">5</text>
-<text x="357" y="242" font-size="11.5" font-weight="800" fill="var(--ink)">Ensemble and blend</text>
+<path d="M336 214 H460 A10 10 0 0 1 470 224 V220 H326 V224 A10 10 0 0 1 336 214 Z" fill="var(--info)"/>
+<circle cx="342" cy="238" r="9" fill="var(--info)"/><text x="342" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">5</text>
+<text x="357" y="242" font-size="10.5" font-weight="800" fill="var(--ink)">Ensemble and blend</text>
 <text x="338" y="264.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Perturbed runs;</text><text x="338" y="276.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">calibrated multi-model</text><text x="338" y="289.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">guidance</text>
 <text x="338" y="326.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">ENS 51; GEFS 31; NBM</text>
-<text x="460" y="356" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="#C2410C">INFORMATION</text>
+<text x="460" y="356" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--info)">INFORMATION</text>
 <line x1="326" y1="289.0" x2="316" y2="289.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
 <rect x="170" y="214" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
 <path d="M180 214 H304 A10 10 0 0 1 314 224 V220 H170 V224 A10 10 0 0 1 180 214 Z" fill="var(--good)"/>
-<circle cx="186" cy="238" r="9" fill="var(--good)"/><text x="186" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">6</text>
+<circle cx="186" cy="238" r="9" fill="var(--good)"/><text x="186" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">6</text>
 <text x="201" y="242" font-size="11.5" font-weight="800" fill="var(--ink)">Review</text>
 <text x="182" y="264.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">Forecasters weigh models</text><text x="182" y="276.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">that disagree</text>
 <text x="182" y="326.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">WFO forecasters, local</text><text x="182" y="337.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">experience</text>
-<text x="304" y="356" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="var(--good)">KNOWLEDGE</text>
+<text x="304" y="356" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--good)">KNOWLEDGE</text>
 <line x1="170" y1="289.0" x2="160" y2="289.0" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#wxl)"/>
 <rect x="14" y="214" width="144" height="150" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
 <path d="M24 214 H148 A10 10 0 0 1 158 224 V220 H14 V224 A10 10 0 0 1 24 214 Z" fill="var(--violet)"/>
-<circle cx="30" cy="238" r="9" fill="var(--violet)"/><text x="30" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">7</text>
+<circle cx="30" cy="238" r="9" fill="var(--violet)"/><text x="30" y="241.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--surface)">7</text>
 <text x="45" y="242" font-size="11.5" font-weight="800" fill="var(--ink)">Warn</text>
 <text x="26" y="264.0" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">A person issues the</text><text x="26" y="276.5" text-anchor="start" font-size="9.6" font-weight="400" fill="var(--ink-2)">warning; team decision</text>
 <text x="26" y="326.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">WFO forecasters, NWSI</text><text x="26" y="337.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-3)">10-511</text>
-<text x="148" y="356" text-anchor="end" font-size="8" font-weight="700" letter-spacing=".8" fill="var(--violet)">JUDGEMENT</text>
+<text x="148" y="356" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--violet)">JUDGEMENT</text>
 <text x="320" y="392" text-anchor="middle" font-size="10" fill="var(--ink-3)">a learned model can replace step four; steps one to three still feed it, and step seven stays with a person</text>
 </svg></div></div>
           
@@ -200,7 +219,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="The kit&#x27;s ladder, read against the weather chain" data-notes="The kit&#x27;s ladder from the IRS deck, now read against weather. The rungs are not abstractions; each has a named owner in the weather chain. Data is the instrument reading: the radiosonde reports pressure, temperature, humidity and position every second. Information is the analysis and the forecast fields, a score about one place and time, which is why the kit&#x27;s deck already uses the 70 percent chance, not a guarantee, as its analogy for predictive AI. Knowledge is what the institution has learned about its own models: which performs best in which pattern, an office&#x27;s local experience, and the public verification record, at ECMWF an annual Technical Memorandum. Judgement is the warning, and the NWS says plainly that it is the forecasters&#x27; role to sift the data, decide what matters and issue it. The graphic is the kit&#x27;s pyramid beside its three building rules, solve a problem someone has, keep judgement human, right tool at the right time; name them as you pass. Keep this slide short; it is the key for reading the rest of the talk." data-sources="https://www.weather.gov/upperair/factsheet https://www.ecmwf.int/en/forecasts/quality-our-forecasts https://www.weather.gov/about/warnings-issuance-process https://nommsweymx.github.io/redhat-ai-tax-labs/">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">03 · Data to judgement</span><span class="min">1 min</span></div>
+            <div class="meta"><span class="eyebrow">03 · Data to judgement</span><span class="min">1 min</span><button class="pop" type="button" data-pop="gfx-4" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>The kit&#x27;s ladder, read against the weather chain</h2>
             <p class="lede">Data is what happened. Information is data in context. Knowledge is what the institution has learned. Judgement is a determination someone signs.</p>
           </div>
@@ -208,17 +227,17 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Information:</b> the analysis, the forecast fields, the ensemble spread, the blended guidance. A forecast is a score about one place and time, &quot;there is a 70% chance&quot;, not a guarantee.</li>
 <li><b>Knowledge:</b> which model performs best in which pattern, an office&#x27;s local experience, the verification record; ECMWF reports on its skill &quot;every year as an ECMWF Technical Memorandum&quot;.</li>
 <li><b>Judgement:</b> the warning. &quot;It is the forecasters&#x27; role to sift through the mountain of data, determine what&#x27;s important and issue the warning.&quot; Deliberately human.</li>
-<li><b>Why it matters:</b> every agency has this ladder. The weather version is simply the one with the best-documented rungs, which is why it is the right teaching example.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid beside three rules: solve a problem someone has; keep judgement human; right tool, right time.">
+<li><b>Why it matters:</b> every agency has this ladder. The weather version is simply the one with the best-documented rungs, which is why it is the right teaching example.</li></ul><div class="gfx" id="gfx-4" data-gfx="pyramid" data-title="The kit&#x27;s ladder, read against the weather chain"><svg viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid beside three rules: solve a problem someone has; keep judgement human; right tool, right time.">
 <g><polygon points="160,30 300,330 20,330" fill="none" stroke="var(--border-strong)"/>
 <polygon points="160,32 221,164 99,164" fill="var(--violet)"/>
-<polygon points="97,168 223,168 231,186 89,186" fill="#1D4ED8"/>
+<polygon points="97,168 223,168 231,186 89,186" fill="var(--blue)"/>
 <polygon points="88,190 232,190 262,254 58,254" fill="var(--good)"/>
-<polygon points="56,258 264,258 271,272 49,272" fill="#D99A00"/>
-<polygon points="48,276 272,276 291,316 29,316" fill="#C2410C"/>
+<polygon points="56,258 264,258 271,272 49,272" fill="var(--gold)"/>
+<polygon points="48,276 272,276 291,316 29,316" fill="var(--info)"/>
 <polygon points="27,320 293,320 298,330 22,330" fill="var(--accent)"/>
-<text x="160" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">04</text>
-<text x="160" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">03</text>
-<text x="160" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">02</text>
+<text x="160" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">04</text>
+<text x="160" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">03</text>
+<text x="160" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">02</text>
 <text x="160" y="352" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--ink-3)">DATA · INFORMATION · KNOWLEDGE · JUDGEMENT</text></g>
 <g font-size="12" fill="var(--ink-2)">
 <rect x="330" y="40" width="296" height="90" rx="10" fill="var(--accent-wash)" stroke="var(--accent)"/>
@@ -239,7 +258,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="The forecast AI models: who built them, what they eat, what they emit" data-notes="Six models, one shape. Each takes a gridded atmospheric state and emits the next one; none takes text. Two are operational at national agencies. ECMWF&#x27;s AIFS Single has been fully operational since 25 February 2025, runs four times daily beside the IFS, and its weights are CC BY 4.0 on a public model hub (Hugging Face). NOAA&#x27;s AIGFS, AIGEFS and the hybrid HGEFS went into operations on 17 December 2025, the first two based on GraphCast and fine-tuned on NOAA&#x27;s own analyses. GraphCast and GenCast are the research models that started the operational interest: ten-day forecasts in under a minute, fifteen-day ensembles in eight minutes. Pangu-Weather shows what the artefact is: four ONNX files of about 1.1 GB each, with commercial use forbidden. FastNet from the Met Office is the honest other end: an experimental release not intended for operational forecasting or public warnings. Aurora from Microsoft Research is MIT-licensed and carries the same caveat. Licences differ sharply; the verify list names the ones to check at the file." data-sources="https://arxiv.org/html/2509.18994 https://huggingface.co/ecmwf/aifs-single-1.0 https://www.weather.gov/media/notification/pdf_2025/scn25-89_AIGFS_AIGEFS_and_HGEFS.pdf https://arxiv.org/abs/2212.12794 https://arxiv.org/abs/2312.15796 https://raw.githubusercontent.com/198808xc/Pangu-Weather/main/README.md https://huggingface.co/MetOffice/FastNet-global https://raw.githubusercontent.com/microsoft/aurora/main/README.md https://raw.githubusercontent.com/microsoft/aurora/main/LICENSE.txt">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">04 · Six models</span><span class="min">2 min</span></div>
+            <div class="meta"><span class="eyebrow">04 · Six models</span><span class="min">2 min</span><button class="pop" type="button" data-pop="gfx-5" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>The forecast AI models: who built them, what they eat, what they emit</h2>
             <p class="lede">Six learned forecast models, from operational to experimental. Every one maps a gridded state of the atmosphere to the next; none of them reads a prompt.</p>
           </div>
@@ -247,7 +266,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Operational in the US:</b> NOAA&#x27;s AIGFS, AIGEFS (31 members) and the hybrid HGEFS (62 members) were implemented &quot;effective on December 17, 2025&quot;; the first two are based on the open GraphCast model.</li>
 <li><b>Research that started it:</b> GraphCast predicts &quot;hundreds of weather variables, over 10 days at 0.25° resolution globally, in under one minute&quot;; GenCast makes a 15-day ensemble in 8 minutes.</li>
 <li><b>Licences split:</b> AIFS weights CC BY 4.0; NOAA products CC0; Pangu-Weather weights &quot;BY-NC-SA 4.0&quot;, commercial use forbidden; FastNet weights OGL v3.0 and &quot;not intended for operational forecasting&quot;.</li>
-<li><b>The artefact:</b> Pangu-Weather ships as four ONNX files of about 1.1 GB each; one gridded state in, the state 1, 3, 6 or 24 hours later out. No language anywhere in the pipeline.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="A table of learned weather models with who made them and when, what they are trained on and take as input, what they output, and their licence and operational status.">
+<li><b>The artefact:</b> Pangu-Weather ships as four ONNX files of about 1.1 GB each; one gridded state in, the state 1, 3, 6 or 24 hours later out. No language anywhere in the pipeline.</li></ul><div class="gfx" id="gfx-5" data-gfx="wxmodels" data-title="The forecast AI models: who built them, what they eat, what they emit"><svg viewBox="0 0 640 400" role="img" aria-label="A table of learned weather models with who made them and when, what they are trained on and take as input, what they output, and their licence and operational status.">
 <text x="22" y="24" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">MODEL</text>
 <text x="118" y="24" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">WHO · WHEN</text>
 <text x="236" y="24" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">INPUTS</text>
@@ -312,7 +331,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="The 2026 season, replayed: AI for where, physics for how strong" data-notes="This is the slide that makes the abstract concrete, and every number on it comes from this repository&#x27;s own pipeline: pipeline/build_season.py pulls the open model output and the NHC fixes, tracks every forecast with the same code, and writes demo/data/season.js, which the chart reads. Say what the pairing means: AIGFS is NOAA&#x27;s GraphCast-architecture model started from the same NOAA analysis as GFS, and AIFS is ECMWF&#x27;s learned model started from the same ECMWF analysis as IFS, so the only thing that differs inside each pair is the forecast engine. Then read the two charts. On the left the AI bars are shorter at every lead time, and AIFS had the smallest 72-hour error for ten of the twelve hurricanes. On the right the AI bars are far below zero: a 25 km grid trained on smoothed reanalysis blurs the eyewall, so the models see the storm in the right place and call it a tropical storm when it is a category four. HAFS-A, the 2 km physics nest, gets the strength. Land it on the hybrid line and on the demo: the Storm replay tab shows Simon drawing in, forecast by forecast. If there is time, open demo.html beside this talk: it replays the same numbers as a screen simulation, first the query tool over season.js, then the three ways a chat assistant answers the crew question, then the cluster resources behind the tool, then the desk where a person decides, and last the lab you can run yourself. Every pane carries a label saying whether its lines are real tool output, numbers derived from the data, representative pipeline or cluster output, or scripted assistant words." data-sources="demo/data/season.js (generated 2026-12-04) pipeline/build_season.py pipeline/tracker.py README.md: What the 2026 season shows">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">06 · The season, replayed</span><span class="min">1.5 min</span></div>
+            <div class="meta"><span class="eyebrow">06 · The season, replayed</span><span class="min">1.5 min</span><button class="pop" type="button" data-pop="gfx-7" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>The 2026 season, replayed: AI for where, physics for how strong</h2>
             <p class="lede">Every forecast four global models made for twelve 2026 hurricanes, scored against where the storms went.</p>
           </div>
@@ -321,55 +340,55 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>AI loses on how strong.</b> At 48 hours the AI models ran 41 and 30 kt too weak against about 20 kt for the physics pair and 5 kt for HAFS-A, the 2 km hurricane model</li>
 <li><b>Hurricane Simon, 9 October 00Z:</b> AIFS 34 km off at 72 hours against 119 km for IFS and 206 km for GFS, while forecasting a 42 kt peak for a storm that reached 134 kt</li>
 <li><b>The lesson is hybrid, not replacement:</b> the learned model for the track, physics or a corrected model for intensity, and a person reading both; the next slide says why</li>
-<li><b>See it run:</b> demo.html replays these numbers as a self-playing screen simulation; labs/season/run.sh is the same thing as a lab</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="Two charts from the season replay: mean 72-hour track error per model, where the AI models beat the physics models they start from, and 48-hour intensity bias, where the AI models forecast storms far too weak and only the hurricane-specific physics model comes close.">
+<li><b>See it run:</b> demo.html replays these numbers as a self-playing screen simulation; labs/season/run.sh is the same thing as a lab</li></ul><div class="gfx" id="gfx-7" data-gfx="hurricanes" data-title="The 2026 season, replayed: AI for where, physics for how strong"><svg viewBox="0 0 640 400" role="img" aria-label="Two charts from the season replay: mean 72-hour track error per model, where the AI models beat the physics models they start from, and 48-hour intensity bias, where the AI models forecast storms far too weak and only the hurricane-specific physics model comes close.">
 <text x="14" y="24" font-size="12.5" font-weight="800" fill="var(--ink)">Where the storm goes</text>
-<text x="14" y="40" font-size="9.5" fill="var(--ink-3)">mean 72-hour track error, km, lower is better</text>
+<text x="14" y="40" font-size="9" fill="var(--ink-3)">mean 72-hour track error, km, lower is better</text>
 <text x="334" y="24" font-size="12.5" font-weight="800" fill="var(--ink)">How strong it gets</text>
-<text x="334" y="40" font-size="9.5" fill="var(--ink-3)">48-hour peak-wind bias, kt, zero is best</text>
+<text x="334" y="40" font-size="9" fill="var(--ink-3)">48-hour peak-wind bias, kt, zero is best</text>
 <text x="14" y="77" font-size="11" font-weight="800" fill="var(--ink)">AIFS</text>
-<text x="14" y="91" font-size="8.5" fill="var(--ink-3)">ECMWF · AI</text>
+<text x="14" y="91" font-size="9" fill="var(--ink-3)">ECMWF · AI</text>
 <rect x="88" y="66" width="118.5" height="22" rx="0" fill="var(--steel)"/><rect x="202.5" y="66" width="4" height="22" rx="2" fill="var(--steel)"/>
 <text x="212.5" y="81" font-size="11" font-weight="700" fill="var(--ink)">89 km</text>
 <text x="14" y="123" font-size="11" font-weight="800" fill="var(--ink)">IFS</text>
-<text x="14" y="137" font-size="8.5" fill="var(--ink-3)">ECMWF · physics</text>
+<text x="14" y="137" font-size="9" fill="var(--ink-3)">ECMWF · physics</text>
 <rect x="88" y="112" width="151.8" height="22" rx="0" fill="var(--ink-3)"/><rect x="235.8" y="112" width="4" height="22" rx="2" fill="var(--ink-3)"/>
 <text x="245.8" y="127" font-size="11" font-weight="700" fill="var(--ink)">114 km</text>
 <text x="14" y="169" font-size="11" font-weight="800" fill="var(--ink)">AIGFS</text>
-<text x="14" y="183" font-size="8.5" fill="var(--ink-3)">NOAA · AI</text>
+<text x="14" y="183" font-size="9" fill="var(--ink-3)">NOAA · AI</text>
 <rect x="88" y="158" width="161.2" height="22" rx="0" fill="var(--steel)"/><rect x="245.2" y="158" width="4" height="22" rx="2" fill="var(--steel)"/>
 <text x="255.2" y="173" font-size="11" font-weight="700" fill="var(--ink)">121 km</text>
 <text x="14" y="215" font-size="11" font-weight="800" fill="var(--ink)">GFS</text>
-<text x="14" y="229" font-size="8.5" fill="var(--ink-3)">NOAA · physics</text>
+<text x="14" y="229" font-size="9" fill="var(--ink-3)">NOAA · physics</text>
 <rect x="88" y="204" width="190.5" height="22" rx="0" fill="var(--ink-3)"/><rect x="274.5" y="204" width="4" height="22" rx="2" fill="var(--ink-3)"/>
 <text x="284.5" y="219" font-size="11" font-weight="700" fill="var(--ink)">143 km</text>
 <line x1="88" y1="58" x2="88" y2="246" stroke="var(--border-strong)" stroke-width="1"/>
 <text x="334" y="77" font-size="11" font-weight="800" fill="var(--ink)">AIFS</text>
-<text x="334" y="91" font-size="8.5" fill="var(--ink-3)">ECMWF · AI</text>
+<text x="334" y="91" font-size="9" fill="var(--ink-3)">ECMWF · AI</text>
 <rect x="405.5" y="66" width="190.5" height="22" fill="var(--steel)"/><rect x="405.5" y="66" width="4" height="22" rx="2" fill="var(--steel)"/>
 <text x="399.5" y="81" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">-41 kt</text>
 <text x="334" y="123" font-size="11" font-weight="800" fill="var(--ink)">IFS</text>
-<text x="334" y="137" font-size="8.5" fill="var(--ink-3)">ECMWF · physics</text>
+<text x="334" y="137" font-size="9" fill="var(--ink-3)">ECMWF · physics</text>
 <rect x="498.4" y="112" width="97.6" height="22" fill="var(--ink-3)"/><rect x="498.4" y="112" width="4" height="22" rx="2" fill="var(--ink-3)"/>
 <text x="492.4" y="127" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">-21 kt</text>
 <text x="334" y="169" font-size="11" font-weight="800" fill="var(--ink)">AIGFS</text>
-<text x="334" y="183" font-size="8.5" fill="var(--ink-3)">NOAA · AI</text>
+<text x="334" y="183" font-size="9" fill="var(--ink-3)">NOAA · AI</text>
 <rect x="456.6" y="158" width="139.4" height="22" fill="var(--steel)"/><rect x="456.6" y="158" width="4" height="22" rx="2" fill="var(--steel)"/>
 <text x="450.6" y="173" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">-30 kt</text>
 <text x="334" y="215" font-size="11" font-weight="800" fill="var(--ink)">GFS</text>
-<text x="334" y="229" font-size="8.5" fill="var(--ink-3)">NOAA · physics</text>
+<text x="334" y="229" font-size="9" fill="var(--ink-3)">NOAA · physics</text>
 <rect x="507.7" y="204" width="88.3" height="22" fill="var(--ink-3)"/><rect x="507.7" y="204" width="4" height="22" rx="2" fill="var(--ink-3)"/>
 <text x="501.7" y="219" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">-19 kt</text>
 <text x="334" y="261" font-size="11" font-weight="800" fill="var(--ink)">HAFS-A</text>
-<text x="334" y="275" font-size="8.5" fill="var(--ink-3)">NOAA, 2 km nest · physics</text>
+<text x="334" y="275" font-size="9" fill="var(--ink-3)">NOAA, 2 km nest · physics</text>
 <rect x="572.8" y="250" width="23.2" height="22" fill="var(--ink-3)"/><rect x="572.8" y="250" width="4" height="22" rx="2" fill="var(--ink-3)"/>
 <text x="566.8" y="265" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)">-5 kt</text>
 <line x1="596" y1="58" x2="596" y2="292" stroke="var(--border-strong)" stroke-width="1"/>
-<text x="596" y="304" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">0</text>
-<rect x="14" y="340" width="10" height="10" rx="2" fill="var(--steel)"/><text x="30" y="349" font-size="9.5" fill="var(--ink-2)">AI model, started from the same analysis as its physics sibling</text>
-<rect x="14" y="356" width="10" height="10" rx="2" fill="var(--ink-3)"/><text x="30" y="365" font-size="9.5" fill="var(--ink-2)">physics model (numerical weather prediction)</text>
-<text x="320" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">AI for where; physics, or AI with a correction, for how strong. Hybrid, not replacement.</text>
-<text x="320" y="390" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">2026 eastern Pacific, 12 hurricanes, verified against NHC fixes · 145 homogeneous cases at 72 h; 48 h bias on all cases, n = 175 to 195</text>
-<text x="320" y="399" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">demo/data/season.js, generated 2026-12-04</text>
+<text x="596" y="304" text-anchor="middle" font-size="9" fill="var(--ink-3)">0</text>
+<rect x="14" y="340" width="10" height="10" rx="2" fill="var(--steel)"/><text x="30" y="349" font-size="9" fill="var(--ink-2)">AI model, started from the same analysis as its physics sibling</text>
+<rect x="14" y="356" width="10" height="10" rx="2" fill="var(--ink-3)"/><text x="30" y="365" font-size="9" fill="var(--ink-2)">physics model (numerical weather prediction)</text>
+<text x="320" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">AI for where; physics, or AI with a correction, for how strong. Hybrid, not replacement.</text>
+<text x="320" y="387" text-anchor="middle" font-size="9" fill="var(--ink-3)">2026 eastern Pacific, 12 hurricanes, verified against NHC fixes · 145 homogeneous cases at 72 h; 48 h bias on all cases, n = 175 to 195</text>
+<text x="320" y="396" text-anchor="middle" font-size="9" fill="var(--ink-3)">demo/data/season.js, generated 2026-12-04</text>
 </svg></div></div>
           <div class="verify"><b>Verify before quoting</b> · Observed track is operational TCVitals, not the final NHC best track; the tracker is simpler than operational trackers, so absolute errors run a little high while the comparison between models stays fair. Not an official forecast.</div>
           <span class="slidenum">07 / 20</span>
@@ -377,7 +396,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="Why AI wins on where and loses on how strong: a matter of scale" data-notes="This slide answers the question the season slide raises: why does the same learned model win on where and lose on how strong? Scale. Where a hurricane goes is set by the air it sits in, the ridge and the trough thousands of kilometres across, and two preprints read on 8 December say it plainly: trajectories are &quot;governed by large-scale steering flows&quot;, and the classical model has the storm follow &quot;a weighted-average of the large-scale winds&quot; plus &quot;a poleward and westward beta-drift correction&quot;. A quarter-degree grid, 28 km in ECMWF&#x27;s own description of the operational AIFS, resolves a feature that size many times over, and a model trained on forty years of such grids learns it well; ECMWF&#x27;s own verification says AIFS has substantially lower position errors than IFS. How strong it gets is set in the eyewall, where the HAFS paper says the gradients are sharp over a few kilometres and the grid needs to be 2 km or finer. NOAA&#x27;s answer is a physics nest that moves with the storm at about 2 km, operational since June 2023 and refined to 1.8 km for the HAFS-A configuration in July 2024. The learned model cannot resolve gradients a few kilometres across, and its training adds blur; ECMWF&#x27;s own blog says the AIFS grid &quot;is too coarse to fully resolve the inner core of a TC, and the deterministic training methods further prevent AIFS from skilful TC intensity predictions&quot;. The correction ECMWF and the University of Cambridge described in August 2026 is a prototype on top of the learned model that, on 2025 test data, cut the intensity error by about three times; ECMWF says the next step is a real-time system. That is the hybrid the previous slide argues for. Then the question from the room: would these models work on tornadoes? No. A tornado is a few hundred yards wide and lasts minutes, far below anything a nationwide grid resolves, as the Storm Prediction Center says in so many words. The tools at that scale are different in kind: radar every few minutes, which with dual polarisation sees the debris ball; convection-allowing models at 3 km, the operational HRRR and the experimental Warn-on-Forecast System; and a different machine learning, ProbSevere, gradient-boosted trees over radar, satellite, lightning and short-range model fields, updating every two minutes, used by NWS forecasters since 2016 and operational in version 3 since August 2025. It is guidance; under NWS Instruction 10-511 the warning is issued by the forecaster on radar indication or reliable reports, and the highest tier is a team decision. Land it on the kit&#x27;s third rule: right tool, right job. The scale of the thing you are predicting picks the sensor, the grid and the kind of model. The person on duty stays the same. Two cautions when you present this: the steering quotes come from arXiv preprints because the NOAA hurricane FAQ refused automated fetches, so its wording is unverified, and the band widths on the graphic are the author&#x27;s framing; the sourced sizes are the quoted ones." data-sources="https://arxiv.org/abs/2605.29248 https://arxiv.org/abs/2302.09455 https://arxiv.org/abs/2406.01465 https://www.ecmwf.int/en/newsletter/187/news/forecast-performance-2025 https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/ai-tropical-cyclone-forecasts https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1419233/full https://www.weather.gov/media/notification/pdf_2023_24/scn23-60_ncep_hurricane_models.pdf https://www.noaa.gov/news-release/noaa-launches-new-hurricane-forecast-model-as-atlantic-season-starts-strong https://www.weather.gov/media/notification/pdf_2025/scn25-89_AIGFS_AIGEFS_and_HGEFS.pdf https://www.spc.noaa.gov/faq/tornado/ https://www.noaa.gov/jetstream/doppler/how-radar-works https://vlab.noaa.gov/web/osti-modeling/warn-on-forecast-system https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/hrrr.php https://cimss.ssec.wisc.edu/probsevere/ps/ https://repository.library.noaa.gov/view/noaa/67694 https://cimss.ssec.wisc.edu/probsevere/wp-content/uploads/sites/29/2025/11/ProbSevere_v3_FileDescription.docx.pdf https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational https://www.emc.ncep.noaa.gov/hurricane/HFSA/about.php?branch=impl">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">07 · A matter of scale</span><span class="min">1.5 min</span></div>
+            <div class="meta"><span class="eyebrow">07 · A matter of scale</span><span class="min">1.5 min</span><button class="pop" type="button" data-pop="gfx-8" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>Why AI wins on where and loses on how strong: a matter of scale</h2>
             <p class="lede">A grid sees only what is many times wider than its spacing. Three scales, three tools, one person deciding.</p>
           </div>
@@ -385,20 +404,20 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Intensity lives in the eyewall:</b> &quot;sharp gradients over scales of a few kilometers&quot;, needing &quot;2 km or finer&quot;. HAFS moves a ~2 km nest with the storm, operational since June 2023.</li>
 <li><b>Smooth by training.</b> ECMWF: AIFS track errors &quot;substantially lower&quot; than IFS, intensity larger, training &quot;leads to more smoothing&quot;; a prototype correction cut it &quot;by roughly a factor of three&quot; on 2025 test data.</li>
 <li><b>A tornado is smaller still:</b> &quot;a few hundred yards in diameter&quot;, &quot;way too small for nationwide computer models to resolve. This is why humans are, and will remain, important in forecasting.&quot;</li>
-<li><b>Right tool, right scale:</b> radar, 3 km convection-allowing models and ProbSevere, machine learning over radar, satellite, lightning and NWP, with NWS forecasters since 2016. Still guidance: &quot;WFO forecasters issue TORs&quot;.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="A horizontal scale from 100 metres to 10,000 kilometres with three bands, tornado, inner core and steering flow, the grid spacings of the tools that resolve each, and a card per band saying what it sets, which tool resolves it and what the season showed.">
+<li><b>Right tool, right scale:</b> radar, 3 km convection-allowing models and ProbSevere, machine learning over radar, satellite, lightning and NWP, with NWS forecasters since 2016. Still guidance: &quot;WFO forecasters issue TORs&quot;.</li></ul><div class="gfx" id="gfx-8" data-gfx="wxscales" data-title="Why AI wins on where and loses on how strong: a matter of scale"><svg viewBox="0 0 640 400" role="img" aria-label="A horizontal scale from 100 metres to 10,000 kilometres with three bands, tornado, inner core and steering flow, the grid spacings of the tools that resolve each, and a card per band saying what it sets, which tool resolves it and what the season showed.">
 <line x1="24" y1="96" x2="616" y2="96" stroke="var(--ink-3)" stroke-width="1.2"/>
 <line x1="55.8" y1="92" x2="55.8" y2="100" stroke="var(--ink-3)"/>
-<text x="55.8" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">100 m</text>
+<text x="55.8" y="112" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">100 m</text>
 <line x1="161.5" y1="92" x2="161.5" y2="100" stroke="var(--ink-3)"/>
-<text x="161.5" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">1 km</text>
+<text x="161.5" y="112" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">1 km</text>
 <line x1="267.2" y1="92" x2="267.2" y2="100" stroke="var(--ink-3)"/>
-<text x="267.2" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">10 km</text>
+<text x="267.2" y="112" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">10 km</text>
 <line x1="372.8" y1="92" x2="372.8" y2="100" stroke="var(--ink-3)"/>
-<text x="372.8" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">100 km</text>
+<text x="372.8" y="112" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">100 km</text>
 <line x1="478.5" y1="92" x2="478.5" y2="100" stroke="var(--ink-3)"/>
-<text x="478.5" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">1,000 km</text>
+<text x="478.5" y="112" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">1,000 km</text>
 <line x1="584.2" y1="92" x2="584.2" y2="100" stroke="var(--ink-3)"/>
-<text x="584.2" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">10,000 km</text>
+<text x="584.2" y="112" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">10,000 km</text>
 <text x="24" y="18" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">HORIZONTAL SCALE OF WHAT YOU ARE PREDICTING</text>
 <rect x="55.8" y="76" width="124.3" height="12" rx="6" fill="var(--amber)" opacity=".85"/>
 <text x="186.1" y="86" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--amber)">Tornado</text>
@@ -408,13 +427,13 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <text x="472.5" y="50" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--steel)">Steering flow</text>
 <text x="616" y="129" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">GRID SPACING OF THE TOOL</text>
 <polygon points="314.4,120 309.4,130 319.4,130" fill="var(--ink-2)"/>
-<text x="314.4" y="142" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">global 0.25° 28 km</text>
+<text x="314.4" y="142" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">global 0.25° 28 km</text>
 <polygon points="279.2,120 274.2,130 284.2,130" fill="var(--ink-2)"/>
-<text x="279.2" y="153" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">GFS 13 km</text>
+<text x="279.2" y="153" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">GFS 13 km</text>
 <polygon points="211.9,120 206.9,130 216.9,130" fill="var(--ink-2)"/>
-<text x="211.9" y="142" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">HRRR, WoFS 3 km</text>
+<text x="211.9" y="142" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">HRRR, WoFS 3 km</text>
 <polygon points="193.3,120 188.3,130 198.3,130" fill="var(--ink-2)"/>
-<text x="193.3" y="153" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">HAFS nest ~2 km</text>
+<text x="193.3" y="153" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">HAFS nest ~2 km</text>
 <rect x="14" y="164" width="612" height="64" rx="10" fill="var(--surface)" stroke="var(--steel)" stroke-width="1.4"/>
 <rect x="14" y="174" width="6" height="44" rx="3" fill="var(--steel)"/>
 <text x="30" y="186" font-size="12" font-weight="800" fill="var(--ink)">Steering flow</text>
@@ -459,7 +478,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="Three ways a chat assistant answers, none of them its own forecast" data-notes="Three paths, one question, and in none of them does the assistant forecast. Path one is the model alone, a continuation of text about weather and nothing more. Path two is search: a second vendor&#x27;s web-search tool documents the example prompt about the weather in New York and relays a published forecast page with citations. Path three is a tool call: both vendors&#x27; documentation uses a weather lookup as the example, and both say that the model only emits a structured call; the developer&#x27;s code runs it and the number comes from whatever service was wired in. In paths two and three a real forecast model&#x27;s output passes through the assistant, but the relay can fail: the model may guess a location it was never given, and grading still rewards guessing when search fails. The alerts replay is the measurement: 117 frozen cases built from real NWS alerts; without an alert feed, implicit false reassurance in 26 of 69 alert cases, 37.7 percent; a disclosure instruction did not fix it, real data did. The answer is wiring, not prompting." data-sources="https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/How_to_call_functions_with_chat_models.ipynb https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool https://arxiv.org/html/2509.04664v1 https://arxiv.org/abs/2611.05290">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">09 · Three paths</span><span class="min">2 min</span></div>
+            <div class="meta"><span class="eyebrow">09 · Three paths</span><span class="min">2 min</span><button class="pop" type="button" data-pop="gfx-10" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>Three ways a chat assistant answers, none of them its own forecast</h2>
             <p class="lede">Model alone, a web search, or a tool call. The number you see is only as good as the forecast service wired in behind the words.</p>
           </div>
@@ -467,22 +486,22 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Path two, search:</b> a second vendor&#x27;s web-search tool documents the example prompt &quot;What&#x27;s the weather in NYC?&quot;; the model fetches a published forecast page and relays it with citations.</li>
 <li><b>Path three, tool call:</b> both vendors use a weather lookup as the example; one says &quot;the API will not actually execute any function calls&quot;, the other &quot;your code runs the lookup&quot;.</li>
 <li><b>Still a relay, still a risk:</b> the model &quot;might guess values you didn&#x27;t supply&quot;, such as a location it was never given; grading &quot;still rewards guessing whenever search fails&quot;.</li>
-<li><b>Measured:</b> in 117 frozen cases built from NWS alerts, an assistant with no alert feed gave implicit false reassurance in 37.7% (26 of 69) of alert cases; real alerts fixed it, disclosure did not.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="Three paths when a chat assistant is asked for tomorrow's weather: an answer from training that is not a forecast, a published forecast fetched by a tool and restated, or a call to a forecast model whose output the assistant explains.">
+<li><b>Measured:</b> in 117 frozen cases built from NWS alerts, an assistant with no alert feed gave implicit false reassurance in 37.7% (26 of 69) of alert cases; real alerts fixed it, disclosure did not.</li></ul><div class="gfx" id="gfx-10" data-gfx="askbot" data-title="Three ways a chat assistant answers, none of them its own forecast"><svg viewBox="0 0 640 400" role="img" aria-label="Three paths when a chat assistant is asked for tomorrow's weather: an answer from training that is not a forecast, a published forecast fetched by a tool and restated, or a call to a forecast model whose output the assistant explains.">
 <text x="320" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">"Will it rain tomorrow?"</text>
 <rect x="14" y="42" width="196" height="300" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-<circle cx="38" cy="68" r="13" fill="var(--accent)"/><text x="38" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1</text>
+<circle cx="38" cy="68" r="13" fill="var(--accent)"/><text x="38" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">1</text>
 <text x="28" y="104.0" text-anchor="start" font-size="12.5" font-weight="800" fill="var(--ink)">Model alone</text>
 <text x="28" y="146.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">Next-token continuation of</text><text x="28" y="160.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">weather text; no today, no</text><text x="28" y="174.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">tomorrow</text>
 <rect x="28" y="282" width="168" height="44" rx="8" fill="var(--accent)" opacity=".12"/>
 <text x="112.0" y="300.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--ink)">Not a forecast; do not act on</text><text x="112.0" y="314.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--ink)">it</text>
 <rect x="218" y="42" width="196" height="300" rx="12" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
-<circle cx="242" cy="68" r="13" fill="var(--amber)"/><text x="242" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">2</text>
+<circle cx="242" cy="68" r="13" fill="var(--amber)"/><text x="242" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">2</text>
 <text x="232" y="104.0" text-anchor="start" font-size="12.5" font-weight="800" fill="var(--ink)">Web search</text>
 <text x="232" y="146.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">Model fetches a published</text><text x="232" y="160.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">forecast page, paraphrases it,</text><text x="232" y="174.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">cites it</text>
 <rect x="232" y="282" width="168" height="44" rx="8" fill="var(--amber)" opacity=".12"/>
 <text x="316.0" y="300.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--ink)">Relayed forecast; check</text><text x="316.0" y="314.0" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--ink)">source, place</text>
 <rect x="422" y="42" width="196" height="300" rx="12" fill="var(--surface)" stroke="var(--good)" stroke-width="1.5"/>
-<circle cx="446" cy="68" r="13" fill="var(--good)"/><text x="446" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">3</text>
+<circle cx="446" cy="68" r="13" fill="var(--good)"/><text x="446" y="73" text-anchor="middle" font-size="12" font-weight="800" fill="var(--surface)">3</text>
 <text x="436" y="104.0" text-anchor="start" font-size="12.5" font-weight="800" fill="var(--ink)">Tool call</text>
 <text x="436" y="146.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">Model emits</text><text x="436" y="160.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">get_weather(location); your code</text><text x="436" y="174.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink-2)">calls a service</text>
 <rect x="436" y="282" width="168" height="44" rx="8" fill="var(--good)" opacity=".12"/>
@@ -496,7 +515,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="Two kinds of AI: predictive gives a number, generative gives language" data-notes="This is the kit&#x27;s framing slide, now with weather as the proof. Predictive AI gives a number: a forecast model turns the analysis into fields and probabilities, and ECMWF&#x27;s own test of a reliable forecast is that a 70 percent chance verifies in 70 percent of such cases; its example is a temperature threshold. Generative AI gives language: fluent, useful, and still capable of being wrong, as the kit&#x27;s card says. The failure modes differ: a forecast model fails measurably, with wrong intensity or timing that verification catches the next day, while a language model fails plausibly, in a sentence that carries no sign of its own error. So the governance differs: skill scores and WMO-standard verification for the first, grounding, citation, quotas and an audit of what the model was shown for the second. The strongest workflows chain them. NOAA&#x27;s HGEFS already chains a physics ensemble with a learned one; the next chain is forecast model to language model to forecaster, never the reverse. This slide and the next are the two the kit&#x27;s deck should borrow back." data-sources="https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting https://nommsweymx.github.io/redhat-ai-tax-labs/ https://www.ecmwf.int/en/forecasts/quality-our-forecasts https://www.noaa.gov/news-release/noaa-deploys-new-generation-of-ai-driven-global-weather-models https://arxiv.org/pdf/2303.08774">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">10 · Two kinds</span><span class="min">1.5 min</span></div>
+            <div class="meta"><span class="eyebrow">10 · Two kinds</span><span class="min">1.5 min</span><button class="pop" type="button" data-pop="gfx-11" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>Two kinds of AI: predictive gives a number, generative gives language</h2>
             <p class="lede">The kit&#x27;s framing. They answer different questions, fail differently and are governed differently. The strongest workflows chain them, with a person last.</p>
           </div>
@@ -504,7 +523,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Generative:</b> information to knowledge. A language model turns context into fluent text; useful for explaining, drafting and routing, and, in the kit&#x27;s words, &quot;still capable of being wrong&quot;.</li>
 <li><b>Different failures:</b> a forecast model fails measurably, wrong intensity or timing, caught by verification; a language model fails plausibly, confident and unverifiable in the sentence itself.</li>
 <li><b>Different governance:</b> the forecast model is governed by skill scores and WMO-standard verification; the language model by grounding, citation, quotas and an audit of what it was shown.</li>
-<li><b>Chain them:</b> NOAA&#x27;s HGEFS already chains two engines, &quot;one physics-based, one AI-based&quot;; the next chain is forecast model to language model to forecaster, never the reverse.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="A forecast model beside a chat assistant across seven dimensions: what each predicts, what it is trained on, its input at run time, its output, how it is scored, how it fails and the job it is right for.">
+<li><b>Chain them:</b> NOAA&#x27;s HGEFS already chains two engines, &quot;one physics-based, one AI-based&quot;; the next chain is forecast model to language model to forecaster, never the reverse.</li></ul><div class="gfx" id="gfx-11" data-gfx="twoengines" data-title="Two kinds of AI: predictive gives a number, generative gives language"><svg viewBox="0 0 640 400" role="img" aria-label="A forecast model beside a chat assistant across seven dimensions: what each predicts, what it is trained on, its input at run time, its output, how it is scored, how it fails and the job it is right for.">
 <text x="24" y="26" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">DIMENSION</text>
 <text x="160" y="26" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--steel)">FORECAST MODEL</text>
 <text x="404" y="26" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--amber)">CHAT ASSISTANT</text>
@@ -545,7 +564,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="The right tool at the right time" data-notes="The ladder with owners. On the data rung sit the instruments and the observing network; the NHC&#x27;s own explainer says the AI models also begin with the initial conditions, so without the analysis there is no learned forecast either. On the information rung sits the forecast model, physics or learned, and the NHC values both because their errors differ. On the knowledge rung sits the language model, grounded on the forecast fields and the forecast discussion, explaining why models disagree, summarising for a briefing, routing a question to the right tool. On the judgement rung sits the forecaster, and the NHC&#x27;s science operations officer answers the replacement question with a resounding no. The failure mode is letting the knowledge rung invent the information rung: a 2026 benchmark on NWS forecast discussions found language models hallucinate numerical values even when handed the data. That is why the forecast must come from the forecast model and the sentence must cite it, and why the person signs." data-sources="https://www.weather.gov/news/261102-AI-Hurricane-Forecasting https://arxiv.org/abs/2608.24954">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">11 · Right tool</span><span class="min">1.5 min</span></div>
+            <div class="meta"><span class="eyebrow">11 · Right tool</span><span class="min">1.5 min</span><button class="pop" type="button" data-pop="gfx-12" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>The right tool at the right time</h2>
             <p class="lede">The language model explains and routes. The forecast model forecasts. The forecaster decides. Each sits on its own rung of the ladder.</p>
           </div>
@@ -553,8 +572,8 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Information rung:</b> the forecast model, physics or learned. NHC values both because &quot;their forecasts have different types of errors, which can be very valuable to forecasters&quot;.</li>
 <li><b>Knowledge rung:</b> the language model, grounded on the forecast and the discussion text, explaining why models disagree, summarising for a briefing, routing the question to the right tool.</li>
 <li><b>Judgement rung:</b> the forecaster. Will AI replace the hurricane forecaster? The NHC&#x27;s answer is &quot;a resounding &#x27;no&#x27;&quot;; &quot;we need trusted experts in the loop&quot;.</li>
-<li><b>The failure mode:</b> letting the knowledge rung invent the information rung. A 2026 benchmark on NWS forecast discussions found language models &quot;hallucinate numerical values&quot; even given the data.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid with weather examples: data is observations and reanalysis, information is the model's forecast fields, knowledge is warning criteria and local guidance, judgement is the forecaster issuing the warning.">
-<g><polygon points="150,30 290,330 10,330" fill="none" stroke="var(--border-strong)"/><polygon points="150,32 211,164 89,164" fill="var(--violet)"/><polygon points="87,168 213,168 221,186 79,186" fill="#1D4ED8"/><polygon points="78,190 222,190 252,254 48,254" fill="var(--good)"/><polygon points="46,258 254,258 261,272 39,272" fill="#D99A00"/><polygon points="38,276 262,276 281,316 19,316" fill="#C2410C"/><polygon points="17,320 283,320 288,330 12,330" fill="var(--accent)"/><text x="150" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">04</text><text x="150" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">03</text><text x="150" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">02</text><text x="150" y="352" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--ink-3)">DATA · INFORMATION · KNOWLEDGE · JUDGEMENT</text></g>
+<li><b>The failure mode:</b> letting the knowledge rung invent the information rung. A 2026 benchmark on NWS forecast discussions found language models &quot;hallucinate numerical values&quot; even given the data.</li></ul><div class="gfx" id="gfx-12" data-gfx="wxladder" data-title="The right tool at the right time"><svg viewBox="0 0 640 400" role="img" aria-label="The data-to-judgement pyramid with weather examples: data is observations and reanalysis, information is the model's forecast fields, knowledge is warning criteria and local guidance, judgement is the forecaster issuing the warning.">
+<g><polygon points="150,30 290,330 10,330" fill="none" stroke="var(--border-strong)"/><polygon points="150,32 211,164 89,164" fill="var(--violet)"/><polygon points="87,168 213,168 221,186 79,186" fill="var(--blue)"/><polygon points="78,190 222,190 252,254 48,254" fill="var(--good)"/><polygon points="46,258 254,258 261,272 39,272" fill="var(--gold)"/><polygon points="38,276 262,276 281,316 19,316" fill="var(--info)"/><polygon points="17,320 283,320 288,330 12,330" fill="var(--accent)"/><text x="150" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">04</text><text x="150" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">03</text><text x="150" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">02</text><text x="150" y="352" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing=".8" fill="var(--ink-3)">DATA · INFORMATION · KNOWLEDGE · JUDGEMENT</text></g>
 <rect x="312" y="30" width="314" height="78" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.4"/>
 <rect x="324" y="42" width="92" height="18" rx="9" fill="var(--violet)" opacity=".14"/><circle cx="334" cy="51" r="3.5" fill="var(--violet)"/>
 <text x="342" y="55" font-size="9.5" font-weight="700" fill="var(--ink)">judgement</text>
@@ -565,8 +584,8 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <text x="342" y="141" font-size="9.5" font-weight="700" fill="var(--ink)">knowledge</text>
 <text x="324" y="164.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">Why the models disagree; what this pattern</text><text x="324" y="177.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">usually does</text>
 <text x="614" y="184" text-anchor="end" font-size="9" fill="var(--ink-3)">LLM explains, cites, routes</text>
-<rect x="312" y="202" width="314" height="78" rx="10" fill="var(--surface)" stroke="#C2410C" stroke-width="1.4"/>
-<rect x="324" y="214" width="92" height="18" rx="9" fill="#C2410C" opacity=".14"/><circle cx="334" cy="223" r="3.5" fill="#C2410C"/>
+<rect x="312" y="202" width="314" height="78" rx="10" fill="var(--surface)" stroke="var(--info)" stroke-width="1.4"/>
+<rect x="324" y="214" width="92" height="18" rx="9" fill="var(--info)" opacity=".14"/><circle cx="334" cy="223" r="3.5" fill="var(--info)"/>
 <text x="342" y="227" font-size="9.5" font-weight="700" fill="var(--ink)">information</text>
 <text x="324" y="250.0" text-anchor="start" font-size="10" font-weight="400" fill="var(--ink)">Analysis, forecast fields, ensemble spread</text>
 <text x="614" y="270" text-anchor="end" font-size="9" fill="var(--ink-3)">Forecast models: IFS, AIFS</text>
@@ -583,7 +602,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="One platform: Models-as-a-Service on OpenShift AI" data-notes="The Red Hat slide, support status stated exactly. Models-as-a-Service went Generally Available in OpenShift AI 3.4 after a Technology Preview in 3.3; 3.4 is already end of life and 3.5, GA on 27 August 2026, is the release to deploy. The 3.5 release notes draw the line the talk needs: predictive workloads stay on KServe InferenceService with a ServingRuntime, where an ONNX weather model lands on MLServer, OpenVINO or Triton, with a new GPU ONNX runtime, outside the token gateway; generative workloads use LLMInferenceService, which brings a model under the MaaS gateway. Red Hat&#x27;s MaaS overview calls extending beyond text-based models to predictive analytics a direction, not a shipped 3.5 feature. The gateway is the Kubernetes Gateway API with Red Hat Connectivity Link: Authorino authenticates, Limitador enforces the token limits in a MaaSSubscription, a MaaSAuthPolicy grants access, users create their own API keys. Metering is showback, not billing-grade, in Red Hat&#x27;s words. Red Hat AI Inference 3.5.0 packages vLLM v0.24.0; llm-d is a CNCF sandbox project under Apache 2.0. Read the verify line before promising anything marked preview." data-sources="https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.4/html-single/release_notes/index https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/release_notes/index https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20OpenShift%20AI%20Self-Managed https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/govern_llm_access_with_models-as-a-service/index https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/deploying_models/index https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/configuring_your_model-serving_platform/index https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html-single/deploy_models_using_distributed_inference_with_llm-d/index https://docs.redhat.com/en/documentation/red_hat_ai_inference/3.5/html-single/release_notes/index https://raw.githubusercontent.com/llm-d/llm-d/main/README.md https://www.redhat.com/en/resources/models-as-a-service-overview">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">12 · One platform</span><span class="min">2 min</span></div>
+            <div class="meta"><span class="eyebrow">12 · One platform</span><span class="min">2 min</span><button class="pop" type="button" data-pop="gfx-13" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>One platform: Models-as-a-Service on OpenShift AI</h2>
             <p class="lede">One cluster, two paths: a forecast model on KServe; a language model on vLLM behind the MaaS gateway with identity, token quotas and showback. GA since 3.4.</p>
           </div>
@@ -591,40 +610,41 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>Two paths, one cluster:</b> predictive workloads &quot;continue to use InferenceService with ServingRuntime deployments&quot;; generative workloads use LLMInferenceService, the path onto MaaS.</li>
 <li><b>Gateway:</b> Kubernetes Gateway API with Red Hat Connectivity Link (Kuadrant); Authorino and Limitador authenticate and rate-limit; a MaaSSubscription and a MaaSAuthPolicy are required per model.</li>
 <li><b>Metering, honestly:</b> Prometheus scrapes Limitador for token counts; the dashboard &quot;is designed for showback reporting, not as a billing-grade metering system&quot;; Loki adds 30-day retention.</li>
-<li><b>Engines:</b> Red Hat AI Inference 3.5.0 &quot;packages the upstream vLLM v0.24.0&quot;; llm-d is a CNCF sandbox project founded by Red Hat, Google Cloud, IBM Research, CoreWeave and NVIDIA, Apache 2.0.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="Models-as-a-Service on OpenShift AI as a stack: consumers call one gateway that handles keys, limits, metering and audit; a catalogue records which model is approved for what; KServe serves predictive models and vLLM, llm-d and the AI Inference Server serve LLMs; grounding, pipelines and evaluation sit beside them; OpenShift provides GPUs, identity, policy and lifecycle; the data stays inside the boundary.">
+<li><b>Engines:</b> Red Hat AI Inference 3.5.0 &quot;packages the upstream vLLM v0.24.0&quot;; llm-d is a CNCF sandbox project founded by Red Hat, Google Cloud, IBM Research, CoreWeave and NVIDIA, Apache 2.0.</li></ul><div class="gfx" id="gfx-13" data-gfx="maas" data-title="One platform: Models-as-a-Service on OpenShift AI"><svg viewBox="0 0 640 400" role="img" aria-label="Models-as-a-Service on OpenShift AI as a stack: consumers call one gateway that handles keys, limits, metering and audit; a catalogue records which model is approved for what; KServe serves predictive models and vLLM, llm-d and the AI Inference Server serve LLMs; grounding, pipelines and evaluation sit beside them; OpenShift provides GPUs, identity, policy and lifecycle; the data stays inside the boundary.">
 <rect x="14" y="14" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="39" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">IDENTITY</text>
+<text x="24" y="39" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">IDENTITY</text>
 <text x="128" y="39" font-size="11.5" font-weight="800" fill="var(--ink)">External OIDC (GA 3.5), API keys</text>
 <text x="352" y="39" font-size="9.8" fill="var(--ink-2)">Who is calling; self-managed API keys</text>
 <rect x="14" y="58" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="83" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">ACCESS POLICY</text>
+<text x="24" y="83" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">ACCESS POLICY</text>
 <text x="128" y="83" font-size="11.5" font-weight="800" fill="var(--ink)">MaaSAuthPolicy (Kuadrant)</text>
 <text x="352" y="83" font-size="9.8" fill="var(--ink-2)">Which groups may reach which model; 403 without it</text>
 <rect x="14" y="102" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="127" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">QUOTA</text>
+<text x="24" y="127" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">QUOTA</text>
 <text x="128" y="127" font-size="11.5" font-weight="800" fill="var(--ink)">MaaSSubscription, Limitador</text>
 <text x="352" y="127" font-size="9.8" fill="var(--ink-2)">Token limits per time window; 429 when exceeded</text>
 <rect x="14" y="146" width="612" height="40" rx="8" fill="var(--accent-wash)" stroke="var(--border-strong)"/>
-<text x="24" y="171" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">GATEWAY</text>
+<text x="24" y="171" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">GATEWAY</text>
 <text x="128" y="171" font-size="11.5" font-weight="800" fill="var(--ink)">Gateway API, Connectivity Link</text>
 <text x="352" y="171" font-size="9.8" fill="var(--ink-2)">One governed entry point; Authorino authenticates</text>
 <rect x="14" y="190" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="215" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">METERING</text>
+<text x="24" y="215" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">METERING</text>
 <text x="128" y="215" font-size="11.5" font-weight="800" fill="var(--ink)">Prometheus on Limitador; Loki</text>
 <text x="352" y="215" font-size="9.8" fill="var(--ink-2)">Showback dashboard (TP); not billing-grade metering</text>
 <rect x="14" y="234" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="259" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">GENERATIVE PATH</text>
+<text x="24" y="259" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">GENERATIVE PATH</text>
 <text x="128" y="259" font-size="11.5" font-weight="800" fill="var(--ink)">LLMInferenceService, llm-d, vLLM</text>
 <text x="352" y="259" font-size="9.8" fill="var(--ink-2)">Token-by-token decode; prefill/decode split on GPUs</text>
 <rect x="14" y="278" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="303" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">PREDICTIVE PATH</text>
+<text x="24" y="303" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">PREDICTIVE PATH</text>
 <text x="128" y="303" font-size="11.5" font-weight="800" fill="var(--ink)">KServe InferenceService, MLServer</text>
 <text x="352" y="303" font-size="9.8" fill="var(--ink-2)">ONNX, scikit-learn, XGBoost; GPU ONNX runtime in 3.5</text>
 <rect x="14" y="322" width="612" height="40" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
-<text x="24" y="347" font-size="8.2" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">BOUNDARY</text>
+<text x="24" y="347" font-size="9.5" font-weight="700" letter-spacing=".9" fill="var(--ink-3)">BOUNDARY</text>
 <text x="128" y="347" font-size="11.5" font-weight="800" fill="var(--ink)">OpenShift AI disconnected install</text>
 <text x="352" y="347" font-size="9.8" fill="var(--ink-2)">oc-mirror v2 image mirroring; runs inside the air gap</text>
-<text x="320" y="386" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">One cluster, two paths: the forecast model keeps its own endpoint; the language model sits behind the gateway with identity, quotas and showback.</text>
+<text x="320" y="378" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">One cluster, two paths: the forecast model keeps its own endpoint;</text>
+<text x="320" y="390" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink)">the language model sits behind the gateway with identity, quotas and showback.</text>
 </svg></div></div>
           <div class="verify"><b>Verify before quoting</b> · In 3.5 the vLLM runtime on MaaS, the observability dashboard and routing to external model providers are Technology Preview; external metering via BBR plugins is Developer Preview. Triton is a tested-and-verified runtime not directly supported by Red Hat. The llm-d v1.0 year rests on the README&#x27;s [2026-10] tag. The predictive/generative sentence is from known issue RHOAIENG-85220 (a misleading UI label), not a feature section.</div>
           <span class="slidenum">13 / 20</span>
@@ -692,7 +712,7 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <article class="slide" data-title="The other FinLEJ accounts: every mission has a steering current and a tornado" data-notes="Take the two scales to the other accounts. Start in the kit, because the room has seen the labs. The steering current is the slow, broad, well-sampled signal: filing-season volume, call demand, the load on the estate. Lab 03 serves the tuned language model as a per-case classifier through an April load rehearsal, the capacity side of that current, and Lab 08&#x27;s tabular scorer, trained on 180 days of estate features with its AUC published, says which systems will fail next; the scorer is the predictive model, and the weather standard applies to it: initialised from your data, scored against your outcomes, skill published. The tornado is the small, fast, rare event. Lab 07 opens with one: the incident at 14:20 on a Tuesday, four error lines between 14:02 and 14:10 and a p99 that tripled. No seasonal model forecasts that. The engineer noticed it and asked; retrieval over the logs, the runbooks and the change records proposed a probable cause in the lab&#x27;s eleven seconds, with citations to check before acting. Lab 07 is the on-call desk that answers in seconds with its sources. The kit&#x27;s nearest thing to ProbSevere, a detector that watches the stream and hands a person something to confirm, is Lab 05&#x27;s rulebook on the alert stream and Lab 08&#x27;s OutageRiskHigh event behind its human gate. Now the other rows. Read FinLEJ as finance, law enforcement and justice, and say that this is your reading, because the segment name is not written down anywhere public. Finance: typologies across millions of reports and the seasonal flow of payments are forecastable; one network of accounts moving money in days is not, and it is caught by a detector on the stream and decided by an analyst who files, or does not. Law enforcement: demand for resources by season and place is a steering current; a tip, a threat or an incident under way is a tornado, and a score is not probable cause. Courts: docket volumes and backlog can be forecast; the facts of one case cannot, and no model decides liberty. In every row the right-hand column is the same: a named person, with the detector&#x27;s output as guidance and the record saying what the decision rested on. NOAA wrote that requirement down for its own AI use in April 2026, in NAO 216-128: data provenance for high-risk use cases and their training data, and continuous monitoring and auditing for every office and program using AI. The kit already carries those functions, the registry and signing in Lab 06, the audit trail in Lab 05, the review step in Lab 08. The one thing the weather adds is the daily score: for the steering-current model a published skill against outcomes, for the detector a hit rate and a false-alarm rate the person on duty can see. The question to leave with each account: at what scale does this thing live, and which tool can see it?" data-sources="https://nommsweymx.github.io/redhat-ai-tax-labs/ https://www.noaa.gov/nao-216-128-artificial-intelligence-in-noaa https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf https://www.weather.gov/news/261102-AI-Hurricane-Forecasting">
           <div class="rule"></div>
           <div class="head">
-            <div class="meta"><span class="eyebrow">17 · The other accounts</span><span class="min">1.5 min</span></div>
+            <div class="meta"><span class="eyebrow">17 · The other accounts</span><span class="min">1.5 min</span><button class="pop" type="button" data-pop="gfx-18" title="Open the graphic full size (G)">graphic full size</button></div>
             <h2>The other FinLEJ accounts: every mission has a steering current and a tornado</h2>
             <p class="lede">Every mission has a slow, broad signal a predictive model can forecast, and a fast, rare event that needs a detector and a person on duty.</p>
           </div>
@@ -700,13 +720,13 @@ button.ghost{padding:10px 16px;font-size:.8rem}
 <li><b>The tornado in the kit:</b> Lab 07&#x27;s incident at 14:20 on a Tuesday: four log lines, a tripled p99, nothing a seasonal model could see. Asked, retrieval over logs and change records proposed a probable cause, with citations.</li>
 <li><b>Finance:</b> typologies across millions of reports are the steering current; one network moving money in days is the tornado. A detector watches the stream; an analyst decides what is filed.</li>
 <li><b>Law enforcement and justice:</b> demand by season and place is forecastable; a tip, a threat, the facts of one case are not. A score is neither probable cause nor a sentence: the officer, the judge decide.</li>
-<li><b>The same platform rules:</b> both kinds of model on one cluster, the detector&#x27;s output as guidance, the decision logged with what it rested on, as NOAA&#x27;s AI order asks: &quot;data provenance&quot; and &quot;continuous monitoring and auditing&quot;.</li></ul><div class="gfx"><svg viewBox="0 0 640 400" role="img" aria-label="A table of agency accounts with, for each, the large slow well-sampled signal a predictive model forecasts, the small fast rare event that needs a detector and a person, and who decides.">
+<li><b>The same platform rules:</b> both kinds of model on one cluster, the detector&#x27;s output as guidance, the decision logged with what it rested on, as NOAA&#x27;s AI order asks: &quot;data provenance&quot; and &quot;continuous monitoring and auditing&quot;.</li></ul><div class="gfx" id="gfx-18" data-gfx="wxaccounts" data-title="The other FinLEJ accounts: every mission has a steering current and a tornado"><svg viewBox="0 0 640 400" role="img" aria-label="A table of agency accounts with, for each, the large slow well-sampled signal a predictive model forecasts, the small fast rare event that needs a detector and a person, and who decides.">
 <text x="22" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">ACCOUNT</text>
 <text x="144" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--steel)">THE STEERING CURRENT</text>
 <text x="334" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--amber)">THE TORNADO</text>
 <text x="524" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--accent)">WHO DECIDES</text>
-<text x="144" y="36" font-size="8.5" fill="var(--ink-3)">large, slow, well sampled: a predictive model</text>
-<text x="334" y="36" font-size="8.5" fill="var(--ink-3)">small, fast, rare: a detector and a person</text>
+<text x="144" y="36" font-size="9" fill="var(--ink-3)">large, slow, well sampled: a predictive model</text>
+<text x="334" y="36" font-size="9" fill="var(--ink-3)">small, fast, rare: a detector and a person</text>
 <rect x="136" y="44" width="186" height="330" rx="10" fill="var(--steel-wash)" opacity=".55"/>
 <rect x="326" y="44" width="186" height="330" rx="10" fill="var(--amber-wash)" opacity=".55"/>
 <line x1="14" y1="112" x2="626" y2="112" stroke="var(--border)" stroke-width="1"/>
@@ -770,13 +790,47 @@ button.ghost{padding:10px 16px;font-size:.8rem}
           <span class="slidenum">20 / 20</span>
         </article>
   </div>
-  <div class="notes" id="notes" hidden><b>Presenter notes</b><span id="notes-text"></span><span id="notes-src"></span></div>
+  <div class="notes" id="notes" hidden><b>Presenter notes</b><span id="notes-text"></span><span id="notes-src" class="src"></span></div>
   <div class="bar">
-    <span class="hint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>F</kbd> full screen · <kbd>D</kbd> dark · 26.0 minutes</span>
+    <span class="hint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>N</kbd> notes · <kbd>G</kbd> graphic full size · <kbd>F</kbd> full screen · <kbd>D</kbd> dark · 26 minutes</span>
     <span class="grp"><button class="ghost" id="prev">← Prev</button><span id="pos"></span><button class="ghost" id="next">Next →</button></span>
   </div>
 </div>
+<dialog class="lb" id="lb" aria-label="Graphic, full size">
+  <div class="lb-bar"><b id="lb-title"></b><span class="lb-acts"><a id="lb-svg" href="#" target="_blank" rel="noopener">Open SVG</a><a id="lb-png" href="#" target="_blank" rel="noopener">Open PNG</a><a id="lb-svg-dl" href="#">Save SVG</a><a id="lb-png-dl" href="#">Save PNG</a><button type="button" id="lb-close">Close</button></span></div>
+  <div class="lb-body" id="lb-body"></div>
+  <div class="lb-note" id="lb-note"></div>
+</dialog>
 <script>
+(function(){
+  var r=document.documentElement;
+  function set(t){ if(t==='dark') r.setAttribute('data-wx-theme','dark'); else r.removeAttribute('data-wx-theme'); try{ localStorage.setItem('wx-theme', t); }catch(e){} }
+  try{ if(localStorage.getItem('wx-theme')==='dark') r.setAttribute('data-wx-theme','dark'); }catch(e){}
+  window.__toggleTheme=function(){ set(r.getAttribute('data-wx-theme')==='dark'?'light':'dark'); };
+  var b=document.getElementById('theme'); if(b) b.addEventListener('click', function(e){ e.preventDefault(); window.__toggleTheme(); });
+})();
+(function(){
+  var lb=document.getElementById('lb'); if(!lb) return;
+  var body=document.getElementById('lb-body'), ttl=document.getElementById('lb-title'), aS=document.getElementById('lb-svg'), aP=document.getElementById('lb-png'), dS=document.getElementById('lb-svg-dl'), dP=document.getElementById('lb-png-dl'), cl=document.getElementById('lb-close'), note=document.getElementById('lb-note');
+  var SVG_BASE="graphics/", PNG_BASE="../../docs/img/two-kinds/", DL=true;
+  if(!DL){ dS.hidden=true; dP.hidden=true; }
+  note.textContent = DL ? 'Open shows the graphic in a new tab; Save downloads the file. The SVG carries its own font; the PNG is the same graphic rendered at 1280 pixels.' : 'Open shows the graphic in a new tab; save it from there. The SVG carries its own font; the PNG is the same graphic rendered at 1280 pixels.';
+  function shut(){ if(lb.close) lb.close(); else lb.removeAttribute('open'); }
+  function open(host){
+    var svg=host&&host.querySelector('svg'); if(!svg) return;
+    body.innerHTML=''; var c=svg.cloneNode(true); c.removeAttribute('width'); c.removeAttribute('height'); body.appendChild(c);
+    ttl.textContent=host.getAttribute('data-title')||'Graphic';
+    var key=host.getAttribute('data-gfx');
+    if(key){ aS.href=SVG_BASE+key+'.svg'; aP.href=PNG_BASE+key+'.png'; aS.hidden=false; aP.hidden=false; dS.href=aS.href; dP.href=aP.href; dS.setAttribute('download',key+'.svg'); dP.setAttribute('download',key+'.png'); if(DL){ dS.hidden=false; dP.hidden=false; } }
+    else { aS.hidden=true; aP.hidden=true; dS.hidden=true; dP.hidden=true; }
+    if(lb.showModal) lb.showModal(); else lb.setAttribute('open','');
+    cl.focus();
+  }
+  cl.addEventListener('click', shut);
+  lb.addEventListener('click', function(e){ if(e.target===lb) shut(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pop]'), function(b){ b.addEventListener('click', function(e){ e.preventDefault(); var id=b.getAttribute('data-pop'); open(id ? document.getElementById(id) : b.closest('[data-gfx]')); }); });
+  window.__popGraphic=open; window.__lbOpen=function(){ return !!lb.open; };
+})();
 (function(){
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var cur = 0, notes = document.getElementById('notes'), nt = document.getElementById('notes-text'), ns = document.getElementById('notes-src'), pos = document.getElementById('pos');
@@ -792,11 +846,14 @@ button.ghost{padding:10px 16px;font-size:.8rem}
   document.getElementById('prev').addEventListener('click', function(){ go(cur - 1); });
   document.getElementById('next').addEventListener('click', function(){ go(cur + 1); });
   document.addEventListener('keydown', function(e){
+    if (e.target && e.target.closest && e.target.closest('button,a,input,select,textarea')) return;
+    if (window.__lbOpen && window.__lbOpen()) return;
+    if (e.key === 'g' || e.key === 'G') { var h = slides[cur].querySelector('[data-gfx]'); if (h) window.__popGraphic(h); return; }
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
     else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
     else if (e.key === 'n' || e.key === 'N') notes.hidden = !notes.hidden;
-    else if (e.key === 'd' || e.key === 'D') document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    else if (e.key === 'd' || e.key === 'D') window.__toggleTheme();
     else if (e.key === 'f' || e.key === 'F') { var st = document.getElementById('stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (st.requestFullscreen) st.requestFullscreen(); }
   });
   var m = /^#slide-(\d+)$/.exec(location.hash || '');
@@ -810,7 +867,6 @@ button.ghost{padding:10px 16px;font-size:.8rem}
     var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) { go(cur + (dx < 0 ? 1 : -1)); window.scrollTo(0, 0); }
   }, {passive: true});
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
 })();
 </script>
 </body>

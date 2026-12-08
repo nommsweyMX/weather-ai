@@ -854,5 +854,9 @@
    "verify": "This whole slide is the verify list.",
    "n": 20
   }
- ]
+ ],
+ "links": {
+  "svg_base": "graphics/",
+  "png_base": "../../docs/img/two-kinds/"
+ }
 }
