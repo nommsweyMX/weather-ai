@@ -17,7 +17,9 @@ style: |
   section.lead blockquote { background: #292929; color: #fff; }
   footer { font-size: 13px; color: #6A6E73; }
   img[alt~="center"] { display: block; margin: 0 auto; }
-  section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
+  section.hero{padding:30px 40px;display:flex;align-items:center;justify-content:center}
+section.hero img{max-width:100%;max-height:100%}
+section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
 ---
 
 <!-- _class: lead -->
@@ -51,6 +53,16 @@ GOES-18 infrared, 20:00–00:00 UTC, 10 Oct 2026. White line: NHC advisory 14 tr
 
 <!--
 Start with a real storm. Hurricane Simon on the night of 10 October, a Category 4 about 65 miles off Cabo Corrientes, moving north toward Banderas Bay. The loop is real GOES-18 infrared; the white line is the Hurricane Center's track. Here's the tension: the AI models and the physics models disagreed, in a very specific way. Hold that question; we come back to it with numbers, and with two more storms, Trudy and Vance. (About 45 seconds.)
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](assets/hero-talk.svg)
+
+<!--
+The whole talk on one page. Six stops: why forecasting changed, the record 2026 season, the three storms where AI saw the track days ahead, running it on a laptop, the platform, and the agencies beyond NOAA. Leave this up while you say where we are going. (About 30 seconds.)
 -->
 
 ---
@@ -116,6 +128,16 @@ Both are millions of lines of Fortran, run four times a day, and take **hours pe
 
 <!--
 The two models people mean when they say "the European" and "the American." Hold the 71 and 78 nautical miles: in a few slides you'll see an AI model at 45. The architectural point is the last line: monolithic HPC codes, hours per run, on dedicated supercomputers. (About 1 minute.)
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](assets/hero-two-ai.svg)
+
+<!--
+The two kinds of forecast on one picture. Same starting state from the observations. Physics grinds thousands of small steps on a supercomputer; AI makes 40 learned six-hour jumps on one GPU. The cost moved to training, which produces a weights file you can run anywhere. And it is not a chatbot: a graph network over the globe, not a language model. Use this as the anchor for the next three slides. (About 45 seconds.)
 -->
 
 ---
@@ -594,6 +616,16 @@ Both run on AMD64, Intel 64 and Apple silicon. Needs a free Red Hat Developer ac
 ## Forecast skill is becoming a software delivery problem
 
 The edge now goes to whoever can retrain, correct, ensemble and ship models fastest, not only to whoever owns the biggest supercomputer.
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](assets/hero-system.svg)
+
+<!--
+The whole system on one picture. Seven steps from satellite to decision; in step 4, AI and physics run side by side and get scored on the same storms. Under every step, the same Red Hat platform. Along the bottom, the five bites, and which part of the system each one proves. (About 45 seconds.)
+-->
 
 ---
 
