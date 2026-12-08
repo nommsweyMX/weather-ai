@@ -18,8 +18,8 @@ style: |
   footer { font-size: 13px; color: #6A6E73; }
   img[alt~="center"] { display: block; margin: 0 auto; }
   section.hero{padding:30px 40px;display:flex;align-items:center;justify-content:center}
-section.hero img{max-width:100%;max-height:100%}
-section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
+  section.hero img{max-width:100%;max-height:100%}
+  section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
 ---
 
 <!-- _class: lead -->
