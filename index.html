@@ -379,7 +379,7 @@ oc create job refresh-now --from=cronjob/wx-refresh</pre>
 <!-- ARTIFACTS -->
 <section role="tabpanel" id="artifacts" aria-labelledby="t-artifacts" class="band" hidden><div class="wrap">
 <h1>Everything built for Simon and the 2026 season</h1>
-<p class="lead">Each card opens the page. The demo and slide show are hosted here; the claude.ai pages open for people they have been shared with. Thumbnails are screenshots taken on 7 December 2026.</p>
+<p class="lead">Each card opens the page. The demo and slide show are hosted here; the claude.ai pages open for people they have been shared with. Thumbnails are screenshots taken on 7 and 8 December 2026.</p>
 <div class="gal" id="gal"></div>
 <h2 style="margin-top:36px">Walkthrough video</h2>
 <p class="note">The silent two-minute walkthrough, a backup for the live demo.</p>
@@ -417,6 +417,10 @@ document.getElementById('casebox').innerHTML=CASES.map(c=>`<article class="case"
 const G=[
  ['Physics vs AI Hurricanes','The live demo: every 2026 forecast from GFS, AIGFS, IFS, AIFS and HAFS-A, replayed and scored.','demo/index.html','presentation/thumbs/physics-ai.jpg','Demo'],
  ['Forecasting the storm (slide show)','The full 48-slide deck as a slide show, with presenter notes.','presentation/slides.html','presentation/thumbs/deck.jpg','Deck'],
+ ['Two kinds of AI: weather, chat assistants and one platform','A 26-minute talk: what the forecast AI models use, what a chat assistant predicts, why AI wins on where and not on how strong, the data-to-judgement ladder, and one OpenShift AI cluster: a forecast model on KServe, a language model behind Models-as-a-Service. Fits a phone.','presentation/two-kinds-of-ai/index.html','presentation/thumbs/two-kinds.jpg','Deck'],
+ ['Two kinds of AI: the companion note','The talk in prose: one card per section with a recap at the end of each, every figure with a full-size pop-out, and a verify-before-quoting list.','presentation/two-kinds-of-ai/companion.html','','Deck'],
+ ['Two kinds of AI: the takeaways','One card per section, the headline and the points to carry into a room; prints to a PDF.','presentation/two-kinds-of-ai/takeaways.html','','Deck'],
+ ['Two kinds of AI: the season as a screen simulation','A self-playing demo in eleven scenes: the query tool over season.js, the three ways a chat assistant answers, the cluster behind the tool, and the desk where a person decides. Every pane labelled real, representative or scripted.','presentation/two-kinds-of-ai/demo.html','presentation/thumbs/season-demo.jpg','Demo'],
  ['Simon \u2013 NHC track evolution','How the Hurricane Center\u2019s forecast track moved from 7 to 10 October.','https://claude.ai/artifact/TFUqMm18wvsrzZTNvKCNgs','presentation/thumbs/nhc-track.jpg','Simon'],
  ['Simon Hour by Hour','Rain and wind forecast for three Puerto Vallarta addresses from 12 models and NHC.','https://claude.ai/artifact/WAUVzfERh1R4M9mawwRoKt','presentation/thumbs/hour-by-hour.jpg','Simon'],
  ['Simon and Vallarta, street by street','GOES-18 loop, NHC track and model rain by neighbourhood, in English and Spanish.','https://claude.ai/artifact/8nN9cLcj6DWw4FGycv9xyj','presentation/thumbs/simon-vallarta.jpg','Simon'],
@@ -457,7 +461,7 @@ async function loadDeck(){if(deckDone)return;deckDone=true;const box=document.ge
    let html=window.marked?marked.parse(p,{mangle:false,headerIds:false}):'<pre>'+esc(p)+'</pre>';
    html=html.replace(/src="(assets|media)\//g,'src="presentation/$1/').replace(/<img src="([^"]+)" alt="bg[^"]*"\s*\/?>/g,'<img class="bg" src="$1" alt="" loading="lazy">').replace(/<img src="([^"]+)" alt="w:\d+ center"\s*\/?>/g,'<img src="$1" alt="" loading="lazy">');
    return `<article class="slide${lead?' dark':''}" id="slide-${i+1}">${html}${foot?`<div class="ft">${esc(foot)}</div>`:''}${notes?`<details><summary>Speaker notes</summary><p>${esc(notes)}</p></details>`:''}<span class="pg">${i+1} / ${parts.length}</span></article>`}).join('');
- }catch(e){box.innerHTML='<p class="note">The slides could not be loaded here. Download <a href="deck.md">deck.md</a> instead.</p>';}}
+ }catch(e){box.innerHTML='<p class="note">The slides could not be loaded here. Download <a href="presentation/deck.md">deck.md</a> instead.</p>';}}
 
 /* ---- terminal ---- */
 let termDone=false;

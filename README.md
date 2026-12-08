@@ -128,6 +128,50 @@ A full run reads about 10,000 forecast steps (about 2 MB each after range reques
 - Coastlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 - Fonts: Red Hat Display, Text and Mono (SIL Open Font License, `demo/fonts/OFL.txt`).
 
+## Two kinds of AI: the talk and its companion
+
+`presentation/two-kinds-of-ai/` holds a second, shorter talk (about 26 minutes) that uses this
+season's replay to explain the two kinds of AI an agency meets: the forecast models, which learn
+from decades of reanalysis, start from an analysis, output physical fields and are scored against
+what happened; and a chat assistant, which predicts the next token and is only forecasting when it
+relays a forecast model's output through a tool. A slide on scale says why the learned models win
+on where and lose on how strong, and why a tornado needs radar, a 3 km model and a forecaster
+rather than a global grid; another takes the same two scales to the other FinLEJ accounts. It
+lands on the data-to-judgement ladder (the forecaster still issues the warning) and on Red Hat
+OpenShift AI, where a forecast model runs on
+KServe with its own endpoint and a language model runs on vLLM behind the Models-as-a-Service
+gateway with identity, token quotas and showback.
+
+- `presentation/two-kinds-of-ai/index.html`: the talk (arrows, N for notes, F full screen, D dark;
+  swipe on a phone).
+- `presentation/two-kinds-of-ai/companion.html` and `docs/two-kinds-of-ai.md`: the same arc in
+  prose, one card per section with a recap at the end of each, every figure with a full-size
+  pop-out and links to its SVG and PNG, the sources read and a verify-before-quoting list.
+- `presentation/two-kinds-of-ai/takeaways.html`: the recaps alone, one card per section, with a
+  print layout; `docs/two-kinds-of-ai-takeaways.pdf` is the same page as a three-page PDF.
+- All three pages open light; the Dark / light button (D in the talk and the demo) switches and
+  is remembered in the browser. The talk's G key opens the current graphic full size.
+- `presentation/two-kinds-of-ai/demo.html`: the season as a self-playing screen simulation in
+  eleven scenes (terminal, chat assistant, cluster, judgement desk), every pane labelled real,
+  derived, representative or scripted. Space plays, arrows move, D is dark; it fits a phone, where
+  terminal tables pan sideways.
+- `labs/season/run.sh`: the same scenes as a lab in the kit's format. `LAB_MODE=simulate` (the
+  default) prints them anywhere. `LAB_MODE=live` runs `tools/ask.py` for real against
+  `demo/data/season.js`; the pipeline rebuild is only ever shown; the cluster steps run only when
+  `oc` is on the path and logged in (they post `labs/season/question.json`), and are shown
+  otherwise. `LAB_PACE=step` waits for Enter between commands when a terminal is attached.
+- `tools/ask.py`: the query tool the demo calls (`--season`, `--scorecard`, `--storm 20E --init
+  2026-10-09T00:00Z --lead 72 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23`, `--json`).
+- `tools/build-season-demo.py`: regenerates `demo/season-demo.json`, the lab and the player from
+  season.js; `--check` fails when a committed real line no longer matches the data.
+- `presentation/two-kinds-of-ai/talk.json` and `companion.json`: the sources of truth. Edit them,
+  then run `python3 tools/build-brief.py --outline presentation/two-kinds-of-ai/talk.json --out presentation/two-kinds-of-ai/index.html --font-css ../../demo/fonts/fonts.css`
+  and the matching `--essay` command with `--takeaways` (see the top of `tools/build-brief.py`);
+  `--svg-dir` writes the figures as standalone SVGs with the text face embedded, and
+  `tools/render-graphics.js` renders the PNGs.
+- Every number on the season slide comes from `demo/data/season.js`; every federal or product
+  claim carries the page it was read from and the date.
+
 ## Presentation site (GitHub Pages)
 
 `landing.html` is the landing page (bite-by-bite adoption path, who/what/why/how and cost of doing nothing, and use cases for the Fed Civ, LEJ and Financials pods); `showcase.html` is the Solution Showcase, 15 takeaways for account SAs. `index.html` at the repo root is the briefing site: tabs for the slide show, the live demo, the Simon, Trudy and Vance case study, the laptop demo, the OpenShift demo, the federal value story and every related artifact. The slides are `presentation/deck.md` (Marp); `presentation/slides.html` is built from it with

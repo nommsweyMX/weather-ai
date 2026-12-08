@@ -1,0 +1,1633 @@
+{
+ "title": "The 2026 season, replayed: a screen simulation",
+ "subtitle": "Hurricane Simon and the whole eastern Pacific season through a terminal, a chat assistant, a cluster and a desk. Every number from this repository’s own verification.",
+ "meta": {
+  "season": 2026,
+  "generated": "2026-12-04T11:50Z",
+  "storm": "20E",
+  "name": "Simon",
+  "init": "2026-10-09T00:00Z",
+  "place": {
+   "name": "Puerto Vallarta",
+   "lat": 20.65,
+   "lon": -105.23
+  },
+  "peak_kt": 134,
+  "models": {
+   "GFS": {
+    "family": "physics",
+    "org": "NOAA"
+   },
+   "AIGFS": {
+    "family": "ai",
+    "org": "NOAA"
+   },
+   "IFS": {
+    "family": "physics",
+    "org": "ECMWF"
+   },
+   "AIFS": {
+    "family": "ai",
+    "org": "ECMWF"
+   },
+   "HAFS-A": {
+    "family": "physics",
+    "org": "NOAA",
+    "note": "regional hurricane model, 2 km nest"
+   }
+  },
+  "honesty": "Lines marked real are the output of the named command over demo/data/season.js, captured when this page was built. Lines marked derived are numbers computed from season.js by the page builder, in sentences a person wrote. Lines marked representative show what the pipeline or an OpenShift cluster prints, shortened and anonymised. Lines marked scripted are the chat assistant’s words and the search result, written by a person to show the three documented paths. No language model was called to make this page. Terminal tables pan sideways on a narrow screen."
+ },
+ "rungs": [
+  {
+   "id": "judgement",
+   "label": "judgement",
+   "colour": "var(--violet)",
+   "weather": "the warning is issued, signed, by a person"
+  },
+  {
+   "id": "knowledge",
+   "label": "knowledge",
+   "colour": "var(--good)",
+   "weather": "why the models disagree; a tool call; a summary"
+  },
+  {
+   "id": "information",
+   "label": "information",
+   "colour": "var(--info)",
+   "weather": "analysis, forecast fields, verification tables"
+  },
+  {
+   "id": "data",
+   "label": "data",
+   "colour": "var(--accent)",
+   "weather": "balloons, satellites, fixes; the archive"
+  }
+ ],
+ "map": {
+  "box": [
+   12.0,
+   26.0,
+   -114.0,
+   -98.0
+  ],
+  "coast": [
+   [
+    16.85,
+    -99.9
+   ],
+   [
+    17.64,
+    -101.55
+   ],
+   [
+    17.95,
+    -102.2
+   ],
+   [
+    18.1,
+    -102.9
+   ],
+   [
+    18.7,
+    -103.7
+   ],
+   [
+    19.05,
+    -104.32
+   ],
+   [
+    19.2,
+    -104.68
+   ],
+   [
+    19.6,
+    -105.1
+   ],
+   [
+    20.4,
+    -105.7
+   ],
+   [
+    20.5,
+    -105.4
+   ],
+   [
+    20.65,
+    -105.23
+   ],
+   [
+    20.77,
+    -105.53
+   ],
+   [
+    21.1,
+    -105.3
+   ],
+   [
+    21.54,
+    -105.29
+   ],
+   [
+    22.3,
+    -105.7
+   ],
+   [
+    23.22,
+    -106.42
+   ],
+   [
+    24.0,
+    -107.1
+   ],
+   [
+    24.8,
+    -108.0
+   ],
+   [
+    25.6,
+    -109.05
+   ],
+   [
+    26.0,
+    -109.4
+   ]
+  ],
+  "baja": [
+   [
+    26.0,
+    -112.4
+   ],
+   [
+    25.0,
+    -112.1
+   ],
+   [
+    24.3,
+    -111.6
+   ],
+   [
+    23.4,
+    -110.3
+   ],
+   [
+    22.9,
+    -109.9
+   ],
+   [
+    23.6,
+    -109.5
+   ],
+   [
+    24.14,
+    -110.31
+   ],
+   [
+    25.0,
+    -110.7
+   ],
+   [
+    26.0,
+    -111.35
+   ]
+  ],
+  "obs": [
+   [
+    "2026-10-07T18:00Z",
+    15.3,
+    -101.3,
+    35
+   ],
+   [
+    "2026-10-08T00:00Z",
+    15.5,
+    -102.2,
+    41
+   ],
+   [
+    "2026-10-08T06:00Z",
+    15.4,
+    -102.8,
+    45
+   ],
+   [
+    "2026-10-08T12:00Z",
+    15.4,
+    -103.1,
+    54
+   ],
+   [
+    "2026-10-08T18:00Z",
+    15.6,
+    -103.7,
+    60
+   ],
+   [
+    "2026-10-09T00:00Z",
+    15.5,
+    -104.4,
+    64
+   ],
+   [
+    "2026-10-09T06:00Z",
+    15.7,
+    -104.4,
+    80
+   ],
+   [
+    "2026-10-09T12:00Z",
+    15.9,
+    -104.5,
+    80
+   ],
+   [
+    "2026-10-09T18:00Z",
+    16.0,
+    -104.7,
+    89
+   ],
+   [
+    "2026-10-10T00:00Z",
+    16.6,
+    -104.6,
+    105
+   ],
+   [
+    "2026-10-10T06:00Z",
+    17.0,
+    -104.6,
+    121
+   ],
+   [
+    "2026-10-10T12:00Z",
+    17.3,
+    -104.8,
+    130
+   ],
+   [
+    "2026-10-10T18:00Z",
+    17.4,
+    -104.8,
+    130
+   ],
+   [
+    "2026-10-11T00:00Z",
+    18.0,
+    -104.8,
+    130
+   ],
+   [
+    "2026-10-11T06:00Z",
+    18.4,
+    -105.0,
+    134
+   ],
+   [
+    "2026-10-11T12:00Z",
+    18.9,
+    -105.2,
+    130
+   ],
+   [
+    "2026-10-11T18:00Z",
+    19.4,
+    -105.6,
+    115
+   ],
+   [
+    "2026-10-12T00:00Z",
+    19.7,
+    -105.8,
+    105
+   ],
+   [
+    "2026-10-12T06:00Z",
+    19.9,
+    -106.1,
+    99
+   ],
+   [
+    "2026-10-13T12:00Z",
+    20.3,
+    -107.2,
+    80
+   ],
+   [
+    "2026-10-14T00:00Z",
+    20.2,
+    -107.5,
+    89
+   ],
+   [
+    "2026-10-14T06:00Z",
+    20.0,
+    -107.7,
+    89
+   ],
+   [
+    "2026-10-14T12:00Z",
+    19.8,
+    -108.0,
+    86
+   ],
+   [
+    "2026-10-14T18:00Z",
+    19.5,
+    -108.3,
+    76
+   ],
+   [
+    "2026-10-15T00:00Z",
+    19.2,
+    -108.5,
+    54
+   ],
+   [
+    "2026-10-15T06:00Z",
+    19.2,
+    -108.5,
+    54
+   ],
+   [
+    "2026-10-15T12:00Z",
+    19.2,
+    -108.0,
+    51
+   ],
+   [
+    "2026-10-16T00:00Z",
+    19.3,
+    -108.3,
+    41
+   ],
+   [
+    "2026-10-16T06:00Z",
+    19.7,
+    -108.5,
+    35
+   ],
+   [
+    "2026-10-16T12:00Z",
+    20.4,
+    -109.2,
+    35
+   ],
+   [
+    "2026-10-16T18:00Z",
+    21.3,
+    -110.0,
+    29
+   ]
+  ],
+  "fcst": {
+   "GFS": [
+    [
+     0,
+     15.75,
+     -104.5,
+     55
+    ],
+    [
+     6,
+     15.5,
+     -105.0,
+     64
+    ],
+    [
+     12,
+     15.75,
+     -105.0,
+     65
+    ],
+    [
+     18,
+     16.5,
+     -105.25,
+     69
+    ],
+    [
+     24,
+     16.75,
+     -105.75,
+     66
+    ],
+    [
+     30,
+     16.75,
+     -106.25,
+     70
+    ],
+    [
+     36,
+     17.0,
+     -106.25,
+     73
+    ],
+    [
+     42,
+     17.25,
+     -106.5,
+     68
+    ],
+    [
+     48,
+     17.5,
+     -106.25,
+     80
+    ],
+    [
+     54,
+     18.25,
+     -106.0,
+     73
+    ],
+    [
+     60,
+     19.25,
+     -106.25,
+     82
+    ],
+    [
+     66,
+     20.25,
+     -106.25,
+     74
+    ],
+    [
+     72,
+     21.5,
+     -106.25,
+     66
+    ],
+    [
+     78,
+     22.75,
+     -106.25,
+     50
+    ]
+   ],
+   "AIGFS": [
+    [
+     0,
+     15.75,
+     -104.25,
+     55
+    ],
+    [
+     6,
+     15.5,
+     -104.75,
+     54
+    ],
+    [
+     12,
+     16.0,
+     -104.5,
+     58
+    ],
+    [
+     18,
+     16.5,
+     -104.75,
+     65
+    ],
+    [
+     24,
+     17.0,
+     -105.25,
+     58
+    ],
+    [
+     30,
+     17.25,
+     -105.25,
+     59
+    ],
+    [
+     36,
+     17.5,
+     -105.25,
+     63
+    ],
+    [
+     42,
+     18.0,
+     -105.25,
+     69
+    ],
+    [
+     48,
+     18.5,
+     -105.25,
+     55
+    ],
+    [
+     54,
+     19.0,
+     -105.25,
+     39
+    ],
+    [
+     60,
+     19.75,
+     -105.25,
+     24
+    ]
+   ],
+   "IFS": [
+    [
+     0,
+     15.5,
+     -104.25,
+     27
+    ],
+    [
+     6,
+     15.75,
+     -104.75,
+     29
+    ],
+    [
+     12,
+     16.0,
+     -105.0,
+     30
+    ],
+    [
+     18,
+     16.5,
+     -105.25,
+     32
+    ],
+    [
+     24,
+     16.5,
+     -105.5,
+     36
+    ],
+    [
+     30,
+     16.75,
+     -105.5,
+     38
+    ],
+    [
+     36,
+     17.25,
+     -105.5,
+     41
+    ],
+    [
+     42,
+     17.5,
+     -105.5,
+     46
+    ],
+    [
+     48,
+     18.25,
+     -105.5,
+     54
+    ],
+    [
+     54,
+     19.0,
+     -105.75,
+     67
+    ],
+    [
+     60,
+     19.5,
+     -105.75,
+     81
+    ],
+    [
+     66,
+     20.0,
+     -106.0,
+     90
+    ],
+    [
+     72,
+     20.75,
+     -106.0,
+     64
+    ]
+   ],
+   "AIFS": [
+    [
+     0,
+     15.5,
+     -104.0,
+     26
+    ],
+    [
+     6,
+     15.75,
+     -104.75,
+     27
+    ],
+    [
+     12,
+     16.0,
+     -104.75,
+     28
+    ],
+    [
+     18,
+     16.5,
+     -105.0,
+     30
+    ],
+    [
+     24,
+     16.75,
+     -105.25,
+     32
+    ],
+    [
+     30,
+     16.75,
+     -105.25,
+     35
+    ],
+    [
+     36,
+     17.0,
+     -105.25,
+     37
+    ],
+    [
+     42,
+     17.5,
+     -105.25,
+     38
+    ],
+    [
+     48,
+     18.0,
+     -105.25,
+     40
+    ],
+    [
+     54,
+     18.25,
+     -105.25,
+     42
+    ],
+    [
+     60,
+     18.75,
+     -105.25,
+     34
+    ],
+    [
+     66,
+     19.5,
+     -105.75,
+     30
+    ],
+    [
+     72,
+     20.0,
+     -105.75,
+     27
+    ],
+    [
+     78,
+     20.75,
+     -106.0,
+     21
+    ],
+    [
+     84,
+     21.25,
+     -106.25,
+     26
+    ],
+    [
+     90,
+     21.75,
+     -106.25,
+     29
+    ],
+    [
+     96,
+     22.25,
+     -106.5,
+     25
+    ],
+    [
+     102,
+     22.75,
+     -106.5,
+     23
+    ]
+   ],
+   "HAFS-A": [
+    [
+     0,
+     15.7,
+     -104.3,
+     65
+    ],
+    [
+     6,
+     15.8,
+     -104.6,
+     68
+    ],
+    [
+     12,
+     16.3,
+     -104.8,
+     54
+    ],
+    [
+     18,
+     16.9,
+     -105.1,
+     60
+    ],
+    [
+     24,
+     17.2,
+     -105.6,
+     70
+    ],
+    [
+     30,
+     17.3,
+     -105.7,
+     87
+    ],
+    [
+     36,
+     17.6,
+     -105.7,
+     97
+    ],
+    [
+     42,
+     17.9,
+     -105.7,
+     109
+    ],
+    [
+     48,
+     18.4,
+     -105.6,
+     110
+    ],
+    [
+     54,
+     19.1,
+     -105.4,
+     112
+    ],
+    [
+     60,
+     20.0,
+     -105.5,
+     102
+    ],
+    [
+     66,
+     21.1,
+     -105.4,
+     60
+    ],
+    [
+     72,
+     22.0,
+     -105.4,
+     33
+    ],
+    [
+     78,
+     22.5,
+     -105.8,
+     29
+    ],
+    [
+     84,
+     23.1,
+     -105.8,
+     25
+    ],
+    [
+     90,
+     23.8,
+     -105.5,
+     22
+    ],
+    [
+     96,
+     25.2,
+     -104.4,
+     24
+    ],
+    [
+     102,
+     26.6,
+     -104.5,
+     26
+    ],
+    [
+     108,
+     29.9,
+     -105.2,
+     26
+    ],
+    [
+     114,
+     34.4,
+     -104.4,
+     20
+    ]
+   ]
+  },
+  "place": {
+   "name": "Puerto Vallarta",
+   "lat": 20.65,
+   "lon": -105.23
+  },
+  "colours": {
+   "AIFS": "#286C88",
+   "IFS": "#5B2E91",
+   "GFS": "#96620A",
+   "AIGFS": "#1E7A55",
+   "HAFS-A": "#CC0000"
+  }
+ },
+ "scenes": [
+  {
+   "id": "archive",
+   "rung": "data",
+   "kind": "terminal",
+   "title": "Open the archive",
+   "narration": "Everything in this demo comes from one file, demo/data/season.js, written by pipeline/build_season.py from the open model output and the NHC and JTWC TCVitals fixes. 12 hurricanes, 222 storm-cases. The query tool prints what is in it; it forecasts nothing.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place"
+    ],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "real",
+     "cmd": "python3 tools/ask.py --season",
+     "out": [
+      [
+       "key",
+       "2026 eastern Pacific hurricane season as the demo holds it: 12 hurricanes, 123 forecast cycles, 222 storm-cases"
+      ],
+      [
+       "dim",
+       "id   name       peak kt  min hPa cycles  first fix            last fix"
+      ],
+      [
+       "",
+       "06E  Fausto          89      967     18  2026-07-19T06:00Z  2026-07-29T12:00Z"
+      ],
+      [
+       "",
+       "07E  Genevieve      140      925     16  2026-07-24T18:00Z  2026-08-02T18:00Z"
+      ],
+      [
+       "",
+       "11E  Karina         124      940     19  2026-08-28T00:00Z  2026-09-07T00:00Z"
+      ],
+      [
+       "",
+       "12E  Lowell         140      922     27  2026-08-28T00:00Z  2026-09-11T00:00Z"
+      ],
+      [
+       "",
+       "13E  Marie           86      967     13  2026-09-01T12:00Z  2026-09-08T12:00Z"
+      ],
+      [
+       "",
+       "15E  Nolo           134      929     34  2026-09-14T00:00Z  2026-10-11T12:00Z"
+      ],
+      [
+       "",
+       "16E  Odalys         115      946     13  2026-09-20T12:00Z  2026-09-27T18:00Z"
+      ],
+      [
+       "",
+       "17E  Polo           156      892     17  2026-09-21T00:00Z  2026-09-30T00:00Z"
+      ],
+      [
+       "",
+       "18E  Rachel         105      950     26  2026-09-27T12:00Z  2026-10-11T12:00Z"
+      ],
+      [
+       "",
+       "20E  Simon          134      928     14  2026-10-07T18:00Z  2026-10-16T18:00Z"
+      ],
+      [
+       "",
+       "21E  Trudy          105      956     11  2026-10-13T18:00Z  2026-10-20T00:00Z"
+      ],
+      [
+       "",
+       "22E  Vance           99      961     14  2026-10-21T18:00Z  2026-10-30T00:00Z"
+      ],
+      [
+       "dim",
+       "models: GFS (physics, NOAA), AIGFS (ai, NOAA), IFS (physics, ECMWF), AIFS (ai, ECMWF), HAFS-A (physics, NOAA)"
+      ]
+     ],
+     "note": "The data rung: observations and the models’ own output files, scored after the fact."
+    }
+   ]
+  },
+  {
+   "id": "pipeline",
+   "rung": "data",
+   "kind": "terminal",
+   "title": "Rebuild it any time",
+   "narration": "The archive is reproducible. The pipeline lists the cycles it found in the fixes, pulls each model’s fields for that start time, tracks the storm centre with the same code for every model, and writes the file the chart and the query tool read. Shown shortened; the real run was on 4 December, and season.js carries its stamp.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place"
+    ],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "python3 pipeline/build_season.py --storms 20E --workers 4 --out demo/data",
+     "out": [
+      [
+       "dim",
+       "14 forecast cycles, 14 storm-cases"
+      ],
+      [
+       "",
+       "[1/14] 2026-10-08 00Z 20E"
+      ],
+      [
+       "",
+       "[2/14] 2026-10-08 12Z 20E"
+      ],
+      [
+       "",
+       "[3/14] 2026-10-09 00Z 20E"
+      ],
+      [
+       "",
+       "[4/14] 2026-10-09 12Z 20E"
+      ],
+      [
+       "",
+       "[5/14] 2026-10-10 00Z 20E"
+      ],
+      [
+       "",
+       "[6/14] 2026-10-10 12Z 20E"
+      ],
+      [
+       "",
+       "[7/14] 2026-10-11 00Z 20E"
+      ],
+      [
+       "",
+       "[8/14] 2026-10-11 12Z 20E"
+      ],
+      [
+       "",
+       "[9/14] 2026-10-12 00Z 20E"
+      ],
+      [
+       "",
+       "[10/14] 2026-10-13 12Z 20E"
+      ],
+      [
+       "",
+       "[11/14] 2026-10-14 00Z 20E"
+      ],
+      [
+       "",
+       "[12/14] 2026-10-14 12Z 20E"
+      ],
+      [
+       "",
+       "[13/14] 2026-10-15 00Z 20E"
+      ],
+      [
+       "",
+       "[14/14] 2026-10-15 12Z 20E"
+      ],
+      [
+       "ok",
+       "  0.60 MB  demo/data/season.js"
+      ]
+     ],
+     "note": "Shown, never run by this lab: a rebuild downloads for an hour and rewrites demo/data. The line formats are the pipeline’s and the packager’s; 14 is the real number of Simon cycles in season.js and the size is the real file’s."
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "rung": "information",
+   "kind": "terminal",
+   "title": "Replay Simon: where",
+   "narration": "The featured cycle, 2026-10-09 00Z, 72 hours out, measured from Puerto Vallarta. The learned model is 34 km from the later fix; the physics models 119, 206 and 259 km. AIGFS ran only to 60 hours in this cycle, so the 72 h table leaves it out. AI for where: the track rides the steering flow, a feature thousands of kilometres wide that a quarter-degree grid resolves.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place",
+     "fcst"
+    ],
+    "lead": 72
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "real",
+     "cmd": "python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 72 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23",
+     "out": [
+      [
+       "",
+       "Simon (20E)  forecast cycle 2026-10-09T00:00Z  +72 h  valid 2026-10-12T00:00Z"
+      ],
+      [
+       "key",
+       "observed at valid time: 19.7N 105.8W  105 kt  956 hPa  (fix from TCVitals)"
+      ],
+      [
+       "dim",
+       "model    kind     position           kt  err km  kt err km to Puerto Vallarta"
+      ],
+      [
+       "ok",
+       "AIFS     ai       20.0N 105.8W       27      34     -78                   90"
+      ],
+      [
+       "",
+       "IFS      physics  20.8N 106.0W       64     119     -41                   81"
+      ],
+      [
+       "",
+       "GFS      physics  21.5N 106.2W       66     206     -39                  142"
+      ],
+      [
+       "",
+       "HAFS-A   physics  22.0N 105.4W       33     259     -72                  151"
+      ],
+      [
+       "key",
+       "observed position was 121 km from Puerto Vallarta"
+      ],
+      [
+       "dim",
+       "peak observed this storm: 134 kt · source: demo/data/season.js generated 2026-12-04T11:50Z"
+      ],
+      [
+       "dim",
+       "model guidance, not an official forecast; warnings come from NHC and SMN"
+      ]
+     ],
+     "note": "Position, track error against the fix, intensity error, and distance to a place a person cares about."
+    }
+   ]
+  },
+  {
+   "id": "strong",
+   "rung": "information",
+   "kind": "terminal",
+   "title": "Replay Simon: how strong",
+   "narration": "Same cycle, 48 hours out, when the storm was observed at 130 kt. The learned models say 40 and 55 kt; the global physics models 54 and 80; the hurricane model with its nest of about 2 km 110. Intensity lives in the eyewall, tens of kilometres wide: a quarter-degree grid trained on smoothed reanalysis blurs it, a storm-following nest of about 2 km does not. Physics for how strong. A tornado, a few hundred yards wide and gone in minutes, is smaller still: radar, a 3 km model and a forecaster, not a global grid. Right tool, right scale.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place",
+     "fcst"
+    ],
+    "lead": 48
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "real",
+     "cmd": "python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 48 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23",
+     "out": [
+      [
+       "",
+       "Simon (20E)  forecast cycle 2026-10-09T00:00Z  +48 h  valid 2026-10-11T00:00Z"
+      ],
+      [
+       "key",
+       "observed at valid time: 18.0N 104.8W  130 kt  932 hPa  (fix from TCVitals)"
+      ],
+      [
+       "dim",
+       "model    kind     position           kt  err km  kt err km to Puerto Vallarta"
+      ],
+      [
+       "ok",
+       "AIFS     ai       18.0N 105.2W       40      48     -90                  295"
+      ],
+      [
+       "ok",
+       "AIGFS    ai       18.5N 105.2W       55      73     -75                  239"
+      ],
+      [
+       "",
+       "IFS      physics  18.2N 105.5W       54      79     -76                  268"
+      ],
+      [
+       "",
+       "HAFS-A   physics  18.4N 105.6W      110      95     -20                  253"
+      ],
+      [
+       "",
+       "GFS      physics  17.5N 106.2W       80     163     -50                  366"
+      ],
+      [
+       "key",
+       "observed position was 298 km from Puerto Vallarta"
+      ],
+      [
+       "dim",
+       "peak observed this storm: 134 kt · source: demo/data/season.js generated 2026-12-04T11:50Z"
+      ],
+      [
+       "dim",
+       "model guidance, not an official forecast; warnings come from NHC and SMN"
+      ]
+     ],
+     "note": "The kt err column is the forecast peak wind minus the observed peak wind at the valid time."
+    }
+   ]
+  },
+  {
+   "id": "scorecard",
+   "rung": "information",
+   "kind": "terminal",
+   "title": "The whole season, one table",
+   "narration": "One storm is an anecdote. On the 145 cases where all four global models ran to 72 hours, the mean track error is 89 km for AIFS, 114 for IFS, 121 for AIGFS and 143 for GFS. Each learned model beats the physics model it starts from. At 48 hours every model is too weak, the learned ones most.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place"
+    ],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "real",
+     "cmd": "python3 tools/ask.py --scorecard",
+     "out": [
+      [
+       "key",
+       "mean track error, km, same cases for all four global models"
+      ],
+      [
+       "dim",
+       "  lead    AIFS     IFS   AIGFS     GFS   cases"
+      ],
+      [
+       "",
+       "  24 h      40      47      54      57   200"
+      ],
+      [
+       "",
+       "  48 h      63      74      85      96   174"
+      ],
+      [
+       "",
+       "  72 h      89     114     121     143   145"
+      ],
+      [
+       "",
+       "  96 h     131     156     182     216   124"
+      ],
+      [
+       "",
+       " 120 h     196     223     272     291   102"
+      ],
+      [
+       "",
+       ""
+      ],
+      [
+       "key",
+       "peak-wind bias at 48 h, kt, negative means too weak (all cases)"
+      ],
+      [
+       "ok",
+       "AIFS        -41 kt   mean abs  41.3   n=182"
+      ],
+      [
+       "ok",
+       "AIGFS       -30 kt   mean abs  30.5   n=175"
+      ],
+      [
+       "",
+       "IFS         -21 kt   mean abs  21.8   n=184"
+      ],
+      [
+       "",
+       "GFS         -19 kt   mean abs  20.9   n=182"
+      ],
+      [
+       "",
+       "HAFS-A       -5 kt   mean abs  15.9   n=195"
+      ],
+      [
+       "",
+       ""
+      ],
+      [
+       "key",
+       "12 hurricanes · forecasts verified against NHC/JTWC TCVitals fixes · season.js generated 2026-12-04T11:50Z"
+      ]
+     ],
+     "note": "Homogeneous means the same cases for every model, so the comparison is fair."
+    }
+   ]
+  },
+  {
+   "id": "path1",
+   "rung": "knowledge",
+   "kind": "chat",
+   "title": "Ask a chat assistant: path one, the model alone",
+   "narration": "A language model predicts the next token. Trained on text that ends at a cutoff date, with no connection to the observing network or to any forecast model, it can only produce fluent sentences about a storm it has never heard of. The honest answer is a refusal. The dangerous one is a confident guess.",
+   "map": {
+    "show": [
+     "coast",
+     "place"
+    ],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "turn",
+     "role": "user",
+     "truth": "scripted",
+     "text": "Will Hurricane Simon hit Puerto Vallarta this weekend? I have a crew to position."
+    },
+    {
+     "kind": "turn",
+     "role": "assistant",
+     "truth": "scripted",
+     "text": "I can’t tell you. I have no live weather data and no forecast model; my training ended before this storm existed. Anything I said about Simon’s track would be a guess dressed as an answer. For the official forecast and any watches or warnings, go to the National Hurricane Center and Mexico’s Servicio Meteorológico Nacional, or let me look it up with a tool if one is connected.",
+     "label": "next-token prediction, no data"
+    }
+   ]
+  },
+  {
+   "id": "path2",
+   "rung": "knowledge",
+   "kind": "chat",
+   "title": "Path two: search, then summarise someone else’s forecast",
+   "narration": "With web search on, the assistant fetches pages and summarises them. The forecast is now the forecaster’s, relayed. It is as good as the page it found and the summary it wrote; the assistant adds no forecast skill of its own, and it may blur a watch into a warning or a county line. The source matters more than the prose.",
+   "map": {
+    "show": [
+     "coast",
+     "place"
+    ],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "turn",
+     "role": "user",
+     "truth": "scripted",
+     "text": "Will Hurricane Simon hit Puerto Vallarta this weekend? I have a crew to position."
+    },
+    {
+     "kind": "turn",
+     "role": "tool",
+     "truth": "scripted",
+     "label": "web search, result list written by a person",
+     "call": "search(\"Hurricane Simon advisory Puerto Vallarta\")",
+     "result": "3 results\n1. nhc.noaa.gov · Hurricane SIMON forecast advisory archive, October 2026\n2. smn.conagua.gob.mx · Aviso de ciclón tropical en el Pacífico\n3. a news site · “Simon strengthens off Jalisco”\n(advisory text not reproduced here; read it at the source)"
+    },
+    {
+     "kind": "turn",
+     "role": "assistant",
+     "truth": "scripted",
+     "text": "I found the National Hurricane Center’s advisory archive for Simon and the Servicio Meteorológico Nacional’s tropical cyclone notice. Those are the forecast; I am only pointing at them. Read the current advisory’s watches and warnings and its forecast cone before you move a crew. If you want numbers rather than a summary, I can query the forecast guidance directly.",
+     "label": "summary of a page; skill belongs to the page"
+    }
+   ]
+  },
+  {
+   "id": "path3",
+   "rung": "knowledge",
+   "kind": "chat",
+   "title": "Path three: a tool, and the numbers are the tool’s",
+   "narration": "Tool use: the language model reads the tool’s description, selects it, and writes the arguments. The application runs the tool and hands the result back; the model turns it into sentences. The tool here is the query you watched run two scenes ago. The assistant picked the tool and phrased the answer; the forecast model, through the tool, supplied the numbers.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place",
+     "fcst"
+    ],
+    "lead": 72
+   },
+   "steps": [
+    {
+     "kind": "turn",
+     "role": "user",
+     "truth": "scripted",
+     "text": "Will Hurricane Simon hit Puerto Vallarta this weekend? I have a crew to position."
+    },
+    {
+     "kind": "turn",
+     "role": "tool",
+     "truth": "scripted",
+     "label": "tool call written by the assistant",
+     "call": "get_forecast_guidance({\"storm\": \"20E\", \"init\": \"2026-10-09T00:00Z\", \"lead_h\": 72, \"place\": \"Puerto Vallarta\", \"lat\": 20.65, \"lon\": -105.23})"
+    },
+    {
+     "kind": "turn",
+     "role": "tool",
+     "truth": "real",
+     "label": "tool result: python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 72 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23 --json",
+     "result": "{\n \"storm\": \"20E\",\n \"name\": \"Simon\",\n \"init\": \"2026-10-09T00:00Z\",\n \"lead_h\": 72,\n \"valid\": \"2026-10-12T00:00Z\",\n \"observed\": {\n  \"lat\": 19.7,\n  \"lon\": -105.8,\n  \"kt\": 105,\n  \"hpa\": 956,\n  \"how\": \"fix\",\n  \"km_to_place\": 121\n },\n \"peak_kt\": 134,\n \"models\": [\n  {\n   \"model\": \"AIFS\",\n   \"family\": \"ai\",\n   \"lat\": 20.0,\n   \"lon\": -105.75,\n   \"kt\": 27,\n   \"hpa\": 1001.9,\n   \"track_error_km\": 34,\n   \"intensity_error_kt\": -78,\n   \"km_to_place\": 90\n  },\n  {\n   \"model\": \"IFS\",\n   \"family\": \"physics\",\n   \"lat\": 20.75,\n   \"lon\": -106.0,\n   \"kt\": 64,\n   \"hpa\": 980.9,\n   \"track_error_km\": 119,\n   \"intensity_error_kt\": -41,\n   \"km_to_place\": 81\n  },\n  {\n   \"model\": \"GFS\",\n   \"family\": \"physics\",\n   \"lat\": 21.5,\n   \"lon\": -106.25,\n   \"kt\": 66,\n   \"hpa\": 981.6,\n   \"track_error_km\": 206,\n   \"intensity_error_kt\": -39,\n   \"km_to_place\": 142\n  },\n  {\n   \"model\": \"HAFS-A\",\n   \"family\": \"physics\",\n   \"lat\": 22.0,\n   \"lon\": -105.4,\n   \"kt\": 33,\n   \"hpa\": 996.0,\n   \"track_error_km\": 259,\n   \"intensity_error_kt\": -72,\n   \"km_to_place\": 151\n  }\n ],\n \"source\": \"demo/data/season.js generated 2026-12-04T11:50Z\",\n \"note\": \"model guidance, not an official forecast; warnings come from NHC and SMN\",\n \"place\": {\n  \"name\": \"Puerto Vallarta\",\n  \"lat\": 20.65,\n  \"lon\": -105.23\n }\n}"
+    },
+    {
+     "kind": "turn",
+     "role": "assistant",
+     "truth": "scripted",
+     "text": "From the 2026-10-09 00Z guidance, 72 hours out: the learned model (AIFS) places Simon at 20.0N 105.8W, 90 km from Puerto Vallarta; the physics models put it IFS 81 km, GFS 142 km, HAFS-A 151 km away. All of them are too weak on wind: 27 kt from AIFS against the 105 kt later observed. The archive also holds what happened: the centre passed 121 km from the city. This is model guidance, not an official forecast; warnings come from NHC and SMN. The decision is yours.",
+     "label": "sentences by the assistant, numbers by the tool"
+    }
+   ]
+  },
+  {
+   "id": "cluster",
+   "rung": "knowledge",
+   "kind": "terminal",
+   "title": "Behind the tool: one cluster, two kinds of model",
+   "narration": "On OpenShift AI the two kinds of AI sit side by side. The forecast guidance model is a predictive workload: a KServe InferenceService with its own endpoint. The language model is a generative workload: an LLMInferenceService on vLLM behind the Models-as-a-Service gateway, where a subscription sets token quotas and an auth policy says who may call. No policy, 403. Over quota, 429. The organisation, not a vendor, holds those knobs.",
+   "map": {
+    "show": [],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "oc get inferenceservice -n forecast-guidance",
+     "out": [
+      [
+       "dim",
+       "NAME             URL                                                            READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION   AGE"
+      ],
+      [
+       "",
+       "track-guidance   https://track-guidance-forecast-guidance.apps.cluster.example   True                                                                 62d"
+      ]
+     ],
+     "note": "Predictive: a KServe InferenceService with a ServingRuntime. The tool you saw calls this endpoint."
+    },
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "oc get llminferenceservice -n agency-assistant",
+     "out": [
+      [
+       "dim",
+       "NAME               READY   AGE"
+      ],
+      [
+       "",
+       "agency-assistant   True    41d"
+      ]
+     ],
+     "note": "Generative: an LLMInferenceService on vLLM, the resource that lets a model sit behind the MaaS gateway."
+    },
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "oc get maassubscription,maasauthpolicy -n redhat-ai-gateway-infra",
+     "out": [
+      [
+       "dim",
+       "NAME                                      AGE"
+      ],
+      [
+       "",
+       "maassubscription/analysts-200k-tokens-day   41d"
+      ],
+      [
+       "",
+       ""
+      ],
+      [
+       "dim",
+       "NAME                                      AGE"
+      ],
+      [
+       "",
+       "maasauthpolicy/analysts-group              41d"
+      ]
+     ],
+     "note": "Both are required per model and live in the MaaS infrastructure namespace: the subscription defines token limits, the policy grants gateway access."
+    },
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' $MAAS_URL/agency-assistant/v1/chat/completions -d @labs/season/question.json",
+     "out": [
+      [
+       "err",
+       "403"
+      ]
+     ],
+     "note": "No API key and no matching auth policy: the gateway refuses before any token is generated."
+    },
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "curl -s -H \"Authorization: Bearer $MAAS_API_KEY\" $MAAS_URL/agency-assistant/v1/chat/completions -d @labs/season/question.json | jq '.choices[0].message.tool_calls[0].function, .usage'",
+     "out": [
+      [
+       "",
+       "{"
+      ],
+      [
+       "",
+       "  \"name\": \"get_forecast_guidance\","
+      ],
+      [
+       "",
+       "  \"arguments\": \"{\\\"storm\\\": \\\"20E\\\", \\\"init\\\": \\\"2026-10-09T00:00Z\\\", \\\"lead_h\\\": 72, \\\"place\\\": \\\"Puerto Vallarta\\\"}\""
+      ],
+      [
+       "",
+       "}"
+      ],
+      [
+       "",
+       "{"
+      ],
+      [
+       "",
+       "  \"prompt_tokens\": 412,"
+      ],
+      [
+       "",
+       "  \"completion_tokens\": 58,"
+      ],
+      [
+       "",
+       "  \"total_tokens\": 470"
+      ],
+      [
+       "ok",
+       "}"
+      ]
+     ],
+     "note": "With a key inside quota: the model answers with a tool call, and the usage block is what the subscription meters."
+    },
+    {
+     "kind": "cmd",
+     "truth": "representative",
+     "cmd": "curl -s -H \"Authorization: Bearer $MAAS_API_KEY\" -o /dev/null -w '%{http_code}\\n' $MAAS_URL/agency-assistant/v1/chat/completions -d @labs/season/question.json",
+     "out": [
+      [
+       "err",
+       "429"
+      ]
+     ],
+     "note": "The same key once the day’s token quota is spent. Showback counts it; the subscription’s token limit stops it."
+    }
+   ]
+  },
+  {
+   "id": "desk",
+   "rung": "judgement",
+   "kind": "desk",
+   "title": "The judgement desk",
+   "narration": "The top rung is not a screen. A forecaster issues the warning; an emergency manager moves the crew. The desk shows what the person had in front of them: the guidance and its spread, what the guidance is bad at, who holds the authority, and the choice. The model gave a number. The person owned the decision, and the log says what it rested on.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place",
+     "fcst"
+    ],
+    "lead": 72
+   },
+   "steps": [
+    {
+     "kind": "card",
+     "truth": "derived",
+     "title": "What the guidance says, 72 h",
+     "lines": [
+      "AIFS: 90 km from Puerto Vallarta, 27 kt",
+      "IFS: 81 km from Puerto Vallarta, 64 kt",
+      "GFS: 142 km from Puerto Vallarta, 66 kt",
+      "HAFS-A: 151 km from Puerto Vallarta, 33 kt",
+      "spread between models: 34 to 259 km of error against the later fix"
+     ]
+    },
+    {
+     "kind": "card",
+     "truth": "derived",
+     "title": "What the guidance is bad at",
+     "lines": [
+      "peak wind at 48 h: AIFS 40, AIGFS 55, IFS 54, GFS 80, HAFS-A 110 kt",
+      "observed at that hour: 130 kt",
+      "the learned models’ 48 h winds are 90 and 75 kt short"
+     ]
+    },
+    {
+     "kind": "card",
+     "truth": "scripted",
+     "title": "Who holds the authority",
+     "lines": [
+      "watches and warnings: the National Hurricane Center and the Servicio Meteorológico Nacional",
+      "model output is guidance; by policy a forecaster issues the warning",
+      "the assistant relayed; it did not decide"
+     ]
+    },
+    {
+     "kind": "card",
+     "truth": "scripted",
+     "title": "The decision",
+     "lines": [
+      "pre-position the crew inland of the bay tonight",
+      "alternative: wait for the 12Z cycle and the next advisory",
+      "reading: trust the learned models for where, not for how strong",
+      "rests on: the 00Z guidance above, the current advisory, the road closure plan"
+     ],
+     "form": [
+      [
+       "Decided by",
+       "a named person, not the model"
+      ],
+      [
+       "Signed",
+       "✓"
+      ],
+      [
+       "Logged with",
+       "the guidance it rested on"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "rung": "data",
+   "kind": "terminal",
+   "title": "Run it yourself",
+   "narration": "The whole simulation is also a lab script in the kit’s format. Simulate mode prints these scenes on any laptop with nothing installed but bash and Python. Live mode runs the query tool for real against season.js; the pipeline rebuild is only ever shown; the cluster steps run only when oc is on the path and logged in, and are shown otherwise. Rebuild the scenes with tools/build-season-demo.py whenever the pipeline writes a new season.",
+   "map": {
+    "show": [
+     "coast",
+     "obs",
+     "place",
+     "fcst"
+    ],
+    "lead": null
+   },
+   "steps": [
+    {
+     "kind": "cmd",
+     "truth": "real",
+     "cmd": "LAB_MODE=simulate LAB_SPEED=0 ./labs/season/run.sh | sed -n 2,5p",
+     "out": [
+      [
+       "dim",
+       "==============================================================================="
+      ],
+      [
+       "head",
+       " LAB WX   The 2026 season, replayed: a screen simulation"
+      ],
+      [
+       "dim",
+       " OpenShift AI · KServe · Models-as-a-Service · season.js   |   mode: simulate   |   pace: auto"
+      ],
+      [
+       "dim",
+       "==============================================================================="
+      ]
+     ],
+     "note": "LAB_MODE=live runs tools/ask.py for real; LAB_PACE=step waits for Enter between commands when a terminal is attached."
+    }
+   ]
+  }
+ ]
+}
