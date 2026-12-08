@@ -1040,7 +1040,7 @@
    "rung": "information",
    "kind": "terminal",
    "title": "Replay Simon: where",
-   "narration": "The featured cycle, 2026-10-09 00Z, 72 hours out, measured from Puerto Vallarta. The learned model is 34 km from the later fix; the physics models 119, 206 and 259 km. AIGFS ran only to 60 hours in this cycle, so the 72 h table leaves it out. AI for where.",
+   "narration": "The featured cycle, 2026-10-09 00Z, 72 hours out, measured from Puerto Vallarta. The learned model is 34 km from the later fix; the physics models 119, 206 and 259 km. AIGFS ran only to 60 hours in this cycle, so the 72 h table leaves it out. AI for where: the track rides the steering flow, a feature thousands of kilometres wide that a quarter-degree grid resolves.",
    "map": {
     "show": [
      "coast",
@@ -1106,7 +1106,7 @@
    "rung": "information",
    "kind": "terminal",
    "title": "Replay Simon: how strong",
-   "narration": "Same cycle, 48 hours out, when the storm was observed at 130 kt. The learned models say 40 and 55 kt; the global physics models 54 and 80; the 2 km hurricane model 110. A 25 km grid trained on smoothed reanalysis blurs an eyewall. Physics for how strong.",
+   "narration": "Same cycle, 48 hours out, when the storm was observed at 130 kt. The learned models say 40 and 55 kt; the global physics models 54 and 80; the hurricane model with its nest of about 2 km 110. Intensity lives in the eyewall, tens of kilometres wide: a quarter-degree grid trained on smoothed reanalysis blurs it, a storm-following nest of about 2 km does not. Physics for how strong. A tornado, a few hundred yards wide and gone in minutes, is smaller still: radar, a 3 km model and a forecaster, not a global grid. Right tool, right scale.",
    "map": {
     "show": [
      "coast",

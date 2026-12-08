@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A horizontal scale from 100 metres to 10,000 kilometres with three bands, tornado, inner core and steering flow, the grid spacings of the tools that resolve each, and a card per band saying what it sets, which tool resolves it and what the season showed."><style>:root{--vw:min(1vw,14.4px);--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}text{font-family:"Red Hat Text",system-ui,sans-serif}</style><rect width="640" height="400" fill="var(--surface)"/>
+<line x1="24" y1="96" x2="616" y2="96" stroke="var(--ink-3)" stroke-width="1.2"/>
+<line x1="55.8" y1="92" x2="55.8" y2="100" stroke="var(--ink-3)"/>
+<text x="55.8" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">100 m</text>
+<line x1="161.5" y1="92" x2="161.5" y2="100" stroke="var(--ink-3)"/>
+<text x="161.5" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">1 km</text>
+<line x1="267.2" y1="92" x2="267.2" y2="100" stroke="var(--ink-3)"/>
+<text x="267.2" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">10 km</text>
+<line x1="372.8" y1="92" x2="372.8" y2="100" stroke="var(--ink-3)"/>
+<text x="372.8" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">100 km</text>
+<line x1="478.5" y1="92" x2="478.5" y2="100" stroke="var(--ink-3)"/>
+<text x="478.5" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">1,000 km</text>
+<line x1="584.2" y1="92" x2="584.2" y2="100" stroke="var(--ink-3)"/>
+<text x="584.2" y="112" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">10,000 km</text>
+<text x="24" y="18" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">HORIZONTAL SCALE OF WHAT YOU ARE PREDICTING</text>
+<rect x="55.8" y="76" width="124.3" height="12" rx="6" fill="var(--amber)" opacity=".85"/>
+<text x="186.1" y="86" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--amber)">Tornado</text>
+<rect x="267.2" y="58" width="82.2" height="12" rx="6" fill="var(--accent)" opacity=".85"/>
+<text x="355.4" y="68" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">Inner core</text>
+<rect x="478.5" y="40" width="95.4" height="12" rx="6" fill="var(--steel)" opacity=".85"/>
+<text x="472.5" y="50" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--steel)">Steering flow</text>
+<text x="616" y="129" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">GRID SPACING OF THE TOOL</text>
+<polygon points="314.4,120 309.4,130 319.4,130" fill="var(--ink-2)"/>
+<text x="314.4" y="142" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">global 0.25° 28 km</text>
+<polygon points="279.2,120 274.2,130 284.2,130" fill="var(--ink-2)"/>
+<text x="279.2" y="153" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">GFS 13 km</text>
+<polygon points="211.9,120 206.9,130 216.9,130" fill="var(--ink-2)"/>
+<text x="211.9" y="142" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">HRRR, WoFS 3 km</text>
+<polygon points="193.3,120 188.3,130 198.3,130" fill="var(--ink-2)"/>
+<text x="193.3" y="153" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">HAFS nest ~2 km</text>
+<rect x="14" y="164" width="612" height="64" rx="10" fill="var(--surface)" stroke="var(--steel)" stroke-width="1.4"/>
+<rect x="14" y="174" width="6" height="44" rx="3" fill="var(--steel)"/>
+<text x="30" y="186" font-size="12" font-weight="800" fill="var(--ink)">Steering flow</text>
+<text x="30" y="202" font-size="9" fill="var(--ink-3)">thousands of km · days</text>
+<text x="170" y="184.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">SETS</text><text x="170" y="195.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">where the storm goes: the</text><text x="170" y="207.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">ridge and trough that carry it</text>
+<text x="330" y="184.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">TOOL</text><text x="330" y="195.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">any global 0.25° grid (about</text><text x="330" y="207.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">28 km), physics or learned</text>
+<text x="490" y="184.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">THE SEASON SHOWED</text><text x="490" y="195.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">AI for where: AIFS 89 km</text><text x="490" y="207.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">at 72 h</text>
+<rect x="14" y="234" width="612" height="64" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+<rect x="14" y="244" width="6" height="44" rx="3" fill="var(--accent)"/>
+<text x="30" y="256" font-size="12" font-weight="800" fill="var(--ink)">Inner core</text>
+<text x="30" y="272" font-size="9" fill="var(--ink-3)">tens of km · hours</text>
+<text x="170" y="254.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">SETS</text><text x="170" y="265.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">how strong it gets: the</text><text x="170" y="277.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">eyewall and eye</text>
+<text x="330" y="254.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">TOOL</text><text x="330" y="265.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">a storm-following nest of</text><text x="330" y="277.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">about 2 km (HAFS), or a</text><text x="330" y="288.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">corrected model</text>
+<text x="490" y="254.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">THE SEASON SHOWED</text><text x="490" y="265.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">physics for how strong:</text><text x="490" y="277.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">HAFS-A 5 kt bias at 48 h</text>
+<rect x="14" y="304" width="612" height="64" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.4"/>
+<rect x="14" y="314" width="6" height="44" rx="3" fill="var(--amber)"/>
+<text x="30" y="326" font-size="12" font-weight="800" fill="var(--ink)">Tornado</text>
+<text x="30" y="342" font-size="9" fill="var(--ink-3)">hundreds of metres · minutes</text>
+<text x="170" y="324.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">SETS</text><text x="170" y="335.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">the warning polygon, in the</text><text x="170" y="347.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">next hour</text>
+<text x="330" y="324.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">TOOL</text><text x="330" y="335.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">radar, a 3 km model, ML over</text><text x="330" y="347.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">radar, and a forecaster</text>
+<text x="490" y="324.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">THE SEASON SHOWED</text><text x="490" y="335.5" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">a different tool and a</text><text x="490" y="347.0" text-anchor="start" font-size="9" font-weight="400" fill="var(--ink-2)">different ML</text>
+<text x="320" y="394" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">A grid resolves only what is many times wider than its spacing. Match the tool to the scale, then let a person decide.</text>
+</svg>

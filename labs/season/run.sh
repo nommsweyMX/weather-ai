@@ -89,7 +89,8 @@ OUT
 lab_section '3. Replay Simon: where  [information]'
 lab_note 'The featured cycle, 2026-10-09 00Z, 72 hours out, measured from Puerto Vallarta. The learned'
 lab_note 'model is 34 km from the later fix; the physics models 119, 206 and 259 km. AIGFS ran only to'
-lab_note '60 hours in this cycle, so the 72 h table leaves it out. AI for where.'
+lab_note '60 hours in this cycle, so the 72 h table leaves it out. AI for where: the track rides the'
+lab_note 'steering flow, a feature thousands of kilometres wide that a quarter-degree grid resolves.'
 lab_note '[real] Position, track error against the fix, intensity error, and distance to a place a person cares about.'
 step "python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 72 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23" <<'OUT'
 Simon (20E)  forecast cycle 2026-10-09T00:00Z  +72 h  valid 2026-10-12T00:00Z
@@ -106,8 +107,11 @@ OUT
 
 lab_section '4. Replay Simon: how strong  [information]'
 lab_note 'Same cycle, 48 hours out, when the storm was observed at 130 kt. The learned models say 40'
-lab_note 'and 55 kt; the global physics models 54 and 80; the 2 km hurricane model 110. A 25 km grid'
-lab_note 'trained on smoothed reanalysis blurs an eyewall. Physics for how strong.'
+lab_note 'and 55 kt; the global physics models 54 and 80; the hurricane model with its nest of about 2'
+lab_note 'km 110. Intensity lives in the eyewall, tens of kilometres wide: a quarter-degree grid'
+lab_note 'trained on smoothed reanalysis blurs it, a storm-following nest of about 2 km does not.'
+lab_note 'Physics for how strong. A tornado, a few hundred yards wide and gone in minutes, is smaller'
+lab_note 'still: radar, a 3 km model and a forecaster, not a global grid. Right tool, right scale.'
 lab_note '[real] The kt err column is the forecast peak wind minus the observed peak wind at the valid time.'
 step "python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 48 --place 'Puerto Vallarta' --lat 20.65 --lon -105.23" <<'OUT'
 Simon (20E)  forecast cycle 2026-10-09T00:00Z  +48 h  valid 2026-10-11T00:00Z

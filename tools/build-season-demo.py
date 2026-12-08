@@ -146,7 +146,7 @@ def build_scenes(d: dict, lab_header_lines: list | None) -> dict:
                       f"{by72['AIFS']['track_error_km']} km from the later fix; the physics models {by72['IFS']['track_error_km']}, "
                       f"{by72['GFS']['track_error_km']} and {by72['HAFS-A']['track_error_km']} km. "
                       + (missing_text + ' ' if missing_text else '')
-                      + "AI for where."),
+                      + "AI for where: the track rides the steering flow, a feature thousands of kilometres wide that a quarter-degree grid resolves."),
         'map': {'show': ['coast', 'obs', 'place', 'fcst'], 'lead': 72},
         'steps': [{'kind': 'cmd', 'truth': 'real', 'cmd': cmd_72, 'out': lines(out_72, cls_table),
                    'note': 'Position, track error against the fix, intensity error, and distance to a place a person cares about.'}],
@@ -157,8 +157,8 @@ def build_scenes(d: dict, lab_header_lines: list | None) -> dict:
         'title': f"Replay {storm['name']}: how strong",
         'narration': (f"Same cycle, 48 hours out, when the storm was observed at {ob48['kt']} kt. The learned models say "
                       f"{by48['AIFS']['kt']} and {by48['AIGFS']['kt']} kt; the global physics models {by48['IFS']['kt']} and {by48['GFS']['kt']}; "
-                      f"the 2 km hurricane model {by48['HAFS-A']['kt']}. A 25 km grid trained on smoothed reanalysis blurs an eyewall. "
-                      "Physics for how strong."),
+                      f"the hurricane model with its nest of about 2 km {by48['HAFS-A']['kt']}. Intensity lives in the eyewall, tens of kilometres wide: a quarter-degree grid trained on smoothed reanalysis blurs it, a storm-following nest of about 2 km does not. "
+                      "Physics for how strong. A tornado, a few hundred yards wide and gone in minutes, is smaller still: radar, a 3 km model and a forecaster, not a global grid. Right tool, right scale."),
         'map': {'show': ['coast', 'obs', 'place', 'fcst'], 'lead': 48},
         'steps': [{'kind': 'cmd', 'truth': 'real', 'cmd': cmd_48, 'out': lines(out_48, cls_table),
                    'note': 'The kt err column is the forecast peak wind minus the observed peak wind at the valid time.'}],

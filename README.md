@@ -130,12 +130,15 @@ A full run reads about 10,000 forecast steps (about 2 MB each after range reques
 
 ## Two kinds of AI: the talk and its companion
 
-`presentation/two-kinds-of-ai/` holds a second, shorter talk (about 22 minutes) that uses this
+`presentation/two-kinds-of-ai/` holds a second, shorter talk (about 26 minutes) that uses this
 season's replay to explain the two kinds of AI an agency meets: the forecast models, which learn
 from decades of reanalysis, start from an analysis, output physical fields and are scored against
 what happened; and a chat assistant, which predicts the next token and is only forecasting when it
-relays a forecast model's output through a tool. It lands on the data-to-judgement ladder (the
-forecaster still issues the warning) and on Red Hat OpenShift AI, where a forecast model runs on
+relays a forecast model's output through a tool. A slide on scale says why the learned models win
+on where and lose on how strong, and why a tornado needs radar, a 3 km model and a forecaster
+rather than a global grid; another takes the same two scales to the other FinLEJ accounts. It
+lands on the data-to-judgement ladder (the forecaster still issues the warning) and on Red Hat
+OpenShift AI, where a forecast model runs on
 KServe with its own endpoint and a language model runs on vLLM behind the Models-as-a-Service
 gateway with identity, token quotas and showback.
 

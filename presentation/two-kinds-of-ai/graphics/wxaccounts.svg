@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="A table of agency accounts with, for each, the large slow well-sampled signal a predictive model forecasts, the small fast rare event that needs a detector and a person, and who decides."><style>:root{--vw:min(1vw,14.4px);--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}text{font-family:"Red Hat Text",system-ui,sans-serif}</style><rect width="640" height="400" fill="var(--surface)"/>
+<text x="22" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">ACCOUNT</text>
+<text x="144" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--steel)">THE STEERING CURRENT</text>
+<text x="334" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--amber)">THE TORNADO</text>
+<text x="524" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--accent)">WHO DECIDES</text>
+<text x="144" y="36" font-size="8.5" fill="var(--ink-3)">large, slow, well sampled: a predictive model</text>
+<text x="334" y="36" font-size="8.5" fill="var(--ink-3)">small, fast, rare: a detector and a person</text>
+<rect x="136" y="44" width="186" height="330" rx="10" fill="var(--steel-wash)" opacity=".55"/>
+<rect x="326" y="44" width="186" height="330" rx="10" fill="var(--amber-wash)" opacity=".55"/>
+<line x1="14" y1="112" x2="626" y2="112" stroke="var(--border)" stroke-width="1"/>
+<text x="22" y="68.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">Tax</text><text x="22" y="81.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">administration</text>
+<text x="146" y="66.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">filing-season volumes,</text><text x="146" y="77.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">population-level risk scores,</text><text x="146" y="89.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">call demand</text>
+<text x="336" y="66.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">a new refund scheme this week,</text><text x="336" y="77.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">one taxpayer&#x27;s unusual return</text>
+<text x="526" y="66.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">the examiner</text>
+<line x1="14" y1="177" x2="626" y2="177" stroke="var(--border)" stroke-width="1"/>
+<text x="22" y="133.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">Finance</text>
+<text x="146" y="131.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">typologies across millions of</text><text x="146" y="142.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">reports; cash flow and payment</text><text x="146" y="154.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">volumes</text>
+<text x="336" y="131.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">one network of accounts moving</text><text x="336" y="142.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">money in days</text>
+<text x="526" y="131.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">the analyst, the</text><text x="526" y="143.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">compliance officer</text>
+<line x1="14" y1="242" x2="626" y2="242" stroke="var(--border)" stroke-width="1"/>
+<text x="22" y="198.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">Law enforcement</text>
+<text x="146" y="196.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">seasonal and geographic demand</text><text x="146" y="207.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">for resources</text>
+<text x="336" y="196.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">a tip, a threat, an incident</text><text x="336" y="207.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">under way</text>
+<text x="526" y="196.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">the officer, the</text><text x="526" y="208.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">commander</text>
+<line x1="14" y1="307" x2="626" y2="307" stroke="var(--border)" stroke-width="1"/>
+<text x="22" y="263.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">Courts and</text><text x="22" y="276.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">justice</text>
+<text x="146" y="261.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">docket volumes, backlog,</text><text x="146" y="272.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">scheduling</text>
+<text x="336" y="261.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">the facts of one case</text>
+<text x="526" y="261.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">the judge</text>
+<line x1="14" y1="372" x2="626" y2="372" stroke="var(--border)" stroke-width="1"/>
+<text x="22" y="328.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">Operations,</text><text x="22" y="341.0" text-anchor="start" font-size="11" font-weight="800" fill="var(--ink)">everywhere</text>
+<text x="146" y="326.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">capacity, load, the</text><text x="146" y="337.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">filing-season peak (Lab 03);</text><text x="146" y="349.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">which system fails next (Lab 08)</text>
+<text x="336" y="326.0" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">the incident at 14:20 on a</text><text x="336" y="337.5" text-anchor="start" font-size="9.2" font-weight="400" fill="var(--ink-2)">Tuesday (Lab 07)</text>
+<text x="526" y="326.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">the on-call</text><text x="526" y="338.0" text-anchor="start" font-size="9.6" font-weight="700" fill="var(--accent-ink)">engineer</text>
+<text x="320" y="392" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">The score is guidance. A person signs the determination, and the log says what it rested on.</text>
+</svg>

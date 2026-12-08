@@ -1,8 +1,8 @@
 {
- "_comment": "Source of truth for presentation/two-kinds-of-ai/index.html. Facts were researched from primary pages on 2026-12-07, checked by independent refuters, and the season numbers come from demo/data/season.js. Edit here, then rebuild with tools/build-brief.py.",
+ "_comment": "Source of truth for presentation/two-kinds-of-ai/index.html. Facts were researched from primary pages on 2026-12-07 (the scale and other-accounts slides on 2026-12-08), checked by independent refuters, and the season numbers come from demo/data/season.js. Edit here, then rebuild with tools/build-brief.py.",
  "title": "Will it rain tomorrow? Two kinds of AI and one platform",
  "subtitle": "What the forecast AI models choose and use, what a chat assistant predicts, and why Models-as-a-Service on OpenShift AI matters for every agency with its own weather",
- "total_minutes": 23.0,
+ "total_minutes": 26.0,
  "leave_behind": [
   "presentation/two-kinds-of-ai/companion.html",
   "docs/two-kinds-of-ai.md",
@@ -253,10 +253,93 @@
    }
   ],
   "hurricanes_meta": {
-   "season": "2026 eastern Pacific, 12 hurricanes, forecasts verified against NHC fixes",
+   "season": "2026 eastern Pacific, 12 hurricanes, verified against NHC fixes",
    "cases": "145 homogeneous cases at 72 h; 48 h bias on all cases, n = 175 to 195",
    "source": "demo/data/season.js, generated 2026-12-04"
-  }
+  },
+  "wxscales": [
+   {
+    "band": "Steering flow",
+    "lo_km": 1000,
+    "hi_km": 8000,
+    "scale": "thousands of km · days",
+    "sets": "where the storm goes: the ridge and trough that carry it",
+    "tool": "any global 0.25° grid (about 28 km), physics or learned",
+    "seen": "AI for where: AIFS 89 km at 72 h",
+    "colour": "var(--steel)"
+   },
+   {
+    "band": "Inner core",
+    "lo_km": 10,
+    "hi_km": 60,
+    "scale": "tens of km · hours",
+    "sets": "how strong it gets: the eyewall and eye",
+    "tool": "a storm-following nest of about 2 km (HAFS), or a corrected model",
+    "seen": "physics for how strong: HAFS-A 5 kt bias at 48 h",
+    "colour": "var(--accent)"
+   },
+   {
+    "band": "Tornado",
+    "lo_km": 0.1,
+    "hi_km": 1.5,
+    "scale": "hundreds of metres · minutes",
+    "sets": "the warning polygon, in the next hour",
+    "tool": "radar, a 3 km model, ML over radar, and a forecaster",
+    "seen": "a different tool and a different ML",
+    "colour": "var(--amber)"
+   }
+  ],
+  "wxscales_tools": [
+   {
+    "name": "global 0.25°",
+    "km": 28
+   },
+   {
+    "name": "GFS",
+    "km": 13
+   },
+   {
+    "name": "HRRR, WoFS",
+    "km": 3
+   },
+   {
+    "name": "HAFS nest",
+    "km": 2,
+    "label": "HAFS nest ~2 km"
+   }
+  ],
+  "wxaccounts": [
+   {
+    "account": "Tax administration",
+    "steering": "filing-season volumes, population-level risk scores, call demand",
+    "tornado": "a new refund scheme this week, one taxpayer's unusual return",
+    "decides": "the examiner"
+   },
+   {
+    "account": "Finance",
+    "steering": "typologies across millions of reports; cash flow and payment volumes",
+    "tornado": "one network of accounts moving money in days",
+    "decides": "the analyst, the compliance officer"
+   },
+   {
+    "account": "Law enforcement",
+    "steering": "seasonal and geographic demand for resources",
+    "tornado": "a tip, a threat, an incident under way",
+    "decides": "the officer, the commander"
+   },
+   {
+    "account": "Courts and justice",
+    "steering": "docket volumes, backlog, scheduling",
+    "tornado": "the facts of one case",
+    "decides": "the judge"
+   },
+   {
+    "account": "Operations, everywhere",
+    "steering": "capacity, load, the filing-season peak (Lab 03); which system fails next (Lab 08)",
+    "tornado": "the incident at 14:20 on a Tuesday (Lab 07)",
+    "decides": "the on-call engineer"
+   }
+  ]
  },
  "slides": [
   {
@@ -411,14 +494,14 @@
    "minutes": 1.5,
    "eyebrow": "06 · The season, replayed",
    "title": "The 2026 season, replayed: AI for where, physics for how strong",
-   "lede": "This repository replays every forecast four global models made for twelve eastern Pacific hurricanes and scores them against where the storms really went.",
+   "lede": "Every forecast four global models made for twelve 2026 hurricanes, scored against where the storms went.",
    "bullets": [
-    "**Same start, different engine.** Each AI model is paired with the physics model that shares its analysis: AIGFS with GFS at NOAA, AIFS with IFS at ECMWF; the comparison isolates the forecast engine",
+    "**Same start, different engine.** Each AI model is paired with the physics model that shares its analysis: AIGFS with GFS at NOAA, AIFS with IFS at ECMWF, so only the forecast engine differs",
     "**AI wins on where.** Mean 72-hour track error on the same 145 cases: AIFS 89 km, IFS 114 km, AIGFS 121 km, GFS 143 km; each AI model beat its physics sibling from 12 hours on",
     "**AI loses on how strong.** At 48 hours the AI models ran 41 and 30 kt too weak against about 20 kt for the physics pair and 5 kt for HAFS-A, the 2 km hurricane model",
     "**Hurricane Simon, 9 October 00Z:** AIFS 34 km off at 72 hours against 119 km for IFS and 206 km for GFS, while forecasting a 42 kt peak for a storm that reached 134 kt",
-    "**The lesson is hybrid, not replacement:** the learned model for the track, physics or a corrected model for intensity, and a person reading both before anything is issued",
-    "**See it run:** demo.html beside this talk replays these numbers as a self-playing screen simulation: terminal, chat assistant, cluster, judgement desk; labs/season/run.sh is the same thing as a lab"
+    "**The lesson is hybrid, not replacement:** the learned model for the track, physics or a corrected model for intensity, and a person reading both; the next slide says why",
+    "**See it run:** demo.html replays these numbers as a self-playing screen simulation; labs/season/run.sh is the same thing as a lab"
    ],
    "graphic": "hurricanes",
    "graphic_key": "hurricanes",
@@ -434,7 +517,46 @@
   },
   {
    "minutes": 1.5,
-   "eyebrow": "07 · Next token",
+   "eyebrow": "07 · A matter of scale",
+   "title": "Why AI wins on where and loses on how strong: a matter of scale",
+   "lede": "A grid sees only what is many times wider than its spacing. Three scales, three tools, one person deciding.",
+   "bullets": [
+    "**Track rides the steering flow:** trajectories \"are governed by large-scale steering flows\"; the classical model: a storm \"follows a weighted-average of the large-scale winds\". A quarter-degree grid sees it whole.",
+    "**Intensity lives in the eyewall:** \"sharp gradients over scales of a few kilometers\", needing \"2 km or finer\". HAFS moves a ~2 km nest with the storm, operational since June 2023.",
+    "**Smooth by training.** ECMWF: AIFS track errors \"substantially lower\" than IFS, intensity larger, training \"leads to more smoothing\"; a prototype correction cut it \"by roughly a factor of three\" on 2025 test data.",
+    "**A tornado is smaller still:** \"a few hundred yards in diameter\", \"way too small for nationwide computer models to resolve. This is why humans are, and will remain, important in forecasting.\"",
+    "**Right tool, right scale:** radar, 3 km convection-allowing models and ProbSevere, machine learning over radar, satellite, lightning and NWP, with NWS forecasters since 2016. Still guidance: \"WFO forecasters issue TORs\"."
+   ],
+   "graphic": "wxscales",
+   "graphic_key": "wxscales",
+   "notes": "This slide answers the question the season slide raises: why does the same learned model win on where and lose on how strong? Scale. Where a hurricane goes is set by the air it sits in, the ridge and the trough thousands of kilometres across, and two preprints read on 8 December say it plainly: trajectories are \"governed by large-scale steering flows\", and the classical model has the storm follow \"a weighted-average of the large-scale winds\" plus \"a poleward and westward beta-drift correction\". A quarter-degree grid, 28 km in ECMWF's own description of the operational AIFS, resolves a feature that size many times over, and a model trained on forty years of such grids learns it well; ECMWF's own verification says AIFS has substantially lower position errors than IFS. How strong it gets is set in the eyewall, where the HAFS paper says the gradients are sharp over a few kilometres and the grid needs to be 2 km or finer. NOAA's answer is a physics nest that moves with the storm at about 2 km, operational since June 2023 and refined to 1.8 km for the HAFS-A configuration in July 2024. The learned model cannot resolve gradients a few kilometres across, and its training adds blur; ECMWF's own blog says the AIFS grid \"is too coarse to fully resolve the inner core of a TC, and the deterministic training methods further prevent AIFS from skilful TC intensity predictions\". The correction ECMWF and the University of Cambridge described in August 2026 is a prototype on top of the learned model that, on 2025 test data, cut the intensity error by about three times; ECMWF says the next step is a real-time system. That is the hybrid the previous slide argues for. Then the question from the room: would these models work on tornadoes? No. A tornado is a few hundred yards wide and lasts minutes, far below anything a nationwide grid resolves, as the Storm Prediction Center says in so many words. The tools at that scale are different in kind: radar every few minutes, which with dual polarisation sees the debris ball; convection-allowing models at 3 km, the operational HRRR and the experimental Warn-on-Forecast System; and a different machine learning, ProbSevere, gradient-boosted trees over radar, satellite, lightning and short-range model fields, updating every two minutes, used by NWS forecasters since 2016 and operational in version 3 since August 2025. It is guidance; under NWS Instruction 10-511 the warning is issued by the forecaster on radar indication or reliable reports, and the highest tier is a team decision. Land it on the kit's third rule: right tool, right job. The scale of the thing you are predicting picks the sensor, the grid and the kind of model. The person on duty stays the same. Two cautions when you present this: the steering quotes come from arXiv preprints because the NOAA hurricane FAQ refused automated fetches, so its wording is unverified, and the band widths on the graphic are the author's framing; the sourced sizes are the quoted ones.",
+   "sources": [
+    "https://arxiv.org/abs/2605.29248",
+    "https://arxiv.org/abs/2302.09455",
+    "https://arxiv.org/abs/2406.01465",
+    "https://www.ecmwf.int/en/newsletter/187/news/forecast-performance-2025",
+    "https://www.ecmwf.int/en/about/media-centre/aifs-blog/2026/ai-tropical-cyclone-forecasts",
+    "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1419233/full",
+    "https://www.weather.gov/media/notification/pdf_2023_24/scn23-60_ncep_hurricane_models.pdf",
+    "https://www.noaa.gov/news-release/noaa-launches-new-hurricane-forecast-model-as-atlantic-season-starts-strong",
+    "https://www.weather.gov/media/notification/pdf_2025/scn25-89_AIGFS_AIGEFS_and_HGEFS.pdf",
+    "https://www.spc.noaa.gov/faq/tornado/",
+    "https://www.noaa.gov/jetstream/doppler/how-radar-works",
+    "https://vlab.noaa.gov/web/osti-modeling/warn-on-forecast-system",
+    "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/hrrr.php",
+    "https://cimss.ssec.wisc.edu/probsevere/ps/",
+    "https://repository.library.noaa.gov/view/noaa/67694",
+    "https://cimss.ssec.wisc.edu/probsevere/wp-content/uploads/sites/29/2025/11/ProbSevere_v3_FileDescription.docx.pdf",
+    "https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf",
+    "https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational",
+    "https://www.emc.ncep.noaa.gov/hurricane/HFSA/about.php?branch=impl"
+   ],
+   "verify": "Band widths are the author's framing; only quoted sizes are sourced. Steering quotes are from arXiv preprints (the NOAA AOML FAQ refused fetches). '25 km' elsewhere rounds 0.25° grids: ECMWF gives AIFS 'currently 28 km' (2025) and 'approximately 31 km' (2024 paper). HAFS-A's nest has been 1.8 km since July 2024; 2 km is the 2023 figure. The factor-of-three correction is a prototype on 2025 test data. Tornado lead-time figures were not fetched.",
+   "n": 8
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "08 · Next token",
    "title": "What a chat assistant predicts: the next token",
    "lede": "The vendor's own technical report says what the model is trained to do. Nothing in that objective is about the atmosphere.",
    "bullets": [
@@ -454,11 +576,11 @@
     "https://arxiv.org/abs/2411.13724"
    ],
    "verify": "The 2023 report describes that year's model; which model the consumer assistant runs today, and its knowledge cutoff, were not fetched (the vendor's model pages were blocked). The rainfall study is a preprint (20 Nov 2024) whose baseline is an LSTM and 30-year averages, not an operational forecast model.",
-   "n": 8
+   "n": 9
   },
   {
    "minutes": 2,
-   "eyebrow": "08 · Three paths",
+   "eyebrow": "09 · Three paths",
    "title": "Three ways a chat assistant answers, none of them its own forecast",
    "lede": "Model alone, a web search, or a tool call. The number you see is only as good as the forecast service wired in behind the words.",
    "bullets": [
@@ -479,11 +601,11 @@
     "https://arxiv.org/abs/2611.05290"
    ],
    "verify": "The consumer assistant's own search help page and its vendor's platform function-calling guide were not fetched (hosts blocked); the vendor's public cookbook notebook and a second vendor's docs stand in. The alerts study is a single-author preprint (3 Nov 2026) with one rater and one vendor's pipeline.",
-   "n": 9
+   "n": 10
   },
   {
    "minutes": 1.5,
-   "eyebrow": "09 · Two kinds",
+   "eyebrow": "10 · Two kinds",
    "title": "Two kinds of AI: predictive gives a number, generative gives language",
    "lede": "The kit's framing. They answer different questions, fail differently and are governed differently. The strongest workflows chain them, with a person last.",
    "bullets": [
@@ -504,11 +626,11 @@
     "https://arxiv.org/pdf/2303.08774"
    ],
    "verify": "",
-   "n": 10
+   "n": 11
   },
   {
    "minutes": 1.5,
-   "eyebrow": "10 · Right tool",
+   "eyebrow": "11 · Right tool",
    "title": "The right tool at the right time",
    "lede": "The language model explains and routes. The forecast model forecasts. The forecaster decides. Each sits on its own rung of the ladder.",
    "bullets": [
@@ -526,11 +648,11 @@
     "https://arxiv.org/abs/2608.24954"
    ],
    "verify": "AFDBench is a preprint (25 Aug 2026); its inputs are a proprietary weather model's forecasts, so it measures text fidelity, not forecast skill. The NHC page's metadata date (24 June 2026) and URL slug disagree; the quotes are from a Q&A with one named officer, not a formal directive.",
-   "n": 11
+   "n": 12
   },
   {
    "minutes": 2,
-   "eyebrow": "11 · One platform",
+   "eyebrow": "12 · One platform",
    "title": "One platform: Models-as-a-Service on OpenShift AI",
    "lede": "One cluster, two paths: a forecast model on KServe; a language model on vLLM behind the MaaS gateway with identity, token quotas and showback. GA since 3.4.",
    "bullets": [
@@ -556,11 +678,11 @@
     "https://www.redhat.com/en/resources/models-as-a-service-overview"
    ],
    "verify": "In 3.5 the vLLM runtime on MaaS, the observability dashboard and routing to external model providers are Technology Preview; external metering via BBR plugins is Developer Preview. Triton is a tested-and-verified runtime not directly supported by Red Hat. The llm-d v1.0 year rests on the README's [2026-10] tag. The predictive/generative sentence is from known issue RHOAIENG-85220 (a misleading UI label), not a feature section.",
-   "n": 12
+   "n": 13
   },
   {
    "minutes": 1.5,
-   "eyebrow": "12 · Boundary",
+   "eyebrow": "13 · Boundary",
    "title": "Inside the boundary: open data, open weights, disconnected install",
    "lede": "What both operational agency pipelines need is open: data, AIFS weights, NOAA products. The platform runs them where the data lives and logs who called what.",
    "bullets": [
@@ -586,11 +708,11 @@
     "https://www.ecmwf.int/en/computing/our-facilities/supercomputer-facility"
    ],
    "verify": "Whether OpenShift AI is in scope of a specific agency ATO on an authorized platform is an agency question; no Red Hat page answers it. The FedRAMP marketplace listing itself was not fetched (host blocked). ECMWF's facility page mentions RHEL 7 in older prose; quote the table line, not a version.",
-   "n": 13
+   "n": 14
   },
   {
    "minutes": 1,
-   "eyebrow": "13 · NOAA's pattern",
+   "eyebrow": "14 · NOAA's pattern",
    "title": "What NOAA did: open base, own analyses, open products",
    "lede": "The clearest case of an agency taking an open research model, fine-tuning it on its own data and running it in production beside the physics model.",
    "bullets": [
@@ -610,11 +732,11 @@
     "https://www.weather.gov/media/notification/pdf_2026/scn26-24NBM_V5(1).0_aaa.pdf"
    ],
    "verify": "Whether NOAA publishes the fine-tuned AIGFS weights (not just CC0 products) is unconfirmed; the NCEP office notes cited by the SCN were refused by the proxy. The 17 December 2025 date rests on the SCN plus the NCO change log; no separate implementation notice was fetched.",
-   "n": 14
+   "n": 15
   },
   {
    "minutes": 1,
-   "eyebrow": "14 · Why it matters",
+   "eyebrow": "15 · Why it matters",
    "title": "Why it matters: verification, sovereignty, cost, judgement",
    "lede": "Four lessons from the one domain where AI has been scored against reality every day for years.",
    "bullets": [
@@ -636,11 +758,11 @@
     "https://www.weather.gov/media/about/Final_NWS%20Enterprise%20Analysis%20Report_June%202017.pdf"
    ],
    "verify": "The 505 million dollar figure is from the contractor's release; NOAA's own page confirms the February 2020 award but not the value. The GDP figures are from a June 2017 report using 2011 to 2014 GDP; check for a newer NOAA or NWS valuation.",
-   "n": 15
+   "n": 16
   },
   {
    "minutes": 1,
-   "eyebrow": "15 · Your own weather",
+   "eyebrow": "16 · Your own weather",
    "title": "Every agency has its own weather: returns, claims, logs",
    "lede": "Swap the atmosphere for a filing season, a claims queue or a fleet of servers. The chain, the two engines and the governance are the same.",
    "bullets": [
@@ -658,31 +780,55 @@
     "https://www.redhat.com/en/resources/models-as-a-service-overview"
    ],
    "verify": "The agency analogies (returns, claims, logs) are the author's framing in the kit's terms, not sourced claims. NOAA's NAO 216-128 page shows Effective 04/16/2026.",
-   "n": 16
+   "n": 17
+  },
+  {
+   "minutes": 1.5,
+   "eyebrow": "17 · The other accounts",
+   "title": "The other FinLEJ accounts: every mission has a steering current and a tornado",
+   "lede": "Every mission has a slow, broad signal a predictive model can forecast, and a fast, rare event that needs a detector and a person on duty.",
+   "bullets": [
+    "**The steering current in the kit:** the April peak Lab 03 rehearses capacity for; Lab 08's tabular scorer, 180 days of estate features, saying which systems fail next: a forecast scored against outcomes.",
+    "**The tornado in the kit:** Lab 07's incident at 14:20 on a Tuesday: four log lines, a tripled p99, nothing a seasonal model could see. Asked, retrieval over logs and change records proposed a probable cause, with citations.",
+    "**Finance:** typologies across millions of reports are the steering current; one network moving money in days is the tornado. A detector watches the stream; an analyst decides what is filed.",
+    "**Law enforcement and justice:** demand by season and place is forecastable; a tip, a threat, the facts of one case are not. A score is neither probable cause nor a sentence: the officer, the judge decide.",
+    "**The same platform rules:** both kinds of model on one cluster, the detector's output as guidance, the decision logged with what it rested on, as NOAA's AI order asks: \"data provenance\" and \"continuous monitoring and auditing\"."
+   ],
+   "graphic": "wxaccounts",
+   "graphic_key": "wxaccounts",
+   "notes": "Take the two scales to the other accounts. Start in the kit, because the room has seen the labs. The steering current is the slow, broad, well-sampled signal: filing-season volume, call demand, the load on the estate. Lab 03 serves the tuned language model as a per-case classifier through an April load rehearsal, the capacity side of that current, and Lab 08's tabular scorer, trained on 180 days of estate features with its AUC published, says which systems will fail next; the scorer is the predictive model, and the weather standard applies to it: initialised from your data, scored against your outcomes, skill published. The tornado is the small, fast, rare event. Lab 07 opens with one: the incident at 14:20 on a Tuesday, four error lines between 14:02 and 14:10 and a p99 that tripled. No seasonal model forecasts that. The engineer noticed it and asked; retrieval over the logs, the runbooks and the change records proposed a probable cause in the lab's eleven seconds, with citations to check before acting. Lab 07 is the on-call desk that answers in seconds with its sources. The kit's nearest thing to ProbSevere, a detector that watches the stream and hands a person something to confirm, is Lab 05's rulebook on the alert stream and Lab 08's OutageRiskHigh event behind its human gate. Now the other rows. Read FinLEJ as finance, law enforcement and justice, and say that this is your reading, because the segment name is not written down anywhere public. Finance: typologies across millions of reports and the seasonal flow of payments are forecastable; one network of accounts moving money in days is not, and it is caught by a detector on the stream and decided by an analyst who files, or does not. Law enforcement: demand for resources by season and place is a steering current; a tip, a threat or an incident under way is a tornado, and a score is not probable cause. Courts: docket volumes and backlog can be forecast; the facts of one case cannot, and no model decides liberty. In every row the right-hand column is the same: a named person, with the detector's output as guidance and the record saying what the decision rested on. NOAA wrote that requirement down for its own AI use in April 2026, in NAO 216-128: data provenance for high-risk use cases and their training data, and continuous monitoring and auditing for every office and program using AI. The kit already carries those functions, the registry and signing in Lab 06, the audit trail in Lab 05, the review step in Lab 08. The one thing the weather adds is the daily score: for the steering-current model a published skill against outcomes, for the detector a hit rate and a false-alarm rate the person on duty can see. The question to leave with each account: at what scale does this thing live, and which tool can see it?",
+   "sources": [
+    "https://nommsweymx.github.io/redhat-ai-tax-labs/",
+    "https://www.noaa.gov/nao-216-128-artificial-intelligence-in-noaa",
+    "https://www.weather.gov/media/directives/010_pdfs/pd01005011curr.pdf",
+    "https://www.weather.gov/news/261102-AI-Hurricane-Forecasting"
+   ],
+   "verify": "FinLEJ is read as finance, law enforcement and justice; the name is not publicly documented, confirm it with the account team. The account rows are the author's framing in the kit's terms, not claims about any agency's practice. The 14:20 incident, CR-9012, the eleven seconds and Lab 08's 180 days and AUC are the kit's simulated output.",
+   "n": 18
   },
   {
    "minutes": 0.5,
-   "eyebrow": "16 · How this was made",
+   "eyebrow": "18 · How this was made",
    "title": "How this talk was made, and where to check it",
    "lede": "Built like the kit: research agents fetched primary pages, independent checkers tried to refute each claim, and the author kept only what survived.",
    "bullets": [
-    "**Method:** every fact was read on a primary page on 7 December 2026; each claim carries its URL and a verbatim quote; refuted or unreachable claims went to the appendix, not the slides.",
+    "**Method:** every fact was read on a primary page on 7 December 2026, the scale and other-accounts slides on 8 December; each claim carries its URL and a verbatim quote; refuted or unreachable claims went to the appendix, not the slides.",
     "**Refutation pass:** two claims were corrected: the FedRAMP framing (Red Hat Insights holds the same authorization) and \"all three NOAA models are GraphCast-based\" (HGEFS is half GEFSv12).",
     "**What was blocked:** journal versions of the model papers (Nature, Science), the consumer assistant's own help and platform pages, DoD and FAA weather pages. Their claims are marked unverified.",
     "**The kit's methods pages:** /how-it-was-built.html (briefing), /how-it-was-built-talk.html, /how-it-was-built-essay.html, /docs/#adapting-the-kit at nommsweymx.github.io/redhat-ai-tax-labs/.",
     "**Same rules as the kit:** no model names for the language model, public and open sources only, a verify-before-quoting list on every page, judgement stays human."
    ],
    "graphic": "",
-   "notes": "A short methods slide, in the spirit of the kit's own how-it-was-built pages. Research agents fetched primary pages through an allow-listed proxy and recorded every failure. Independent checkers then tried to refute each load-bearing claim against the page itself, and two were corrected: the FedRAMP framing, because Red Hat Insights holds the same authorization, and the claim that all three NOAA models are GraphCast-based, because HGEFS is half GEFSv12. The author re-fetched every page quoted here and kept only what survived; the rest moved to the appendix. Hosts that stayed blocked are named there: the journals, the consumer assistant's own help and platform pages, DoD and FAA weather pages. The kit's methods pages describe the same approach for the IRS deck: the 15-minute briefing, the longer talk, the essay and the adapting guide, all published beside the kit. Same standing rules throughout: no model names for the language model, public and open sources only, a verify list on every page, judgement human.",
+   "notes": "A short methods slide, in the spirit of the kit's own how-it-was-built pages. Research agents fetched primary pages through an allow-listed proxy and recorded every failure. The scale and other-accounts slides were added on 8 December the same way: every quote fetched, re-fetched by a second agent and compared byte for byte, and anything the page did not support moved to the verify list. Independent checkers then tried to refute each load-bearing claim against the page itself, and two were corrected: the FedRAMP framing, because Red Hat Insights holds the same authorization, and the claim that all three NOAA models are GraphCast-based, because HGEFS is half GEFSv12. The author re-fetched every page quoted here and kept only what survived; the rest moved to the appendix. Hosts that stayed blocked are named there: the journals, the consumer assistant's own help and platform pages, DoD and FAA weather pages. The kit's methods pages describe the same approach for the IRS deck: the 15-minute briefing, the longer talk, the essay and the adapting guide, all published beside the kit. Same standing rules throughout: no model names for the language model, public and open sources only, a verify list on every page, judgement human.",
    "sources": [
     "https://nommsweymx.github.io/redhat-ai-tax-labs/"
    ],
    "verify": "",
-   "n": 17
+   "n": 19
   },
   {
    "minutes": 0,
-   "eyebrow": "17 · Appendix",
+   "eyebrow": "19 · Appendix",
    "title": "Verify before quoting",
    "lede": "Everything on these slides that is not confirmed from a primary page, in one place. Do not say these numbers aloud until someone has read the source.",
    "bullets": [
@@ -706,7 +852,7 @@
     "https://www.weather.gov/news/261102-AI-Hurricane-Forecasting"
    ],
    "verify": "This whole slide is the verify list.",
-   "n": 18
+   "n": 20
   }
  ]
 }

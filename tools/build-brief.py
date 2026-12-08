@@ -22,7 +22,7 @@ from pathlib import Path
 E = html.escape
 
 CSS = r"""
-:root{--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
+:root{--vw:min(1vw,14.4px);--ground:#FBF9F8;--surface:#FFFFFF;--surface-2:#F4EFED;--border:#E6DDDA;--border-strong:#CFC2BE;--ink:#1B1211;--ink-2:#54423E;--ink-3:#7E6A64;--accent:#CC0000;--accent-ink:#A30000;--accent-wash:#FBEAE8;--steel:#286C88;--steel-wash:#E7F1F5;--amber:#96620A;--amber-wash:#F8EFDC;--good:#1E7A55;--good-wash:#E4F3EC;--violet:#5B2E91;--violet-wash:#EFE6F7;--term-bg:#120D0C;--term-bg-2:#1C1513;--term-border:#3A2B27;--term-ink:#E8DFDC;--term-dim:#93807B;--term-green:#4FC1A0;--term-blue:#77B9E0;--shadow:0 1px 2px rgba(27,18,17,.06),0 8px 28px -14px rgba(27,18,17,.28)}
 :root[data-theme="dark"]{--ground:#141010;--surface:#1E1817;--surface-2:#271F1D;--border:#382B28;--border-strong:#4E3C38;--ink:#F1E9E7;--ink-2:#C4B1AC;--ink-3:#A08E88;--accent:#FF5747;--accent-ink:#FF7A6B;--accent-wash:#3A1613;--steel:#6FBCD8;--steel-wash:#132A34;--amber:#E5AB4B;--amber-wash:#33260F;--good:#4FC1A0;--good-wash:#12352A;--violet:#A78BDA;--violet-wash:#251438;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 28px -14px rgba(0,0,0,.8)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%}
@@ -33,25 +33,25 @@ p{margin:0}a{color:var(--accent-ink)}
 .eyebrow{font-family:"Red Hat Mono",ui-monospace,monospace;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-3)}
 .wrap{flex:1;display:flex;flex-direction:column;padding:22px 28px 12px;gap:12px;max-width:1260px;margin:0 auto;width:100%}
 .stage{width:100%;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.slide{position:absolute;inset:0;padding:clamp(26px,3.2vw,50px);display:none;flex-direction:column;overflow:hidden}
+.slide{position:absolute;inset:0;padding:clamp(26px,calc(3.2*var(--vw)),50px);display:none;flex-direction:column;overflow:hidden}
 .slide[data-active="true"]{display:flex}
 .rule{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--accent)}
 .head{display:flex;flex-direction:column;gap:7px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .head .meta{display:flex;align-items:center;gap:12px}
 .head .min{font-family:"Red Hat Mono",monospace;font-size:.62rem;letter-spacing:.1em;color:var(--accent-ink);border:1px solid var(--accent);border-radius:100px;padding:1px 8px}
-.slide h2{font-size:clamp(1.35rem,2.3vw,2.2rem);font-weight:800;max-width:30ch}
-.lede{color:var(--ink-2);font-size:clamp(.88rem,1vw,1.05rem);max-width:84ch;margin-top:2px}
-.body{flex:1;min-height:0;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(14px,1.8vw,30px);align-items:stretch}
+.slide h2{font-size:clamp(1.35rem,calc(2.3*var(--vw)),2.2rem);font-weight:800;max-width:30ch}
+.lede{color:var(--ink-2);font-size:clamp(.88rem,var(--vw),1.05rem);max-width:84ch;margin-top:2px}
+.body{flex:1;min-height:0;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(14px,calc(1.8*var(--vw)),30px);align-items:stretch}
 .body.nogfx{grid-template-columns:1fr}
 .body.wide{grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr)}
 ul.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
-ul.pts li{position:relative;padding-left:18px;font-size:clamp(.8rem,.92vw,.98rem);color:var(--ink-2);line-height:1.42}
+ul.pts li{position:relative;padding-left:18px;font-size:clamp(.8rem,calc(.92*var(--vw)),.98rem);color:var(--ink-2);line-height:1.42}
 ul.pts li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
 ul.pts li b{color:var(--ink)}
 .gfx{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
 .gfx svg{width:100%;height:auto;max-height:100%;display:block}
 .gfx svg text{font-family:"Red Hat Text",system-ui,sans-serif}
-.slidenum{position:absolute;right:clamp(26px,3.2vw,50px);top:calc(clamp(26px,3.2vw,50px) + 2px);font-family:"Red Hat Mono",monospace;font-size:.62rem;color:var(--ink-3);letter-spacing:.06em}
+.slidenum{position:absolute;right:clamp(26px,calc(3.2*var(--vw)),50px);top:calc(clamp(26px,calc(3.2*var(--vw)),50px) + 2px);font-family:"Red Hat Mono",monospace;font-size:.62rem;color:var(--ink-3);letter-spacing:.06em}
 .chip{display:inline-flex;align-items:center;gap:6px;font-family:"Red Hat Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid;border-radius:100px;padding:2px 9px 2px 7px;white-space:nowrap;line-height:1.5}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .chip.red{color:var(--accent-ink);border-color:var(--accent);background:var(--accent-wash)}
@@ -59,8 +59,8 @@ ul.pts li b{color:var(--ink)}
 .chip.violet{color:var(--violet);border-color:var(--violet);background:var(--violet-wash)}
 .chip.steel{color:var(--steel);border-color:var(--steel);background:var(--steel-wash)}
 .title-slide{justify-content:center;background:radial-gradient(120% 90% at 88% 8%,var(--accent-wash) 0%,transparent 56%)}
-.title-slide h2{font-size:clamp(1.6rem,3.1vw,2.8rem);font-weight:900;letter-spacing:-.03em;max-width:22ch}
-.title-slide .kicker{color:var(--ink-2);font-size:clamp(.9rem,1.1vw,1.05rem);max-width:70ch;margin-top:12px}
+.title-slide h2{font-size:clamp(1.6rem,calc(3.1*var(--vw)),2.8rem);font-weight:900;letter-spacing:-.03em;max-width:22ch}
+.title-slide .kicker{color:var(--ink-2);font-size:clamp(.9rem,calc(1.1*var(--vw)),1.05rem);max-width:70ch;margin-top:12px}
 .title-slide .hosts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .title-slide .host{border:1px solid var(--border-strong);border-radius:100px;padding:5px 14px;font-family:"Red Hat Mono",monospace;font-size:.72rem;font-weight:600;color:var(--ink-2)}
 .title-slide .host:first-child{border-color:var(--accent);color:var(--accent-ink)}
@@ -1181,10 +1181,91 @@ def g_hurricanes() -> str:
     ly = 340
     out.append(f'<rect x="14" y="{ly}" width="10" height="10" rx="2" fill="{ai}"/><text x="30" y="{ly + 9}" font-size="9.5" fill="var(--ink-2)">AI model, started from the same analysis as its physics sibling</text>')
     out.append(f'<rect x="14" y="{ly + 16}" width="10" height="10" rx="2" fill="{phys}"/><text x="30" y="{ly + 25}" font-size="9.5" fill="var(--ink-2)">physics model (numerical weather prediction)</text>')
-    out.append(f'<text x="320" y="382" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">AI for where; physics, or AI with a correction, for how strong. Hybrid, not replacement.</text>')
-    out.append(f'<text x="320" y="396" text-anchor="middle" font-size="9" fill="var(--ink-3)">{E(meta["season"])} · {E(meta["cases"])} · {E(meta["source"])}</text>')
+    out.append(f'<text x="320" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">AI for where; physics, or AI with a correction, for how strong. Hybrid, not replacement.</text>')
+    out.append(f'<text x="320" y="390" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">{E(meta["season"])} · {E(meta["cases"])}</text>')
+    out.append(f'<text x="320" y="399" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">{E(meta["source"])}</text>')
     out.append('</svg>')
     return '\n'.join(out)
+
+def g_wxscales() -> str:
+    """Horizontal scale against the tools that resolve it: steering flow, inner core, tornado."""
+    import math
+    bands = _rows('wxscales', [
+        {'band': 'Steering flow', 'lo_km': 1000, 'hi_km': 8000, 'scale': 'thousands of km · days', 'sets': 'where the storm goes: the ridge and trough that carry it', 'tool': 'any global 0.25° grid (about 28 km), physics or learned', 'seen': 'AI for where: AIFS 89 km at 72 h', 'colour': 'var(--steel)'},
+        {'band': 'Inner core', 'lo_km': 10, 'hi_km': 60, 'scale': 'tens of km · hours', 'sets': 'how strong it gets: the eyewall and eye', 'tool': 'a storm-following nest of about 2 km (HAFS), or a corrected model', 'seen': 'physics for how strong: HAFS-A 5 kt bias at 48 h', 'colour': 'var(--accent)'},
+        {'band': 'Tornado', 'lo_km': 0.1, 'hi_km': 1.5, 'scale': 'hundreds of metres · minutes', 'sets': 'the warning polygon, in the next hour', 'tool': 'radar every few minutes, 3 km convection-allowing models, ML on radar, a forecaster', 'seen': 'a different tool and a different ML', 'colour': 'var(--amber)'},
+    ])[:3]
+    tools = _rows('wxscales_tools', [
+        {'name': 'global 0.25°', 'km': 28}, {'name': 'convection-allowing', 'km': 3}, {'name': 'HAFS nest', 'km': 2, 'label': 'HAFS nest ~2 km'},
+    ])
+    lo, hi = math.log10(0.05), math.log10(20000)
+    def X(km: float) -> float:
+        return 24 + (math.log10(km) - lo) / (hi - lo) * 592
+    out = ['<svg viewBox="0 0 640 400" role="img" aria-label="A horizontal scale from 100 metres to 10,000 kilometres with three bands, tornado, inner core and steering flow, the grid spacings of the tools that resolve each, and a card per band saying what it sets, which tool resolves it and what the season showed.">']
+    ay = 96
+    out.append(f'<line x1="24" y1="{ay}" x2="616" y2="{ay}" stroke="var(--ink-3)" stroke-width="1.2"/>')
+    for km, lab in [(0.1, '100 m'), (1, '1 km'), (10, '10 km'), (100, '100 km'), (1000, '1,000 km'), (10000, '10,000 km')]:
+        out.append(f'<line x1="{X(km):.1f}" y1="{ay - 4}" x2="{X(km):.1f}" y2="{ay + 4}" stroke="var(--ink-3)"/>')
+        out.append(f'<text x="{X(km):.1f}" y="{ay + 16}" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">{lab}</text>')
+    out.append('<text x="24" y="18" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">HORIZONTAL SCALE OF WHAT YOU ARE PREDICTING</text>')
+    for i, b in enumerate(reversed(bands)):
+        x0, x1 = X(b['lo_km']), X(b['hi_km'])
+        y = ay - 20 - i * 18
+        out.append(f'<rect x="{x0:.1f}" y="{y}" width="{max(6, x1 - x0):.1f}" height="12" rx="6" fill="{b["colour"]}" opacity=".85"/>')
+        anchor = 'start' if x1 < 420 else 'end'
+        tx = x1 + 6 if anchor == 'start' else x0 - 6
+        out.append(f'<text x="{tx:.1f}" y="{y + 10}" text-anchor="{anchor}" font-size="9.5" font-weight="700" fill="{b["colour"]}">{E(b["band"])}</text>')
+    out.append('<text x="616" y="129" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="var(--ink-3)">GRID SPACING OF THE TOOL</text>')
+    for j, t in enumerate(tools):
+        x = X(t['km'])
+        out.append(f'<polygon points="{x:.1f},{ay + 24} {x - 5:.1f},{ay + 34} {x + 5:.1f},{ay + 34}" fill="var(--ink-2)"/>')
+        tlabel = t.get('label') or f"{t['name']} {t['km']} km"
+        out.append(f'<text x="{x:.1f}" y="{ay + 46 + (j % 2) * 11}" text-anchor="middle" font-size="8.5" fill="var(--ink-2)">{E(tlabel)}</text>')
+    y = 164
+    for b in bands:
+        out.append(f'<rect x="14" y="{y}" width="612" height="64" rx="10" fill="var(--surface)" stroke="{b["colour"]}" stroke-width="1.4"/>')
+        out.append(f'<rect x="14" y="{y + 10}" width="6" height="44" rx="3" fill="{b["colour"]}"/>')
+        out.append(f'<text x="30" y="{y + 22}" font-size="12" font-weight="800" fill="var(--ink)">{E(b["band"])}</text>')
+        out.append(f'<text x="30" y="{y + 38}" font-size="9" fill="var(--ink-3)">{E(b["scale"])}</text>')
+        out.append(_lines(170, y + 20, ['SETS'] + _wrap(b['sets'], 30)[:3], 9, 'var(--ink-2)', 11.5))
+        out.append(_lines(330, y + 20, ['TOOL'] + _wrap(b['tool'], 30)[:3], 9, 'var(--ink-2)', 11.5))
+        out.append(_lines(490, y + 20, ['THE SEASON SHOWED'] + _wrap(b['seen'], 26)[:3], 9, 'var(--ink-2)', 11.5))
+        y += 70
+    out.append('<text x="320" y="394" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">A grid resolves only what is many times wider than its spacing. Match the tool to the scale, then let a person decide.</text>')
+    out.append('</svg>')
+    return '\n'.join(out)
+
+
+def g_wxaccounts() -> str:
+    """The same two scales in other agencies: the steering current and the tornado, and who decides."""
+    rows = _rows('wxaccounts', [
+        {'account': 'Tax administration', 'steering': 'filing-season volumes, population-level risk scores, call demand', 'tornado': 'a new refund scheme this week, one taxpayer\'s unusual return', 'decides': 'the examiner'},
+        {'account': 'Financial intelligence', 'steering': 'typologies across millions of reports', 'tornado': 'one network of accounts moving money in days', 'decides': 'the analyst'},
+        {'account': 'Law enforcement', 'steering': 'seasonal and geographic demand for resources', 'tornado': 'a tip, a threat, an incident under way', 'decides': 'the officer, the commander'},
+        {'account': 'Courts and justice', 'steering': 'docket volumes, backlog, scheduling', 'tornado': 'the facts of one case', 'decides': 'the judge'},
+        {'account': 'Operations, everywhere', 'steering': 'capacity, load, the quarterly peak', 'tornado': 'the incident at 14:20 on a Tuesday', 'decides': 'the on-call engineer'},
+    ])[:5]
+    out = ['<svg viewBox="0 0 640 400" role="img" aria-label="A table of agency accounts with, for each, the large slow well-sampled signal a predictive model forecasts, the small fast rare event that needs a detector and a person, and who decides.">']
+    cols = [('ACCOUNT', 14, 118, None), ('THE STEERING CURRENT', 136, 186, 'var(--steel)'), ('THE TORNADO', 326, 186, 'var(--amber)'), ('WHO DECIDES', 516, 110, 'var(--accent)')]
+    for name, x, w, c in cols:
+        out.append(f'<text x="{x + 8}" y="22" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="{c or "var(--ink-3)"}">{name}</text>')
+    out.append('<text x="144" y="36" font-size="8.5" fill="var(--ink-3)">large, slow, well sampled: a predictive model</text>')
+    out.append('<text x="334" y="36" font-size="8.5" fill="var(--ink-3)">small, fast, rare: a detector and a person</text>')
+    out.append('<rect x="136" y="44" width="186" height="330" rx="10" fill="var(--steel-wash)" opacity=".55"/>')
+    out.append('<rect x="326" y="44" width="186" height="330" rx="10" fill="var(--amber-wash)" opacity=".55"/>')
+    y = 50
+    rh = 65
+    for r in rows:
+        out.append(f'<line x1="14" y1="{y + rh - 3}" x2="626" y2="{y + rh - 3}" stroke="var(--border)" stroke-width="1"/>')
+        out.append(_lines(22, y + 18, _wrap(r['account'], 16)[:2], 11, 'var(--ink)', 13, weight='800'))
+        out.append(_lines(146, y + 16, _wrap(r['steering'], 32)[:4], 9.2, 'var(--ink-2)', 11.5))
+        out.append(_lines(336, y + 16, _wrap(r['tornado'], 32)[:4], 9.2, 'var(--ink-2)', 11.5))
+        out.append(_lines(526, y + 16, _wrap(r['decides'], 18)[:3], 9.6, 'var(--accent-ink)', 12, weight='700'))
+        y += rh
+    out.append('<text x="320" y="392" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">The score is guidance. A person signs the determination, and the log says what it rested on.</text>')
+    out.append('</svg>')
+    return '\n'.join(out)
+
 
 GRAPHICS = {
     'agent-loop': g_agent_loop, 'architecture': g_architecture, 'boundary': g_boundary,
@@ -1194,6 +1275,7 @@ GRAPHICS = {
     'trace': g_trace, 'context': g_context, 'fanout': g_fanout,
     'knobs': g_knobs, 'newlab': g_newlab, 'usecases': g_usecases, 'afternoon': g_afternoon,
     'wxchain': g_wxchain, 'twoengines': g_twoengines, 'askbot': g_askbot, 'maas': g_maas, 'wxladder': g_wxladder, 'wxmodels': g_wxmodels, 'hurricanes': g_hurricanes,
+    'wxscales': g_wxscales, 'wxaccounts': g_wxaccounts,
 }
 
 # --------------------------------------------------------------------------- page
