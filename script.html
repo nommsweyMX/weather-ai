@@ -1,0 +1,168 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presenter script and page index</title>
+<meta name="description" content="Numbered presenter script for the 11 December 2026 Solutions Showcase, and an index of every published page with a description of each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+
+.nl{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;min-height:48px;display:flex;align-items:center}.nl:hover{color:#fff;background:#292929}
+.eyebrow{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.lead{font-size:18px;max-width:900px}
+ol.script{list-style:none;padding:0;margin:24px 0 0}
+ol.script>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+ol.script>li:first-child{border-top:4px solid var(--redsolid)}
+.n{font:900 44px/1 "Red Hat Display",sans-serif;color:var(--red)}
+.tag{display:inline-block;background:#151515;color:#fff;font:700 12px "Red Hat Text",sans-serif;padding:3px 8px;margin-right:8px;letter-spacing:.04em;text-transform:uppercase}
+.tag.st{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.min{font-size:13px;color:var(--muted)}
+.step h3{margin:10px 0 8px;font-size:22px}
+.links{font-size:15px;margin-bottom:10px}
+.links a{font-weight:700}
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-top:3px solid var(--ink)}
+.do div{padding:12px 14px;font-size:15px}.do div+div{border-left:1px solid var(--line)}
+.do b{display:block;font:700 13px "Red Hat Display",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.do div:nth-child(2) b{color:var(--red)}
+td a{font-weight:500}
+@media(max-width:760px){ol.script>li{grid-template-columns:minmax(0,1fr);gap:6px}.do{grid-template-columns:minmax(0,1fr)}.do div+div{border-left:0;border-top:1px solid var(--line)}}
+@media print{.tabs,body::before{display:none}ol.script>li{break-inside:avoid}}
+</style>
+<header class="mast band"><div class="wrap"><b>Presenter script</b><span>Solutions Showcase · 11 December 2026 · every published page, in the order you open it</span></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a class="nl" href="#script">The script</a><a class="nl" href="#index">Every page</a><a class="nl" href="solutions-showcase.html">Solutions Showcase</a></div></nav>
+<main>
+<section class="band" id="script"><div class="wrap">
+<div class="eyebrow">For account SAs · about 53 minutes plus Q&amp;A</div>
+<h1>Open these in order, from start to finish.</h1>
+<p class="lead">Twelve steps that follow the six Solutions Showcase stations. Each step names the page to open, what to put on screen, the line to say, and the move to the next page. "Page" opens the GitHub Pages copy; "Artifact" opens the claude.ai copy when one exists.</p>
+<ol class="script">
+<li class="step" id="step1"><div class="n">1</div><div>
+<span class="tag">Start</span><span class="tag st">Open</span><span class="min">about 2 min</span>
+<h3>Solutions Showcase entrypoint</h3>
+<div class="links"><a href="solutions-showcase.html">Page</a> · <a href="https://claude.ai/artifact/FpZsQoUneqExC7yorUmQUu">Artifact</a></div>
+<div class="do"><div><b>Show</b>The six-station route at the top of the page.</div><div><b>Say</b>Today is one route: a forecast you can check, the science behind it, a mission use case, the other accounts, proof on your platform, and a kit you keep.</div><div><b>Then</b>Click station 1.</div></div>
+</div></li>
+<li class="step" id="step2"><div class="n">2</div><div>
+<span class="tag">Station 1</span><span class="tag st">AI and forecasting</span><span class="min">about 3 min</span>
+<h3>Landing: bite by bite</h3>
+<div class="links"><a href="landing.html">Page</a> · <a href="https://claude.ai/artifact/88Mhe5v4qhHtNGmLLQSnYP">Artifact</a></div>
+<div class="do"><div><b>Show</b>Who, what, why, how; the five bites; the cost-of-doing-nothing calculator.</div><div><b>Say</b>A forecast is a learned prediction of something you can observe and score. Weather is the example; filing volume, grid load and prices work the same way. Start small: one bite at a time.</div><div><b>Then</b>Open the deck at the storm season.</div></div>
+</div></li>
+<li class="step" id="step3"><div class="n">3</div><div>
+<span class="tag">Station 1</span><span class="tag st">AI and forecasting</span><span class="min">about 8 min</span>
+<h3>Deck: Forecasting the storm</h3>
+<div class="links"><a href="presentation/slides.html">Page</a></div>
+<div class="do"><div><b>Show</b>The one-page talk graphic, then the 2026 season and Simon slides. Use the red pills to jump to demos.</div><div><b>Say</b>2026 was the most active eastern Pacific season on record, and open AI models put tracks closer, days earlier. Simon figures are preliminary until NHC&#x27;s report is out.</div><div><b>Then</b>Click the live demo pill.</div></div>
+</div></li>
+<li class="step" id="step4"><div class="n">4</div><div>
+<span class="tag">Station 1</span><span class="tag st">AI and forecasting</span><span class="min">about 4 min</span>
+<h3>Live demo: Physics vs AI hurricanes</h3>
+<div class="links"><a href="demo/index.html">Page</a> · <a href="https://claude.ai/artifact/HzwfZ8JbdZaJSvPqionWiR">Artifact</a></div>
+<div class="do"><div><b>Show</b>Pick Simon, 9 Oct 00Z. Show AIFS against IFS, GFS and HAFS-A.</div><div><b>Say</b>Every forecast here is scored against what happened. AI won the track; intensity is still where physics and HAFS earn their keep.</div><div><b>Then</b>Switch to the briefing kit&#x27;s case tab.</div></div>
+</div></li>
+<li class="step" id="step5"><div class="n">5</div><div>
+<span class="tag">Station 1</span><span class="tag st">AI and forecasting</span><span class="min">about 3 min</span>
+<h3>Briefing kit: Simon, Trudy and Vance</h3>
+<div class="links"><a href="index.html#cases">Page</a> · <a href="https://claude.ai/artifact/1TT3VauMX9UT8X6dU6kEjV">Artifact</a></div>
+<div class="do"><div><b>Show</b>The three case maps, and the Puerto Vallarta story.</div><div><b>Say</b>What the city was told versus what the AI track showed, three to four days out.</div><div><b>Then</b>Now explain why the AI is that fast.</div></div>
+</div></li>
+<li class="step" id="step6"><div class="n">6</div><div>
+<span class="tag">Station 2</span><span class="tag st">The science</span><span class="min">about 8 min</span>
+<h3>Two kinds of AI and one platform</h3>
+<div class="links"><a href="presentation/two-kinds-of-ai/index.html">Page</a> · <a href="https://claude.ai/artifact/XsSTnK6R8WpBm7xgDfTwKg">Artifact</a></div>
+<div class="do"><div><b>Show</b>Physics solves equations for hours; AI recalls a learned jump in minutes. The weights file. A graph network is not a chatbot.</div><div><b>Say</b>Training happened once, on someone else&#x27;s hardware. What you run is a one-gigabyte weights file, on your platform, in minutes.</div><div><b>Then</b>Play the season simulation.</div></div>
+</div></li>
+<li class="step" id="step7"><div class="n">7</div><div>
+<span class="tag">Station 2</span><span class="tag st">The science</span><span class="min">about 3 min</span>
+<h3>Season replay simulation</h3>
+<div class="links"><a href="presentation/two-kinds-of-ai/demo.html">Page</a> · <a href="https://claude.ai/artifact/5K2StrFikp2dJugiBkCYqz">Artifact</a></div>
+<div class="do"><div><b>Show</b>Let it self-play: terminal, chat assistant, cluster, judgement desk.</div><div><b>Say</b>Every pane is labelled real, derived or scripted. The forecast model and the chat assistant are two kinds of AI on one platform.</div><div><b>Then</b>Pivot from weather to a mission.</div></div>
+</div></li>
+<li class="step" id="step8"><div class="n">8</div><div>
+<span class="tag">Station 3</span><span class="tag st">Tax administration</span><span class="min">about 8 min</span>
+<h3>Intelligent Tax Administration kit</h3>
+<div class="links"><a href="showcase/ai-asa-bscalio.261210/kit/index.html">Page</a> · <a href="https://claude.ai/artifact/Fez9ed4vFxTznPN4bG5Bys">Artifact</a></div>
+<div class="do"><div><b>Show</b>The six chapters, then the Labs and Demo views.</div><div><b>Say</b>Same pattern, different observable: forecast filing and contact volume, put a human in the loop, run it on one platform with no seams.</div><div><b>Then</b>Open the labs for the hands-on crowd.</div></div>
+</div></li>
+<li class="step" id="step9"><div class="n">9</div><div>
+<span class="tag">Station 3</span><span class="tag st">Tax administration</span><span class="min">about 2 min</span>
+<h3>Labs and docs book</h3>
+<div class="links"><a href="showcase/ai-asa-bscalio.261210/kit/docs/index.html">Page</a> · <a href="https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL">Artifact</a></div>
+<div class="do"><div><b>Show</b>The eight labs, the facilitator guide and Right tool, right scale. The live labs site: nommsweymx.github.io/redhat-ai-tax-labs.</div><div><b>Say</b>Everything you saw, they can run themselves.</div><div><b>Then</b>Carry it to the other pods.</div></div>
+</div></li>
+<li class="step" id="step10"><div class="n">10</div><div>
+<span class="tag">Station 4</span><span class="tag st">The other accounts</span><span class="min">about 4 min</span>
+<h3>Fed Civ, LEJ and Financials</h3>
+<div class="links"><a href="landing.html#fedciv">Page</a> · <a href="https://claude.ai/artifact/88Mhe5v4qhHtNGmLLQSnYP">Artifact</a></div>
+<div class="do"><div><b>Show</b>Fed Civ (FEMA staging), LEJ (BOP evacuations), Financials (IRS relief and staffing), then the federal tab in the briefing kit.</div><div><b>Say</b>One storm touches many agencies at once. These are discovery ideas: ask which decision they make before landfall.</div><div><b>Then</b>Prove it runs inside their walls.</div></div>
+</div></li>
+<li class="step" id="step11"><div class="n">11</div><div>
+<span class="tag">Station 5</span><span class="tag st">Prove it</span><span class="min">about 5 min</span>
+<h3>Laptop to OpenShift</h3>
+<div class="links"><a href="index.html#laptop">Page</a> · <a href="https://claude.ai/artifact/1TT3VauMX9UT8X6dU6kEjV">Artifact</a></div>
+<div class="do"><div><b>Show</b>The laptop tab, then the OpenShift tab. Keep the two-minute walkthrough video as backup.</div><div><b>Say</b>Same UBI container on a laptop, on OpenShift Local, then Git to a live Route on their cluster in about five minutes.</div><div><b>Then</b>Close on the takeaways.</div></div>
+</div></li>
+<li class="step" id="step12"><div class="n">12</div><div>
+<span class="tag">Finish</span><span class="tag st">Take it with you</span><span class="min">about 3 min</span>
+<h3>Solution Showcase: 15 takeaways, and the offline folder</h3>
+<div class="links"><a href="showcase.html">Page</a> · <a href="https://claude.ai/artifact/TsSxSv9Yrgdpu26cN569os">Artifact</a></div>
+<div class="do"><div><b>Show</b>The 15 takeaways, then the offline folder that opens with no sign-in.</div><div><b>Say</b>Three things to remember: AI won the track, it runs on a laptop, and the platform is the bottleneck. Leave the folder behind.</div><div><b>Then</b>Q&amp;A.</div></div>
+</div></li>
+</ol></div></section>
+<section class="band" id="index" style="background:var(--soft)"><div class="wrap">
+<h2>Every published page</h2>
+<p>All the pages behind the showcase, what each is, and the script step where it fits. Artifact links open only for the owner until shared.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Page</th><th>What it is</th><th>Step</th><th>Open</th></tr></thead><tbody>
+<tr><td>Entry</td><td><b>Solutions Showcase</b></td><td>Six-station GTM route through everything below.</td><td class="num">Start</td><td class="num"><a href="solutions-showcase.html">Page</a> · <a href="https://claude.ai/artifact/FpZsQoUneqExC7yorUmQUu">Artifact</a></td></tr>
+<tr><td>Entry</td><td><b>Script and index (this page)</b></td><td>Numbered presenter order and every published page.</td><td class="num">—</td><td class="num"><a href="script.html">Page</a></td></tr>
+<tr><td>Weather</td><td><b>Landing: bite by bite</b></td><td>Who/what/why/how, five bites with Say it and Land it, cost calculator, pod use cases.</td><td class="num">2, 10</td><td class="num"><a href="landing.html">Page</a> · <a href="https://claude.ai/artifact/88Mhe5v4qhHtNGmLLQSnYP">Artifact</a></td></tr>
+<tr><td>Weather</td><td><b>Deck: Forecasting the storm</b></td><td>60-slide Marp deck with hero graphics, speaker notes and demo pills.</td><td class="num">3</td><td class="num"><a href="presentation/slides.html">Page</a></td></tr>
+<tr><td>Weather</td><td><b>Physics vs AI hurricanes</b></td><td>Every 2026 forecast replayed and scored against observed tracks.</td><td class="num">4</td><td class="num"><a href="demo/index.html">Page</a> · <a href="https://claude.ai/artifact/HzwfZ8JbdZaJSvPqionWiR">Artifact</a></td></tr>
+<tr><td>Weather</td><td><b>Briefing kit</b></td><td>Tabs: overview, deck, demo, cases, laptop, OpenShift, federal, artifacts.</td><td class="num">5, 11</td><td class="num"><a href="index.html">Page</a> · <a href="https://claude.ai/artifact/1TT3VauMX9UT8X6dU6kEjV">Artifact</a></td></tr>
+<tr><td>Weather</td><td><b>Simon in Puerto Vallarta</b></td><td>What the city was told, satellite frames and the track map.</td><td class="num">5 (optional)</td><td class="num"><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/">Page</a></td></tr>
+<tr><td>Weather</td><td><b>Simon: NHC track evolution</b></td><td>How NHC&#x27;s forecast track moved 7–10 Oct.</td><td class="num">5 (optional)</td><td class="num"><a href="https://claude.ai/artifact/TFUqMm18wvsrzZTNvKCNgs">Artifact</a></td></tr>
+<tr><td>Science</td><td><b>Two kinds of AI and one platform</b></td><td>The talk: physics vs learned models, weights, GNN vs LLM.</td><td class="num">6</td><td class="num"><a href="presentation/two-kinds-of-ai/index.html">Page</a> · <a href="https://claude.ai/artifact/XsSTnK6R8WpBm7xgDfTwKg">Artifact</a></td></tr>
+<tr><td>Science</td><td><b>Season replay simulation</b></td><td>Self-playing screen simulation of the season.</td><td class="num">7</td><td class="num"><a href="presentation/two-kinds-of-ai/demo.html">Page</a> · <a href="https://claude.ai/artifact/5K2StrFikp2dJugiBkCYqz">Artifact</a></td></tr>
+<tr><td>Science</td><td><b>Companion note</b></td><td>The talk in prose, every figure full size. Leave-behind.</td><td class="num">after 7</td><td class="num"><a href="presentation/two-kinds-of-ai/companion.html">Page</a> · <a href="https://claude.ai/artifact/3MUo3VhLNzp9H9ZNfDDYwT">Artifact</a></td></tr>
+<tr><td>Science</td><td><b>The takeaways</b></td><td>One card per section; prints to PDF.</td><td class="num">after 7</td><td class="num"><a href="presentation/two-kinds-of-ai/takeaways.html">Page</a> · <a href="https://claude.ai/artifact/DaLt4hHE4Us9PL17onAPzB">Artifact</a></td></tr>
+<tr><td>Tax</td><td><b>Intelligent Tax Administration kit</b></td><td>Six-chapter event deck with Labs and Demo views, English and Spanish.</td><td class="num">8</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/kit/index.html">Page</a> · <a href="https://claude.ai/artifact/Fez9ed4vFxTznPN4bG5Bys">Artifact</a></td></tr>
+<tr><td>Tax</td><td><b>Docs book and labs</b></td><td>Eight labs, facilitator guide, adapting the kit.</td><td class="num">9</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/kit/docs/index.html">Page</a> · <a href="https://claude.ai/artifact/LxnNdpKx3o2KbSvaPu41UL">Artifact</a></td></tr>
+<tr><td>Tax</td><td><b>Tax labs site</b></td><td>The kit as published on GitHub Pages.</td><td class="num">9</td><td class="num"><a href="https://nommsweymx.github.io/redhat-ai-tax-labs/">Page</a></td></tr>
+<tr><td>Tax</td><td><b>Choose your own adventure</b></td><td>Audience picks the path through the kit.</td><td class="num">8 (optional)</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/kit/adventure.html">Page</a> · <a href="https://claude.ai/artifact/RG9M76TddK99QNkbqyA2WB">Artifact</a></td></tr>
+<tr><td>Tax</td><td><b>Presenter console</b></td><td>Notes and timing for presenting the tax kit.</td><td class="num">8 (presenter)</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/kit/presenter-notes.html">Page</a></td></tr>
+<tr><td>Tax</td><td><b>How the kit was built</b></td><td>Methods briefing: toolchain, agent harness, where it fits.</td><td class="num">Appendix</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/kit/how-it-was-built.html">Page</a> · <a href="https://claude.ai/artifact/QpWGhAJb15nfMssF8pyAkF">Artifact</a></td></tr>
+<tr><td>Tax</td><td><b>How it was built: talk and essay</b></td><td>34-minute talk; the essay is artifact AZ82zCi59Ev7GoSUHuhX2Q.</td><td class="num">Appendix</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/kit/how-it-was-built-talk.html">Page</a> · <a href="https://claude.ai/artifact/MTvimK8ofrPfT4K7rAFXhJ">Artifact</a></td></tr>
+<tr><td>Close</td><td><b>Solution Showcase: 15 takeaways</b></td><td>The evidence, the platform and the motion, a line to say for each.</td><td class="num">Finish</td><td class="num"><a href="showcase.html">Page</a> · <a href="https://claude.ai/artifact/TsSxSv9Yrgdpu26cN569os">Artifact</a></td></tr>
+<tr><td>Close</td><td><b>Offline folder</b></td><td>Everything above in one folder that opens with no sign-in.</td><td class="num">Finish</td><td class="num"><a href="showcase/ai-asa-bscalio.261210/index.html">Page</a></td></tr>
+</tbody></table></div>
+<p class="note">Superseded and left out of the script: the first 16-slide Slides artifact (V8RaLXQEiEBXWTjAsXqW4d), replaced by the Marp deck in step 3, and a duplicate briefing artifact (S4ht9UdkheRp8VF96QR6cU).</p>
+</div></section></main>
+<footer class="site band"><div class="wrap">Styled per the Red Hat brand standards for an internal briefing. Not affiliated with or endorsed by Red Hat, Inc. Weather material is not an official forecast: follow NHC, NWS, SMN-CONAGUA and local emergency managers. Agency use cases are discovery ideas. Sources: <a href="https://github.com/nommsweyMX/weather-ai">github.com/nommsweyMX/weather-ai</a>.</div></footer>
