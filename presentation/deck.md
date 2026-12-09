@@ -520,6 +520,16 @@ Fishing fleets were docked across Guerrero and Michoacán and hotel cancellation
 
 ---
 
+<!-- _class: hero -->
+
+![w:1200](assets/hero-value.svg)
+
+<!--
+Land it. Why a better track matters for life, property and commerce, the four numbers to ask every account for, and the one sum to start with: cost of one day, times days of head start, times storms per season. Their numbers, ranges not points. (About 45 seconds.)
+-->
+
+---
+
 ## What a day of warning is worth
 
 | Evidence | Figure | Source |
@@ -702,6 +712,16 @@ The subscription buys security patches, a supported lifecycle, certified GPU dri
 
 ---
 
+<!-- _class: hero -->
+
+![w:1200](assets/hero-demo.svg)
+
+<!--
+The demo on one picture. Open data in, every model through the same tracker, scored against NHC fixes, and the same container on a laptop, OpenShift Local and a cluster. Then switch to the live demo. (About 30 seconds.)
+-->
+
+---
+
 ## Live demo: physics vs AI on all 12 hurricanes of 2026
 
 ![bg right:48% fit](assets/demo-replay.png)
@@ -780,6 +800,16 @@ The demo itself needs no GPU.
 
 ---
 
+<!-- _class: hero -->
+
+![w:1200](assets/hero-accounts.svg)
+
+<!--
+Beyond NOAA. One forecast service, three pods: Fed Civ stages the response, LEJ moves people in custody, Financials gets relief and staffing ready. Each has a lead use case, a first bite and a cost of doing nothing. Discovery ideas, not claims. (About 45 seconds.)
+-->
+
+---
+
 ## The federal map: who acts on a forecast, and what earlier certainty buys
 
 | Agency | The decision 3–5 days out | What a better track changes | Red Hat angle |
@@ -823,6 +853,16 @@ The demo itself needs no GPU.
 
 ---
 
+<!-- _class: hero -->
+
+![w:1200](assets/hero-bites.svg)
+
+<!--
+Bite by bite. Five steps from a one-hour replay to a forecast service; each leaves proof, has an exit and lands value. No procurement until bite four. (About 45 seconds.)
+-->
+
+---
+
 ## The account SA playbook
 
 | Step | What you do | Proof you leave behind |
@@ -846,6 +886,16 @@ Silent walkthrough ([media/ai-weather-demo-walkthrough.mp4](media/ai-weather-dem
 ---
 
 <!-- _class: lead -->
+
+<!-- _class: hero -->
+
+![w:1200](assets/hero-showcase.svg)
+
+<!--
+The Solution Showcase: fifteen takeaways in three columns, the evidence, the platform and the motion, each with the line to say. Leave it up for questions. (About 30 seconds.)
+-->
+
+---
 
 ## Three things to remember
 
