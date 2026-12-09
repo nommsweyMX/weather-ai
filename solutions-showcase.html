@@ -1,0 +1,279 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solutions Showcase</title>
+<meta name="description" content="Solutions Showcase, 11 December 2026: one route for account SAs through AI and forecasting, the science of weather forecasting, tax administration, the other accounts, the platform and the offline folder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+
+/* entrypoint: hero with the route, one band per station, link tiles per station */
+.eyebrow{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.route{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:r;position:relative}
+.route::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:6px;background:var(--ink)}
+.route li{position:relative;padding-right:10px}
+.route a{display:block;text-decoration:none;color:var(--ink)}
+.route .dot{position:relative;width:48px;height:48px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 20px "Red Hat Display",sans-serif}
+.route li.lead .dot{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.route b{display:block;font:700 16px/1.2 "Red Hat Display",sans-serif;margin-top:12px}
+.route span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.route a:hover b{text-decoration:underline}
+.route a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.station{border-top:1px solid var(--line)}
+.st-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:start}
+.st-num{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.st-num i{font:900 clamp(40px,5vw,64px)/1 "Red Hat Display",sans-serif;font-style:normal;color:var(--red)}
+.st-num span{font:700 13px "Red Hat Text";letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gtm{display:inline-block;background:#151515;color:#fff;font:700 13px "Red Hat Text";padding:4px 10px;margin-bottom:12px}
+.st-head figure{margin:0}
+.st-head figure img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.st-head figure figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid var(--redsolid);background:var(--soft);margin:18px 0}
+.sa div{padding:14px 16px}.sa div+div{border-left:1px solid var(--line)}
+.sa b{display:block;font:700 14px "Red Hat Display",sans-serif;margin-bottom:4px}.sa p{margin:0;font-size:14px}
+.sa div:last-child b{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+.tile{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:14px 16px;text-decoration:none;color:var(--ink);min-height:118px}
+.tile:hover{border-color:var(--redsolid)}.tile:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tile small{font:700 12px "Red Hat Text";letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.tile b{font:700 17px/1.25 "Red Hat Display",sans-serif}
+.tile span{font-size:14px;color:var(--muted)}
+.tile.first{border-top:4px solid var(--redsolid)}
+.tile.soon{border-style:dashed;background:var(--soft);cursor:default}
+.tile.soon small{color:var(--muted)}
+.obs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.obs li{border:1px solid var(--line);padding:4px 10px;font-size:14px;background:var(--card)}
+.obs li.hl{border-color:var(--redsolid);color:var(--red);font-weight:700}
+.alt{background:var(--soft)}
+.alt .tile{background:var(--bg)}
+.alt .sa{background:var(--bg)}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}
+.timeline div{border-left:4px solid var(--redsolid);padding:4px 0 4px 14px}
+.timeline b{display:block;font:700 16px "Red Hat Display",sans-serif}
+.timeline span{font-size:14px;color:var(--muted)}
+@media(max-width:1000px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.route::before{display:none}}
+@media(max-width:860px){.st-head{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Solutions Showcase</b><span>11 December 2026 · one route for account SAs through every site, page and artifact</span></div></header>
+<nav class="tabs nav" aria-label="Stations" style="position:sticky;top:0;z-index:5;background:#151515;border-bottom:4px solid #ee0000;padding-left:max(5vw,16px);padding-right:max(5vw,16px)"><div class="wrap" style="display:flex;overflow-x:auto;scrollbar-width:none">
+<a class="nl" href="#s1">1 · AI and forecasting</a>
+<a class="nl" href="#s2">2 · The science</a>
+<a class="nl" href="#s3">3 · Tax administration</a>
+<a class="nl" href="#s4">4 · The other accounts</a>
+<a class="nl" href="#s5">5 · Prove it</a>
+<a class="nl" href="#s6">6 · Take it with you</a>
+</div></nav>
+<style>.nl{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;min-height:48px;display:flex;align-items:center}.nl:hover{color:#fff;background:#292929}.nl:focus-visible{outline:2px solid #fff;outline-offset:-4px}</style>
+
+<main>
+<section class="band"><div class="wrap">
+<div class="eyebrow">For account SAs · Fed Civ, LEJ and Financials pods</div>
+<h1>Start with the forecast. Land on the platform.</h1>
+<p class="lead">Six stations in the order you run them with an account. Open with a forecast anyone can check, earn credibility with the science, land a mission use case such as tax administration, carry it to the other accounts, prove it on their platform, and leave the whole kit behind. Every link below is live.</p>
+<ol class="route">
+<li class="lead"><a href="#s1"><div class="dot">1</div><b>AI and forecasting</b><span>Not just weather: any observable</span></a></li>
+<li><a href="#s2"><div class="dot">2</div><b>The science of forecasting</b><span>Two kinds of AI, one platform</span></a></li>
+<li><a href="#s3"><div class="dot">3</div><b>Tax administration</b><span>Eight labs, one platform</span></a></li>
+<li><a href="#s4"><div class="dot">4</div><b>The other accounts</b><span>Fed Civ, LEJ, Financials</span></a></li>
+<li><a href="#s5"><div class="dot">5</div><b>Prove it on the platform</b><span>Laptop to OpenShift to edge</span></a></li>
+<li><a href="#s6"><div class="dot">6</div><b>Take it with you</b><span>One folder, no sign-in</span></a></li>
+</ol>
+<div class="timeline">
+<div><b>Open the door</b><span>Stations 1 and 2: a result they can check, and why it is real.</span></div>
+<div><b>Land the use case</b><span>Stations 3 and 4: their mission, their decision, their cost of doing nothing.</span></div>
+<div><b>Prove and expand</b><span>Stations 5 and 6: inside their walls, then left behind for the next room.</span></div>
+</div>
+</div></section>
+
+<section class="band station alt" id="s1"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>1</i><span>Station one</span></div>
+<span class="gtm">GTM step: open the door</span>
+<h2>AI and forecasting: not just weather, any observable</h2>
+<p class="lead">A forecast is a learned prediction of the next state of something you can observe and score. This season, open AI models put hurricane tracks closer three to four days out than the physics models agencies plan on. The same pattern applies to anything with a history and a decision attached: grid load, call volume, filing volume, commodity prices, and the weather that futures and derivatives are written on.</p>
+<ul class="obs" aria-label="Observables the same pattern covers">
+<li class="hl">Hurricane tracks</li><li>Rain and heat</li><li>Grid load</li><li>Contact-centre volume</li><li>Filing and payment volume</li><li>Commodity prices</li><li>Weather futures and derivatives</li>
+</ul>
+</div>
+<figure><img src="presentation/assets/hero-talk.svg" alt="The Forecasting the Storm talk on one page: six parts, the key number for each, and three things to remember." loading="lazy"><figcaption>Forecasting the storm, on one page.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>Learned models that predict an observable, scored against what actually happened, on a platform the agency runs.</p></div>
+<div><b>Why it matters</b><p>Every account makes costly decisions before it knows the outcome. A better forecast, earlier, is time and money.</p></div>
+<div><b>How an account SA shows the value</b><p>Replay a storm in the first meeting, then ask which observable drives their own decisions.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="landing.html"><small>Start here</small><b>Bite by bite</b><span>Who, what, why, how, the cost of doing nothing, and the five bites.</span></a>
+<a class="tile" href="showcase.html"><small>Takeaways</small><b>15 takeaways for ASAs</b><span>The evidence, the platform and the motion, with a line to say for each.</span></a>
+<a class="tile" href="presentation/slides.html"><small>Slides</small><b>Forecasting the storm</b><span>The full deck with presenter notes and pop-up demo links.</span></a>
+<a class="tile" href="demo/index.html"><small>Demo</small><b>Physics vs AI, live</b><span>All 12 hurricanes of 2026, every model scored against NHC.</span></a>
+<a class="tile" href="index.html"><small>Portal</small><b>The briefing site</b><span>Overview, Simon, Trudy and Vance, deck, laptop, OpenShift and federal tabs.</span></a>
+<a class="tile" href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/"><small>Case</small><b>Simon in Puerto Vallarta</b><span>What the city was told, and the track map.</span></a>
+<div class="tile soon"><small>Upcoming</small><b>Futures and derivatives</b><span>The same forecast-and-score pattern on a traded observable. No material yet.</span></div>
+</div>
+</div></section>
+
+<section class="band station" id="s2"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>2</i><span>Station two</span></div>
+<span class="gtm">GTM step: earn credibility</span>
+<h2>The science of weather forecasting</h2>
+<p class="lead">Why physics takes hours and AI takes minutes, what training creates and where the weights live, why AI wins on where a storm goes and loses on how strong it gets, and why a chat assistant is a different kind of AI from a forecast model. This is the station that makes a skeptical room trust station one.</p>
+</div>
+<figure><img src="presentation/assets/hero-two-ai.svg" alt="Two ways to forecast: physics solves the equations in thousands of steps over hours; AI recalls a learned 6-hour jump in minutes; training once creates a weights file; a graph network is not a chatbot." loading="lazy"><figcaption>Two ways to forecast, and what "AI" means here.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>The forecast chain, the learned models, a matter of scale, and forecast AI next to chat assistants.</p></div>
+<div><b>Why it matters</b><p>Technical buyers test the claim. Honest science, caveats included, is what earns the next meeting.</p></div>
+<div><b>How an account SA shows the value</b><p>Play the season simulation, then hand over the takeaways PDF.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="presentation/two-kinds-of-ai/index.html"><small>Talk</small><b>Will it rain tomorrow?</b><span>Two kinds of AI and one platform: twenty slides, about 26 minutes.</span></a>
+<a class="tile" href="presentation/two-kinds-of-ai/demo.html"><small>Demo</small><b>The season as a screen simulation</b><span>Eleven self-playing scenes, every pane labelled real, derived or scripted.</span></a>
+<a class="tile" href="presentation/two-kinds-of-ai/companion.html"><small>Note</small><b>The companion note</b><span>The talk in prose, one card per section, every figure full size.</span></a>
+<a class="tile" href="presentation/two-kinds-of-ai/takeaways.html"><small>Cards</small><b>The takeaways</b><span>One card per section; prints to PDF.</span></a>
+<a class="tile" href="docs/two-kinds-of-ai-takeaways.pdf"><small>PDF</small><b>Takeaways as a PDF</b><span>Three pages to leave behind.</span></a>
+<a class="tile" href="notebooks/explore.ipynb"><small>Notebook</small><b>Explore the verification</b><span>Slice the season's scores by storm, lead time or model.</span></a>
+</div>
+</div></section>
+
+<section class="band station alt" id="s3"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>3</i><span>Station three</span></div>
+<span class="gtm">GTM step: land the use case</span>
+<h2>Tax administration: Red Hat AI for Intelligent Tax Administration</h2>
+<p class="lead">The first full mission kit: eight labs that take a model from serving inside the agency's boundary, through tuning, filing-season scale, grounded answers, automation and the ISSO's checks, to one loop end to end. The forecasting stations set it up: filing relief and contact-centre surges follow the storms.</p>
+</div>
+<div class="tiles" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
+<a class="tile first" href="showcase/ai-asa-bscalio.261210/kit/index.html"><small>Deck</small><b>The interactive deck</b><span>Eighteen slides, eight virtual terminals, and a hands-free demo view.</span></a>
+<a class="tile" href="https://nommsweymx.github.io/redhat-ai-tax-labs/"><small>Site</small><b>The tax labs site</b><span>The kit as published on GitHub Pages.</span></a>
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/docs/index.html"><small>Docs</small><b>Documentation book</b><span>Event brief, AI fundamentals, one module per lab, facilitator guide.</span></a>
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/adventure.html"><small>Catalogue</small><b>Choose your own adventure</b><span>Six reading orders by job.</span></a>
+</div>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>A ready-to-run event kit for tax administration on OpenShift AI, RHEL and Ansible.</p></div>
+<div><b>Why it matters</b><p>It turns "AI platform" into eight concrete outcomes a tax agency already needs.</p></div>
+<div><b>How an account SA shows the value</b><p>Run the demo view in the room, then pick the two labs that match their roadmap.</p></div>
+</div>
+<div class="tiles">
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/index.html#labs"><small>Labs</small><b>Labs in the browser</b><span>Every lab as a virtual terminal. No cluster, GPU or credentials.</span></a>
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/index.html#demo"><small>Demo</small><b>Demo view</b><span>All eight labs, hands-free, for a projector or booth.</span></a>
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/presenter-notes.html"><small>Console</small><b>Presenter console</b><span>Talk track, planted questions and step cards.</span></a>
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/how-it-was-built.html"><small>Briefing</small><b>How it was built</b><span>The 15-minute methods briefing on the agentic toolchain.</span></a>
+<a class="tile" href="showcase/ai-asa-bscalio.261210/kit/docs/index.html#right-tool-right-scale"><small>Bridge</small><b>Right tool, right scale</b><span>What a hurricane season teaches the tax cases and the FinLEJ accounts.</span></a>
+</div>
+</div></section>
+
+<section class="band station" id="s4"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>4</i><span>Station four</span></div>
+<span class="gtm">GTM step: expand across the pods</span>
+<h2>The other accounts: Fed Civ, LEJ and Financials</h2>
+<p class="lead">One forecast service, every account that acts before landfall: FEMA staging, Bureau of Prisons evacuations, Coast Guard port conditions, IRS relief and staffing, and more. Each comes with a lead use case, a first bite and the cost of doing nothing. These are discovery ideas to test with each account.</p>
+</div>
+<figure><img src="presentation/assets/hero-accounts.svg" alt="One forecast service feeding the Fed Civ, LEJ and Financials pods, each with a lead use case, other agencies, a first bite and the cost of doing nothing." loading="lazy"><figcaption>Every account that acts before landfall.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>The same forecast service mapped to each pod's own decision: staging, evacuation, relief and staffing.</p></div>
+<div><b>Why it matters</b><p>One storm touches many agencies at once, so one platform conversation opens several accounts.</p></div>
+<div><b>How an account SA shows the value</b><p>Lead with the pod's use case, then put their own numbers into the cost-of-doing-nothing calculator.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="landing.html#fedciv"><small>Fed Civ</small><b>Stage the response</b><span>FEMA pre-positioning, HHS, DOE, DOT FAA.</span></a>
+<a class="tile" href="landing.html#lej"><small>LEJ</small><b>Move people in custody</b><span>BOP evacuations, Coast Guard, CBP, ICE, Marshals.</span></a>
+<a class="tile" href="landing.html#fin"><small>Financials</small><b>Relief and staffing first</b><span>IRS, Fiscal Service, Federal Reserve Banks, FDIC, SBA.</span></a>
+<a class="tile" href="landing.html#cost"><small>Value</small><b>Cost of doing nothing</b><span>Cost of a day × days of head start × storms per season.</span></a>
+<a class="tile" href="index.html#federal"><small>Federal</small><b>The federal value tab</b><span>DHS, IRS and the account SA playbook.</span></a>
+</div>
+</div></section>
+
+<section class="band station alt" id="s5"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>5</i><span>Station five</span></div>
+<span class="gtm">GTM step: prove it inside their walls</span>
+<h2>Prove it on the platform: laptop, OpenShift, edge</h2>
+<p class="lead">The same UBI container on a laptop with Podman, on OpenShift Local, then on the agency's own cluster from Git to a live Route in about five minutes. MicroShift keeps the forecast at the edge when links fail; Ansible bursts capacity when an advisory drops.</p>
+</div>
+<figure><img src="presentation/assets/hero-system.svg" alt="One forecast service in seven steps from observe to decide, with the Red Hat platform under every step and the five bites." loading="lazy"><figcaption>One forecast service, from satellite to decision.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>The forecast running on hardware and platforms the agency already owns, from a laptop to its cluster and edge sites.</p></div>
+<div><b>Why it matters</b><p>Agencies buy what they have seen run inside their own walls, under their own controls.</p></div>
+<div><b>How an account SA shows the value</b><p>Run the laptop demo live, then deploy from Git to their OpenShift and hand over the manifests.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="index.html#laptop"><small>Laptop</small><b>Run it on a laptop</b><span>RHEL, Podman, UBI 9, then OpenShift Local.</span></a>
+<a class="tile" href="index.html#openshift"><small>OpenShift</small><b>Git to a live URL</b><span>Six commands, any OpenShift 4.x cluster, no GPU.</span></a>
+<a class="tile" href="presentation/media/ai-weather-demo-walkthrough.mp4"><small>Video</small><b>Recorded walkthrough</b><span>The two-minute backup for the live demo.</span></a>
+<a class="tile" href="https://github.com/nommsweyMX/weather-ai/tree/main/deploy/openshift"><small>Code</small><b>The OpenShift manifests</b><span>ImageStream, BuildConfig, Deployment, Route, CronJob.</span></a>
+</div>
+</div></section>
+
+<section class="band station" id="s6"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>6</i><span>Station six</span></div>
+<span class="gtm">GTM step: leave it behind</span>
+<h2>Take it with you: one folder, no sign-in</h2>
+<p class="lead">The whole showcase as one folder that opens from disk with no account and no connection: the tax administration kit, the storm work and the Two kinds of AI talk behind one landing page. The .sh and .exe unpack it and open Chrome.</p>
+</div>
+<div class="tiles" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
+<a class="tile first" href="showcase/ai-asa-bscalio.261210/index.html"><small>Folder</small><b>The offline folder</b><span>Open the folder's landing page in the browser.</span></a>
+<a class="tile" href="https://github.com/nommsweyMX/weather-ai/tree/main/showcase"><small>Download</small><b>The folder, .sh and .exe</b><span>In the repository's showcase directory.</span></a>
+</div>
+</div>
+<div class="sa">
+<div><b>What it is</b><p>Every page, deck and demo in one folder that opens offline.</p></div>
+<div><b>Why it matters</b><p>The champion has to retell the story without you in the room.</p></div>
+<div><b>How an account SA shows the value</b><p>Leave the folder behind after the meeting and point them to the station that fits their next conversation.</p></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Next stations</h2>
+<p class="lead">Proposed stations with no material yet. They follow the same route: an observable, the decision it drives, and the platform that runs it.</p>
+<div class="tiles">
+<div class="tile soon"><small>Proposed</small><b>Energy and grid</b><span>Load and renewables forecasting for utilities and power marketing administrations.</span></div>
+<div class="tile soon"><small>Proposed</small><b>Public health surge</b><span>Case and hospital-demand forecasting for HHS and the VA.</span></div>
+<div class="tile soon"><small>Proposed</small><b>Financial markets supervision</b><span>Forecast-driven monitoring for the financial regulators.</span></div>
+</div>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Styled per the Red Hat brand standards for an internal briefing. Not affiliated with or endorsed by Red Hat, Inc. Weather material is not an official forecast: follow NHC, NWS, SMN-CONAGUA and local emergency managers. Agency use cases are discovery ideas. Sources: <a href="https://github.com/nommsweyMX/weather-ai">github.com/nommsweyMX/weather-ai</a>.</div></footer>
