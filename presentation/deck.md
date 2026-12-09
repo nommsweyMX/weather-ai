@@ -19,6 +19,10 @@ style: |
   img[alt~="center"] { display: block; margin: 0 auto; }
   section.hero{padding:30px 40px;display:flex;align-items:center;justify-content:center}
   section.hero img{max-width:100%;max-height:100%}
+  .launch { position: absolute; top: 10px; right: 40px; display: flex; gap: 8px; z-index: 5; }
+  .launch a { font: 700 13px "Red Hat Text", Helvetica, Arial, sans-serif; background: #EE0000; color: #fff !important; text-decoration: none; padding: 4px 12px; border-radius: 999px; }
+  section.lead .launch a { background: #fff; color: #151515 !important; }
+  section.hero .launch { top: 4px; }
   section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
 ---
 
@@ -39,6 +43,26 @@ Open with the spiral on screen and don't rush. One line: a hundred years ago for
 
 ---
 
+<!-- _class: small -->
+
+## Quick launch: every demo in this talk
+
+Each link opens in a new tab. The pill buttons at the top right of a slide open the demo that slide talks about.
+
+| Demo | What it shows | Open |
+|---|---|---|
+| Physics vs AI, live | All 12 hurricanes of 2026, every model scored against NHC | <a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank">Live demo ↗</a> |
+| Season as a screen simulation | Eleven self-playing scenes: terminal, chat assistant, cluster, judgement desk | <a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html" target="_blank">Season simulation ↗</a> |
+| Two kinds of AI and one platform | The companion talk: forecast models vs chat assistants, one platform | <a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/index.html" target="_blank">Talk ↗</a> · <a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/companion.html" target="_blank">Companion note ↗</a> |
+| Simon in Puerto Vallarta | NHC advisories, the city's view, and the track map | <a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/" target="_blank">Simon ↗</a> · <a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/" target="_blank">Map ↗</a> |
+| Laptop and OpenShift demos | Commands, the mock session, the six-command deploy | <a href="https://nommsweymx.github.io/weather-ai/index.html#laptop" target="_blank">Laptop ↗</a> · <a href="https://nommsweymx.github.io/weather-ai/index.html#openshift" target="_blank">OpenShift ↗</a> |
+| Recorded walkthrough | Two-minute backup if the network fails | <a href="https://nommsweymx.github.io/weather-ai/presentation/media/ai-weather-demo-walkthrough.mp4" target="_blank">Video ↗</a> |
+| Google DeepMind Weather Lab | WeatherNext Cyclones, live | <a href="https://deepmind.google.com/science/weatherlab" target="_blank">Weather Lab ↗</a> |
+| For account SAs | Bites, pod use cases, cost calculator, 15 takeaways | <a href="https://nommsweymx.github.io/weather-ai/landing.html#bites" target="_blank">Landing ↗</a> · <a href="https://nommsweymx.github.io/weather-ai/showcase.html" target="_blank">Showcase ↗</a> |
+
+
+---
+
 ## Case study · Hurricane Simon: Category 4, 65 miles off Cabo Corrientes
 
 ![bg right:45% fit](assets/simon_ir_loop.webp)
@@ -55,6 +79,8 @@ GOES-18 infrared, 20:00–00:00 UTC, 10 Oct 2026. White line: NHC advisory 14 tr
 Start with a real storm. Hurricane Simon on the night of 10 October, a Category 4 about 65 miles off Cabo Corrientes, moving north toward Banderas Bay. The loop is real GOES-18 infrared; the white line is the Hurricane Center's track. Here's the tension: the AI models and the physics models disagreed, in a very specific way. Hold that question; we come back to it with numbers, and with two more storms, Trudy and Vance. (About 45 seconds.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/" target="_blank" rel="noopener">Simon in Vallarta ↗</a><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/" target="_blank" rel="noopener">Simon map ↗</a></div>
+
 ---
 
 <!-- _class: hero -->
@@ -64,6 +90,8 @@ Start with a real storm. Hurricane Simon on the night of 10 October, a Category 
 <!--
 The whole talk on one page. Six stops: why forecasting changed, the record 2026 season, the three storms where AI saw the track days ahead, running it on a laptop, the platform, and the agencies beyond NOAA. Leave this up while you say where we are going. (About 30 seconds.)
 -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html" target="_blank" rel="noopener">Season simulation ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/index.html" target="_blank" rel="noopener">Two kinds of AI talk ↗</a></div>
 
 ---
 
@@ -140,6 +168,8 @@ The two models people mean when they say "the European" and "the American." Hold
 The two kinds of forecast on one picture. Same starting state from the observations. Physics grinds thousands of small steps on a supercomputer; AI makes 40 learned six-hour jumps on one GPU. The cost moved to training, which produces a weights file you can run anywhere. And it is not a chatbot: a graph network over the globe, not a language model. Use this as the anchor for the next three slides. (About 45 seconds.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/index.html" target="_blank" rel="noopener">Two kinds of AI talk ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/companion.html" target="_blank" rel="noopener">Companion note ↗</a></div>
+
 ---
 
 ## Why AI takes minutes and physics takes hours
@@ -163,6 +193,8 @@ The two kinds of forecast on one picture. Same starting state from the observati
 <!--
 Benedittu's question: why minutes, not hours? A physics model has to calculate its way forward: thousands of small time steps of a few minutes each, with all the physics, on millions of grid points, spread across thousands of supercomputer cores. An AI model doesn't calculate the physics. During training it looked at 40-plus years of reconstructed weather, ERA5, and learned what the atmosphere looks like six hours later. At run time it takes 40 jumps of six hours, and each jump is one pass through the network on one GPU. That's why it's minutes. But the cost moved: training took a week on 64 GPUs for AIFS, and every AI forecast still starts from the physics centre's analysis of the observations. And because it learned to minimise average error on coarse data, it smears the eyewall: track good, intensity weak. (About 1 minute 15.)
 -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/index.html" target="_blank" rel="noopener">Two kinds of AI talk ↗</a></div>
 
 ---
 
@@ -227,6 +259,8 @@ What's a weights file? Think of the code as the empty shape of the brain and the
 A small correction on vocabulary. These aren't LLMs. A graph neural network puts a mesh of points over the Earth; each point passes messages to its neighbours, like the atmosphere passing energy around, and after a few rounds you get the next six hours. AIFS uses a graph to get in and out and a transformer in the middle; Pangu is a vision transformer. What they share with an LLM is one idea: predict the next step, then repeat. An LLM's next step is a word; theirs is the weather six hours later. And they're tiny by comparison: tens to hundreds of millions of parameters, not billions. (About 1 minute.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/index.html" target="_blank" rel="noopener">Two kinds of AI talk ↗</a></div>
+
 ---
 
 ## The AI weather model family
@@ -281,6 +315,8 @@ AI isn't replacing physics. It runs **alongside** it, starting from the analyses
 
 <!-- _footer: "Sources: Google DeepMind blog (Jun 2025, Aug 2026); WeatherNext developer guide." -->
 
+<div class="launch"><a href="https://deepmind.google.com/science/weatherlab" target="_blank" rel="noopener">Weather Lab ↗</a></div>
+
 ---
 
 <!-- _class: lead -->
@@ -302,6 +338,8 @@ Every named storm, June to November, replayed from NOAA HAFS-A analyses on AWS o
 
 <!-- _footer: "Combined eastern and central Pacific. Source: NOAA season summary, 24 Nov 2026." -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html" target="_blank" rel="noopener">Season simulation ↗</a><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a></div>
+
 ---
 
 ## Hurricane Rachel: the eighth major hurricane, and a forecast that held
@@ -314,6 +352,8 @@ Every named storm, June to November, replayed from NOAA HAFS-A analyses on AWS o
 - Orange: Rachel's track. Cyan: one HAFS-A 5-day forecast per day, 28 Sep to 11 Oct
 
 <!-- _footer: "Storm facts: AP, Fox Weather, NHC advisory 36 (Sep–Oct 2026). Tracks: NOAA HAFS-A open data on AWS." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html" target="_blank" rel="noopener">Season simulation ↗</a></div>
 
 ---
 
@@ -361,6 +401,8 @@ Errors are the distance between the forecast and the observed centre at that lea
 This is the slide the brief asked for. Three storms, the same method each time. Read the AI column, then the physics column. Simon: 72 hours out, AIFS put the storm 34 km from where it really was; the physics models carried it north toward Nayarit, and HAFS-A took it inland. Trudy: four days out, NOAA's own AI model, AIGFS, was 20 km off; all three physics models were about 460 km off, lingering near the Guerrero and Michoacán coast. Vance: everyone was too far east, but AIFS was the least wrong, and it already leaned west hours before the Hurricane Center's discussion said the guidance had shifted west. (About 1 minute.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#cases" target="_blank" rel="noopener">Case study ↗</a><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a></div>
+
 ---
 
 <!-- _class: small -->
@@ -380,6 +422,8 @@ This is the slide the brief asked for. Three storms, the same method each time. 
 **The honest part:** AIFS forecast a 42 kt peak for a 134 kt storm. Sheltering was right; AI's value was **where**, not **how strong**.
 
 <!-- _footer: "Evacuations: Out & About Puerto Vallarta, 8 Oct 2026. Pass distance: the person's Simon · Puerto Vallarta page. Landfall details unconfirmed until NHC's Tropical Cyclone Report." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/" target="_blank" rel="noopener">Simon map ↗</a></div>
 
 ---
 
@@ -404,6 +448,8 @@ This is the slide the brief asked for. Three storms, the same method each time. 
 This is the view from the ground, from the vallarta-weather pages we built that weekend. On Saturday afternoon the official forecast brought a Category 4 onto the coast by Sunday noon and inland right over Banderas Bay by midnight, 20 km from the city. The probabilities were more cautious: 63% for tropical-storm winds, only 4% for hurricane-force. And the rain forecasts for one address ranged from 4 mm to 195 mm. Then Simon stalled offshore and drifted west. The map shows where each forecast said the centre would be at Sunday midnight.
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/" target="_blank" rel="noopener">Simon in Vallarta ↗</a><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/" target="_blank" rel="noopener">Simon map ↗</a></div>
+
 ---
 
 <!-- _class: small -->
@@ -425,6 +471,8 @@ Where each forecast put Simon at **12 Oct 06Z (Sunday midnight CST)**
 > **Why it matters:** 100 km decides whether a city of about 290,000 evacuates its coast or watches the storm pass. **SA move:** ask which line the customer's plan followed, and what it cost.
 
 <!-- _footer: "Official forecast: NHC advisory 14 via the vallarta-weather project. Model runs: weather-ai demo (10 Oct 12Z cycle). NHC's track is a blend of guidance, not a single model; AIFS and IFS share the same ECMWF starting data." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/map/" target="_blank" rel="noopener">Simon map ↗</a></div>
 
 ---
 
@@ -485,6 +533,8 @@ Four days out, the physics tracks pointed at the Guerrero and Michoacán coast a
 
 <!-- _footer: "NHC Trudy discussions 1 (13 Oct), 7 (14 Oct), 22 (18 Oct). Port closures after Trudy reported by Latin Times citing Vallarta Daily; not verified." -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a></div>
+
 ---
 
 <!-- _class: small -->
@@ -504,6 +554,8 @@ Four days out, the physics tracks pointed at the Guerrero and Michoacán coast a
 Fishing fleets were docked across Guerrero and Michoacán and hotel cancellations piled up while the track was still uncertain.
 
 <!-- _footer: "NHC Vance discussions 3, 15, 28. Impacts: Latin Times, 24 Oct 2026 (journalist description, no figures). Intensity sources disagree (AccuWeather: briefly major; NHC discussion 15: 80 kt)." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a></div>
 
 ---
 
@@ -528,6 +580,8 @@ Fishing fleets were docked across Guerrero and Michoacán and hotel cancellation
 Land it. Why a better track matters for life, property and commerce, the four numbers to ask every account for, and the one sum to start with: cost of one day, times days of head start, times storms per season. Their numbers, ranges not points. (About 45 seconds.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/landing.html#cost" target="_blank" rel="noopener">Cost calculator ↗</a></div>
+
 ---
 
 ## What a day of warning is worth
@@ -545,6 +599,8 @@ Land it. Why a better track matters for life, property and commerce, the four nu
 > **What it is:** published economics of forecast skill. **Why it matters:** it turns "better model" into budget language. **How an SA shows the value:** pick one decision the customer makes every storm (a port closure, a convoy, a call-centre surge), cost one day of it, and multiply by the days the AI head start would have saved.
 
 <!-- _footer: "The “$1 million per mile of coast” evacuation rule of thumb is widely quoted but critiqued as an underestimate (Pielke, 2005). Use the ranges, not a single number." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/landing.html#cost" target="_blank" rel="noopener">Cost calculator ↗</a></div>
 
 ---
 
@@ -594,6 +650,8 @@ oc new-project wx-demo && oc apply -k deploy/openshift && oc start-build wx-demo
 
 <!-- _footer: "Commands: weather-ai README; huggingface/AIFS-single-2.0-on-all-GPUs README; Red Hat OpenShift Local 2.44 docs. The weather-ai demo branch must be merged to main before the OpenShift build." -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#laptop" target="_blank" rel="noopener">Laptop demo ↗</a></div>
+
 ---
 
 ## Mock session recording
@@ -603,6 +661,8 @@ oc new-project wx-demo && oc apply -k deploy/openshift && oc start-build wx-demo
 Mock recording: commands are real; output is shortened and illustrative. The Trudy numbers are the demo's real verification. Also in `assets/laptop-session.cast` (asciinema) and `.mp4`.
 
 > **What it is:** a forecast-and-verify workflow that fits in a backpack, built on RHEL, Podman, UBI and OpenShift Local. **Why it matters:** an analyst, a state emergency office or a ship can rerun the comparison without waiting for an HPC allocation. **How an SA shows the value:** run steps 1 and 3 live in the meeting, on your own laptop, for the customer's region; the same container then moves to their cluster unchanged.
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#laptop" target="_blank" rel="noopener">Laptop demo ↗</a></div>
 
 ---
 
@@ -616,6 +676,8 @@ Mock recording: commands are real; output is shortened and illustrative. The Tru
 Both run on AMD64, Intel 64 and Apple silicon. Needs a free Red Hat Developer account and a pull secret from console.redhat.com. Podman Desktop has an OpenShift Local extension; run `crc setup` once from the shell first.
 
 <!-- _footer: "Red Hat OpenShift Local 2.44 Getting Started Guide; Red Hat Developer, “How to run MicroShift with OpenShift Local and Podman Desktop” (Mar 2025)." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#openshift" target="_blank" rel="noopener">OpenShift demo ↗</a></div>
 
 ---
 
@@ -636,6 +698,8 @@ The edge now goes to whoever can retrain, correct, ensemble and ship models fast
 <!--
 The whole system on one picture. Seven steps from satellite to decision; in step 4, AI and physics run side by side and get scored on the same storms. Under every step, the same Red Hat platform. Along the bottom, the five bites, and which part of the system each one proves. (About 45 seconds.)
 -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a><a href="https://nommsweymx.github.io/weather-ai/landing.html#bites" target="_blank" rel="noopener">Bite by bite ↗</a></div>
 
 ---
 
@@ -720,6 +784,8 @@ The subscription buys security patches, a supported lifecycle, certified GPU dri
 The demo on one picture. Open data in, every model through the same tracker, scored against NHC fixes, and the same container on a laptop, OpenShift Local and a cluster. Then switch to the live demo. (About 30 seconds.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html" target="_blank" rel="noopener">Season simulation ↗</a></div>
+
 ---
 
 ## Live demo: physics vs AI on all 12 hurricanes of 2026
@@ -736,6 +802,8 @@ The demo on one picture. Open data in, every model through the same tracker, sco
 6. **How it runs:** the same container on a laptop and on OpenShift
 
 <!-- _footer: "Repo: github.com/nommsweyMX/weather-ai. Results 20 Jul–28 Oct 2026, 145 homogeneous cases. Not an official forecast." -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Live demo ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html" target="_blank" rel="noopener">Season simulation ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/media/ai-weather-demo-walkthrough.mp4" target="_blank" rel="noopener">Walkthrough video ↗</a></div>
 
 ---
 
@@ -759,6 +827,8 @@ oc create job refresh-now --from=cronjob/wx-refresh       # 4 · optional: refre
 | Service, Route | HTTPS URL with edge TLS | None |
 
 About 5 minutes to build and roll out; 30 to 60 minutes for a first full refresh (about 20 GB). The BuildConfig builds `main`: merge the demo branch first.
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#openshift" target="_blank" rel="noopener">OpenShift demo ↗</a></div>
 
 ---
 
@@ -808,6 +878,8 @@ The demo itself needs no GPU.
 Beyond NOAA. One forecast service, three pods: Fed Civ stages the response, LEJ moves people in custody, Financials gets relief and staffing ready. Each has a lead use case, a first bite and a cost of doing nothing. Discovery ideas, not claims. (About 45 seconds.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/landing.html#fedciv" target="_blank" rel="noopener">Pod use cases ↗</a><a href="https://nommsweymx.github.io/weather-ai/index.html#federal" target="_blank" rel="noopener">Federal value ↗</a></div>
+
 ---
 
 ## The federal map: who acts on a forecast, and what earlier certainty buys
@@ -822,6 +894,8 @@ Beyond NOAA. One forecast service, three pods: Fed Civ stages the response, LEJ 
 | **Treasury · IRS** | Disaster filing relief, contact-centre and campus continuity | Plan staffing and relief notices before landfall | Same platform for forecasting demand and the tax AI they already run |
 | **DoD** | Sortie ships and aircraft from threatened bases | Fewer unnecessary sorties | Air-gapped and tactical edge OpenShift |
 | **USDA, DOE, HHS, VA, USACE** | Crops, grid, hospitals, dams and levees | Earlier, more local action | One model-serving pattern reused across missions |
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#federal" target="_blank" rel="noopener">Federal value ↗</a><a href="https://nommsweymx.github.io/weather-ai/landing.html#fedciv" target="_blank" rel="noopener">Pod use cases ↗</a></div>
 
 ---
 
@@ -861,6 +935,8 @@ Beyond NOAA. One forecast service, three pods: Fed Civ stages the response, LEJ 
 Bite by bite. Five steps from a one-hour replay to a forecast service; each leaves proof, has an exit and lands value. No procurement until bite four. (About 45 seconds.)
 -->
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/landing.html#bites" target="_blank" rel="noopener">Bite by bite ↗</a></div>
+
 ---
 
 ## The account SA playbook
@@ -875,6 +951,8 @@ Bite by bite. Five steps from a one-hour replay to a forecast service; each leav
 
 > **What it is:** the motion that turns a weather demo into an account plan. **Why it matters:** every federal agency in the map has a storm-season decision and a platform team. **How an SA shows the value:** leave each meeting with a cost per day of delay, signed off by the person who owns the decision.
 
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/landing.html#bites" target="_blank" rel="noopener">Bite by bite ↗</a><a href="https://nommsweymx.github.io/weather-ai/showcase.html" target="_blank" rel="noopener">Solution Showcase ↗</a></div>
+
 ---
 
 ## Recorded walkthrough: two minutes, backup for the live demo
@@ -882,6 +960,8 @@ Bite by bite. Five steps from a one-hour replay to a forecast service; each leav
 <video src="media/ai-weather-demo-walkthrough.mp4" controls muted playsinline width="720"></video>
 
 Silent walkthrough ([media/ai-weather-demo-walkthrough.mp4](media/ai-weather-demo-walkthrough.mp4)). It covers GraphCast's internals, Weather Lab, the Open-Meteo call, the 2026 storm replay, Rachel, track skill, Simon, the architecture, ingest and edge, Red Hat building blocks and pricing.
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/media/ai-weather-demo-walkthrough.mp4" target="_blank" rel="noopener">Walkthrough video ↗</a></div>
 
 ---
 
@@ -894,6 +974,8 @@ Silent walkthrough ([media/ai-weather-demo-walkthrough.mp4](media/ai-weather-dem
 <!--
 The Solution Showcase: fifteen takeaways in three columns, the evidence, the platform and the motion, each with the line to say. Leave it up for questions. (About 30 seconds.)
 -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/showcase.html" target="_blank" rel="noopener">Solution Showcase ↗</a></div>
 
 ---
 
@@ -908,3 +990,5 @@ The Solution Showcase: fifteen takeaways in three columns, the evidence, the pla
 <!--
 Close with three points. If asked about risk: name the concentration risk of relying on one vendor's model, AI's weakness on intensity and record extremes, and that these are research comparisons, not official verification.
 -->
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/showcase.html" target="_blank" rel="noopener">Solution Showcase ↗</a></div>
