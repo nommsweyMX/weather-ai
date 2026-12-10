@@ -505,6 +505,7 @@ The failure mode: letting the knowledge rung invent the information rung.
 | 5 | OpenShift in six commands | Live or recording | <a href="https://nommsweymx.github.io/weather-ai/index.html#openshift" target="_blank">OpenShift ↗</a> |
 | 6 | Two kinds of AI: companion note, every source | Read | <a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/companion.html" target="_blank">Companion ↗</a> |
 | 7 | Accounts: bites, pod use cases, cost of doing nothing | Read | <a href="https://nommsweymx.github.io/weather-ai/landing.html#bites" target="_blank">Landing ↗</a> |
+| All | This deck as PowerPoint · the ten hero graphics alone | Download | <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/right-tool-20.pptx">Deck .pptx ↗</a> · <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/hero-graphics.pptx">Heroes .pptx ↗</a> |
 | Backup | Two-minute recorded walkthrough if the network fails | Recording | <a href="https://nommsweymx.github.io/weather-ai/presentation/media/ai-weather-demo-walkthrough.mp4" target="_blank">Video ↗</a> |
 
 # Questions?
@@ -516,6 +517,116 @@ The failure mode: letting the knowledge rung invent the information rung.
 <!-- _class: lead -->
 
 # Appendix · backup
+
+---
+
+<!-- _class: lead -->
+
+# Appendix · the hero graphics
+
+## Ten full-slide graphics, one per slide, for reuse in any deck
+
+> Download this deck as PowerPoint: <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/right-tool-20.pptx">right-tool-20.pptx</a> · the hero graphics alone: <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/hero-graphics.pptx">hero-graphics.pptx</a>
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-route20.svg)
+
+<!--
+Hero 1 of 10 · hero-route20.svg · This talk on one page: eight stops, the clock, the demos.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-two-ai.svg)
+
+<!--
+Hero 2 of 10 · hero-two-ai.svg · Two ways to forecast: physics solves the equations, AI recalls a learned jump.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-scale.svg)
+
+<!--
+Hero 3 of 10 · hero-scale.svg · Scale picks the tool, in the sky and in the data centre.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-accounts.svg)
+
+<!--
+Hero 4 of 10 · hero-accounts.svg · One forecast service, every account that acts before landfall (discovery ideas).
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-talk.svg)
+
+<!--
+Hero 5 of 10 · hero-talk.svg · The long talk, Forecasting the storm, on one page.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-value.svg)
+
+<!--
+Hero 6 of 10 · hero-value.svg · Land it: what a better track is worth.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-system.svg)
+
+<!--
+Hero 7 of 10 · hero-system.svg · One forecast service, from satellite to decision, with the Red Hat platform under it.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-demo.svg)
+
+<!--
+Hero 8 of 10 · hero-demo.svg · The demo, on one page.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-bites.svg)
+
+<!--
+Hero 9 of 10 · hero-bites.svg · Bite by bite: the five-step adoption path.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-showcase.svg)
+
+<!--
+Hero 10 of 10 · hero-showcase.svg · Solution Showcase: 15 takeaways.
+-->
 
 ---
 
