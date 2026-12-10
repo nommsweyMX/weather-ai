@@ -1,7 +1,7 @@
 ---
 marp: true
 title: Hero graphics
-description: The ten full-slide hero graphics of the weather-ai talks, one per slide.
+description: The twelve full-slide hero graphics of the weather-ai talks, one per slide.
 paginate: true
 size: 16:9
 style: |
@@ -59,6 +59,26 @@ hero-two-ai.svg · Two ways to forecast: physics solves the equations, AI recall
 
 <!--
 hero-scale.svg · Scale picks the tool, in the sky and in the data centre.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-eyewall.svg)
+
+<!--
+hero-eyewall.svg · The grid window: why AI sees where, but not how strong (animated).
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-zoomout.svg)
+
+<!--
+hero-zoomout.svg · Zoom out: one platform from the edge to the cloud (animated).
 -->
 
 ---
