@@ -187,9 +187,14 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   **Connect a model** sends the same tools to any OpenAI-compatible endpoint with tool calling:
   Ollama (`OLLAMA_ORIGINS="*" ollama serve`) or RamaLama (`ramalama serve`) on a laptop, or vLLM
   behind Models-as-a-Service on OpenShift AI. URL options: `?mode=llm`, `?tools=off`, `?q=...`.
-- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the ten hero graphics one per
+- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the twelve hero graphics one per
   slide): `CHROME_PATH=<chromium> marp --html --allow-local-files --pptx deck.md -o right-tool-20.pptx`.
   Marp writes each slide as a picture with the presenter notes attached, so text is not editable.
+- `tools/build-animated-heroes.py` writes the two animated graphics (SMIL inside the SVG, so they play
+  wherever the SVG is shown in a browser, with no script) and a still copy of each for PowerPoint:
+  `hero-eyewall.svg`, the grid window (an idealized 134 kt vortex averaged over 28, 13, 9 and 2 km
+  grid boxes: an illustration, not model output), and `hero-zoomout.svg`, from the two kinds of AI out
+  to Red Hat at the edge, data centre and cloud. The .pptx builds swap in the `-still` files.
 - `tools/build-right-tool-heroes.py` writes the two new full-slide graphics,
   `presentation/assets/hero-route20.svg` and `hero-scale.svg`.
 
