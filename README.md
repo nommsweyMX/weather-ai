@@ -172,6 +172,24 @@ gateway with identity, token quotas and showback.
 - Every number on the season slide comes from `demo/data/season.js`; every federal or product
   claim carries the page it was read from and the date.
 
+## Right tool, right time: the 20-minute talk
+
+`presentation/right-tool-20/` holds a 20-minute cut in eight stops: the two kinds of AI, a demo of
+the forecast AI (season replay), chat assistant examples (season simulation scenes 6 to 8), the chat
+assistant with the data loaded, the laptop and edge footprints, how scale picks the tool and the
+platform, other territories (discovery ideas) and five takeaways. Each slide carries its clock.
+
+- `deck.md` (Marp, source of truth) and `slides.html` (`marp --html deck.md -o slides.html`).
+- `chat.html`, **Ask the season**: a chat assistant over `demo/data/season.js` with five tools
+  (`list_storms`, `season_scorecard`, `storm_scorecard`, `forecast_guidance`, `closest_approach`,
+  the last two ported from `tools/ask.py`) and a tool-trace pane. The default answerer is a keyword
+  router with fixed templates and no language model, so it works offline and cannot invent a number.
+  **Connect a model** sends the same tools to any OpenAI-compatible endpoint with tool calling:
+  Ollama (`OLLAMA_ORIGINS="*" ollama serve`) or RamaLama (`ramalama serve`) on a laptop, or vLLM
+  behind Models-as-a-Service on OpenShift AI. URL options: `?mode=llm`, `?tools=off`, `?q=...`.
+- `tools/build-right-tool-heroes.py` writes the two new full-slide graphics,
+  `presentation/assets/hero-route20.svg` and `hero-scale.svg`.
+
 ## AI Solution Showcase: the offline folder
 
 `showcase/ai-asa-bscalio.261210/` is the whole set as one folder that opens from disk with no
