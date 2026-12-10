@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Right Tool, Right Time: Solution Architect Briefing &amp; Live Weather-AI Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E293B;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 380px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+    }
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      max-height: 360px;
+    }
+    @media (min-width: 768px) {
+      .sim-canvas-wrap {
+        height: 330px;
+      }
+    }
+    .talk-track-box {
+      border-left: 4px solid #0F766E;
+      background: linear-gradient(to right, #F0FDFA, #FFFFFF);
+    }
+    body.hide-talk-track .talk-track-box {
+      display: none;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
+<!-- Chosen Palette: Warm Alabaster & Oceanic Slate (Warm Alabaster #FAF9F6 background, Crisp White #FFFFFF cards, Deep Slate #1E293B primary text, Oceanic Teal #0F766E primary accent, Amber #D97706 and Crimson #DC2626 secondary hazard and anti-pattern accents) -->
+<!-- Application Structure Plan: Structured as a 5-Act Solution Architect (SA) Briefing & Live Interactive Demo Workstation. Each Act pairs a toggleable Speaker Talk Track (with pacing cues, customer framing, and live demo instructions) with interactive visual diagnostics grounded in the Hurricane Simon (Puerto Vallarta, Oct 2026) weather-ai case study. Act 1 establishes the "Right Tool, Right Time" thesis and compares 4 computational paradigms; Act 2 proves the synoptic-vs.-mesoscale split empirically via filterable Chart.js benchmarks; Act 3 lets SAs manipulate a live Nyquist-Shannon & MSE Double-Penalty Canvas simulator to see why Foundation AI blurs tail risks; Act 4 introduces compound Physics-ML architectures (AIFS-TC, PINNs, Neural ODEs) plus an interactive SA Workload Router; Act 5 demonstrates "last-mile" risk UX using an interactive Banderas Bay / Sierra Madre spatial hazard canvas. -->
+<!-- Visualization & Content Choices: 1. Grouped Horizontal Bar Chart (Chart.js Canvas) comparing 72h Track Error (nm) and Intensity Error (kt) across 8 dynamical, pure AI, and hybrid models; 2. Pareto Frontier Scatter Plot (Chart.js Canvas) mapping Track vs. Intensity trade-offs; 3. Interactive Nyquist Sampling & MSE Smoothing Eyewall Simulator (HTML5 Canvas) dynamically plotting wind speed vs. radial distance under user-controlled grid spacing and spatial hedging; 4. Subsurface Ocean Heat Content (D26 > 100m) Thermal Profile Chart (Chart.js Canvas); 5. Interactive Banderas Bay & Sierra Madre Orographic Hazard Canvas (HTML5 Canvas) contrasting the legacy NHC 67% cone with true asymmetric wind/rainfall swaths and 2026 impact-based reforms. Confirmed NO SVG and NO Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-800 text-white text-lg font-bold shadow-xs">🧭</span>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Account Solution Architect Enablement • Live Briefing &amp; Demo</div>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 leading-tight">Right Tool, Right Time: Lessons from Hurricane Simon &amp; Weather-AI</h1>
+        </div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        <a href="#act-1" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:border-teal-700 hover:text-teal-800 transition">Act 1: Thesis</a>
+        <a href="#act-2" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:border-teal-700 hover:text-teal-800 transition">Act 2: Benchmark</a>
+        <a href="#act-3" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:border-teal-700 hover:text-teal-800 transition">Act 3: AI Blind Spot</a>
+        <a href="#act-4" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:border-teal-700 hover:text-teal-800 transition">Act 4: Hybrid Stack</a>
+        <a href="#act-5" class="px-2.5 py-1.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:border-teal-700 hover:text-teal-800 transition">Act 5: Last-Mile UX</a>
+        <button id="toggle-talk-btn" class="ml-1 px-3 py-1.5 rounded-md bg-teal-800 text-white hover:bg-teal-900 transition cursor-pointer" title="Toggle Speaker Script Visibility">🎙️ Talk Track: ON</button>
+        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-md bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer" title="Print or Export PDF Deck">🖨️ Handout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <section id="act-1" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 border-b border-slate-100 pb-6">
+        <div class="max-w-3xl space-y-2.5">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-bold">
+            <span>ACT 1 • 00:00–06:00</span>
+            <span>•</span>
+            <span>Case Study Anchor: Category 4 Hurricane Simon (Puerto Vallarta, Oct 2026)</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Why "One Foundation Model for Everything" Fails in Production—and How Solution Architects Win with Purpose-Built Composition
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Enterprise buyers routinely ask us to replace deterministic domain engines with a single monolithic AI foundation model. In October 2026, Category 4 Hurricane Simon tested that exact assumption off Puerto Vallarta and Banderas Bay, Mexico. Pure AI crushed 72-hour spatial steering at a fraction of HPC cost, yet suffered a catastrophic <strong>-29 to -35 knot intensity blind spot</strong> during Rapid Intensification. This live walkthrough equips Account Solution Architects with a concrete proof point for architectural fit-for-purpose.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:min-w-[330px]">
+          <div class="p-3.5 rounded-xl bg-[#FAF9F6] border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Synoptic Steering Win</div>
+            <div class="text-2xl font-extrabold text-teal-800 mt-0.5">38.0 nm</div>
+            <div class="text-xs text-slate-600 mt-1">AIFS / GraphCast track error (&lt;60s on 1 GPU)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF9F6] border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Inner-Core Physics Win</div>
+            <div class="text-2xl font-extrabold text-amber-700 mt-0.5">7.8 kt</div>
+            <div class="text-xs text-slate-600 mt-1">HAFS-B 1.8 km nest intensity error</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF9F6] border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Hybrid Agentic Fix</div>
+            <div class="text-2xl font-extrabold text-teal-800 mt-0.5">-29 → -2 kt</div>
+            <div class="text-xs text-slate-600 mt-1">AIFS-TC 3D CNN + GBDT bias correction</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FAF9F6] border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Last-Mile UX Gap</div>
+            <div class="text-2xl font-extrabold text-red-700 mt-0.5">33.3%</div>
+            <div class="text-xs text-slate-600 mt-1">Storm centers exit legacy 67% error cones</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="talk-track-box rounded-r-xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">🎙️ SA Talk Track • Framing the Customer Conversation</span>
+          <span class="text-xs font-semibold text-teal-800">Key Takeaway: Avoid the "AI Hammer" Anti-Pattern</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          "When a customer says, <em>'Can we just replace our legacy simulation pipeline with a foundation AI model?'</em>, our job as Solution Architects isn't to say yes or no—it's to decompose the workload by physics, latency, and tail-risk tolerance. Look at Hurricane Simon in Puerto Vallarta: if you used only a pure AI foundation model, you knew exactly where the storm was going 72 hours out, but you told the city a Category 4 monster was a Category 1 tropical storm. Conversely, if you relied solely on legacy global physics, your track error was 63% worse. Real architectural value comes from composing the right tool at each stage of the decision pipeline."
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Four Architectural Paradigms Compared (Compute, Latency &amp; Domain Fit)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-[#FAF9F6] border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-bold">1. Global NWP</span>
+              <span class="text-xs font-mono text-slate-500">9–13 km</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">ECMWF HRES / NOAA GFS</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Full Navier-Stokes PDE integration on supercomputers. Reliable synoptic baseline, but grid spacing blurs convective eyewall bursts.</p>
+            <div class="pt-2 border-t border-slate-200 text-[11px] font-semibold text-slate-700">Best For: Multi-day global baseline &amp; data assimilation</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[11px] font-bold">2. High-Res NWP</span>
+              <span class="text-xs font-mono text-amber-800">1.8 km Nest</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">NOAA HAFS-A / HAFS-B</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Convection-permitting moving nests coupled with subsurface ocean heat content. Heavy HPC cost, unmatched thermodynamic fidelity.</p>
+            <div class="pt-2 border-t border-amber-200 text-[11px] font-semibold text-amber-900">Best For: Tactical tail-risk &amp; Rapid Intensification (7.8 kt err)</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-red-50/50 border border-red-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-red-100 text-red-900 text-[11px] font-bold">3. Pure Foundation AI</span>
+              <span class="text-xs font-mono text-red-800">0.25° (31 km)</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">GraphCast / AIFS / Pangu</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">GNNs &amp; 3D Vision Transformers trained on ERA5. Runs in &lt;60s on 1 GPU with 38 nm track skill, but MSE loss flattens extreme winds.</p>
+            <div class="pt-2 border-t border-red-200 text-[11px] font-semibold text-red-900">Best For: Rapid ensemble steering &amp; large-scale routing</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-teal-800 text-white text-[11px] font-bold">4. Hybrid Physics-ML</span>
+              <span class="text-xs font-mono text-teal-900">0.25° + 3D CNN</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">ECMWF AIFS-TC / PINNs</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Combines Foundation AI synoptic fields with storm-centered 3D CNNs, GBDTs, and PDE conservation constraints.</p>
+            <div class="pt-2 border-t border-teal-200 text-[11px] font-semibold text-teal-900">Best For: Production enterprise SLA (38 nm + 10.2 kt)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="act-2" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-800">ACT 2 • 06:00–15:00 • Empirical Benchmark Verification</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Live Demo 1: Proving the Pareto Frontier on Hurricane Simon (Puerto Vallarta, Oct 11, 2026)</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Filter across all eight operational and experimental systems initialized 72 hours prior to Hurricane Simon’s peak off Banderas Bay. Use the interactive charts and clickable model table to show stakeholders how Pure AI and High-Res Dynamical models occupy opposite ends of the error spectrum—and how Hybrid AIFS-TC breaks through the Pareto frontier.
+        </p>
+      </div>
+
+      <div class="talk-track-box rounded-r-xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">🎙️ SA Talk Track • Live Chart Walkthrough</span>
+          <span class="text-xs font-semibold text-teal-800">Demo Cue: Toggle "Pure AI" vs. "High-Res Dynamical"</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          "Watch what happens on the scatter plot on the right. Every SA knows customers want to sit in the bottom-left corner—low spatial error and low magnitude error. If I filter to <strong>Pure AI</strong>, GraphCast, Pangu, and AIFS sit far to the left at 38 to 41 nautical miles—they nailed the steering ridge that kept Simon's eye just offshore near Cabo Corrientes. But look at the Y-axis: 29 to 35 knots of intensity error! Now switch to <strong>High-Res Dynamical</strong>: HAFS-B drops intensity error down to 7.8 knots, capturing the Category 4 pressure drop, but at 51 nautical miles of track error. Click <strong>AIFS-TC</strong> in the table below to see how an agentic post-processing layer captures both."
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div class="flex flex-wrap items-center gap-2" id="model-filter-group">
+          <button data-filter="ALL" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-800 text-white shadow-xs cursor-pointer transition">All Models (8)</button>
+          <button data-filter="High-Res Dynamical" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">High-Res Dynamical (2)</button>
+          <button data-filter="Global Dynamical" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Global Dynamical (2)</button>
+          <button data-filter="Pure AI" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Pure AI (3)</button>
+          <button data-filter="Corrected AI" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Hybrid / Corrected AI (1)</button>
+        </div>
+        <div class="text-xs text-slate-500 font-medium">Click any point or table row to inspect architecture details</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-[#FAF9F6] rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-slate-900">72-Hour Track Error (nm) vs. Intensity Error (kt)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Comparing spatial trajectory accuracy against inner-core maximum sustained wind error.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="verificationBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-[#FAF9F6] rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+          <div class="mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Architectural Trade-Off Space (Optimal = Bottom-Left)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Visualizing the Pareto frontier between synoptic steering and mesoscale thermodynamics.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="tradeoffScatterChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 pt-2">
+        <div class="xl:col-span-2 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Model</th>
+                <th class="py-3 px-4 font-bold">Paradigm</th>
+                <th class="py-3 px-4 font-bold text-right">Track (nm)</th>
+                <th class="py-3 px-4 font-bold text-right">Wind (kt)</th>
+                <th class="py-3 px-4 font-bold">SA Takeaway</th>
+              </tr>
+            </thead>
+            <tbody id="verification-table-body" class="divide-y divide-slate-200 bg-white">
+            </tbody>
+          </table>
+        </div>
+
+        <div id="model-inspector-card" class="rounded-xl border border-teal-200 bg-teal-50/40 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="inspector-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-800 text-white">Corrected AI</span>
+              <span class="text-xs font-semibold text-slate-500">Architecture Inspector</span>
+            </div>
+            <h4 id="inspector-title" class="text-lg font-extrabold text-slate-900">AIFS-TC (ECMWF Post-Processed)</h4>
+            <div class="grid grid-cols-2 gap-3 my-4">
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">72h Track Error</div>
+                <div id="inspector-track" class="text-xl font-extrabold text-teal-800">38.0 nm</div>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">72h Intensity Error</div>
+                <div id="inspector-intensity" class="text-xl font-extrabold text-teal-800">10.2 kt</div>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p><strong>Observed Behavior:</strong> <span id="inspector-tendency">Matched HAFS-level intensity dynamics while retaining the superior AIFS track skill via ML post-processing.</span></p>
+              <p><strong>Under the Hood:</strong> <span id="inspector-mechanism">Anchors on global AIFS 0.25° synoptic fields and applies gradient-boosted decision trees plus a 3D storm-centered CNN trained with heavy weighting on Rapid Intensification cases, cutting wind bias from -29 kt to -2 kt.</span></p>
+            </div>
+          </div>
+          <div id="inspector-sa-lesson" class="mt-4 pt-3 border-t border-teal-200/70 text-xs text-teal-950 font-semibold">
+            SA Pattern: Foundation Model Backbone + Domain-Specific Tail-Risk Guardrail Model.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="act-3" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-800">ACT 3 • 15:00–25:00 • Root-Cause Mathematical &amp; Physical Diagnostics</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Live Demo 2: Why Foundation AI Smooths Tail Risks (Nyquist Limits, MSE Hedging &amp; Boundary Conditions)</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Solution Architects earn deep technical credibility when they can explain <em>why</em> an AI model fails mathematically rather than treating it as a black box. Adjust the sliders in the simulator below to demonstrate how <strong>0.25° (31 km) training grids</strong> violate the Nyquist-Shannon sampling theorem for a 24 km eyewall, and how <strong>Mean Squared Error (MSE) loss</strong> forces spatial averaging to avoid double penalties.
+        </p>
+      </div>
+
+      <div class="talk-track-box rounded-r-xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">🎙️ SA Talk Track • Explaining AI Failure Modes to Technical Buyers</span>
+          <span class="text-xs font-semibold text-teal-800">Demo Cue: Drag Grid Spacing from 1.8 km to 31 km</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          "This interactive simulator is our favorite tool for explaining AI tail-risk blindness in any industry—whether meteorology, energy grid load, or supply chain spikes. Hurricane Simon had a tight 24-kilometer Radius of Maximum Winds spinning at 135 knots. By the Nyquist-Shannon theorem, a 31-kilometer ERA5 grid cell cannot resolve any wave shorter than 62 kilometers! Worse, because neural networks are trained with MSE loss, predicting a sharp spike that is off by 50 kilometers gets penalized twice—once for missing the true peak, and once for creating a false peak nearby. So the neural network hedges by flattening a 135-knot Category 4 hurricane into a broad 79-knot Category 1 smear."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-[#FAF9F6] rounded-xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Interactive Eyewall Nyquist &amp; MSE Double-Penalty Simulator</h3>
+              <p class="text-xs text-slate-600">Test presets or drag sliders to watch resolution and MSE spatial hedging collapse peak wind gradients.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applySimPreset(2, 5)" class="px-2.5 py-1 rounded bg-amber-100 text-amber-950 text-[11px] font-bold hover:bg-amber-200 cursor-pointer">HAFS-B (1.8 km)</button>
+              <button type="button" onclick="applySimPreset(9, 18)" class="px-2.5 py-1 rounded bg-teal-100 text-teal-950 text-[11px] font-bold hover:bg-teal-200 cursor-pointer">Hybrid 9 km</button>
+              <button type="button" onclick="applySimPreset(31, 45)" class="px-2.5 py-1 rounded bg-red-100 text-red-950 text-[11px] font-bold hover:bg-red-200 cursor-pointer">GraphCast (31 km)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-4 rounded-lg border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>Grid Spacing (Δx)</span>
+                <span id="grid-res-label" class="text-teal-800">31 km (ERA5 / GraphCast)</span>
+              </div>
+              <input id="grid-res-slider" type="range" min="2" max="35" value="31" class="w-full accent-teal-700 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>1.8 km (HAFS-B)</span>
+                <span>9 km</span>
+                <span>31 km (ERA5)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>MSE Spatial Hedging (σ_pos)</span>
+                <span id="mse-hedge-label" class="text-amber-700">45 km (Double-Penalty Blur)</span>
+              </div>
+              <input id="mse-hedge-slider" type="range" min="0" max="60" value="45" class="w-full accent-amber-600 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>0 km (Sharp)</span>
+                <span>30 km</span>
+                <span>60 km (Broad Mean)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-canvas-wrap bg-white rounded-lg border border-slate-200 p-2">
+            <canvas id="eyewallSimCanvas"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center text-xs">
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+              <div class="text-slate-500 font-medium">Nyquist Wavelength (2Δx)</div>
+              <div id="sim-nyquist-val" class="text-sm font-extrabold text-slate-900 mt-0.5">62.0 km</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+              <div class="text-slate-500 font-medium">Resolved Peak Wind</div>
+              <div id="sim-peak-wind" class="text-sm font-extrabold text-red-700 mt-0.5">79 kt (Cat 1)</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+              <div class="text-slate-500 font-medium">Tail-Risk Deficit</div>
+              <div id="sim-wind-deficit" class="text-sm font-extrabold text-amber-700 mt-0.5">-56 kt Bias</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#FAF9F6] rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Missing State Variables: Subsurface Ocean Heat Content (D<sub>26</sub>)</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Standard atmospheric AI models ingest Sea Surface Temperature (SST) but lack coupled 3D ocean thermodynamics. Hurricane Simon traversed a deep warm reservoir (D<sub>26</sub> &gt; 100 m), preventing Ekman upwelling self-cooling and fueling uninterrupted latent heat release.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="ohcChart"></canvas>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs text-slate-700">
+            <strong>SA Architecture Lesson:</strong> If a critical domain driver (subsurface ocean heat) is omitted from your feature store, no amount of neural network scaling can infer it from surface proxies alone.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="act-4" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-800">ACT 4 • 25:00–36:00 • Compound AI &amp; Physics-Informed Solution Patterns</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Live Demo 3: The Solution Architect's Playbook—Composing Hybrid Systems &amp; Interactive Workload Router</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          How do we unlock 100x faster inference without sacrificing physical validity? By wrapping Foundation AI models inside <strong>Compound AI Architectures</strong>. Explore the four proven architectural patterns below, then test the interactive <strong>SA Workload Router</strong> to see how changing customer latency, compute, and risk constraints shifts the recommended stack.
+        </p>
+      </div>
+
+      <div class="talk-track-box rounded-r-xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">🎙️ SA Talk Track • Turning Research into Customer Reference Architectures</span>
+          <span class="text-xs font-semibold text-teal-800">Demo Cue: Run 2 scenarios in the SA Workload Router</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          "This is where we move from critique to prescription. Look at how ECMWF built <strong>AIFS-TC</strong>: an agentic ML workflow combined gradient-boosted decision trees with a 3D storm-centered CNN weighted on Rapid Intensification cases, anchored on AIFS global synoptic fields. Result? They kept the 38-nautical-mile track accuracy while cutting the wind bias from -29 knots to -2 knots! Let's use the Workload Router below with a customer to show how shifting just one constraint—say, moving from 7-day synoptic planning to 24-hour tactical tail-risk—changes the architecture we recommend."
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-900">Four Compound Physics-AI Reference Patterns</h3>
+          <div class="flex flex-wrap gap-1.5" id="pathway-tabs">
+            <button data-pathway="aifstc" class="pathway-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-800 text-white cursor-pointer">1. Agentic Post-Processing (AIFS-TC)</button>
+            <button data-pathway="pinns" class="pathway-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">2. Physics-Informed (PINNs)</button>
+            <button data-pathway="downscaling" class="pathway-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">3. Diffusion / U-Net Downscaling</button>
+            <button data-pathway="node" class="pathway-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">4. Neural ODEs (PIR-NODE)</button>
+          </div>
+        </div>
+
+        <div id="pathway-content" class="bg-[#FAF9F6] rounded-xl border border-slate-200 p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-2">
+            <div id="pathway-tag" class="text-xs font-bold uppercase tracking-wider text-teal-800">Operational Agentic Post-Processing</div>
+            <h4 id="pathway-title" class="text-lg font-extrabold text-slate-900">ECMWF AIFS-TC Bias-Correction Architecture</h4>
+            <p id="pathway-desc" class="text-sm text-slate-700 leading-relaxed">
+              Autonomously architected by an LLM coding agent under domain-scientist guidance, AIFS-TC anchors on 0.25° global AIFS synoptic fields and applies gradient-boosted decision trees plus a 3D storm-centered CNN weighted heavily on Rapid Intensification cases—restoring extreme wind gradients without retraining the global foundation model.
+            </p>
+            <div id="pathway-analogy" class="pt-2 text-xs font-semibold text-slate-800">
+              Enterprise Analogy: Global foundation router + fine-tuned high-precision anomaly scoring head.
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Architectural Pipeline &amp; Formulation</div>
+            <div id="pathway-formula" class="font-mono text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 p-2.5 rounded border border-slate-200">
+              V_AIFS-TC = V_AIFS(0.25°) + ΔV_GBDT+3DCNN
+            </div>
+            <div id="pathway-metric" class="text-xs text-teal-800 font-bold">Outcome: Track 38.0 nm • Intensity Bias -29 kt → -2 kt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-400">Interactive Solution Architect Decision Engine</div>
+            <h3 class="text-lg font-bold text-white">"Right Tool at the Right Time" Workload Router</h3>
+          </div>
+          <span class="text-xs text-slate-400">Select customer constraints to generate optimal stack</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+            <label for="router-horizon" class="block font-bold text-teal-300 uppercase">1. Decision Horizon</label>
+            <select id="router-horizon" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white font-semibold cursor-pointer">
+              <option value="tactical">0–24h Tactical Nowcast &amp; Landfall</option>
+              <option value="mesoscale" selected>24–72h Regional Risk &amp; RI Window</option>
+              <option value="synoptic">3–10d Global Routing &amp; Logistics</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+            <label for="router-compute" class="block font-bold text-teal-300 uppercase">2. Compute &amp; Latency Budget</label>
+            <select id="router-compute" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white font-semibold cursor-pointer">
+              <option value="gpu">Single GPU / Cloud Serverless (&lt;2 min)</option>
+              <option value="hybrid" selected>Hybrid Cloud + Regional Nest (15–30 min)</option>
+              <option value="hpc">Dedicated HPC Supercomputer Cluster</option>
+            </select>
+          </div>
+
+          <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-2">
+            <label for="router-risk" class="block font-bold text-teal-300 uppercase">3. Tail-Risk &amp; Fidelity Requirement</label>
+            <select id="router-risk" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white font-semibold cursor-pointer">
+              <option value="mean">Synoptic Trajectory / Mean Routing</option>
+              <option value="tail" selected>Extreme Tail-Risk (Cat 4 RI &amp; Flash Flood)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="router-output" class="bg-slate-800/90 rounded-xl border border-teal-500/40 p-5 grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+          <div class="lg:col-span-2 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-400">Recommended Reference Architecture</div>
+            <h4 id="router-stack-title" class="text-lg font-extrabold text-white">Compound AIFS-TC + HAFS-B Moving-Nest Ensemble</h4>
+            <p id="router-stack-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Use AIFS-TC to anchor synoptic steering (38 nm error) and rapidly screen Rapid Intensification signals via 3D CNN post-processing, while triggering a 1.8 km HAFS-B coupled ocean-atmosphere nest over Banderas Bay to resolve Sierra Madre orographic rainfall and eyewall gusts.
+            </p>
+          </div>
+          <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 space-y-2 text-xs">
+            <div class="text-amber-400 font-bold uppercase">⚠️ Anti-Pattern Warning</div>
+            <p id="router-warning" class="text-slate-300 leading-relaxed">
+              Do NOT rely on raw 0.25° GraphCast/AIFS alone for this SLA—it will under-predict Category 4 wind speeds by ~30–35 kt and miss localized orographic runoff.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="act-5" class="scroll-mt-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="max-w-4xl space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-red-700">ACT 5 • 36:00–45:00 • Decision Epistemology &amp; "Last-Mile" UX</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Live Demo 4: Why a Great Backend Still Fails If Your Visualization Triggers Cognitive Bias</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Even when our backend models nail Hurricane Simon’s offshore turn near Cabo Corrientes, communicating that forecast via the legacy <strong>NHC Cone of Uncertainty</strong> creates false confidence or panic. Toggle the spatial layers and track sensitivity scenarios below to demonstrate why Solution Architects must design <strong>impact-based decision interfaces</strong> rather than raw statistical error cones.
+        </p>
+      </div>
+
+      <div class="talk-track-box rounded-r-xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">🎙️ SA Talk Track • Closing with Executive Business Impact</span>
+          <span class="text-xs font-semibold text-teal-800">Demo Cue: Toggle Layers 1 → 2 → 3 &amp; Track +35 nm Shift</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          "Here is our closing punchline for every enterprise customer: <strong>model accuracy means nothing if the last-mile UI misleads the human decision-maker.</strong> Look at Layer 1: Puerto Vallarta sits right on the edge of the classic 67% error cone. Residents fall into the <em>Edge Fallacy</em>—'we're outside the black line, we're fine'—not realizing 1 in 3 storm centers exit that cone, and lethal impacts extend hundreds of miles outward. Click Layer 2: when Simon makes landfall south near Cabo Corrientes, the Sierra Madre Occidental spins down urban winds in Puerto Vallarta, <em>but</em> forces 15+ inches of adiabatic flood rain straight into the Ameca River basin! Then toggle the +35 nm North Track shift: a tiny 35-nautical-mile nudge flips the hazard from inland flash flooding to a direct 130+ knot eyewall hit. That is why modern systems replace center-line cones with probabilistic impact layers."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-[#FAF9F6] rounded-xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Interactive Banderas Bay &amp; Sierra Madre Risk Visualizer</h3>
+              <p class="text-xs text-slate-600">Switch visualization layers and track scenarios to contrast statistical track graphics vs. physical hazards.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="cone-layer-toggles">
+            <button data-layer="classic" class="cone-layer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">1. Legacy 67% Cone + Center Line</button>
+            <button data-layer="hazards" class="cone-layer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 cursor-pointer">2. True Wind &amp; Orographic Rain Swath</button>
+            <button data-layer="reform2026" class="cone-layer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 cursor-pointer">3. 2026 Impact UX (90% + Inland Warnings)</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2" id="topo-scenario-btns">
+            <button data-topo="observed" class="topo-btn p-2.5 rounded-lg text-left bg-teal-800 text-white border border-teal-800 cursor-pointer transition">
+              <div class="text-[10px] font-bold uppercase opacity-90">Scenario A: AI Consensus Track</div>
+              <div class="text-xs font-bold">Cabo Corrientes Landfall (Flood Regime)</div>
+            </button>
+            <button data-topo="parallel" class="topo-btn p-2.5 rounded-lg text-left bg-white text-slate-800 border border-slate-200 hover:border-amber-600 cursor-pointer transition">
+              <div class="text-[10px] font-bold uppercase text-amber-700">Scenario B: +35 nm North Shift</div>
+              <div class="text-xs font-bold">Banderas Bay Parallel Pass (Eyewall Regime)</div>
+            </button>
+          </div>
+
+          <div class="sim-canvas-wrap bg-white rounded-xl border border-slate-200 p-2">
+            <canvas id="coneVisualizerCanvas"></canvas>
+          </div>
+
+          <div id="cone-caption" class="bg-white p-3.5 rounded-lg border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Legacy 67% Cone View:</strong> Puerto Vallarta sits near the eastern edge of the statistical center-track cone. Users anchor on the skinny black trajectory line and succumb to the <em>Edge Fallacy</em>, ignoring asymmetric hazards extending outside the boundary.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[#FAF9F6] rounded-xl border border-slate-200 p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Puerto Vallarta Impact Profile</span>
+              <span id="topo-regime-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">Extreme Orographic Flood</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="text-slate-500 font-semibold">Urban Wind Exposure</div>
+                <div id="topo-wind-stat" class="font-bold text-teal-800 mt-0.5">Shielded (Vortex Spin-Down)</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                <div class="text-slate-500 font-semibold">Sierra Madre Rainfall</div>
+                <div id="topo-rain-stat" class="font-bold text-red-700 mt-0.5">15+ in Adiabatic Ascent</div>
+              </div>
+            </div>
+            <p id="topo-narrative" class="text-xs text-slate-700 leading-relaxed">
+              Landfall south of Banderas Bay near Cabo Corrientes forces lower-level winds across rugged Sierra Madre Occidental peaks. Surface friction spins down peak eyewall winds before reaching urban Puerto Vallarta, <strong>but</strong> counter-clockwise flow drives deep tropical moisture into mountain slopes, triggering severe flash flooding along the Ameca River.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-red-50/70 border border-red-200 space-y-1">
+            <div class="text-xs font-bold uppercase text-red-800">Cognitive Bias 1 • Size &amp; Center-Line Fallacies</div>
+            <p class="text-xs text-slate-800 leading-relaxed">
+              Widening Day 4–5 error circles trick users into thinking the physical storm is expanding, while the deterministic center line creates binary false certainty.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+            <div class="text-xs font-bold uppercase text-amber-800">Cognitive Bias 2 • The 33% Cone Exit Reality</div>
+            <p class="text-xs text-slate-800 leading-relaxed">
+              Because the cone represents the 67th percentile of historical track errors, <strong>1 in 3 hurricane centers exit the cone entirely</strong>—eroding institutional trust whenever track-centric graphics are treated as hazard boundaries.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-teal-50/80 border border-teal-200 space-y-1.5">
+            <div class="text-xs font-bold uppercase text-teal-900">SA UX Design Mandate (2026 NHC Reforms)</div>
+            <p class="text-xs text-slate-800 leading-relaxed">
+              Replace single-point trajectories with <strong>90% uncertainty footprints</strong>, embed <strong>inland hazard polygons</strong> (wind, surge, flash flood), and anchor operational playbooks on <strong>Earliest Reasonable Arrival Time</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-200 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="max-w-3xl space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-400">Solution Architect Closing Checklist</div>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Three Questions to Ask Before Recommending Any AI Architecture</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            1. <strong>Resolution &amp; Sampling:</strong> Does the training data resolve the finest critical physical or business signal (Nyquist limit)? &nbsp;•&nbsp;
+            2. <strong>Loss Function &amp; Tail Risk:</strong> Does MSE/average optimization blur out-of-distribution catastrophic events requiring a hybrid or physics-informed sub-model? &nbsp;•&nbsp;
+            3. <strong>Last-Mile Decision UX:</strong> Does the output visualization communicate actionable spatial/probabilistic risk rather than false deterministic certainty?
+          </p>
+        </div>
+        <div class="no-print shrink-0">
+          <a href="#act-1" class="inline-block px-4 py-2.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold transition">↑ Back to Act 1</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const verificationModels = [
+      {
+        id: "hafs-a",
+        name: "HAFS-A",
+        classification: "High-Res Dynamical",
+        trackError: 48.2,
+        intensityError: 9.5,
+        tendency: "High structural accuracy; slight right-of-track bias caused premature land interaction.",
+        mechanism: "NOAA Hurricane Analysis and Forecast System (version A) utilizing convection-permitting moving nests and coupled ocean-atmosphere physics to resolve eyewall latent heat release.",
+        saLesson: "High-resolution physics captures non-linear inner-core gradients that coarse statistical models smooth over."
+      },
+      {
+        id: "hafs-b",
+        name: "HAFS-B",
+        classification: "High-Res Dynamical",
+        trackError: 51.0,
+        intensityError: 7.8,
+        tendency: "Best intensity accuracy (7.8 kt); resolved Category 4 pressure drop during Rapid Intensification.",
+        mechanism: "1.8 km ultra-high-resolution moving nest with advanced Vortex Initialization (VI) data assimilation and coupled subsurface Ocean Heat Content feedback.",
+        saLesson: "Gold standard when tail-risk fidelity outweighs compute cost—ideal as a targeted regional trigger."
+      },
+      {
+        id: "ecmwf-hres",
+        name: "ECMWF HRES",
+        classification: "Global Dynamical",
+        trackError: 58.4,
+        intensityError: 14.2,
+        tendency: "Solid large-scale steering baseline; under-forecast peak Rapid Intensification rate.",
+        mechanism: "9 km global spectral dynamical core; captures synoptic ridge steering reliably but lacks kilometer-scale inner-core convective burst resolution.",
+        saLesson: "Reliable general-purpose workhorse, outperformed in speed/track by Foundation AI and in peak intensity by nested physics."
+      },
+      {
+        id: "gfs",
+        name: "GFS",
+        classification: "Global Dynamical",
+        trackError: 62.1,
+        intensityError: 16.5,
+        tendency: "Forward speed bias; struggled to initialize the rapid intensification phase.",
+        mechanism: "NOAA FV3 global dynamical model (~13 km); exhibited premature forward translation and broader vortex initialization compared to regional nests.",
+        saLesson: "Demonstrates why legacy global baselines lose on both latency and synoptic accuracy against modern AI steering."
+      },
+      {
+        id: "graphcast",
+        name: "GraphCast",
+        classification: "Pure AI",
+        trackError: 39.5,
+        intensityError: 35.0,
+        tendency: "Excellent track placement (39.5 nm); massive -35 kt negative wind bias from spatial smoothing.",
+        mechanism: "Icosahedral multi-mesh GNN trained on 0.25° (31 km) ERA5 reanalysis using latitude-weighted MSE loss; Nyquist limits and double-penalty averaging flatten Category 4 eyewalls.",
+        saLesson: "Classic Foundation AI trade-off: extraordinary global pattern routing paired with severe tail-risk under-prediction."
+      },
+      {
+        id: "pangu",
+        name: "Pangu-Weather",
+        classification: "Pure AI",
+        trackError: 41.2,
+        intensityError: 33.8,
+        tendency: "Smooth, accurate trajectory; missed inner-core pressure drop due to MSE optimization.",
+        mechanism: "3D Earth-Specific Vision Transformer trained on ERA5; captures synoptic geopotential steering with high precision while smoothing mesoscale pressure gradients.",
+        saLesson: "3D attention excels at multi-level synoptic advection, yet remains bounded by training grid resolution."
+      },
+      {
+        id: "aifs-single",
+        name: "AIFS-Single",
+        classification: "Pure AI",
+        trackError: 38.0,
+        intensityError: 29.0,
+        tendency: "Best spatial positioning (38.0 nm); -29 kt wind deficit directly tied to 0.25° grid spacing.",
+        mechanism: "ECMWF Artificial Intelligence Forecasting System; best synoptic track accuracy (38.0 nm) paired with a systematic high-intensity wind deficit.",
+        saLesson: "Ideal synoptic backbone when paired with a downstream domain-specific bias-correction model."
+      },
+      {
+        id: "aifs-tc",
+        name: "AIFS-TC",
+        classification: "Corrected AI",
+        trackError: 38.0,
+        intensityError: 10.2,
+        tendency: "Matched HAFS-level intensity dynamics (10.2 kt) while retaining 38.0 nm AIFS track skill.",
+        mechanism: "Anchors on global AIFS 0.25° synoptic fields and applies gradient-boosted decision trees plus a 3D storm-centered CNN trained with heavy weighting on Rapid Intensification cases, cutting wind bias from -29 kt to -2 kt.",
+        saLesson: "SA Blueprint: Foundation Model Backbone + Domain-Specific Tail-Risk Guardrail Model."
+      }
+    ];
+
+    let activeFilter = "ALL";
+    let selectedModelId = "aifs-tc";
+    let barChartInstance = null;
+    let scatterChartInstance = null;
+    let ohcChartInstance = null;
+    let activeTopoScenario = "observed";
+    let activeConeLayer = "classic";
+
+    function getBadgeStyle(classification) {
+      if (classification === "High-Res Dynamical") return "bg-amber-100 text-amber-900";
+      if (classification === "Global Dynamical") return "bg-slate-200 text-slate-800";
+      if (classification === "Pure AI") return "bg-red-100 text-red-900";
+      return "bg-teal-800 text-white";
+    }
+
+    function getPointColor(classification) {
+      if (classification === "High-Res Dynamical") return "#D97706";
+      if (classification === "Global Dynamical") return "#64748B";
+      if (classification === "Pure AI") return "#DC2626";
+      return "#0F766E";
+    }
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach(w => {
+        if ((current + " " + w).trim().length <= maxLen) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function updateInspector(modelId) {
+      selectedModelId = modelId;
+      const m = verificationModels.find(item => item.id === modelId) || verificationModels[7];
+      const badge = document.getElementById("inspector-badge");
+      badge.textContent = m.classification === "Corrected AI" ? "Hybrid / Corrected AI" : m.classification;
+      badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold " + getBadgeStyle(m.classification);
+      document.getElementById("inspector-title").textContent = m.name;
+      document.getElementById("inspector-track").textContent = m.trackError.toFixed(1) + " nm";
+      document.getElementById("inspector-intensity").textContent = m.intensityError.toFixed(1) + " kt";
+      document.getElementById("inspector-tendency").textContent = m.tendency;
+      document.getElementById("inspector-mechanism").textContent = m.mechanism;
+      document.getElementById("inspector-sa-lesson").textContent = "SA Takeaway: " + m.saLesson;
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("verification-table-body");
+      const filtered = activeFilter === "ALL"
+        ? verificationModels
+        : verificationModels.filter(m => m.classification === activeFilter);
+
+      tbody.innerHTML = "";
+      filtered.forEach(m => {
+        const isSelected = m.id === selectedModelId;
+        const tr = document.createElement("tr");
+        tr.className = "cursor-pointer transition " + (isSelected ? "bg-teal-50/90 font-medium" : "hover:bg-slate-50");
+        tr.onclick = () => updateInspector(m.id);
+        const displayClass = m.classification === "Corrected AI" ? "Hybrid AI" : m.classification;
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-900">${m.name}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${getBadgeStyle(m.classification)}">${displayClass}</span></td>
+          <td class="py-3 px-4 text-right font-mono font-semibold ${m.trackError <= 42 ? "text-teal-800" : "text-slate-700"}">${m.trackError.toFixed(1)}</td>
+          <td class="py-3 px-4 text-right font-mono font-semibold ${m.intensityError <= 11 ? "text-teal-800" : (m.intensityError >= 25 ? "text-red-700" : "text-slate-700")}">${m.intensityError.toFixed(1)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${m.tendency}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderVerificationCharts() {
+      const filtered = activeFilter === "ALL"
+        ? verificationModels
+        : verificationModels.filter(m => m.classification === activeFilter);
+
+      const barCtx = document.getElementById("verificationBarChart").getContext("2d");
+      if (barChartInstance) barChartInstance.destroy();
+
+      barChartInstance = new Chart(barCtx, {
+        type: "bar",
+        data: {
+          labels: filtered.map(m => wrapLabel(m.name, 16)),
+          datasets: [
+            {
+              label: "72h Track Error (nm)",
+              data: filtered.map(m => m.trackError),
+              backgroundColor: "#0F766E",
+              borderRadius: 4
+            },
+            {
+              label: "72h Intensity Error (kt)",
+              data: filtered.map(m => m.intensityError),
+              backgroundColor: "#D97706",
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              updateInspector(filtered[elements[0].index].id);
+            }
+          },
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { boxWidth: 12, font: { size: 11, weight: "bold" } }
+            },
+            tooltip: {
+              callbacks: {
+                afterBody: function(items) {
+                  return "Paradigm: " + filtered[items[0].dataIndex].classification;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 70,
+              grid: { color: "#E2E8F0" },
+              title: { display: true, text: "72-Hour Forecast Error (Lower = Better)", font: { size: 11, weight: "bold" } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: "600" } }
+            }
+          }
+        }
+      });
+
+      const scatterCtx = document.getElementById("tradeoffScatterChart").getContext("2d");
+      if (scatterChartInstance) scatterChartInstance.destroy();
+
+      scatterChartInstance = new Chart(scatterCtx, {
+        type: "scatter",
+        data: {
+          datasets: filtered.map(m => ({
+            label: m.name,
+            data: [{ x: m.trackError, y: m.intensityError, model: m }],
+            backgroundColor: getPointColor(m.classification),
+            borderColor: "#FFFFFF",
+            borderWidth: 2,
+            pointRadius: m.id === "aifs-tc" || m.id === "hafs-b" ? 9 : 7,
+            pointHoverRadius: 11
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (e, elements) => {
+            if (elements.length > 0) {
+              updateInspector(filtered[elements[0].datasetIndex].id);
+            }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { boxWidth: 10, font: { size: 10, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const m = ctx.raw.model;
+                  return `${m.name}: Track ${m.trackError} nm, Intensity ${m.intensityError} kt`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 30,
+              max: 68,
+              grid: { color: "#E2E8F0" },
+              title: { display: true, text: "Track Error (nm) → Worse Synoptic Steering", font: { size: 11, weight: "bold" } }
+            },
+            y: {
+              min: 0,
+              max: 42,
+              grid: { color: "#E2E8F0" },
+              title: { display: true, text: "Intensity Error (kt) → Worse Tail-Risk Bias", font: { size: 11, weight: "bold" } }
+            }
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition";
+        });
+        btn.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-800 text-white shadow-xs cursor-pointer transition";
+        renderTable();
+        renderVerificationCharts();
+      });
+    });
+
+    function trueEyewallWind(r) {
+      const rmw = 24;
+      const vmax = 135;
+      if (r <= 0) return 12;
+      const ratio = r / rmw;
+      return vmax * Math.pow(ratio, 1.35) * Math.exp((1 - Math.pow(ratio, 1.35)) * 0.85);
+    }
+
+    function applySimPreset(gridVal, hedgeVal) {
+      document.getElementById("grid-res-slider").value = gridVal;
+      document.getElementById("mse-hedge-slider").value = hedgeVal;
+      drawEyewallSimulator();
+    }
+
+    function drawEyewallSimulator() {
+      const canvas = document.getElementById("eyewallSimCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const gridRes = parseFloat(document.getElementById("grid-res-slider").value);
+      const hedgeSigma = parseFloat(document.getElementById("mse-hedge-slider").value);
+
+      const nyquist = gridRes * 2;
+      document.getElementById("grid-res-label").textContent =
+        gridRes <= 3 ? `${gridRes} km (HAFS-B Nest)` : (gridRes <= 12 ? `${gridRes} km (Regional Hybrid)` : `${gridRes} km (ERA5 / Pure AI)`);
+      document.getElementById("mse-hedge-label").textContent =
+        hedgeSigma === 0 ? "0 km (No MSE Blur)" : `${hedgeSigma} km (MSE Spatial Mean)`;
+      document.getElementById("sim-nyquist-val").textContent = `${nyquist.toFixed(1)} km`;
+
+      const padL = 48;
+      const padR = 20;
+      const padT = 24;
+      const padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxR = 140;
+      const maxV = 150;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      [34, 64, 96, 113, 137].forEach((thresh, idx) => {
+        const y = padT + plotH - (thresh / maxV) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "10px sans-serif";
+        const catLabels = ["TS", "Cat 1", "Cat 3", "Cat 4", "Cat 5"];
+        ctx.fillText(`${catLabels[idx]} (${thresh}kt)`, padL + 4, y - 3);
+      });
+
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(w - padR, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText("Wind (kt)", 6, padT + 10);
+      ctx.fillText("Radial Distance from Hurricane Simon Eye Center (km)", padL + plotW / 2 - 115, h - 8);
+
+      ctx.beginPath();
+      ctx.strokeStyle = "#0F766E";
+      ctx.lineWidth = 2.5;
+      for (let r = 0; r <= maxR; r += 1) {
+        const v = trueEyewallWind(r);
+        const x = padL + (r / maxR) * plotW;
+        const y = padT + plotH - (v / maxV) * plotH;
+        if (r === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const effectiveBlur = Math.sqrt(Math.pow(gridRes * 0.65, 2) + Math.pow(hedgeSigma * 0.72, 2));
+      let simulatedPeak = 0;
+      const simPoints = [];
+
+      for (let r = 0; r <= maxR; r += 2) {
+        let sumW = 0;
+        let sumV = 0;
+        const span = Math.max(2, effectiveBlur * 2.5);
+        for (let dr = -span; dr <= span; dr += 2) {
+          const sampleR = Math.abs(r + dr);
+          const weight = effectiveBlur < 1 ? (dr === 0 ? 1 : 0) : Math.exp(-0.5 * Math.pow(dr / effectiveBlur, 2));
+          sumV += trueEyewallWind(sampleR) * weight;
+          sumW += weight;
+        }
+        const vSim = sumW > 0 ? sumV / sumW : trueEyewallWind(r);
+        if (vSim > simulatedPeak) simulatedPeak = vSim;
+        simPoints.push({ r, v: vSim });
+      }
+
+      ctx.beginPath();
+      ctx.strokeStyle = "#DC2626";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      simPoints.forEach((pt, idx) => {
+        const x = padL + (pt.r / maxR) * plotW;
+        const y = padT + plotH - (pt.v / maxV) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      for (let gx = 0; gx <= maxR; gx += gridRes) {
+        const x = padL + (gx / maxR) * plotW;
+        ctx.fillStyle = "rgba(217, 119, 6, 0.55)";
+        ctx.fillRect(x - 1.5, padT + plotH - 6, 3, 6);
+      }
+
+      const roundedPeak = Math.round(simulatedPeak);
+      const cat = roundedPeak >= 137 ? "Cat 5" : roundedPeak >= 113 ? "Cat 4" : roundedPeak >= 96 ? "Cat 3" : roundedPeak >= 83 ? "Cat 2" : roundedPeak >= 64 ? "Cat 1" : "TS";
+      document.getElementById("sim-peak-wind").textContent = `${roundedPeak} kt (${cat})`;
+      const deficit = roundedPeak - 135;
+      document.getElementById("sim-wind-deficit").textContent = `${deficit} kt Bias`;
+
+      ctx.fillStyle = "#0F766E";
+      ctx.fillRect(w - 195, padT + 4, 12, 3);
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText("Observed Cat 4 Eyewall (135 kt)", w - 178, padT + 9);
+
+      ctx.fillStyle = "#DC2626";
+      ctx.fillRect(w - 195, padT + 18, 12, 3);
+      ctx.fillStyle = "#1E293B";
+      ctx.fillText("Simulated Model Output", w - 178, padT + 23);
+    }
+
+    document.getElementById("grid-res-slider").addEventListener("input", drawEyewallSimulator);
+    document.getElementById("mse-hedge-slider").addEventListener("input", drawEyewallSimulator);
+
+    function renderOHCChart() {
+      const ctx = document.getElementById("ohcChart").getContext("2d");
+      if (ohcChartInstance) ohcChartInstance.destroy();
+
+      const depths = ["0 m (SST)", "20 m", "40 m", "60 m", "80 m", "100 m", "120 m", "140 m"];
+      ohcChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: depths,
+          datasets: [
+            {
+              label: "Simon Warm Reservoir (D26 > 105 m)",
+              data: [29.4, 29.1, 28.6, 27.9, 27.1, 26.3, 25.1, 23.8],
+              borderColor: "#0F766E",
+              backgroundColor: "rgba(15, 118, 110, 0.12)",
+              fill: true,
+              tension: 0.3,
+              borderWidth: 3
+            },
+            {
+              label: "Shallow Thermocline (Upwelling Cool)",
+              data: [28.8, 27.2, 24.5, 22.1, 20.3, 18.9, 17.8, 16.9],
+              borderColor: "#D97706",
+              borderDash: [5, 4],
+              tension: 0.3,
+              borderWidth: 2.5
+            },
+            {
+              label: "26.0°C Threshold",
+              data: [26, 26, 26, 26, 26, 26, 26, 26],
+              borderColor: "#DC2626",
+              borderWidth: 1.5,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { boxWidth: 10, font: { size: 10, weight: "bold" } }
+            }
+          },
+          scales: {
+            y: {
+              min: 16,
+              max: 31,
+              title: { display: true, text: "Ocean Temp (°C)", font: { size: 11, weight: "bold" } },
+              grid: { color: "#E2E8F0" }
+            },
+            x: {
+              title: { display: true, text: "Subsurface Depth", font: { size: 11, weight: "bold" } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    const pathwayData = {
+      aifstc: {
+        tag: "Operational Agentic Post-Processing",
+        title: "ECMWF AIFS-TC Bias-Correction Architecture",
+        desc: "Autonomously architected by an LLM coding agent under domain-scientist guidance, AIFS-TC anchors on 0.25° global AIFS synoptic fields and applies gradient-boosted decision trees plus a 3D storm-centered CNN weighted heavily on Rapid Intensification cases—restoring extreme wind gradients without retraining the global foundation model.",
+        analogy: "Enterprise Analogy: Global foundation router + fine-tuned high-precision anomaly scoring head.",
+        formula: "V_AIFS-TC = V_AIFS(0.25°) + ΔV_GBDT+3DCNN",
+        metric: "Outcome: Track 38.0 nm • Intensity Bias -29 kt → -2 kt"
+      },
+      pinns: {
+        tag: "Hard Physical Conservation Constraints",
+        title: "Physics-Informed Neural Networks (PINNs)",
+        desc: "Pure statistical inference fails on out-of-distribution extremes. PINNs embed partial differential equations directly into the loss objective via automatic differentiation, penalizing violations of mass continuity, momentum balance, and thermodynamic energy conservation.",
+        analogy: "Enterprise Analogy: Embedding hard accounting/ledger invariants directly into neural network loss functions.",
+        formula: "Loss_Total = Loss_Data + λ * Loss_PDE_Conservation",
+        metric: "Outcome: Eliminates non-physical divergence in extreme regimes"
+      },
+      downscaling: {
+        tag: "Convection-Permitting Regional Resolution",
+        title: "Diffusion & U-Net Kilometer-Scale Downscaling",
+        desc: "Rather than running global models at 1.8 km, generative diffusion emulators and U-Nets map 0.25° global AI synoptic outputs onto 3 km convection-permitting regional grids—resolving localized eyewall gusts and Sierra Madre orographic rainfall.",
+        analogy: "Enterprise Analogy: Coarse global forecasting paired with localized high-resolution digital twins.",
+        formula: "X_Global(0.25°) → Conditional Diffusion → X_Local(3 km)",
+        metric: "Outcome: 100x faster than regional HPC nests with sharp extremes"
+      },
+      node: {
+        tag: "Continuous-Time Dynamical Evolution",
+        title: "Physics-Informed Residual Neural ODEs (PIR-NODE)",
+        desc: "Instead of discrete 6-hour autoregressive jumps that accumulate smoothing, PIR-NODE models system evolution as a continuous differential equation anchored on initial vortex state—outperforming legacy statistical models by an order of magnitude.",
+        analogy: "Enterprise Analogy: Continuous-time state-space modeling for high-frequency telemetry streams.",
+        formula: "dx(t)/dt = f_theta(x(t), t) + Residual_Init",
+        metric: "Outcome: Order-of-magnitude 24h intensity gain over statistical baselines"
+      }
+    };
+
+    document.querySelectorAll(".pathway-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const info = pathwayData[btn.dataset.pathway];
+        document.querySelectorAll(".pathway-btn").forEach(b => {
+          b.className = "pathway-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+        });
+        btn.className = "pathway-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-800 text-white cursor-pointer";
+        document.getElementById("pathway-tag").textContent = info.tag;
+        document.getElementById("pathway-title").textContent = info.title;
+        document.getElementById("pathway-desc").textContent = info.desc;
+        document.getElementById("pathway-analogy").textContent = info.analogy;
+        document.getElementById("pathway-formula").textContent = info.formula;
+        document.getElementById("pathway-metric").textContent = info.metric;
+      });
+    });
+
+    function updateWorkloadRouter() {
+      const horizon = document.getElementById("router-horizon").value;
+      const compute = document.getElementById("router-compute").value;
+      const risk = document.getElementById("router-risk").value;
+
+      const titleEl = document.getElementById("router-stack-title");
+      const descEl = document.getElementById("router-stack-desc");
+      const warnEl = document.getElementById("router-warning");
+
+      if (risk === "mean" || horizon === "synoptic") {
+        titleEl.textContent = "Pure Foundation AI Ensemble (AIFS-Single + GraphCast)";
+        descEl.textContent = "For 3–10 day synoptic routing or mean trajectory planning under tight GPU budgets, run a multi-model Foundation AI ensemble in under 60 seconds—achieving ~38–40 nm spatial accuracy (38% better than GFS) at a fraction of HPC cost.";
+        warnEl.textContent = "Do NOT trigger expensive 1.8 km HPC moving nests for 7-day synoptic logistics—mesoscale convective details lose predictability beyond 72 hours.";
+      } else if (compute === "gpu") {
+        titleEl.textContent = "Agentic Post-Processed Foundation AI (AIFS-TC + Diffusion Downscaler)";
+        descEl.textContent = "When single-GPU latency (<2 min) is required alongside tail-risk protection, pair AIFS synoptic fields with a 3D storm-centered CNN/GBDT bias corrector (AIFS-TC) and conditional diffusion downscaler—cutting wind error from -29 kt to -2 kt on serverless GPU infrastructure.";
+        warnEl.textContent = "Do NOT deploy raw uncalibrated GraphCast/AIFS for tail-risk SLAs—MSE smoothing will under-predict Category 4 extremes by ~30–35 kt.";
+      } else if (horizon === "tactical" && compute === "hpc") {
+        titleEl.textContent = "Coupled Convection-Permitting NWP (HAFS-B 1.8 km Nest + AIFS Steering)";
+        descEl.textContent = "For 0–24h high-stakes landfall defense with dedicated HPC capacity, initialize HAFS-B (1.8 km moving nest + subsurface ocean coupling) constrained by AIFS synoptic boundary conditions—achieving 7.8 kt peak intensity accuracy.";
+        warnEl.textContent = "Do NOT rely solely on global hydrostatic models (GFS/HRES) during Rapid Intensification—grid spacing cannot resolve eyewall latent heat bursts.";
+      } else {
+        titleEl.textContent = "Compound AIFS-TC + HAFS-B Moving-Nest Ensemble";
+        descEl.textContent = "Use AIFS-TC to anchor synoptic steering (38 nm error) and rapidly screen Rapid Intensification signals via 3D CNN post-processing, while triggering a 1.8 km HAFS-B coupled ocean-atmosphere nest over Banderas Bay to resolve Sierra Madre orographic rainfall and eyewall gusts.";
+        warnEl.textContent = "Do NOT rely on raw 0.25° GraphCast/AIFS alone for this SLA—it will under-predict Category 4 wind speeds by ~30–35 kt and miss localized orographic runoff.";
+      }
+    }
+
+    document.getElementById("router-horizon").addEventListener("change", updateWorkloadRouter);
+    document.getElementById("router-compute").addEventListener("change", updateWorkloadRouter);
+    document.getElementById("router-risk").addEventListener("change", updateWorkloadRouter);
+
+    const topoScenarios = {
+      observed: {
+        badge: "Extreme Orographic Flood",
+        badgeClass: "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs",
+        wind: "Shielded (Vortex Spin-Down)",
+        windClass: "font-bold text-teal-800 mt-0.5",
+        rain: "15+ in Adiabatic Ascent",
+        rainClass: "font-bold text-red-700 mt-0.5",
+        narrative: "Landfall south of Banderas Bay near Cabo Corrientes forces lower-level winds across rugged Sierra Madre Occidental peaks. Surface friction spins down peak eyewall winds before reaching urban Puerto Vallarta, <strong>but</strong> counter-clockwise flow drives deep tropical moisture into mountain slopes, triggering severe flash flooding along the Ameca River."
+      },
+      parallel: {
+        badge: "Direct Cat 4 Eyewall & Surge",
+        badgeClass: "px-2.5 py-0.5 rounded-full bg-red-100 text-red-900 font-bold text-xs",
+        wind: "130+ kt Right-Front Quadrant",
+        windClass: "font-bold text-red-700 mt-0.5",
+        rain: "10–14 in + Coastal Surge",
+        rainClass: "font-bold text-amber-800 mt-0.5",
+        narrative: "A +35 nm northward shift parallel to the coast keeps the inner core over warm water straight into Banderas Bay. Without Sierra Madre frictional spin-down, the unattenuated right-front quadrant eyewall impacts Puerto Vallarta's coastal infrastructure directly with extreme wind pressure and destructive bay surge."
+      }
+    };
+
+    document.querySelectorAll(".topo-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTopoScenario = btn.dataset.topo;
+        const s = topoScenarios[activeTopoScenario];
+        document.querySelectorAll(".topo-btn").forEach(b => {
+          b.className = "topo-btn p-2.5 rounded-lg text-left bg-white text-slate-800 border border-slate-200 hover:border-teal-600 cursor-pointer transition";
+        });
+        btn.className = "topo-btn p-2.5 rounded-lg text-left bg-teal-800 text-white border border-teal-800 cursor-pointer transition";
+        const badge = document.getElementById("topo-regime-badge");
+        badge.textContent = s.badge;
+        badge.className = s.badgeClass;
+        const windEl = document.getElementById("topo-wind-stat");
+        windEl.textContent = s.wind;
+        windEl.className = s.windClass;
+        const rainEl = document.getElementById("topo-rain-stat");
+        rainEl.textContent = s.rain;
+        rainEl.className = s.rainClass;
+        document.getElementById("topo-narrative").innerHTML = s.narrative;
+        drawConeVisualizer();
+      });
+    });
+
+    function drawConeVisualizer() {
+      const canvas = document.getElementById("coneVisualizerCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = "#E0F2FE";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "#F1F5F9";
+      ctx.strokeStyle = "#94A3B8";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.56, 0);
+      ctx.lineTo(w * 0.62, h * 0.34);
+      ctx.lineTo(w * 0.68, h * 0.38);
+      ctx.lineTo(w * 0.55, h * 0.44);
+      ctx.lineTo(w * 0.63, h * 0.62);
+      ctx.lineTo(w * 0.82, h);
+      ctx.lineTo(w, h);
+      ctx.lineTo(w, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#CBD5E1";
+      for (let i = 0; i < 6; i++) {
+        const mx = w * (0.72 + (i % 2) * 0.06);
+        const my = h * (0.18 + i * 0.12);
+        ctx.beginPath();
+        ctx.moveTo(mx - 14, my + 12);
+        ctx.lineTo(mx, my - 10);
+        ctx.lineTo(mx + 14, my + 12);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText("SIERRA MADRE OCCIDENTAL", w * 0.69, h * 0.14);
+      ctx.fillStyle = "#0369A1";
+      ctx.fillText("EASTERN PACIFIC OCEAN", w * 0.06, h * 0.14);
+
+      const pvX = w * 0.66;
+      const pvY = h * 0.38;
+      const isNorth = activeTopoScenario === "parallel";
+      const targetX = isNorth ? w * 0.62 : w * 0.55;
+      const targetY = isNorth ? h * 0.36 : h * 0.45;
+
+      if (activeConeLayer === "hazards" || activeConeLayer === "reform2026") {
+        ctx.fillStyle = isNorth ? "rgba(220, 38, 38, 0.28)" : "rgba(220, 38, 38, 0.18)";
+        ctx.beginPath();
+        ctx.ellipse(isNorth ? w * 0.63 : w * 0.60, isNorth ? h * 0.38 : h * 0.45, w * 0.23, h * 0.25, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(37, 99, 235, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(w * 0.76, h * 0.42, w * 0.14, h * 0.22, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#1E3A8A";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText("Sierra Madre Rain (15+ in)", w * 0.69, h * 0.52);
+        ctx.fillStyle = "#991B1B";
+        ctx.fillText(isNorth ? "Cat 4 Eyewall & Surge Zone" : "Tropical Storm Wind Swath", w * 0.32, h * 0.68);
+      }
+
+      if (activeConeLayer === "reform2026") {
+        ctx.fillStyle = "rgba(217, 119, 6, 0.20)";
+        ctx.strokeStyle = "#D97706";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, h * 0.85);
+        ctx.quadraticCurveTo(w * 0.32, h * 0.52, w * 0.46, h * 0.26);
+        ctx.lineTo(w * 0.86, h * 0.52);
+        ctx.quadraticCurveTo(w * 0.52, h * 0.78, w * 0.24, h * 0.92);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = "#DC2626";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.60, h * 0.24);
+        ctx.lineTo(w * 0.66, h * 0.38);
+        ctx.lineTo(w * 0.55, h * 0.45);
+        ctx.lineTo(w * 0.64, h * 0.64);
+        ctx.stroke();
+
+        ctx.fillStyle = "#B45309";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText("2026 90% Envelope + Inland Warning Polygons", w * 0.12, h * 0.24);
+      }
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      ctx.strokeStyle = "#1E293B";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.18, h * 0.86);
+      ctx.quadraticCurveTo(w * 0.36, h * 0.56, w * 0.50, isNorth ? h * 0.28 : h * 0.36);
+      ctx.lineTo(w * 0.74, isNorth ? h * 0.46 : h * 0.54);
+      ctx.quadraticCurveTo(w * 0.48, h * 0.74, w * 0.23, h * 0.90);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "#0F172A";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.20, h * 0.88);
+      ctx.quadraticCurveTo(w * 0.40, h * 0.64, targetX, targetY);
+      ctx.lineTo(isNorth ? w * 0.66 : w * 0.64, isNorth ? h * 0.30 : h * 0.48);
+      ctx.stroke();
+
+      [
+        { x: w * 0.20, y: h * 0.88, lbl: "24h" },
+        { x: w * 0.38, y: h * 0.65, lbl: "48h" },
+        { x: targetX, y: targetY, lbl: "72h Eye" }
+      ].forEach(pt => {
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText(pt.lbl, pt.x - 16, pt.y - 8);
+      });
+
+      ctx.fillStyle = "#DC2626";
+      ctx.beginPath();
+      ctx.arc(pvX, pvY, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText("Puerto Vallarta", pvX + 8, pvY + 4);
+      ctx.font = "10px sans-serif";
+      ctx.fillText("Cabo Corrientes", w * 0.55 - 78, h * 0.45 + 6);
+    }
+
+    const coneCaptions = {
+      classic: "<strong>Legacy 67% Cone View:</strong> Puerto Vallarta sits near the eastern edge of the statistical center-track cone. Users anchor on the skinny black trajectory line and succumb to the <em>Edge Fallacy</em>, ignoring asymmetric hazards extending outside the boundary.",
+      hazards: "<strong>True Asymmetric Hazard Overlay:</strong> Hurricane-force winds, bay surge, and 15+ inches of Sierra Madre orographic rainfall extend well beyond the eye track—showing why spatial hazard layers outperform center-line trajectories.",
+      reform2026: "<strong>2026 Impact-Based Risk UX:</strong> Expands the uncertainty envelope from 67% to 90%, embeds inland watch/warning polygons directly into the graphic, and anchors decision-making on Earliest Reasonable Arrival Time."
+    };
+
+    document.querySelectorAll(".cone-layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeConeLayer = btn.dataset.layer;
+        document.querySelectorAll(".cone-layer-btn").forEach(b => {
+          b.className = "cone-layer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-slate-900 cursor-pointer";
+        });
+        btn.className = "cone-layer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer";
+        document.getElementById("cone-caption").innerHTML = coneCaptions[activeConeLayer];
+        drawConeVisualizer();
+      });
+    });
+
+    document.getElementById("toggle-talk-btn").addEventListener("click", function() {
+      document.body.classList.toggle("hide-talk-track");
+      const hidden = document.body.classList.contains("hide-talk-track");
+      this.textContent = hidden ? "🎙️ Talk Track: OFF" : "🎙️ Talk Track: ON";
+      this.className = hidden
+        ? "ml-1 px-3 py-1.5 rounded-md bg-slate-200 text-slate-800 hover:bg-slate-300 transition cursor-pointer"
+        : "ml-1 px-3 py-1.5 rounded-md bg-teal-800 text-white hover:bg-teal-900 transition cursor-pointer";
+    });
+
+    window.addEventListener("resize", () => {
+      drawEyewallSimulator();
+      drawConeVisualizer();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTable();
+      renderVerificationCharts();
+      renderOHCChart();
+      updateWorkloadRouter();
+      drawEyewallSimulator();
+      drawConeVisualizer();
+    });
+  </script>
+</body>
+</html>

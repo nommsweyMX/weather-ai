@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Days: Right tool, right time</title>
+<meta name="description" content="Demo Days solutions showcase talk: one approach for account SAs, the right tool at the right time, told through Hurricane Simon with live weather AI demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--grey:light-dark(#8a8d90,#8a8d90);--card:light-dark(#fff,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700}
+a{color:var(--blue)}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mast{background:#151515;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#151515;z-index:6}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{border-left:4px solid var(--line);padding-left:12px;color:var(--muted);font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+
+/* entrypoint: hero with the route, one band per station, link tiles per station */
+.eyebrow{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.route{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:r;position:relative}
+.route::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:6px;background:var(--ink)}
+.route li{position:relative;padding-right:10px}
+.route a{display:block;text-decoration:none;color:var(--ink)}
+.route .dot{position:relative;width:48px;height:48px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:900 20px "Red Hat Display",sans-serif}
+.route li.lead .dot{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.route b{display:block;font:700 16px/1.2 "Red Hat Display",sans-serif;margin-top:12px}
+.route span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.route a:hover b{text-decoration:underline}
+.route a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.station{border-top:1px solid var(--line)}
+.st-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:start}
+.st-num{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.st-num i{font:900 clamp(40px,5vw,64px)/1 "Red Hat Display",sans-serif;font-style:normal;color:var(--red)}
+.st-num span{font:700 13px "Red Hat Text";letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gtm{display:inline-block;background:#151515;color:#fff;font:700 13px "Red Hat Text";padding:4px 10px;margin-bottom:12px}
+.st-head figure{margin:0}
+.st-head figure img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.st-head figure figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid var(--redsolid);background:var(--soft);margin:18px 0}
+.sa div{padding:14px 16px}.sa div+div{border-left:1px solid var(--line)}
+.sa b{display:block;font:700 14px "Red Hat Display",sans-serif;margin-bottom:4px}.sa p{margin:0;font-size:14px}
+.sa div:last-child b{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+.tile{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:14px 16px;text-decoration:none;color:var(--ink);min-height:118px}
+.tile:hover{border-color:var(--redsolid)}.tile:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tile small{font:700 12px "Red Hat Text";letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.tile b{font:700 17px/1.25 "Red Hat Display",sans-serif}
+.tile span{font-size:14px;color:var(--muted)}
+.tile.first{border-top:4px solid var(--redsolid)}
+.tile.soon{border-style:dashed;background:var(--soft);cursor:default}
+.tile.soon small{color:var(--muted)}
+.obs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.obs li{border:1px solid var(--line);padding:4px 10px;font-size:14px;background:var(--card)}
+.obs li.hl{border-color:var(--redsolid);color:var(--red);font-weight:700}
+.alt{background:var(--soft)}
+.alt .tile{background:var(--bg)}
+.alt .sa{background:var(--bg)}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}
+.timeline div{border-left:4px solid var(--redsolid);padding:4px 0 4px 14px}
+.timeline b{display:block;font:700 16px "Red Hat Display",sans-serif}
+.timeline span{font-size:14px;color:var(--muted)}
+@media(max-width:1000px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.route::before{display:none}}
+@media(max-width:860px){.st-head{grid-template-columns:minmax(0,1fr)}.timeline{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sa{grid-template-columns:minmax(0,1fr)}.sa div+div{border-left:0;border-top:1px solid var(--line)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.runtime{display:inline-block;font:700 13px "Red Hat Mono",monospace;border:1px solid var(--line);padding:3px 8px;margin-left:8px;vertical-align:middle;color:var(--muted)}
+.say{border-left:4px solid var(--redsolid);padding:6px 0 6px 14px;font-style:italic;margin:12px 0}
+.checks{counter-reset:c;list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.checks li{border-top:4px solid var(--redsolid);background:var(--card);padding:14px 16px;counter-increment:c}
+.checks li::before{content:counter(c);font:900 32px/1 "Red Hat Display",sans-serif;color:var(--red);display:block;margin-bottom:6px}
+.checks b{display:block;font:700 17px "Red Hat Display",sans-serif;margin-bottom:4px}
+.checks span{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.checks{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Demo Days</b><span>Solutions showcase talk · one approach: the right tool at the right time</span></div></header>
+<nav class="tabs nav" aria-label="Acts" style="position:sticky;top:0;z-index:5;background:#151515;border-bottom:4px solid #ee0000;padding-left:max(5vw,16px);padding-right:max(5vw,16px)"><div class="wrap" style="display:flex;overflow-x:auto;scrollbar-width:none">
+<a class="nl" href="#a1">1 · Thesis</a>
+<a class="nl" href="#a2">2 · Benchmark</a>
+<a class="nl" href="#a3">3 · Blind spot</a>
+<a class="nl" href="#a4">4 · Hybrid stack</a>
+<a class="nl" href="#a5">5 · Last mile</a>
+<a class="nl" href="#close">Close</a>
+<a class="nl" href="#locker">Demo locker</a>
+</div></nav>
+<style>.nl{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;min-height:48px;display:flex;align-items:center}.nl:hover{color:#fff;background:#292929}.nl:focus-visible{outline:2px solid #fff;outline-offset:-4px}</style>
+
+<main>
+<section class="band"><div class="wrap">
+<div class="eyebrow">For account solution architects · 15 minutes · live demos</div>
+<h1>Right tool, right time: what Hurricane Simon teaches about AI architecture.</h1>
+<p class="lead">Customers keep asking whether one foundation model can replace the systems they already run. Hurricane Simon (Category 4, Puerto Vallarta, October 2026) answers it on one storm: open AI models placed the track best three days out, physics models still did better on intensity, and the forecast only saved anyone if the last screen was read correctly. The job of the SA is to break the workload apart and compose the right tool at each step, on a platform the customer runs. This page is the one route for the talk. Every button opens a live demo.</p>
+<ol class="route">
+<li class="lead"><a href="#a1"><div class="dot">1</div><b>Thesis</b><span>No single model for everything</span></a></li>
+<li><a href="#a2"><div class="dot">2</div><b>Benchmark</b><span>Replay Simon, score every model</span></a></li>
+<li><a href="#a3"><div class="dot">3</div><b>Blind spot</b><span>Why AI flattens the peak</span></a></li>
+<li><a href="#a4"><div class="dot">4</div><b>Hybrid stack</b><span>Compose it, run it on OpenShift</span></a></li>
+<li><a href="#a5"><div class="dot">5</div><b>Last mile</b><span>The screen decides the outcome</span></a></li>
+<li><a href="#close"><div class="dot">✓</div><b>Close</b><span>Three questions to ask any account</span></a></li>
+</ol>
+<div class="timeline">
+<div><b>0:00 to 5:00 · Earn the room</b><span>Acts 1 and 2: the question every customer asks, and a storm anyone can check.</span></div>
+<div><b>5:00 to 12:00 · Explain and prescribe</b><span>Acts 3 and 4: why AI misses the tail, and the hybrid pattern that fixes it, on Red Hat.</span></div>
+<div><b>12:00 to 15:00 · Land the outcome</b><span>Act 5 and the close: the decision UI, three questions, the leave-behind.</span></div>
+</div>
+</div></section>
+
+<section class="band station alt" id="a1"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>1</i><span>Act one</span><span class="runtime">0:00 to 2:00</span></div>
+<span class="gtm">Thesis: avoid the "AI hammer"</span>
+<h2>"Can we just replace our simulation with a foundation model?"</h2>
+<p>Four kinds of forecasting system were running on Simon: global physics (ECMWF IFS, NOAA GFS), high-resolution physics nests (NOAA HAFS), pure AI foundation models (ECMWF AIFS, NOAA AIGFS, GraphCast) and hybrid AI with storm-specific correction. Each one wins somewhere and loses somewhere else.</p>
+<p class="say">"Our job isn't to say yes or no. It's to break the workload down by physics, latency and how much tail risk the customer can tolerate, then compose the right tool for each step."</p>
+</div>
+<figure><img src="../presentation/assets/hero-two-ai.svg" alt="Two ways to forecast: physics models that solve the equations, and AI models that learn from decades of past weather." loading="lazy"><figcaption>Two kinds of AI, one platform.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>Show it</b><p>Open the briefing on Act 1 and point at the four paradigms side by side.</p></div>
+<div><b>Why it matters</b><p>Every account is being pitched one model for everything. A concrete counter-example changes the conversation.</p></div>
+<div><b>How an account SA shows the value</b><p>Ask which of their workloads is a "track" problem (patterns) and which is an "intensity" problem (extremes).</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="demos/right-tool-right-time.html"><small>Interactive briefing</small><b>Right tool, right time</b><span>The five-act briefing with charts, simulator, router and risk map. Act 1 is the opening.</span></a>
+<a class="tile" href="../presentation/two-kinds-of-ai/index.html"><small>Explainer</small><b>Two kinds of AI, one platform</b><span>Plain-language version of the thesis for a mixed audience.</span></a>
+</div>
+</div></section>
+
+<section class="band station" id="a2"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>2</i><span>Act two</span><span class="runtime">2:00 to 5:00</span></div>
+<span class="gtm">Benchmark: a result they can check</span>
+<h2>Replay Simon and score every model against what happened</h2>
+<p>From the 9 October 00Z start, 72 hours out, AIFS put Simon's center 34 km from where it went. ECMWF IFS was 119 km off, GFS 206 km and the HAFS-A nest 259 km. Across the whole 2026 eastern Pacific season, AIFS had the best 72-hour track (89 km mean error against 114 for IFS, 121 for AIGFS and 143 for GFS).</p>
+<p class="say">"The AI models nailed the steering. They knew where Simon was going three days out, on one GPU in about a minute."</p>
+</div>
+<figure><img src="../presentation/assets/case-simon.svg" alt="Hurricane Simon forecast tracks from AIFS, IFS, GFS and HAFS-A against the observed track near Puerto Vallarta." loading="lazy"><figcaption>Simon, 9 October 00Z start: forecast tracks against the observed track.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>Show it</b><p>Run the Physics vs AI replay on Simon, then the season scorecard. Switch to the briefing's Act 2 scatter plot to show the trade-off space.</p></div>
+<div><b>Why it matters</b><p>It is public NOAA and ECMWF data that anyone in the room can check. No vendor benchmark.</p></div>
+<div><b>How an account SA shows the value</b><p>Replay a storm in the first meeting, then ask what their own "replay and score" would be.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="../demo/index.html"><small>Live demo</small><b>Physics vs AI hurricanes</b><span>Replay Simon and the 2026 season: GFS, AIGFS, IFS, AIFS and HAFS-A against observed tracks.</span></a>
+<a class="tile" href="../presentation/two-kinds-of-ai/demo.html"><small>Live demo</small><b>Season replay</b><span>Every storm of the season with a running scorecard.</span></a>
+<a class="tile" href="../index.html#cases"><small>Case studies</small><b>Simon, Trudy, Vance</b><span>Three storms, three winners: the model that wins changes by storm and lead time.</span></a>
+<a class="tile" href="demos/right-tool-right-time.html#act-2"><small>Interactive briefing</small><b>Act 2: the trade-off chart</b><span>Track error against intensity error. Filter by paradigm and click a model.</span></a>
+</div>
+</div></section>
+
+<section class="band station alt" id="a3"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>3</i><span>Act three</span><span class="runtime">5:00 to 8:00</span></div>
+<span class="gtm">Blind spot: explain the failure, don't hide it</span>
+<h2>Why the AI models called a Category 4 storm much weaker</h2>
+<p>Across the 2026 season, the AI models ran 30 to 41 knots too weak at 48 hours, against about 20 knots for global physics and 5 knots for the HAFS-A nest. Two reasons an SA can explain at a whiteboard: the training grid (0.25°, about 31 km) cannot resolve a 24 km eyewall, and squared-error training rewards a smooth average over a sharp peak in the wrong place. Simon also crossed deep warm ocean that surface-only models do not see.</p>
+<p class="say">"If a driver isn't in your feature store, no amount of scaling will infer it. That's true for hurricanes, grid load spikes and fraud."</p>
+</div>
+<figure><img src="../presentation/assets/hero-value.svg" alt="Where AI forecasts add value and where physics still wins." loading="lazy"><figcaption>Where the value is, and where the risk is.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>Show it</b><p>Drag the grid spacing slider in the briefing's eyewall simulator from 1.8 km to 31 km and watch the peak wind collapse.</p></div>
+<div><b>Why it matters</b><p>Explaining why a model fails earns more trust with technical buyers than any accuracy claim.</p></div>
+<div><b>How an account SA shows the value</b><p>Ask what their "Category 4" is: the rare, costly event an averaged model will smooth away.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="demos/right-tool-right-time.html#act-3"><small>Interactive briefing</small><b>Act 3: eyewall simulator</b><span>Grid spacing and blur sliders show how resolution and averaging flatten the peak.</span></a>
+<a class="tile" href="https://nommsweymx.github.io/vallarta-weather/hurricane-simon/"><small>Satellite</small><b>Hurricane Simon over Puerto Vallarta</b><span>GOES-18 imagery and NHC advisories for the storm itself.</span></a>
+</div>
+</div></section>
+
+<section class="band station" id="a4"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>4</i><span>Act four</span><span class="runtime">8:00 to 12:00</span></div>
+<span class="gtm">Hybrid stack: where Red Hat fits</span>
+<h2>Compose the stack, then run it where the data and the decision are</h2>
+<p>The fix is a compound system: an AI model for the large-scale steering, a storm-specific correction or a high-resolution physics nest for the extremes, and a router that picks by horizon, budget and risk. That stack is containers, GPUs and pipelines, so it is a platform conversation: the same container runs on a laptop with Podman, on Red Hat OpenShift AI in a data center or cloud, and at a remote or edge site on Red Hat Device Edge.</p>
+<p class="say">"Change one constraint, say from a 7-day plan to a 24-hour landfall decision, and the right architecture changes. The platform is what lets you swap the parts."</p>
+</div>
+<figure><img src="../presentation/assets/hero-system.svg" alt="The forecasting system step by step: ingest, run models, score, and serve the decision, from laptop to OpenShift to edge." loading="lazy"><figcaption>The system, step by step.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>Show it</b><p>Run two scenarios in the briefing's workload router, then show the same AIFS container running on the laptop and on OpenShift.</p></div>
+<div><b>Why it matters</b><p>No single vendor model will own every step. The customer needs a platform to compose, score and swap models.</p></div>
+<div><b>How an account SA shows the value</b><p>Map their pipeline to the router: which steps need speed, which need fidelity, which must run at the edge.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="demos/right-tool-right-time.html#act-4"><small>Interactive briefing</small><b>Act 4: workload router</b><span>Pick horizon, compute budget and risk tolerance to get a recommended stack.</span></a>
+<a class="tile" href="../index.html#laptop"><small>Recorded run</small><b>The laptop demo</b><span>AIFS in a container on one GPU, recorded end to end.</span></a>
+<a class="tile" href="../index.html#openshift"><small>Platform</small><b>The OpenShift demo</b><span>Same container, built and served on OpenShift AI.</span></a>
+<a class="tile" href="../presentation/assets/Containerfile.aifs"><small>Source</small><b>Containerfile.aifs</b><span>The image definition the laptop and OpenShift runs share.</span></a>
+</div>
+</div></section>
+
+<section class="band station alt" id="a5"><div class="wrap">
+<div class="st-head">
+<div>
+<div class="st-num"><i>5</i><span>Act five</span><span class="runtime">12:00 to 14:00</span></div>
+<span class="gtm">Last mile: the screen decides</span>
+<h2>A great forecast still fails if the screen misleads</h2>
+<p>The forecast cone covers about two thirds of past track errors, so roughly one storm center in three ends up outside it, and the damage reaches far beyond the line. Around Banderas Bay, a small shift in track flips the main hazard from mountain flash flooding to a direct eyewall hit. The decision screen has to show impacts and uncertainty, not a single line.</p>
+<p class="say">"Model accuracy means nothing if the last screen misleads the person making the call."</p>
+</div>
+<figure><img src="../presentation/assets/simon-pv.svg" alt="Hurricane Simon's approach to Puerto Vallarta and Banderas Bay." loading="lazy"><figcaption>Simon and Banderas Bay.</figcaption></figure>
+</div>
+<div class="sa">
+<div><b>Show it</b><p>In the briefing's Act 5, step from the cone to the wind and rain swath to the impact view, then shift the track 35 nm north. Finish in the hazard atlas.</p></div>
+<div><b>Why it matters</b><p>Outcomes are decided by people reading a screen. That is an application and UX problem, not only a model problem.</p></div>
+<div><b>How an account SA shows the value</b><p>Ask who reads the output, what they do next, and what a wrong reading costs.</p></div>
+</div>
+<div class="tiles">
+<a class="tile first" href="demos/right-tool-right-time.html#act-5"><small>Interactive briefing</small><b>Act 5: Banderas Bay risk view</b><span>Cone, swath and impact layers with a track-shift scenario.</span></a>
+<a class="tile" href="demos/hazard-atlas.html"><small>Live demo</small><b>Banderas hazard atlas</b><span>Map-based atlas of wind, rain and flood hazards around Puerto Vallarta.</span></a>
+</div>
+</div></section>
+
+<section class="band station" id="close"><div class="wrap">
+<div class="st-num"><i>✓</i><span>Close</span><span class="runtime">14:00 to 15:00</span></div>
+<h2>Three questions to ask before recommending any AI architecture</h2>
+<ol class="checks">
+<li><b>Resolution</b><span>Does the training data resolve the smallest signal that matters to the decision?</span></li>
+<li><b>Tail risk</b><span>Will an averaged model blur the rare, costly event, so it needs a physics or specialist model beside it?</span></li>
+<li><b>Last mile</b><span>Does the output show actionable risk and uncertainty, rather than false certainty?</span></li>
+</ol>
+<p class="note" style="margin-top:16px">Leave behind: the offline deck, the walkthrough video and the presenter script, all below.</p>
+</div></section>
+
+<section class="band alt" id="locker"><div class="wrap">
+<h2>Demo locker</h2>
+<p>Everything used in the talk, committed to this repository.</p>
+<div class="tiles">
+<a class="tile first" href="demos/right-tool-right-time.html"><small>Interactive</small><b>Right tool, right time briefing</b><span>The full 45-minute, five-act version with every interactive.</span></a>
+<a class="tile" href="../demo/index.html"><small>Live demo</small><b>Physics vs AI hurricanes</b><span>Storm replay and season scorecard.</span></a>
+<a class="tile" href="../presentation/two-kinds-of-ai/demo.html"><small>Live demo</small><b>Season replay</b><span>The 2026 season, storm by storm.</span></a>
+<a class="tile" href="demos/hazard-atlas.html"><small>Live demo</small><b>Banderas hazard atlas</b><span>Wind, rain and flood around Puerto Vallarta.</span></a>
+<a class="tile" href="../presentation/slides.html"><small>Slides</small><b>Forecasting the storm</b><span>The 60-slide deck with presenter notes and demo links.</span></a>
+<a class="tile" href="offline/forecasting-the-storm.html"><small>Offline</small><b>Single-file deck</b><span>One HTML file with every asset inlined. Works with no network (14 MB).</span></a>
+<a class="tile" href="../presentation/media/ai-weather-demo-walkthrough.mp4"><small>Video</small><b>Demo walkthrough</b><span>Silent two-minute recording, the fallback if the live demo fails.</span></a>
+<a class="tile" href="../index.html"><small>Site</small><b>Presentation site</b><span>Overview, deck, case studies, laptop, OpenShift, federal value.</span></a>
+<a class="tile" href="../solutions-showcase.html"><small>Showcase</small><b>Solutions Showcase route</b><span>The six-station route across weather, tax and the other accounts.</span></a>
+<a class="tile" href="../script.html"><small>Script</small><b>Presenter script and index</b><span>Numbered steps and every published page.</span></a>
+<a class="tile" href="img/hero-talk.png"><small>Graphics</small><b>Hero graphics (PNG)</b><span>Full-slide graphics as PNG for other decks: talk, two-ai, value, system, demo, accounts, bites, showcase.</span></a>
+</div>
+<p class="note" style="margin-top:18px"><b>About the numbers.</b> Track and intensity figures on this page come from this repository's own runs on public NOAA and ECMWF open data, and stay preliminary until NHC publishes its Tropical Cyclone Report for Simon. The interactive briefing quotes a separate preliminary analysis (for example 38 nm AIFS track error, 7.8 kt HAFS-B intensity error, and the AIFS-TC bias correction from -29 to -2 kt). Those figures and its claim about how AIFS-TC was built have not been verified, so say "preliminary analysis" if you show them.</p>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Demo Days · Weather forecasting with AI · <a href="https://github.com/nommsweyMX/weather-ai">nommsweyMX/weather-ai</a></div></footer>

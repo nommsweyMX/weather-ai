@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMWey · WHY-ARTA — Banderas Hazard Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--rh-red:#ee0000;--rh-red2:#be0000;--ink:#151515;--ink2:#3c3f42;--mut:#6a6e73;--line:#e0e0e0;
+--bg:#f4f4f4;--card:#fff;--paper:#fff;--amber:#f0ab00;--blue:#0066cc;--green:#3e8635;--wash:#faf6f2;--rain:#1769d6;--ocean:#0a6a6a;--night:#27395c;--mamber:#cc7a00;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Red Hat Text",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+.dsp{font-family:"Red Hat Display",sans-serif}.mono{font-family:"Red Hat Mono",monospace}
+.bar{position:sticky;top:0;z-index:1000;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,28px);border-bottom:3px solid var(--rh-red)}
+.bar .logo{height:36px;flex:none;cursor:pointer}
+.hamb{flex:none;width:42px;height:36px;display:inline-flex;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;border-radius:7px;transition:.14s}
+.hamb:hover{background:#ffffff14}
+.hamb span{display:block;height:2.5px;width:100%;background:#fff;border-radius:2px;transition:transform .25s,opacity .2s}
+body.nav-open .hamb span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+body.nav-open .hamb span:nth-child(2){opacity:0}
+body.nav-open .hamb span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:1100}
+body.nav-open #scrim{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;left:0;height:100dvh;width:266px;max-width:82vw;background:var(--ink);border-right:3px solid var(--rh-red);transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1);z-index:1200;display:flex;flex-direction:column;overflow-y:auto;box-shadow:6px 0 30px rgba(0,0,0,.35)}
+body.nav-open #drawer{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;border-bottom:1px solid #ffffff1f}
+.drawer-head .dt{font-family:"Red Hat Mono";font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#9a9a9a}
+.drawer-close{background:none;border:none;color:#9a9a9a;font-size:24px;line-height:1;cursor:pointer;padding:0 2px}
+.drawer-close:hover{color:#fff}
+#drawer nav{display:flex;flex-direction:column;padding:10px 10px 20px;gap:1px}
+#drawer nav button{background:none;border:none;color:#d2d2d2;font-family:"Red Hat Text";font-size:15px;font-weight:500;text-align:left;padding:11px 14px;border-radius:8px;cursor:pointer;transition:.14s;border-left:3px solid transparent}
+#drawer nav button:hover{color:#fff;background:#ffffff12}
+#drawer nav button.on{color:#fff;background:var(--rh-red);border-left-color:#fff;font-weight:700}
+.page{display:none;max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,46px) clamp(16px,4vw,40px) 70px}
+.page.on{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:30px 0 8px}
+.hero .biglogo{width:min(330px,78vw);margin:0 auto 10px;display:block}
+.hero h1{font-family:"Red Hat Display";font-weight:900;font-size:clamp(26px,5.5vw,46px);letter-spacing:-1px;line-height:1.02}
+.hero h1 .r{color:var(--rh-red)}
+.hero .tagline{font-family:"Red Hat Mono";font-size:12.5px;letter-spacing:1px;color:var(--mut);margin-top:10px;text-transform:uppercase}
+.hero .lede{max-width:640px;margin:18px auto 0;font-size:16px;color:var(--ink2)}
+.gapbanner{max-width:780px;margin:26px auto 0;background:var(--ink);color:#fff;border-radius:12px;padding:18px 22px;text-align:left;display:flex;gap:16px;align-items:flex-start;border-left:5px solid var(--rh-red);cursor:pointer}
+.gapbanner .k{font-family:"Red Hat Mono";font-size:34px;font-weight:700;color:var(--amber);line-height:1;flex:none}
+.gapbanner p{font-size:13.5px;color:#e0e0e0;margin:0}.gapbanner b{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:34px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;cursor:pointer;transition:.18s;position:relative;overflow:hidden;text-align:left}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 34px #0000001a;border-color:#bcbcbc}
+.tile::after{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:var(--rh-red);transform:scaleY(0);transform-origin:top;transition:.2s}
+.tile:hover::after{transform:scaleY(1)}
+.tile .ic{width:44px;height:44px;margin-bottom:14px}
+.tile h3{font-family:"Red Hat Display";font-weight:700;font-size:18px;margin-bottom:6px}
+.tile p{font-size:13px;color:var(--mut);line-height:1.5}
+.tile .go{margin-top:14px;font-family:"Red Hat Mono";font-size:11px;font-weight:700;letter-spacing:1px;color:var(--rh-red);text-transform:uppercase}
+.kick{font-family:"Red Hat Mono";font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rh-red);font-weight:700}
+h2.sec{font-family:"Red Hat Display";font-weight:900;font-size:clamp(24px,4vw,36px);letter-spacing:-.5px;margin:6px 0 4px;line-height:1.05}
+.sub{font-size:16px;color:var(--ink2);max-width:740px;margin-bottom:6px}
+p.body{font-size:15px;color:var(--ink2);margin:14px 0;max-width:770px}p.body b{color:var(--ink);font-weight:700}
+a{color:var(--blue);text-decoration:none;font-weight:500}a:hover{text-decoration:underline}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.scard .v{font-family:"Red Hat Mono";font-size:30px;font-weight:700;line-height:1}
+.scard .v.red{color:var(--rh-red)}.scard .v.amber{color:#b07d00}.scard .v.blue{color:var(--blue)}
+.scard .k{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+.panel h3{font-family:"Red Hat Display";font-weight:700;font-size:18px;margin-bottom:3px}
+.panel .cap{font-size:13px;color:var(--mut);margin-bottom:16px;max-width:770px;line-height:1.5}
+.cv{position:relative;height:300px}.cv.sm{height:230px}
+.callout{border-radius:12px;padding:16px 20px;margin:18px 0;border:1px solid;font-size:14px;line-height:1.55}
+.callout.red{background:#fff0f0;border-color:#f5c2c2}.callout.red .h{color:var(--rh-red2)}
+.callout.amber{background:#fff8e8;border-color:#f3dca0}.callout.amber .h{color:#9a6a00}
+.callout.blue{background:#eef5fc;border-color:#bcd9f5}.callout.blue .h{color:#054a8c}
+.callout .h{font-family:"Red Hat Mono";font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.callout b{color:var(--ink);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th{font-family:"Red Hat Mono";font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);text-align:right;padding:9px 8px;border-bottom:2px solid var(--ink)}
+th.l,td.l{text-align:left}
+td{padding:10px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:hover td{background:var(--wash)}td.mono{font-family:"Red Hat Mono"}
+.ivbar{display:inline-block;height:9px;background:var(--rh-red);border-radius:2px;vertical-align:0;min-width:2px;opacity:.85}
+.steps{counter-reset:s;margin:16px 0;padding:0;list-style:none}
+.steps li{position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:11px;width:30px;height:30px;background:var(--rh-red);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:"Red Hat Mono";font-weight:700;font-size:13px}
+.steps li b{color:var(--ink)}
+.srcbox{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:18px}
+.srcbox h4{font-family:"Red Hat Mono";font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.srcbox ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.9}
+.map{height:380px;border-radius:12px;border:1px solid var(--line);z-index:1}
+.launch{display:inline-flex;align-items:center;gap:8px;background:var(--rh-red);color:#fff;font-family:"Red Hat Text";font-weight:700;font-size:14px;padding:11px 20px;border-radius:6px;margin-top:14px;transition:.15s}
+.launch:hover{background:var(--rh-red2);text-decoration:none;color:#fff}
+.disc{font-size:11.5px;color:var(--mut);margin-top:8px;display:flex;gap:7px;align-items:flex-start}
+.disc::before{content:"⚠";color:var(--amber);font-size:14px;flex:none}
+.maplegend{display:flex;gap:16px;flex-wrap:wrap;font-family:"Red Hat Mono";font-size:11.5px;color:var(--mut);margin:10px 0 4px}
+.maplegend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0}
+footer{text-align:center;font-family:"Red Hat Mono";font-size:11px;color:var(--mut);padding:30px 16px;border-top:1px solid var(--line);line-height:1.8}
+footer .rh{color:var(--ink);font-weight:700}
+.timeline{position:relative;margin:20px 0;padding-left:8px}
+.tlitem{display:flex;gap:14px;padding:10px 0;align-items:baseline}
+.tlitem .yr{font-family:"Red Hat Mono";font-weight:700;color:var(--rh-red);width:48px;flex:none}
+.tlitem .tx{font-size:14px;color:var(--ink2)}.tlitem .tx b{color:var(--ink)}
+
+  /* ===== MOISTURE TAB (scoped to #moisture) ===== */
+  #moisture .eyebrow{font-family:"Red Hat Mono";font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--rh-red);font-weight:700;margin-bottom:10px}
+  #moisture h1{font-family:"Red Hat Display";font-weight:900;font-size:clamp(28px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px}
+  #moisture h1 .r{color:var(--rh-red)}
+  #moisture .lede{font-size:17px;max-width:62ch;color:#3a382f;margin:0}
+  #moisture .lede b{font-weight:600}
+  #moisture h2{font-family:"Red Hat Display";font-weight:800;font-size:24px;letter-spacing:-.01em;margin:46px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+  #moisture h2 .n{font-family:"Red Hat Mono";font-size:13px;color:var(--rh-red);font-weight:700;margin-right:10px}
+  #moisture .sub{color:var(--mut);font-size:14px;margin:0 0 18px;max-width:64ch}
+  #moisture h3{font-family:"Red Hat Display";font-weight:700;font-size:16.5px;margin:26px 0 6px}
+  #moisture p{margin:0 0 14px;font-size:15px;color:#3a382f}
+  #moisture p.tight{margin-bottom:6px}
+  #moisture figure{margin:18px 0 8px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+  #moisture .figtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--wash)}
+  #moisture .figtop .ft{font-family:"Red Hat Mono";font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);font-weight:700}
+  #moisture .figtop .fx{font-family:"Red Hat Mono";font-size:11px;color:var(--rh-red);font-weight:700}
+  #moisture .figbody{padding:14px 16px}
+  #moisture figcaption{font-size:13px;color:var(--mut);padding:0 18px 16px;line-height:1.6}
+  #moisture figcaption b{color:var(--ink);font-weight:600}
+  #moisture svg.chart{display:block;width:100%;height:auto}
+  #moisture .legend{display:flex;flex-wrap:wrap;gap:14px;padding:2px 18px 14px;font-family:"Red Hat Mono";font-size:11.5px;color:var(--mut)}
+  #moisture .legend span{display:inline-flex;align-items:center;gap:7px}
+  #moisture .legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+  #moisture .clue{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+  #moisture .clue h4{font-family:"Red Hat Mono";font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+  #moisture .clue ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  #moisture .clue li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;font-size:14px;line-height:1.55;padding-bottom:11px;border-bottom:1px dotted var(--line)}
+  #moisture .clue li:last-child{border-bottom:none;padding-bottom:0}
+  #moisture .thr{font-family:"Red Hat Mono";font-size:11.5px;font-weight:700;color:#fff;background:var(--ocean);padding:3px 9px;border-radius:6px;white-space:nowrap;align-self:start;letter-spacing:.3px}
+  #moisture .thr.rn{background:var(--rain)}#moisture .thr.rd{background:var(--rh-red)}#moisture .thr.am{background:var(--mamber)}#moisture .thr.oc{background:var(--ocean)}
+  #moisture .clue li b{font-weight:600}
+  #moisture .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  @media(max-width:720px){#moisture .grid2{grid-template-columns:1fr}}
+  #moisture .mini{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  #moisture .mini h3{margin-top:0}
+  #moisture .note{border-left:3px solid var(--rh-red);background:var(--wash);border-radius:0 12px 12px 0;padding:16px 20px;margin:22px 0}
+  #moisture .note .tag{font-family:"Red Hat Mono";font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--rh-red);font-weight:700;display:block;margin-bottom:6px}
+  #moisture .note p{margin:0;font-size:14.5px}
+  #moisture table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+  #moisture th,#moisture td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  #moisture th:first-child,#moisture td:first-child{text-align:left}
+  #moisture thead th{font-family:"Red Hat Mono";font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);font-weight:700;border-bottom:1.5px solid var(--ink)}
+  #moisture tbody tr:hover{background:var(--wash)}
+  #moisture td.peak{color:var(--rh-red);font-weight:700}
+  #moisture .disc{display:flex;gap:9px;font-size:12px;color:var(--mut);margin:8px 0 0;align-items:flex-start}
+  #moisture .disc::before{content:"\26A0";color:var(--mamber);font-size:13px;flex:none}
+  #seismo{max-width:none;margin:0;padding:0}
+  #seismo .seismonote{font-family:"Red Hat Mono",monospace;font-size:11px;color:var(--mut);padding:8px clamp(14px,4vw,28px);background:#0a0d13;border-bottom:1px solid #222a33;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #seismo .seismonote span:last-child{color:#46c49a}
+  #seismo iframe{width:100%;height:calc(100dvh - 116px);min-height:560px;border:0;display:block;background:#0a0d13}
+/* ===== VALLARTA VIEW (scoped) ===== */
+#vview .section-sub{font-size:13.5px;color:var(--mut);margin:0 0 14px;max-width:760px}
+#vview h2{font-family:"Red Hat Display";font-weight:800;font-size:24px;letter-spacing:-.01em;margin:46px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+#vview h2 .n{color:#c7c0b6;margin-right:8px}
+#vview .vv-verdict{background:var(--wash);border-left:5px solid var(--rh-red);border-radius:10px;padding:16px 18px;font-family:"Red Hat Display";font-weight:700;font-size:clamp(17px,3.4vw,21px);line-height:1.35;margin:18px 0 14px;color:var(--ink)}
+#vview .vv-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#vview .vv-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
+#vview .vv-card span{font-family:"Red Hat Display";font-size:10.5px;letter-spacing:.2em;font-weight:800;color:#9a9a9a;text-transform:uppercase}
+#vview .vv-card b{display:block;font-family:"Red Hat Display";font-weight:800;font-size:clamp(17px,2.9vw,21px);margin:4px 0 5px;color:var(--ink);line-height:1.15}
+#vview .vv-card p{font-size:12px;color:var(--mut);line-height:1.45;margin:0}
+#vview .mapwrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
+#vview .maplegend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 4px 2px;font-size:11px;color:var(--mut)}
+#vview .maplegend .lg{display:flex;align-items:center;gap:6px}
+#vview .maplegend .lg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+#vview .corridor-note{font-family:"Red Hat Mono";font-size:11.5px;color:var(--ocean);padding:8px 4px 0}
+@media (max-width:640px){#vview .vv-cards{grid-template-columns:1fr}}
+/* ===== FG07 · AFTERNOON POP (scoped) ===== */
+#pop h2{font-family:"Red Hat Display";font-weight:800;font-size:24px;letter-spacing:-.01em;margin:46px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+#pop h2 .n{color:#c7c0b6;margin-right:8px}
+#pop .section-sub{font-size:13.5px;color:var(--mut);margin:0 0 14px;max-width:760px}
+#pop .scorebar{position:sticky;top:56px;z-index:900;display:flex;align-items:stretch;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:18px 0 6px;box-shadow:0 4px 16px rgba(21,21,21,.08)}
+#pop .scorebar .num{font-family:"Red Hat Mono";font-weight:700;font-size:34px;line-height:1;min-width:64px;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
+#pop .scorebar .num small{font-family:"Red Hat Display";font-size:10px;letter-spacing:.18em;color:#9a9a9a;text-transform:uppercase;font-weight:700;margin-top:3px}
+#pop .scorebar .mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+#pop .bandchip{display:inline-flex;align-items:center;gap:6px;font-family:"Red Hat Display";text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:800;color:var(--ink)}
+#pop .bandchip .dot{width:9px;height:9px;border-radius:50%}
+#pop .verdict{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pop .handoff{display:flex;flex-direction:column;justify-content:center;text-align:right;border-left:1px solid var(--line);padding-left:10px;min-width:86px}
+#pop .handoff b{font-family:"Red Hat Mono";font-size:20px;color:var(--ink)}
+#pop .handoff span{font-family:"Red Hat Display";font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a;font-weight:700}
+#pop .reset{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;font-family:"Red Hat Display";letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:700;padding:0 10px;cursor:pointer}
+#pop .reset:hover{color:var(--ink);border-color:#9a9a9a}
+#pop .block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin-bottom:12px}
+#pop .block-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+#pop .clock{font-family:"Red Hat Mono";font-weight:700;font-size:13px;color:var(--ocean)}
+#pop .block-head h3{font-family:"Red Hat Display";font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--ink)}
+#pop .block-head .hint{margin-left:auto;font-size:11px;color:#9a9a9a}
+#pop .q{margin-bottom:12px}
+#pop .q:last-child{margin-bottom:2px}
+#pop .q-label{font-size:13px;color:var(--ink2);margin-bottom:6px}
+#pop .q-label b{color:var(--ink);font-weight:700}
+#pop .chips{display:flex;flex-wrap:wrap;gap:6px}
+#pop .chip{font-family:"Red Hat Mono";font-size:11.5px;font-weight:500;color:var(--ink2);background:var(--wash);border:1px solid var(--line);border-radius:20px;padding:6px 11px;cursor:pointer;transition:border-color .12s,color .12s,background .12s}
+#pop .chip:hover{border-color:#9a9a9a;color:var(--ink)}
+#pop .chip.sel{color:#fff;background:var(--ocean);border-color:var(--ocean);font-weight:700}
+#pop .chip.sel.warm{background:var(--amber);border-color:var(--amber);color:#402d00}
+#pop .chip.sel.hot{background:var(--rh-red);border-color:var(--rh-red);color:#fff}
+#pop .chip.sel.cool{background:var(--green);border-color:var(--green);color:#fff}
+#pop .chip .pt{opacity:.65;margin-left:5px;font-size:10px}
+#pop .chip:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+#pop .why{font-size:11.5px;color:#8c857d;margin-top:7px;min-height:14px}
+#pop .mapwrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
+#pop .mapwrap svg{display:block;width:100%;height:auto}
+#pop .maplegend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 4px 2px;font-size:11px;color:var(--mut)}
+#pop .maplegend .lg{display:flex;align-items:center;gap:6px}
+#pop .maplegend .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#pop .corridor-note{font-family:"Red Hat Mono";font-size:11.5px;color:var(--ocean);padding:8px 4px 0}
+#pop .arr{opacity:.16;transition:opacity .3s}
+#pop .arr.on{opacity:1}
+#pop .arr.on .flow{stroke-dasharray:7 6;animation:popflow 1.1s linear infinite}
+#pop .anchorpulse{opacity:0}
+#pop .anchorpulse.on{opacity:1;animation:popanchor 2.2s ease-in-out infinite}
+#pop .wz{transition:opacity .3s}
+#pop .wz.t0{fill:#dcd6cb;opacity:.45}
+#pop .wz.t1{fill:#f0ab00;opacity:.16;stroke:#f0ab00;stroke-opacity:.45;stroke-width:1}
+#pop .wz.t2{fill:#f0ab00;opacity:.42;stroke:#cc7a00;stroke-opacity:.85;stroke-width:1.4}
+#pop .wz.t3{fill:#ee0000;opacity:.4;stroke:#ee0000;stroke-opacity:.95;stroke-width:1.6;animation:popwarn 1.9s ease-in-out infinite}
+@keyframes popflow{to{stroke-dashoffset:-13}}
+@keyframes popanchor{0%,100%{opacity:.25}50%{opacity:.85}}
+@keyframes popwarn{0%,100%{opacity:.26}50%{opacity:.52}}
+@media (prefers-reduced-motion:reduce){#pop .arr.on .flow,#pop .anchorpulse.on,#pop .wz.t3{animation:none}}
+#pop table{width:100%;border-collapse:collapse;font-size:12.5px}
+#pop th{font-family:"Red Hat Display";font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--mut);text-align:left;padding:8px 8px;border-bottom:2px solid var(--line)}
+#pop td{padding:9px 8px;border-bottom:1px solid #ececec;vertical-align:top;color:var(--ink2)}
+#pop td:first-child{font-family:"Red Hat Mono";color:var(--ink);white-space:nowrap;font-size:11.5px}
+#pop td b{color:var(--ink);font-weight:700}
+#pop .ctag{display:inline-block;font-family:"Red Hat Display";font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border-radius:4px;padding:2px 6px;margin-right:4px}
+#pop .ctag.n{background:rgba(10,106,106,.12);color:#0a6a6a}
+#pop .ctag.b{background:rgba(238,0,0,.10);color:#be0000}
+#pop .ctag.s{background:rgba(240,171,0,.18);color:#8a5a00}
+#pop .ctag.i{background:rgba(106,110,115,.14);color:#6a6e73}
+#pop .ctag.w{background:rgba(39,57,92,.12);color:#27395c}
+#pop .rulebox{background:var(--wash);border:1px dashed #d8d2c8;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink2);margin-top:12px}
+#pop .rulebox b{color:var(--ink)}
+#pop .rulebox .mono{font-family:"Red Hat Mono";color:var(--ocean);font-size:11.5px}
+#pop .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#pop .tool{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+#pop .tool b{display:block;font-family:"Red Hat Display";font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--ink)}
+#pop .tool span{font-size:11.5px;color:var(--mut)}
+#pop a.tool{text-decoration:none;display:block;transition:border-color .12s,transform .12s}
+#pop a.tool:hover{border-color:#9a9a9a;transform:translateY(-2px)}
+#pop a.tool b em{font-style:normal;color:var(--rh-red)}
+@media (max-width:560px){#pop .tools{grid-template-columns:1fr}#pop .verdict{white-space:normal}}
+
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button id="hamb" class="hamb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <svg class="logo" viewBox="0 0 256 56" id="navlogo" role="img" aria-label="NMWey WHY-ARTA"></svg>
+</div>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Navigation">
+  <div class="drawer-head"><span class="dt">Navigate · Navegar</span><button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button></div>
+  <nav>
+    <button data-go="home" class="on">Home</button>
+    <button data-go="vview">Vallarta View</button>
+    <button data-go="science">Science</button>
+    <button data-go="evac">Evacuation</button>
+    <button data-go="flood">Flooding</button>
+    <button data-go="sediment">Sediment</button>
+    <button data-go="resorts">Resorts</button>
+    <button data-go="inland">Inland</button>
+    <button data-go="moisture">Moisture</button>
+    <button data-go="pop">Afternoon Pop</button>
+  </nav>
+</aside>
+
+<!-- HOME -->
+<div class="page on" id="home">
+  <div class="hero">
+    <svg class="biglogo" viewBox="0 0 360 168" id="biglogo" role="img" aria-label="NMWey WHY-ARTA"></svg>
+    <h1>The Banderas <span class="r">Hazard</span> Atlas</h1>
+    <div class="tagline">¿WHY-arta? · nommswey.com.mx · since the data says so</div>
+    <p class="lede">Monsoon storm science with live model feeds, plus official flood, tsunami and ground-response sources — for the Bahía de Banderas. Facts, with the math shown.</p>
+      </div>
+  <div class="cards">
+    <div class="tile" data-go="vview">
+      <svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="22" r="12" fill="none" stroke="#0a6a6a" stroke-width="2.4"/><path d="M24 14v8l6 4" fill="none" stroke="#ee0000" stroke-width="2.4" stroke-linecap="round"/><path d="M10 40h28" stroke="#f0ab00" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <h3>Vallarta View</h3><p>Tonight in plain words — where the rain lands, how many inches, and when. The everyday front door to the storm pages.</p><div class="go">Tonight's read →</div>
+    </div>
+    <div class="tile" data-go="evac">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M6 40c8-6 12-22 18-22s10 16 18 22" fill="none" stroke="#ee0000" stroke-width="2.6" stroke-linecap="round"/><path d="M24 6v14m0 0-5-5m5 5 5-5" stroke="#151515" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Tsunami Evacuation</h3><p>Natural warning signs, an interactive terrain map of high ground, and the official CENAPRED routes.</p><div class="go">Know before it hits →</div>
+    </div>
+    <div class="tile" data-go="science">
+      <svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="24" r="6" fill="none" stroke="#ee0000" stroke-width="2.4"/><ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="#151515" stroke-width="2" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="#151515" stroke-width="2" transform="rotate(-30 24 24)"/></svg>
+      <h3>Tectonics &amp; Monitoring</h3><p>The triple junction, the Rivera plate, the networks watching it, and what InSAR, GNSS &amp; space-weather research actually show.</p><div class="go">The science →</div>
+    </div>
+    <div class="tile" data-go="flood">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M4 28c4-3 8-3 12 0s8 3 12 0 8-3 12 0M4 38c4-3 8-3 12 0s8 3 12 0 8-3 12 0" fill="none" stroke="#0066cc" stroke-width="2.6" stroke-linecap="round"/><path d="M16 20l8-12 8 12" fill="none" stroke="#ee0000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Flooding</h3><p>The Cuale, Pitillal &amp; Ameca, a live map of the river mouths, and the Atlas Nacional flood-point viewer.</p><div class="go">See the water →</div>
+    </div>
+    <div class="tile" data-go="sediment">
+      <svg class="ic" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="9" fill="#f0ab00"/><rect x="6" y="20" width="36" height="9" fill="#c98a3a"/><rect x="6" y="30" width="36" height="9" fill="#8a5a2b"/><path d="M6 10h36" stroke="#151515" stroke-width="2"/></svg>
+      <h3>Sediment &amp; Site Response</h3><p>Why downtown shakes harder than the hills — soft delta soil, amplification, liquefaction.</p><div class="go">Dig in →</div>
+    </div>
+    <div class="tile" data-go="resorts">
+      <svg class="ic" viewBox="0 0 48 48"><circle cx="34" cy="14" r="6" fill="#f0ab00"/><path d="M4 40h40M10 40V22l14-8 14 8v18" fill="none" stroke="#0066cc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40v-8h12v8" fill="none" stroke="#ee0000" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <h3>Vallarta vs. Mexico's Resorts</h3><p>Month-by-month weather compared across 11 beach &amp; control cities — best times, heat, rain, hurricanes, sargassum.</p><div class="go">Compare →</div>
+    </div>
+    <div class="tile" data-go="inland">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M4 38h40M8 38l10-20 7 12 5-8 10 16" fill="none" stroke="#151515" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="12" r="5" fill="#f0ab00"/></svg>
+      <h3>Inland Mexico</h3><p>The highland &amp; desert cities — Chapala, Guadalajara, Oaxaca, Monterrey, Chihuahua &amp; more — scored and ranked the same way.</p><div class="go">Compare →</div>
+    </div>
+    <div class="tile" data-go="moisture">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M14 31a8 8 0 0 1 1.5-15.9 10 10 0 0 1 19 3A7 7 0 0 1 32 31H15z" fill="none" stroke="#1769d6" stroke-width="2.3" stroke-linejoin="round"/><path d="M18 37l-2 5M26 37l-2 5M34 37l-2 5" stroke="#1769d6" stroke-width="2.3" stroke-linecap="round"/></svg>
+      <h3>Moisture &amp; Convection</h3><p>The meteorologist's lookbook — annual &amp; diurnal rain rhythm, the orographic engine, PWAT thresholds &amp; nowcasting clues.</p><div class="go">Read the sky →</div>
+    </div>
+    <div class="tile" data-go="pop">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M14 29a8 8 0 0 1 1.5-15.9 10 10 0 0 1 19 3A7 7 0 0 1 32 29H15z" fill="none" stroke="#0a6a6a" stroke-width="2.3" stroke-linejoin="round"/><path d="M27 30l-7 9h5.5l-3 8 9.5-11h-5.5l4.5-6z" fill="#f0ab00"/></svg>
+      <h3>The Afternoon Pop</h3><p>Log the day in three passes — steering, first towers, night lightning — and the maps call the corridor and who gets the water.</p><div class="go">Score the night →</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEISMIC -->
+<div class="page" id="science">
+  <div class="kick">Tectonics &amp; Monitoring · the deeper picture</div>
+  <h2 class="sec">How this coast is built — and how it's watched</h2>
+  <p class="sub">You asked for the science behind the Bah&iacute;a de Banderas. Here it is across four fronts: the plate setup, the networks on the ground, what satellites see, and the frontier research that gets oversold.</p>
+
+  <div class="statrow">
+    <div class="scard"><div class="v red">3</div><div class="k">tectonic plates meeting near here — Rivera, Cocos, North America</div></div>
+    <div class="scard"><div class="v amber">~2 mm/yr</div><div class="k">NW drift of the Jalisco Block away from mainland Mexico</div></div>
+    <div class="scard"><div class="v blue">70–100%</div><div class="k">plate-interface locking measured by GNSS + InSAR</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>1 · The tectonic setting — a corner of three plates</h3>
+    <p class="body" style="margin-top:0">Puerto Vallarta sits at one of the more complicated corners in the Americas: the <b>Guadalajara triple junction</b>, where the small, young <b>Rivera plate</b>, the larger <b>Cocos plate</b>, and the continental <b>North American plate</b> all meet. Beneath the bay, the Rivera plate dives under a detached crustal fragment called the <b>Jalisco Block</b> at a shallow angle (roughly 8–14°), and — being small and young — it subducts at only about half the rate of Cocos to the south.</p>
+    <p class="body">The Jalisco Block itself is being torn away from mainland Mexico along three rifts (Tepic–Zacoalco, Colima, Chapala), drifting northwest at ~2 mm/yr. That rifting plus the subduction is why the region is criss-crossed with active structures — the <b>Banderas Canyon</b> (which appears to be pulling open west-to-east, continuing inland up the Río Pitillal valley), the <b>Ipala Canyon</b>, and the <b>El Gordo graben</b>.</p>
+    <p class="body">Researchers split the local seismicity into <b>three distinct zones</b>: the <b>subduction thrust</b> offshore (the source of the M8 events), a <b>shallow continental zone</b> inland around Ameca–Amatlán, and the <b>Bahía de Banderas zone</b> itself, where the stress field is genuinely complex and not a simple plate boundary. That complexity is the reason your catalog shows events scattered across very different depths and styles.</p>
+  </div>
+
+  <div class="panel">
+    <h3>2 · How it's monitored now</h3>
+    <p class="body" style="margin-top:0">The dense local coverage that makes your SSN app show so many small events comes largely from the <b>RESAJ</b> (Red Sísmica de Jalisco) — an accelerometric telemetric network of ~30 stations, eleven of them carrying GNSS receivers, run from the <b>SisVOc</b> lab right in Puerto Vallarta. A single RESAJ study in 2015 located 683 local quakes in six months and caught swarms in both the bay and under Guadalajara.</p>
+    <p class="body">Layered on top: <b>TLALOCNet</b>, a continuous GPS + meteorology network spanning Mexico for strain and atmospheric studies; and major offshore campaigns — the <b>TSUJAL</b> marine seismic survey (2014, a Spanish–Mexican–British effort) and the <b>MARS</b> "Mapping the Rivera Subduction" experiment with ocean-bottom seismometers — which imaged the slab geometry and the thin (~10 km) subducting plate beneath the bay.</p>
+  </div>
+
+  <div class="panel">
+    <h3>3 · What the satellites see — locked and loading</h3>
+    <p class="body" style="margin-top:0">This is the remote-sensing punchline, and it lines up with the Gap page. Combining <b>Sentinel-1 InSAR</b> (four descending tracks, 2016–2019.5) with the GNSS network, researchers mapped how tightly the plate interface is stuck. The Jalisco segment (roughly −106° to −104°E — i.e. your stretch of coast) comes out <b>highly coupled, on the order of 70–100% locked</b>.</p>
+    <p class="body">The more telling detail: unlike the Guerrero and Oaxaca subduction zones farther southeast, which regularly release built-up stress through large <b>slow-slip events</b> (quiet, aseismic creep that shows up in GNSS/InSAR but not as quakes), <b>the Jalisco interface shows no such large transients</b>. It isn't bleeding off strain gently. It locks and loads. Satellites are effectively watching the coast quietly accumulate the slip deficit — measured as sufficient for an ~M8 since 1932 — that a future rupture will spend.</p>
+    <div class="callout blue" style="margin-bottom:0"><div class="h">Why this matters for the read</div>A zone that creeps in slow-slip events is partly self-relieving. A zone that's strongly locked with no transients is storing its budget for an earthquake. Jalisco is the second kind — which is exactly what makes the Vallarta Gap's overdue status meaningful rather than alarmist.</div>
+  </div>
+
+  <div class="panel">
+    <h3>4 · The space-weather frontier — interesting, not predictive</h3>
+    <p class="body" style="margin-top:0">You flagged space-weather data, and it's a real and active field — but it's where honesty matters most, because it gets oversold. The idea, called <b>lithosphere–atmosphere–ionosphere coupling (LAIC)</b>, is that stress in the crust before a big quake might perturb the upper atmosphere — measurable as <b>Total Electron Content (TEC) anomalies</b> in the ionosphere via the same GNSS signals used for geodesy, or by satellites like <b>CSES</b> and <b>Swarm</b>.</p>
+    <p class="body">Studies do report TEC anomalies days before some M≥5.5 events, with detection rates around <b>47%</b> in one 2025 statistical sample. The proposed mechanisms — radon release, ground-level electric fields, upward acoustic-gravity waves — are physically plausible.</p>
+    <p class="body">But the critical reviews are blunt about the weakness: <b>most of these studies fail to properly rule out actual space weather</b> — geomagnetic storms and solar flares perturb the ionosphere far more strongly than any earthquake, and many papers don't filter for them, which undermines the causal claim. Detection is well under half, lead times are inconsistent, and there is <b>no validated operational earthquake-prediction capability</b> from any of it. Treat it as frontier research, not a working alarm.</p>
+    <div class="callout amber" style="margin-bottom:0"><div class="h">The neat part</div>The same GNSS receivers in RESAJ and TLALOCNet that measure the locking on the ground also record the ionospheric TEC overhead — one instrument, two research uses. So if a credible seismo-ionospheric signal ever does get nailed down, this coast is already instrumented for it.</div>
+  </div>
+
+  <div class="srcbox"><h4>Sources</h4><ul>
+    <li>Núñez-Cornú et al. — seismicity zones &amp; the Bahía de Banderas stress field; RESAJ network (<i>Seismol. Res. Lett.</i>, 2018) &amp; TsuJal Project</li>
+    <li>D. Núñez et al. (2024), arXiv 2402.06508 — seismic structure of the southern Rivera plate / Jalisco block subduction (slab dip 12–14°)</li>
+    <li>Cosenza-Muralles, DeMets et al. (2021), <i>Geophys. J. Int.</i> — GPS interseismic locking, Jalisco–Colima</li>
+    <li>InSAR + GNSS interseismic coupling, Mexican subduction (<i>Earth Planet. Sci. Lett.</i>, 2022) — Sentinel-1, Jalisco highly coupled, no large slow-slip</li>
+    <li>Cabral-Cano et al. (2025) — Colima GNSS/InSAR; TLALOCNet network</li>
+    <li>LAIC / TEC: critical review (IntechOpen, 2024); BDS/2023 Jishishan case (<i>Remote Sens.</i>, 2025); 2025 Cayman Mw 7.6 TEC study — note the space-weather-control caveat</li>
+  </ul></div>
+</div>
+
+<!-- EVAC -->
+<div class="page" id="evac">
+  <div class="kick">Tsunami · minutes, not days</div>
+  <h2 class="sec">If the ground shakes hard, don't wait for an alarm</h2>
+  <p class="sub">A local tsunami from the offshore faults could reach the bay in minutes — faster than any official alert. The natural signs are the warning.</p>
+  <div class="callout red"><div class="h">Natural warnings — act on any one</div><b>Strong or long shaking</b> (hard to stand, ~20+ seconds) · <b>sudden sea withdrawal</b> exposing the seabed · <b>a loud ocean roar</b>. Any one = move to high ground now. Don't film, don't wait for sirens, don't drive if you can walk uphill faster.</div>
+  <ol class="steps">
+    <li><b>Inland and uphill</b> — aim for ~<b>20 m (60 ft) elevation</b> or <b>1 km inland</b>, whichever comes first. In Vallarta that's away from the Malecón and river mouths, toward the hills (Conchas Chinas, Amapas, eastern colonias).</li>
+    <li><b>On foot</b> if possible — roads jam instantly and high ground is close.</li>
+    <li><b>Stay up for hours</b> — the first wave is rarely the largest.</li>
+    <li><b>Know two routes</b> from home, work and the beach.</li>
+    <li><b>Then</b> follow Protección Civil Jalisco for the all-clear.</li>
+  </ol>
+  <h3 class="dsp" style="margin:24px 0 4px;font-size:18px">Terrain map — find your high ground</h3>
+  <div class="maplegend"><span><i style="background:#ee0000"></i>low / coastal (danger)</span><span>contours show elevation — darker greens/browns = higher = safer</span></div>
+  <div id="evacMap" class="map"></div>
+  <div class="disc">Topographic basemap for orientation to high ground — not a surveyed inundation map. For official modeled tsunami zones &amp; routes, use the sources below.</div>
+  <a class="launch" href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener">Open Atlas Nacional de Riesgos →</a>
+  <div class="srcbox"><h4>Official sources</h4><ul>
+    <li><a href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener">Atlas Nacional de Riesgos (CENAPRED)</a></li>
+    <li><a href="https://www1.cenapred.unam.mx/DIR_INVESTIGACION/2023/1erTrimestre/Fraccion_XLI/RS/230301_DI_RS_Tsunami_Acapulco_Vallarta_Puerto_Escondido.pdf" target="_blank" rel="noopener">CENAPRED — Estudio de peligro por tsunami, Puerto Vallarta</a></li>
+    <li>Unidad Municipal de Protección Civil Puerto Vallarta</li>
+  </ul></div>
+</div>
+
+<!-- FLOOD -->
+<div class="page" id="flood">
+  <div class="kick">Hydrometeorological · every rainy season</div>
+  <h2 class="sec">Rivers, runoff, and storm surge</h2>
+  <p class="sub">The hazard you'll actually meet most years. Three river systems and a steep watershed empty into the bay where Vallarta sits; tropical storms push the sea back up the channels.</p>
+  <div class="statrow">
+    <div class="scard"><div class="v blue">3</div><div class="k">river mouths — Cuale, Pitillal, Ameca — into the bay</div></div>
+    <div class="scard"><div class="v amber">24</div><div class="k">flood-vulnerable points flagged in the 2026 Bahía de Banderas atlas update</div></div>
+    <div class="scard"><div class="v blue">Jun–Oct</div><div class="k">rainy / hurricane season — when nearly all flooding happens</div></div>
+  </div>
+  <p class="body">Intense rain on the Sierra runs off fast through the <b>Río Cuale</b> (which splits downtown), the <b>Río Pitillal</b> to the north, and the <b>Río Ameca</b> on the Jalisco–Nayarit line. When a storm meets high tide, <b>surge</b> backs water up those channels into low-lying colonias and the hotel zone.</p>
+  <h3 class="dsp" style="margin:20px 0 4px;font-size:18px">Live map — the river mouths &amp; bayfront</h3>
+  <div class="maplegend"><span><i style="background:#0066cc"></i>river mouth / drainage pinch point</span><span><i style="background:#f0ab00"></i>low-lying bayfront</span></div>
+  <div id="floodMap" class="map"></div>
+  <div class="disc">River-mouth markers for orientation — the authoritative flood-point layer is in the Atlas Nacional de Riesgos viewer.</div>
+  <a class="launch" href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener">Open flood-point viewer →</a>
+  <div class="callout amber"><div class="h">Practical</div><b>Never cross moving water</b> — 30 cm floats a car. Know if your address is on the flood-point list; during named storms follow Conagua / SMN bulletins.</div>
+  <div class="srcbox"><h4>Official flood sources</h4><ul>
+    <li><a href="http://www.atlasnacionalderiesgos.gob.mx/" target="_blank" rel="noopener">Atlas Nacional de Riesgos</a> — puntos críticos de inundación (CONAGUA)</li>
+    <li>Servicio Meteorológico Nacional (SMN) / CONAGUA — storm bulletins</li>
+    <li><a href="https://implan.bahiadebanderas.gob.mx/files/acervo/oficial/atlas/Tomo%20I_Atlas%20de%20Riesgos.pdf" target="_blank" rel="noopener">Atlas de Riesgos Bahía de Banderas — IMPLAN</a></li>
+  </ul></div>
+</div>
+
+<!-- SEDIMENT -->
+<div class="page" id="sediment">
+  <div class="kick">Ground response · geology meets the quake</div>
+  <h2 class="sec">Same quake, different shaking</h2>
+  <p class="sub">The bridge between the seismic and flood stories: the soft river sediment that floods is also the ground that shakes hardest and can liquefy.</p>
+  <p class="body">Downtown, the Malecón and the hotel zone sit on <b>young alluvial / deltaic sediment</b> from the Cuale and Ameca — loose, water-saturated. The hills (Conchas Chinas, Amapas, the Sierra edge) sit on <b>bedrock</b>. As seismic waves cross from rock into soft soil they slow and <b>amplify</b>, so the same earthquake shakes the flats harder than the hills — the effect that made distant quakes so destructive in Mexico City.</p>
+  <svg class="map" viewBox="0 0 800 280" id="sedDiagram" style="height:auto;width:100%"></svg>
+  <div class="disc">Conceptual cross-section (bedrock hills vs soft delta) — not a site-specific geotechnical map. A real Vs30 / soil-class study is needed per lot.</div>
+  <div class="callout blue"><div class="h">Two linked risks on the soft ground</div><b>Amplification</b> — softer soil shakes harder, longer. <b>Liquefaction</b> — saturated sandy delta soil can briefly act like liquid in strong shaking, undermining foundations near rivers and the waterfront. Both peak exactly where the flood map is reddest.</div>
+  <p class="body">Practical read: a beachfront slab on river-mouth fill has very different seismic exposure than a home on rock above Conchas Chinas — worth knowing before you buy, build, or retrofit.</p>
+  <div class="srcbox"><h4>Sources</h4><ul>
+    <li>"Risk assessment at Puerto Vallarta due to a local tsunami" — coastal vulnerability &amp; the Vallarta Gap</li>
+    <li>CENAPRED — site-effect &amp; ground-response methodology</li>
+    <li>Servicio Geológico Mexicano (SGM) — regional geology &amp; soils</li>
+  </ul></div>
+</div>
+
+<!-- RESORTS -->
+<div class="page" id="resorts">
+  <div class="kick">Atmospheric comparison · 11 cities</div>
+  <h2 class="sec">How Vallarta stacks up against Mexico's resort towns</h2>
+  <p class="sub">Same question every snowbird and traveler asks, answered with climate normals: when is each city at its best, and where does the Bahía de Banderas win or lose? Mexico City sits in as a temperate "control."</p>
+
+  <div class="panel">
+    <h3>Climate score &amp; ranking</h3>
+    <div class="cap">Each city starts at <b>100</b>, then every month is scored: <b>Ideal +5</b>, <b>Good +1</b>, <b>Shoulder −1</b>, <b>Avoid −5</b>, summed across the year. Higher = more good months, fewer bad ones. Vallarta in red, Mexico City (control) blue.</div>
+    <div class="cv"><canvas id="scoreChart"></canvas></div>
+    <div class="callout blue" style="margin-bottom:0"><div class="h">The read</div><span id="scoreText">—</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>Best-time-to-visit matrix</h3>
+    <div class="cap">Every city × every month, scored on the combined feel of heat, rain, humidity and seasonal hazards — now ranked by climate score. Vallarta is pinned on top. Tap/hover a cell for the why.</div>
+    <div class="maplegend" style="margin-bottom:12px">
+      <span><i style="background:#3e8635;border-radius:3px"></i>Ideal</span>
+      <span><i style="background:#86c97a;border-radius:3px"></i>Good</span>
+      <span><i style="background:#f0ab00;border-radius:3px"></i>Shoulder</span>
+      <span><i style="background:#ee0000;border-radius:3px"></i>Avoid</span>
+    </div>
+    <div style="overflow-x:auto"><table id="matrixTable" style="font-size:12.5px"></table></div>
+  </div>
+
+  <div class="panel">
+    <h3>Temperature — Vallarta vs the pack</h3>
+    <div class="cap">Average monthly high (°C). Vallarta in red, Mexico City (the high-altitude control) dashed blue, the rest in grey. Note Mérida's brutal April–May spike and CDMX's flat "eternal spring."</div>
+    <div class="cv"><canvas id="tempChart"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <h3>Annual rainfall — wet vs dry</h3>
+    <div class="cap">Total yearly rainfall (mm). The desert ends (Cabo, Tijuana) barely register; the Gulf and Caribbean (Veracruz, Cozumel) drown. Vallarta is mid-pack — but its rain is concentrated into short summer afternoons.</div>
+    <div class="cv sm"><canvas id="rainChart"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <h3>The deltas — and where Banderas wins</h3>
+    <p class="body" style="margin-top:0"><b>The dry-season cluster.</b> Nearly every Pacific and Caribbean resort shares the same prime window — roughly <b>December through April</b>: dry, warm, low humidity. That's when Vallarta, Cancún, Cozumel, Acapulco and Manzanillo are all at their best simultaneously, which is exactly why prices and crowds peak then.</p>
+    <p class="body"><b>Sargassum is the Caribbean's tax, and Vallarta doesn't pay it.</b> This is the single biggest differentiator. Cancún, Tulum and (less so) Cozumel face sargassum seaweed roughly <b>May–August</b>, and 2026 is forecast to be a record year with arrivals as early as January. Vallarta, Cabo and the whole Pacific coast are <b>sargassum-free</b> — a decisive edge for a summer beach trip.</p>
+    <p class="body"><b>Heat &amp; humidity split the Pacific.</b> Acapulco and Manzanillo run hot and sticky almost year-round; Vallarta is meaningfully milder in winter (highs ~28°C vs ~31°C) with a real cool-down at night. Mérida is the heat outlier — <b>April–May routinely hit 36°C+</b>, making it a winter-only call. Cabo is the dry one: desert-low humidity, but its winter sea is cooler and rougher for swimming than Banderas Bay's calm water.</p>
+    <p class="body"><b>Hurricane exposure differs in kind.</b> The Caribbean (Cancún/Tulum) and open Pacific points (Cabo, Acapulco) take direct hits — Acapulco's Otis (Cat 5, Oct 2023) and Cabo's Odile (2014) are the cautionary tales. Vallarta sits deep in a bay ringed by the Sierra Madre, which blunts most direct strikes, though it still gets heavy rain and surf June–November. Veracruz adds a quirk none of the others have: <b>winter "nortes"</b> — cold fronts that bring blustery, wet spells right in the high season.</p>
+    <p class="body"><b>The control.</b> Mexico City proves the point by contrast — no beach, no hurricane, no sargassum, just mild highs (22–27°C) all year with afternoon storms May–October. It's the steady baseline the beach towns swing around. Tijuana is the cool Mediterranean outlier: its best months are the opposite of everyone else's (<b>July–October</b>), when the rest of Mexico is hot and wet.</p>
+    <div class="callout blue" style="margin-bottom:0"><div class="h">Vallarta's verdict</div>
+    Banderas Bay's edge isn't being the warmest or driest — it's the <b>balance</b>: a long Nov–Apr ideal stretch, calm swimmable water, mountain hurricane-shielding, no sargassum ever, and a summer where the rain politely confines itself to afternoons. Its only real weak window is <b>Aug–Sep</b> (peak heat, humidity and storm risk) — the same months you'd skip almost everywhere on this list except cool Tijuana and the high-altitude capital.</div>
+  </div>
+
+  <div class="srcbox"><h4>Sources &amp; explore further</h4><ul>
+    <li>Climate normals compiled from <a href="https://weatherspark.com/compare" target="_blank" rel="noopener">WeatherSpark — Compare Cities</a> (build your own side-by-side) and <a href="https://weatherspark.com/countries/MX" target="_blank" rel="noopener">WeatherSpark — Mexico</a></li>
+    <li>Sargassum timing &amp; 2026 record forecast: University of South Florida Optical Oceanography Lab / Sargassum Watch System</li>
+    <li>Hurricane climatology: NHC / CONAGUA-SMN. Note: tables here are original compilations, not WeatherSpark's own graphics.</li>
+  </ul></div>
+</div>
+
+<!-- INLAND -->
+<div class="page" id="inland">
+  <div class="kick">Atmospheric comparison · inland &amp; highland</div>
+  <h2 class="sec">Inland Mexico — the highland &amp; desert cities</h2>
+  <p class="sub">The flip side of the beach tab: altitude-tempered capitals, the Lake Chapala "best climate" belt, and the swing-prone desert north. Same scoring, no coast. Mexico City again as the temperate control.</p>
+
+  <div class="panel">
+    <h3>Climate score &amp; ranking</h3>
+    <div class="cap">Same method: start at <b>100</b>, then <b>Ideal +5</b>, <b>Good +1</b>, <b>Shoulder −1</b>, <b>Avoid −5</b> across the year. Mexico City (control) in blue.</div>
+    <div class="cv"><canvas id="scoreChartI"></canvas></div>
+    <div class="callout blue" style="margin-bottom:0"><div class="h">The read</div><span id="scoreTextI">—</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>Best-time-to-visit matrix</h3>
+    <div class="cap">Ranked by climate score. Inland, the enemies aren't hurricanes and sargassum — they're <b>summer afternoon rains</b>, <b>highland cold</b>, and <b>desert heat extremes</b>. Hover a cell for the why.</div>
+    <div class="maplegend" style="margin-bottom:12px">
+      <span><i style="background:#3e8635;border-radius:3px"></i>Ideal</span>
+      <span><i style="background:#86c97a;border-radius:3px"></i>Good</span>
+      <span><i style="background:#f0ab00;border-radius:3px"></i>Shoulder</span>
+      <span><i style="background:#ee0000;border-radius:3px"></i>Avoid</span>
+    </div>
+    <div style="overflow-x:auto"><table id="matrixTableI" style="font-size:12.5px"></table></div>
+  </div>
+
+  <div class="panel">
+    <h3>Temperature — altitude vs desert</h3>
+    <div class="cap">Average monthly high (°C). Mexico City dashed blue as control. Watch the northern desert (Chihuahua, Juárez) swing wildly between freezing winters and 36°C+ summers, while the Chapala belt and CDMX stay nearly flat all year.</div>
+    <div class="cv"><canvas id="tempChartI"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <h3>Annual rainfall</h3>
+    <div class="cap">Total yearly rainfall (mm). The desert north barely registers; San Cristóbal's cloud-forest highland soaks. Most inland rain falls as summer afternoon storms, not all-day systems.</div>
+    <div class="cv sm"><canvas id="rainChartI"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <h3>The read — and where Jalisco's highlands land</h3>
+    <p class="body" style="margin-top:0"><b>The Lake Chapala belt wins, and it's not folklore.</b> Chapala and Ajijic top the table because the lake moderates an already-mild highland climate into something remarkably flat — warm dry winters, no real heat, no freeze. It's the climatic reason that strip of Jalisco became one of the densest expat retirement zones in the Americas. Guadalajara, just up the road, scores nearly as well with slightly more summer-storm and big-city edge.</p>
+    <p class="body"><b>The temperate-highland cluster is tight.</b> Puebla, Oaxaca, San Miguel de Allende and the Mexico City control all land within a few points — mild dry winters, pleasant springs, and a forgiving summer rainy season of short afternoon storms. These are the "eternal spring" cities; their only knock is altitude rain June–September and chilly nights.</p>
+    <p class="body"><b>The north swings hard.</b> Monterrey, Chihuahua and Ciudad Juárez are the volatility plays — genuinely brutal summer heat (Juárez tops 36°C, Monterrey hot <i>and</i> humid) stacked against winters that freeze and occasionally snow in the desert. Their best windows invert to <b>spring and fall</b>, threading between the two extremes. Toluca is the opposite problem: at 2,660 m it's the coldest major city, so chilly nights drag it down despite mild days.</p>
+    <p class="body"><b>The outlier.</b> San Cristóbal de las Casas is cool and beautiful but sits in a wet highland — its May–October is genuinely soggy, which is what sinks its score. And Mérida, carried over from the beach list, is the reminder that "inland" isn't automatically mild: lowland Yucatán bakes April–May.</p>
+    <div class="callout amber" style="margin-bottom:0"><div class="h">Beach vs inland, in one line</div>The coast trades hurricane and sargassum risk for warm winter swimming; the highlands trade the ocean for thin, dry, temperate air and a tidy summer rain habit. Vallarta (118) and the Chapala belt (132) bracket the question nicely — if you want water, the bay wins; if you want the most consistently comfortable air in Mexico, the lake does.</div>
+  </div>
+
+  <div class="srcbox"><h4>Sources &amp; explore further</h4><ul>
+    <li>Climate normals compiled from <a href="https://weatherspark.com/compare" target="_blank" rel="noopener">WeatherSpark — Compare Cities</a> and <a href="https://weatherspark.com/countries/MX" target="_blank" rel="noopener">WeatherSpark — Mexico</a>; CONAGUA-SMN station normals</li>
+    <li>Tables are original compilations, not WeatherSpark's own graphics. Scoring identical to the Resorts tab for apples-to-apples.</li>
+  </ul></div>
+</div>
+
+<!-- MOISTURE -->
+<div class="page" id="moisture">
+
+  <div class="eyebrow">Field Guide No. 06 · Convective & Moisture Regime</div>
+  <h1>Reading the <span class="r">Moisture</span> Machine over Banderas Bay</h1>
+  <p class="lede">A working meteorologist's lookbook for the Bahía de Banderas (CP 483xx). Not a forecast — a <b>climatological diagnostic</b>: when in the year, when in the day, and which mechanism to blame, plus the operational thresholds that separate a quiet afternoon from an arroyo flood. Built for someone who already reads a sounding; the prose stays out of your way.</p>
+
+  <div class="note">
+    <span class="tag">Why this tab exists</span>
+    <p>PV doesn't get gentle, all-day stratiform rain. It gets a loaded boundary layer, a morning cap, and a terrain-anchored trigger — then it dumps. The hazard isn't the climatological mean; it's the <b>variance</b>. One tropical cyclone or one well-timed wave can deliver a month of rain between 16:00 and 22:00. This page maps the rhythms so the anomalies stand out.</p>
+  </div>
+
+  <!-- ====== 1 ANNUAL ====== -->
+  <h2><span class="n">01</span>The annual rhythm</h2>
+  <p class="sub">Köppen Aw, sharply seasonal. ~90% of annual rainfall falls Jun–Oct. Onset is early here — mainland-Jalisco coast fires roughly 2–4 weeks ahead of the US Southwest monsoon. September is the wet-season apex, where a mature monsoon overlaps the East Pacific TC peak.</p>
+
+  <figure>
+    <div class="figtop"><span class="ft">Fig 1 · Mean monthly precipitation & wet-days</span><span class="fx">CONAGUA/SMN climatology</span></div>
+    <div class="figbody"><svg id="fig-annual" class="chart" viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="legend">
+      <span><i style="background:var(--rain)"></i>Mean precip (mm)</span>
+      <span><i style="background:var(--ocean)"></i>Mean wet-days (≥1 mm)</span>
+      <span><i style="background:#f0d9d9;border:1px solid #e0b8b8"></i>EPAC TC season window</span>
+    </div>
+    <figcaption><b>Read it as a budget.</b> The Jun ramp is monsoon onset; the Sep spike is the TC-overprint. The dry-season floor (Dec–May) is governed by subsidence under the subtropical ridge and the occasional <i>norte</i> spillover. Values are representative means — interannual spread is large and right-skewed by tropical systems.</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>Month</th><th>Precip mm</th><th>Wet-days</th><th>PWAT mm*</th><th>Dominant driver</th></tr></thead>
+    <tbody id="annual-rows"></tbody>
+  </table>
+  <div class="disc">* PWAT = representative climatological precipitable water for the column over the bay; thresholds in §05.</div>
+
+  <!-- ====== 2 DIURNAL ====== -->
+  <h2><span class="n">02</span>The daily rhythm</h2>
+  <p class="sub">Two clocks run at once. Over <b>land</b>, the sea-breeze + orographic engine peaks late afternoon to mid-evening. Over the <b>open bay</b>, the land-breeze/longwave-destabilization mechanism peaks overnight into morning. Knowing which clock you're under tells you where to look first.</p>
+
+  <figure>
+    <div class="figtop"><span class="ft">Fig 2 · Diurnal distribution of rainfall (relative)</span><span class="fx">local solar time</span></div>
+    <div class="figbody"><svg id="fig-diurnal" class="chart" viewBox="0 0 920 340" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="legend">
+      <span><i style="background:var(--rain)"></i>Coast / land — orographic</span>
+      <span><i style="background:var(--night)"></i>Open bay — nocturnal offshore</span>
+    </div>
+    <figcaption><b>The land curve is your operational window.</b> Initiation along the foothills near <b>14:00</b>, primary maximum <b>18:00–20:00</b>, decay before midnight. The CP 483xx zones a touch inland (Las Juntas, Pitillal, El Pitillal arroyo fans) catch the orographic enhancement first and hardest. The offshore curve matters for marine/early-morning flash risk feeding the rivers at dawn.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="mini">
+      <h3>Morning cap → afternoon vent</h3>
+      <p class="tight">Overnight subsidence + a clear morning are not a dry signal — they're how CAPE accumulates over a hot, saturated boundary layer. The cap holds until the sea-breeze front and terrain force breach it. Suppression in the morning often means a <b>more violent</b> evening, not a calmer one.</p>
+    </div>
+    <div class="mini">
+      <h3>The foothill cumulus line</h3>
+      <p class="tight">First nowcast tell: GOES visible/Cu field organizing along the Sierra El Cuale / Sierra de Vallarta crest 13:00–15:00. A continuous line = orographic mode (terrain-locked, slow movers). Scattered cells off a sea-breeze front = more mobile. Watch for back-building over the same arroyo.</p>
+    </div>
+  </div>
+
+  <!-- ====== 3 MESOSCALE CROSS-SECTION ====== -->
+  <h2><span class="n">03</span>The mesoscale engine</h2>
+  <p class="sub">A west–east schematic of the daytime convective machine: warm bay → coastal plain → the wall of the Sierra Madre Occidental rising immediately behind town. This is the geometry that turns ordinary tropical moisture into terrain-anchored heavy rain.</p>
+
+  <figure>
+    <div class="figtop"><span class="ft">Fig 3 · Sea-breeze / orographic cross-section (daytime)</span><span class="fx">schematic · W→E</span></div>
+    <div class="figbody"><svg id="fig-xsec" class="chart" viewBox="0 0 920 430" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <figcaption><b>Note the shear couplet.</b> Low-level moist inflow (sea breeze) feeds the updraft; the easterly flow aloft on the south flank of the monsoon anticyclone advects the anvil seaward and steers embedded waves <i>onshore</i> — it is a feed, not the subsidence drying it's sometimes read as. The morning inversion is the lid that lets the boundary layer load.</figcaption>
+  </figure>
+
+  <!-- ====== 4 DRIVERS ====== -->
+  <h2><span class="n">04</span>Driver-by-driver — what to blame, by month</h2>
+  <p class="sub">Six mechanisms, ranked by monthly contribution. Most heavy events are a stack: a moist monsoon boundary layer + a synoptic enhancer (wave, trough, or TC) landing on the diurnal trigger. Isolate the enhancer and you've found the anomaly.</p>
+
+  <figure>
+    <div class="figtop"><span class="ft">Fig 4 · Forcing-mechanism intensity matrix</span><span class="fx">relative contribution 0–3</span></div>
+    <div class="figbody"><svg id="fig-drivers" class="chart" viewBox="0 0 920 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="legend">
+      <span><i style="background:#f3e7e7"></i>0 · negligible</span>
+      <span><i style="background:#e69a9a"></i>1 · present</span>
+      <span><i style="background:#dd5555"></i>2 · active</span>
+      <span><i style="background:#c00"></i>3 · dominant</span>
+    </div>
+    <figcaption>
+      <b>Diurnal orographic</b> is the baseline summer producer. <b>Easterly/tropical waves</b> are the mid-season organizers. <b>EPAC cyclones & remnants</b> are the high-end tail (the Sep spike). <b>Nortes</b> are your only meaningful cool-season moisture. Gulf-of-California surges mostly moisten Sonora/AZ — relevant to PV only as a broader southerly low-level transport, hence the modest weighting.
+    </figcaption>
+  </figure>
+
+  <!-- ====== 5 CLUES ====== -->
+  <h2><span class="n">05</span>Operational clue checklist — nowcasting the dump</h2>
+  <p class="sub">The signals a forecaster stacks through the day. None is sufficient alone; three or more aligned by midday is a heavy-rain afternoon. Thresholds are bay-column tuned, not generic CONUS values.</p>
+
+  <figure>
+    <div class="figtop"><span class="ft">Fig 5 · Column moisture (PWAT) seasonal curve</span><span class="fx">loaded ≥ 50 mm</span></div>
+    <div class="figbody"><svg id="fig-pwat" class="chart" viewBox="0 0 920 300" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <figcaption><b>The fuel gauge.</b> Once the column climbs past ~50 mm (the Jul–Sep plateau), terrain alone will wring heavy rain out of an otherwise unremarkable airmass. Above ~60 mm with a synoptic enhancer present, think training cells and flash response in the Cuale / Pitillal catchments.</figcaption>
+  </figure>
+
+  <div class="clue">
+    <h4>Stack these by ~12:00 LT</h4>
+    <ul>
+      <li><span class="thr">PWAT ≥ 50 mm</span><span><b>Column loaded.</b> ≥60 mm = extreme / training potential. Pull from the 12Z Guadalajara/Manzanillo profiles or GFS/ECMWF column; the bay runs moister than either land station.</span></li>
+      <li><span class="thr am">Ridge axis E of PV</span><span><b>500 mb monsoon anticyclone</b> centered over the plateau puts you in easterly steering on its south flank — the wave conveyor. Ridge too far west = drier, more subsident.</span></li>
+      <li><span class="thr">θe advection 850</span><span><b>Low-level warm/moist advection</b> off the warm pool. Rising surface Td through the morning with sea-breeze onset (~11:00–13:00, backing to W/SW) is the surface proxy.</span></li>
+      <li><span class="thr oc">SST ≥ 29 °C</span><span><b>Offshore fuel.</b> Banderas Bay SST in the high-29s/30s (Jul–Oct, more so in El Niño) raises both the diurnal ceiling and TC-remnant potential.</span></li>
+      <li><span class="thr rn">Cu line on crest</span><span><b>Initiation tell.</b> GOES visible: cumulus organizing along the Sierra El Cuale 13:00–15:00. Continuous line → terrain-locked slow movers (worst flash case).</span></li>
+      <li><span class="thr rn">GLM lightning jump</span><span><b>Intensification tell.</b> A rapid flash-rate increase precedes the heavy-rain core by ~10–20 min. Pair with any nearby radar (Manzanillo/Guadalajara coverage is marginal here — lean on satellite + lightning).</span></li>
+      <li><span class="thr rd">Vort-max in easterlies</span><span><b>The enhancer.</b> A wave / inverted trough / 700 mb vorticity max riding the easterlies onto the coast is what turns a diurnal pulse into an organized, long-duration event.</span></li>
+      <li><span class="thr rd">TC / remnant within 500 km</span><span><b>High-end overprint.</b> Even an offshore or weakening system streams deep moisture onshore — PV floods from systems that never make landfall. Sep is peak overlap.</span></li>
+    </ul>
+  </div>
+
+  <!-- ====== 6 SEASON NOTE ====== -->
+  <h2><span class="n">06</span>This season — 2026 standing watch</h2>
+  <div class="note">
+    <span class="tag">Live context · Jun 2026</span>
+    <p>NOAA now carries an <b>El Niño Advisory</b>: conditions are present and expected to <b>strengthen into the 2026–27 winter</b> (CPC, Jun 2026). Record-warm eastern-Pacific SSTs front-loaded the season — Amanda, Boris and Cristina were already named by the second week of June. Mexico's SMN forecasts <b>18–21 named EPAC systems</b>; AccuWeather flags an above-average risk of <b>direct impacts</b> for Jalisco, Colima and Baja Sur. ENSO cuts both ways here — El Niño tends to <b>suppress the interior diurnal monsoon</b> (drier baseline highland convection) while <b>enhancing tropical-cyclone intensity and rapid intensification</b> and nudging tracks toward the mainland. Net for the Banderas coast: a quieter garden-variety afternoon regime punctuated by <b>sharper, TC-moisture-driven heavy events</b>. Watch the variance, not the mean — and §07 for the full picture.</p>
+  </div>
+
+  <!-- ====== 7 EL NIÑO ====== -->
+  <h2><span class="n">07</span>El Niño &amp; Puerto Vallarta — what it usually means</h2>
+  <p class="sub">Since the tab is standing watch on a live El Niño, here's the honest climatology: what an El Niño summer has historically done to this coast over past events — and, just as important, what it doesn't guarantee.</p>
+
+  <div class="grid2">
+    <div class="mini"><h3>What El Niño does to the bay</h3><p class="tight">Warm eastern-Pacific SSTs leave the water off Banderas hotter than normal (high-29s to low-30s °C), loading the column with moisture. More decisively, El Niño <b>weakens the vertical wind shear</b> over the East Pacific. Less shear plus more ocean heat is rocket fuel for tropical cyclones — not necessarily <i>more</i> storms, but a higher share of <b>intense, rapidly-intensifying</b> ones, with tracks statistically nudged toward mainland Mexico and Baja.</p></div>
+    <div class="mini"><h3>The paradox for routine rain</h3><p class="tight">The same pattern tends to <b>suppress the interior North American Monsoon</b>, so the garden-variety highland afternoon convection runs drier. An El Niño summer in PV often feels <b>quieter day-to-day</b> — then delivers a season's rain in a handful of sharp, TC-moisture-driven dumps. The seasonal mean drops while the <b>variance and the high-end tail climb</b>. That's the hazard signature of this whole tab, turned up a notch.</p></div>
+  </div>
+
+  <h3>El Niño years in living memory on this coast</h3>
+  <p class="tight">A non-exhaustive look at how past El Niño seasons played on the Jalisco/Nayarit coast. The pattern isn't "more rain everywhere" — it's <b>fewer but harder-hitting tropical systems</b>, several of which rapidly intensified near the coast.</p>
+  <table>
+    <thead><tr><th>El Niño season</th><th>Strength</th><th style="text-align:left">What the Banderas coast saw</th></tr></thead>
+    <tbody>
+      <tr><td>1982–83</td><td>Very strong</td><td style="text-align:left">Record-breaking EPAC activity; the benchmark "super" El Niño season.</td></tr>
+      <tr><td>1997</td><td>Very strong</td><td style="text-align:left">Hurricane <b>Nora</b> tracked the Pacific coast toward Baja &amp; the SW US — a deep moisture surge.</td></tr>
+      <tr><td>2002</td><td>Moderate</td><td style="text-align:left">Hurricane <b>Kenna</b> rapid-intensified to Cat 5, landfall near San Blas (~130 km NW of PV). Banderas took TS-force gusts, surge, a flooded Malecón and uphill mudslides.</td></tr>
+      <tr><td class="peak">2015</td><td class="peak">Very strong</td><td style="text-align:left"><b>Hurricane Patricia</b> — strongest EPAC hurricane on record (~215 mph), landfall near Cuixmala just south of the bay. A record nine major hurricanes that season; PV on high alert with heavy rain.</td></tr>
+      <tr><td>2023</td><td>Strong</td><td style="text-align:left">El Niño's rapid-intensification signature on display (Otis → Cat 5 at Acapulco in ~24 h); active near-coast Jalisco systems.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><span class="tag">The honest caveat</span>
+    <p>El Niño raises the <i>odds</i> of an intense season and a mainland-favoring track — it does <b>not guarantee</b> a Vallarta hit. Most EPAC storms still recurve harmlessly offshore, and El Niño's strong upper-level winds sometimes <b>shear systems apart right before landfall</b> — Patricia collapsed from 215 mph to Cat 4 in hours before coming ashore. And not every PV flood needs an El Niño at all: Hurricane <b>Nora drowned the Río Cuale in 2021, a La Niña year</b>. The operational takeaway is exposure and readiness — a loaded basin means more chances — not a seasonal forecast you can plan a calendar around.</p>
+  </div>
+
+  <!-- ====== 8 LIVE TOOLS ====== -->
+  <h2><span class="n">08</span>Live tools — satellite, radar &amp; ENSO</h2>
+  <p class="sub">The watch list a forecaster keeps open during the season — all current/live. (External sites; they open in a new tab.)</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0 4px">
+    <a href="https://www.nhc.noaa.gov/?epac" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">TROPICAL · NHC</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">Eastern Pacific Outlook</div>
+      <div style="font-size:12px;color:var(--mut)">5-day formation odds, advisories, cones — the authority for EPAC systems.</div></a>
+    <a href="https://www.star.nesdis.noaa.gov/goes/sectorimagextended.php?sat=G18&sector=ep" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">SATELLITE · GOES-18</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">GOES-West · E-Pacific</div>
+      <div style="font-size:12px;color:var(--mut)">NOAA STAR live imagery over the Mexican Pacific — visible, IR, water-vapor loops.</div></a>
+    <a href="https://rammb-slider.cira.colostate.edu/" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">SATELLITE · SLIDER</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">CIRA RAMMB SLIDER</div>
+      <div style="font-size:12px;color:var(--mut)">High-res zoomable GOES — pan to the bay, watch the Cu line fire on the crest by 14:00.</div></a>
+    <a href="https://smn.conagua.gob.mx/es/observando-el-tiempo/radares" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">RADAR · CONAGUA</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">SMN Radar Mosaic</div>
+      <div style="font-size:12px;color:var(--mut)">National radar — coverage near PV is marginal (lean on satellite + lightning), but useful.</div></a>
+    <a href="https://zoom.earth/" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">LIVE MAP</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">Zoom Earth</div>
+      <div style="font-size:12px;color:var(--mut)">Live satellite + active storm tracks, rain &amp; wind overlays on one slick map.</div></a>
+    <a href="https://www.windy.com/?20.65,-105.23,8" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">MODELS · WINDY</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">Windy · Banderas Bay</div>
+      <div style="font-size:12px;color:var(--mut)">Radar, satellite, GFS/ECMWF, CAPE, PWAT &amp; gust layers — pre-centered on the bay.</div></a>
+    <a href="https://weather.uwyo.edu/upperair/sounding.html" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">SOUNDINGS · 12Z</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">U. Wyoming Upper-Air</div>
+      <div style="font-size:12px;color:var(--mut)">Pull Guadalajara (MMGL) / Manzanillo (MMZO) profiles for PWAT &amp; CAPE — the bay runs moister.</div></a>
+    <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">ENSO · CPC</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">NOAA ENSO Status</div>
+      <div style="font-size:12px;color:var(--mut)">The official advisory &amp; discussion — current El Niño state and the strength forecast.</div></a>
+    <a href="https://earth.nullschool.net/#current/wind/surface/level/orthographic=-255.00,20.00,1500" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;text-decoration:none">
+      <div style="font-family:'Red Hat Mono';font-size:10px;letter-spacing:1px;color:var(--rh-red);font-weight:700">FLOW · NULLSCHOOL</div>
+      <div style="font-family:'Red Hat Display';font-weight:700;font-size:15px;color:var(--ink);margin:3px 0">earth.nullschool.net</div>
+      <div style="font-size:12px;color:var(--mut)">Animated winds, SST &amp; total-column water — see the easterly steering &amp; warm pool live.</div></a>
+  </div>
+  <div class="disc">External links were valid at build time; always treat NHC &amp; SMN as the authority during an active system.</div>
+
+  <div class="srcbox">
+    <h4>Sources & notes</h4>
+    <ul>
+      <li>CONAGUA / Servicio Meteorológico Nacional — Jalisco coastal station normals; 2026 EPAC seasonal outlook (18–21 systems).</li>
+      <li>NOAA / NHC — Eastern North Pacific Tropical Weather Outlooks &amp; advisories, 2026 season (Amanda, Boris, Cristina).</li>
+      <li>NOAA CPC / IRI — ENSO Diagnostic Discussion, El Niño Advisory (Jun 2026): conditions present, strengthening into winter 2026–27.</li>
+      <li>El Niño &amp; EPAC cyclones — Patricia (2015), Kenna (2002), Nora (1997); rapid-intensification &amp; mainland-track tendencies (AccuWeather/NOAA analyses).</li>
+      <li>North American Monsoon literature — onset timing, gulf-surge dynamics, diurnal convective phase (land vs. offshore maxima).</li>
+      <li>Climatological values are representative means for instruction, not station-exact normals; interannual spread is large and TC-skewed. Verify operational thresholds against current 12Z profiles and SMN bulletins.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- LIVE SEISMO -->
+<!-- ================= VALLARTA VIEW · plain-language highlight ================= -->
+<div class="page" id="vview">
+
+  <div class="eyebrow">Vallarta View · Tonight, in plain words</div>
+  <h1>Will It <span class="r">Rain On Us</span> Tonight?</h1>
+  <p class="lede">The whole atlas, boiled down for regular humans: where tonight's storms should land around the bay, how much water, and when. It updates itself from today's storm log and the model feed — and when you want the full science, dive deeper below. Inches up front, milímetros in small print.</p>
+
+  <div class="vv-verdict" id="vvVerdict">Loading tonight's read…</div>
+
+  <div class="vv-cards">
+    <div class="vv-card"><span>WHERE</span><b id="vvWhere">—</b><p id="vvWhereSub"></p></div>
+    <div class="vv-card"><span>HOW MUCH</span><b id="vvHow">—</b><p id="vvHowSub"></p></div>
+    <div class="vv-card"><span>WHEN</span><b id="vvWhen">—</b><p id="vvWhenSub"></p></div>
+  </div>
+
+  <h2><span class="n">01</span>Tonight's map — neighborhoods to watch</h2>
+  <p class="section-sub">Real streets, real places. Red circles = stay alert there tonight. Amber = keep an eye. Pale = quiet. The circles recolor themselves as the day's log fills in.</p>
+  <div class="mapwrap">
+    <div id="vviewMap" style="height:430px;border-radius:8px;background:#eef3f5"></div>
+    <div class="maplegend">
+      <span class="lg"><i style="background:rgba(238,0,0,.55)"></i>Stay alert tonight</span>
+      <span class="lg"><i style="background:rgba(240,171,0,.6)"></i>Keep an eye</span>
+      <span class="lg"><i style="background:rgba(240,171,0,.22)"></i>Just aware</span>
+      <span class="lg"><i style="background:#c9ced2"></i>Quiet</span>
+    </div>
+    <div class="corridor-note" id="vvStamp">—</div>
+    <div class="corridor-note"><a href="https://www.star.nesdis.noaa.gov/goes/sector_band.php?sat=G19&amp;sector=mex&amp;band=EXTENT3&amp;length=12" target="_blank" rel="noopener" style="color:#0a6a6a;text-decoration:none;font-weight:600">Watch tonight's lightning live — NOAA GOES →</a></div>
+  </div>
+
+  <h2><span class="n">02</span>Dive deeper</h2>
+  <p class="section-sub">This view sits on top of the full pages — untouched underneath, math and all.</p>
+  <div class="cards" style="margin-top:14px">
+    <div class="tile" data-go="pop">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M14 29a8 8 0 0 1 1.5-15.9 10 10 0 0 1 19 3A7 7 0 0 1 32 29H15z" fill="none" stroke="#0a6a6a" stroke-width="2.3" stroke-linejoin="round"/><path d="M27 30l-7 9h5.5l-3 8 9.5-11h-5.5l4.5-6z" fill="#f0ab00"/></svg>
+      <h3>The Afternoon Pop</h3><p>Today's storm log, the score behind tonight's read, and the science of which way storms break around the bay.</p><div class="go">Score the night →</div>
+    </div>
+    <div class="tile" data-go="flood">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M6 30c4 0 4 4 8 4s4-4 8-4 4 4 8 4 4-4 8-4M6 38c4 0 4 4 8 4s4-4 8-4 4 4 8 4 4-4 8-4" fill="none" stroke="#0066cc" stroke-width="2.4" stroke-linecap="round"/><path d="M24 6l8 12H16z" fill="none" stroke="#ee0000" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <h3>Flooding</h3><p>The rivers and arroyos that carry it — Cuale, Pitillal, Ameca — plus the official flood-point map.</p><div class="go">See the water →</div>
+    </div>
+    <div class="tile" data-go="moisture">
+      <svg class="ic" viewBox="0 0 48 48"><path d="M14 31a8 8 0 0 1 1.5-15.9 10 10 0 0 1 19 3A7 7 0 0 1 32 31H15z" fill="none" stroke="#1769d6" stroke-width="2.3" stroke-linejoin="round"/><path d="M18 37l-2 5M26 37l-2 5M34 37l-2 5" stroke="#1769d6" stroke-width="2.3" stroke-linecap="round"/></svg>
+      <h3>Moisture &amp; Convection</h3><p>Why this coast rains the way it does — the season, the daily rhythm, and the thresholds behind the score.</p><div class="go">Read the sky →</div>
+    </div>
+  </div>
+
+  <p class="section-sub" style="margin-top:18px">Not official guidance — Protección Civil rules in an emergency. This is the atlas talking, from the daily log plus the model feed.</p>
+</div>
+
+<!-- ================= FIELD GUIDE 07 · AFTERNOON POP ================= -->
+<div class="page" id="pop">
+
+  <div class="eyebrow">Field Guide No. 07 · The Afternoon Pop</div>
+  <h1>Where Cells Fire &amp; <span class="r">Which Way They Break</span></h1>
+  <p class="lede">The nightly monsoon question, operationalized: log the day in three passes — a 14:00 model read, a 17:30 satellite read, a lightning nowcast after dark — and the page scores the night, arms the corridor, paints the warning map, and hands the result to the Deluge/Inundation rainfall term. Storm motion at night here is cold-pool-driven; steering just picks the watershed.</p>
+
+  <div class="note">
+    <span class="tag" id="autoTag">Auto-log · dom 02 ago</span>
+    <p>This log loads pre-filled from the 21:38 IR loop plus SMN/NHC — chips marked <b>observed</b> vs <b>inferred</b> in their notes, the cap left blank as the day's no-read. Tap any chip to override; <b>Reset</b> blanks the day for tomorrow's pass. Both maps repaint from whatever is logged.</p>
+    <p style="margin:8px 0 0"><button class="reset" id="fetchToday" style="padding:5px 12px">Fetch today's model terms</button> <span id="fetchStatus" style="font-size:11.5px;color:#8c857d"></span></p>
+  </div>
+
+  <div class="scorebar" role="status" aria-live="polite">
+    <div class="num"><span id="scoreNum">0</span><small>pop score</small></div>
+    <div class="mid">
+      <span class="bandchip" id="bandChip"><span class="dot" id="bandDot" style="background:#9a9a9a"></span><span id="bandTxt">NO LOG YET</span></span>
+      <span class="verdict" id="verdictTxt">Tap through the check-in below. Every chip updates the score and both maps.</span>
+    </div>
+    <div class="handoff"><b id="handoffNum">0</b><span>deluge term</span></div>
+    <button class="reset" id="resetBtn" title="Clear today's log">Reset</button>
+  </div>
+
+  <h2><span class="n">01</span>The daily check-in</h2>
+  <p class="section-sub">Setup is a model read; first towers is a satellite read; after dark the models are done and the lightning layer is the radar — coverage on this coast is thin, so flash rate and track are the nowcast.</p>
+
+  <div class="block">
+    <div class="block-head"><span class="clock">14:00</span><h3>The Setup</h3><span class="hint">Windy · Meteored model layers · WV loop</span></div>
+    <div class="q" data-q="steer">
+      <div class="q-label"><b>Steering</b> — 700–500 hPa mean wind over the sierra</div>
+      <div class="chips">
+        <button class="chip" data-pts="1" data-cor="north" data-cls="sel">E–ENE<span class="pt">+1</span></button>
+        <button class="chip" data-pts="3" data-cor="bay" data-cls="sel hot">ESE–SE<span class="pt">+3</span></button>
+        <button class="chip" data-pts="3" data-cor="wide" data-cls="sel hot">SW / onshore<span class="pt">+3</span></button>
+        <button class="chip" data-pts="0" data-cor="inland" data-cls="sel cool">Ridge overhead / light<span class="pt">+0</span></button>
+      </div>
+      <div class="why" data-why></div>
+    </div>
+    <div class="q" data-q="pwat">
+      <div class="q-label"><b>Precipitable water</b> — the fuel gauge (FG No. 06 thresholds)</div>
+      <div class="chips">
+        <button class="chip" data-pts="0" data-cls="sel cool">&lt; 45 mm<span class="pt">+0</span></button>
+        <button class="chip" data-pts="1" data-cls="sel">45–55<span class="pt">+1</span></button>
+        <button class="chip" data-pts="2" data-cls="sel warm">55–65<span class="pt">+2</span></button>
+        <button class="chip" data-pts="3" data-cls="sel hot">≥ 65 mm<span class="pt">+3</span></button>
+      </div>
+      <div class="why" data-why></div>
+    </div>
+    <div class="q" data-q="wave">
+      <div class="q-label"><b>Disturbance</b> — wave axis on water vapor · NHC EPAC · GoC surge</div>
+      <div class="chips">
+        <button class="chip" data-pts="0" data-cls="sel cool">Nothing nearby<span class="pt">+0</span></button>
+        <button class="chip" data-pts="1" data-cor="north" data-cls="sel">GoC surge running<span class="pt">+1</span></button>
+        <button class="chip" data-pts="2" data-cor="south" data-cls="sel warm">Wave axis inbound from SE<span class="pt">+2</span></button>
+        <button class="chip" data-pts="3" data-cor="wide" data-cls="sel hot">Axis overhead / offshore low<span class="pt">+3</span></button>
+      </div>
+      <div class="why" data-why></div>
+    </div>
+    <div class="q" data-q="cap">
+      <div class="q-label"><b>Morning cap</b> — CIN behavior through midday</div>
+      <div class="chips">
+        <button class="chip" data-pts="1" data-cls="sel warm">Capped, then breaks ~noon<span class="pt">+1</span></button>
+        <button class="chip" data-pts="0" data-cls="sel">No cap — storms early<span class="pt">+0</span></button>
+        <button class="chip" data-pts="-1" data-cor="inland" data-cls="sel cool">Cap never breaks<span class="pt">−1</span></button>
+      </div>
+      <div class="why" data-why></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><span class="clock">17:30</span><h3>First Towers</h3><span class="hint">IR loop — where do the first cold tops fire?</span></div>
+    <div class="q" data-q="init">
+      <div class="q-label"><b>Initiation</b> — relative to the Ameca valley. Complexes drain down their own watershed.</div>
+      <div class="chips">
+        <button class="chip" data-pts="1" data-cor="north" data-cls="sel">Vallejo side (N of valley)<span class="pt">+1</span></button>
+        <button class="chip" data-pts="2" data-cor="bay" data-cls="sel hot">Cuale–El Tuito side (E/SE)<span class="pt">+2</span></button>
+        <button class="chip" data-pts="2" data-cor="wide" data-cls="sel warm">Both ranges<span class="pt">+2</span></button>
+        <button class="chip" data-pts="1" data-cor="inland" data-cls="sel">Valley head / plateau only<span class="pt">+1</span></button>
+        <button class="chip" data-pts="-2" data-cor="inland" data-cls="sel cool">Nothing by 18:00<span class="pt">−2</span></button>
+      </div>
+      <div class="why" data-why></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-head"><span class="clock">DARK</span><h3>Night Nowcast</h3><span class="hint">Lightning layer is the radar now</span></div>
+    <div class="q" data-q="night">
+      <div class="q-label"><b>Flash trend &amp; feel</b> — rate, track, and the outflow tell at the terrace</div>
+      <div class="chips">
+        <button class="chip" data-pts="2" data-cor="bay" data-cls="sel hot">Rising + tracking at the pin<span class="pt">+2</span></button>
+        <button class="chip" data-pts="2" data-cor="bay" data-cls="sel hot">Cool gusty E wind arrives<span class="pt">+2</span></button>
+        <button class="chip" data-pts="0" data-cls="sel">Steady, distant strobe<span class="pt">+0</span></button>
+        <button class="chip" data-pts="-1" data-cor="inland" data-cls="sel cool">Flash rate collapsing<span class="pt">−1</span></button>
+      </div>
+      <div class="why" data-why></div>
+    </div>
+  </div>
+
+  <h2><span class="n">02</span>Tonight's warning map</h2>
+  <p class="section-sub">Derived, not drawn — susceptibility × today's armed corridor × score. Re-log tomorrow and it repaints itself.</p>
+  <div class="mapwrap">
+    <svg viewBox="0 0 720 480" role="img" aria-label="Tonight's warning map — areas most susceptible">
+      <rect x="0" y="0" width="720" height="480" fill="#dff0f4"/>
+      <ellipse cx="290" cy="315" rx="200" ry="130" fill="#cfe7ee" opacity="0.9"/>
+      <path d="M95,40 L120,52 L108,96 L96,104 L112,140 L98,172 L86,192 L118,206 L162,206 L214,204
+               L262,210 L286,214 L326,219 L352,222 L388,225 L415,228 L432,245 L441,268 L447,292
+               L452,305 L455,325 L457,336 L455,348 L451,368 L432,385 L406,398 L379,408 L332,420
+               L296,428 L256,440 L200,466 L150,492 L122,506 L108,540 L96,585 L96,620 L720,620 L720,40 Z"
+            fill="#f3efe8" stroke="#cfc7ba" stroke-width="1.5"/>
+      <path id="wAmeca" class="wz t0" d="M415,222 Q500,208 585,206 Q615,232 585,254 Q510,262 462,258 Q436,246 415,222 Z"/>
+      <path id="wCuale" class="wz t0" d="M446,294 L520,297 L534,352 L452,356 Q444,326 446,294 Z"/>
+      <ellipse id="wBucerias" class="wz t0" cx="288" cy="206" rx="30" ry="14"/>
+      <ellipse id="wSayulita" class="wz t0" cx="108" cy="98" rx="20" ry="13"/>
+      <path id="wNuevo" class="wz t0" d="M330,214 L408,222 L420,240 L346,236 Z"/>
+      <path id="wMarina" class="wz t0" d="M432,250 L452,262 L452,288 L436,282 Z"/>
+      <g id="wCoves" class="wz t0">
+        <ellipse cx="404" cy="399" rx="16" ry="9"/>
+        <ellipse cx="376" cy="409" rx="14" ry="8"/>
+        <ellipse cx="256" cy="441" rx="16" ry="9"/>
+      </g>
+      <ellipse id="wLaCruz" class="wz t0" cx="222" cy="202" rx="24" ry="11"/>
+      <path id="wPuntaMita" class="wz t0" d="M88,168 Q120,158 156,176 Q146,200 116,204 Q94,192 88,168 Z"/>
+      <path id="wConchas" class="wz t0" d="M452,360 L474,362 L470,384 L448,378 Z"/>
+      <g font-family="'Red Hat Mono',monospace" font-size="10.5" fill="#6a6e73">
+        <text x="70" y="86">Sayulita</text>
+        <text x="60" y="230">Punta Mita</text>
+        <text x="262" y="238">Bucerías</text>
+        <text x="466" y="252">Ixtapa · Las Juntas</text>
+        <text x="470" y="344">Cuale · Centro</text>
+        <text x="212" y="458">Yelapa</text>
+        <text x="200" y="330" fill="#8fb6c4">BAHÍA DE BANDERAS</text>
+      </g>
+      <g>
+        <path d="M457,318 c-7,0 -12,5 -12,12 c0,9 12,20 12,20 s12,-11 12,-20 c0,-7 -5,-12 -12,-12 z"
+              fill="#0a6a6a" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="457" cy="330" r="4" fill="#ffffff"/>
+        <text x="474" y="326" font-family="'Red Hat Mono',monospace" font-size="11" fill="#0a6a6a" font-weight="700">YOU</text>
+      </g>
+    </svg>
+    <div class="maplegend">
+      <span class="lg"><i style="background:rgba(238,0,0,.5)"></i>Alert — armed corridor × high susceptibility</span>
+      <span class="lg"><i style="background:rgba(240,171,0,.55)"></i>Watch</span>
+      <span class="lg"><i style="background:rgba(240,171,0,.22)"></i>Advisory</span>
+      <span class="lg"><i style="background:#dcd6cb"></i>Quiet tonight</span>
+    </div>
+    <div class="corridor-note" id="warnStamp">No log — warning map idle.</div>
+    <div class="corridor-note" id="warnBasis" style="color:#8c857d">Basis 02-ago: SMN 75–150 mm S Nayarit · GoC surge (monsoon + upper divergence) · wave 23 south, 24 inbound · Genevieve post-tropical (NHC) · lun 03: S Nayarit sigue en la banda intensa; onda 24 entrando.</div>
+  </div>
+
+  <h2><span class="n">03</span>The break map</h2>
+  <p class="section-sub">Reference layer — static susceptibility. Water hurts where it collects, not where it falls. The corridors light up from today's log.</p>
+  <div class="mapwrap">
+    <svg viewBox="0 0 720 620" role="img" aria-label="Bahía de Banderas rain-impact map with break corridors">
+      <rect x="0" y="0" width="720" height="620" fill="#dff0f4"/>
+      <ellipse cx="290" cy="315" rx="200" ry="130" fill="#cfe7ee" opacity="0.9"/>
+      <path d="M95,40 L120,52 L108,96 L96,104 L112,140 L98,172 L86,192 L118,206 L162,206 L214,204
+               L262,210 L286,214 L326,219 L352,222 L388,225 L415,228 L432,245 L441,268 L447,292
+               L452,305 L455,325 L457,336 L455,348 L451,368 L432,385 L406,398 L379,408 L332,420
+               L296,428 L256,440 L200,466 L150,492 L122,506 L108,540 L96,585 L96,620 L720,620 L720,40 Z"
+            fill="#f3efe8" stroke="#cfc7ba" stroke-width="1.5"/>
+      <g opacity="0.75">
+        <path d="M250,95 Q330,60 430,78 Q520,95 560,140 Q500,168 420,166 Q330,168 268,150 Q240,125 250,95 Z"
+              fill="#e9e2d3" stroke="#cbbfa9" stroke-width="1"/>
+        <path d="M290,120 l30,-14 M330,128 l34,-16 M380,130 l34,-14 M430,132 l32,-12 M480,138 l28,-10"
+              stroke="#b7a98e" stroke-width="1.4" fill="none"/>
+      </g>
+      <g opacity="0.75">
+        <path d="M540,240 Q620,270 640,340 Q650,420 600,480 Q540,520 470,520 Q430,470 452,420
+                 Q470,380 486,340 Q500,290 540,240 Z"
+              fill="#e9e2d3" stroke="#cbbfa9" stroke-width="1"/>
+        <path d="M520,300 l30,-12 M540,340 l32,-12 M550,385 l30,-12 M540,430 l30,-12 M520,470 l28,-12"
+              stroke="#b7a98e" stroke-width="1.4" fill="none"/>
+      </g>
+      <path d="M420,226 Q520,206 620,196 L700,192 L700,262 Q600,268 520,262 Q460,256 430,244 Z"
+            fill="#efe8da" opacity="0.9"/>
+      <path d="M700,228 Q620,232 560,236 Q490,240 418,228" stroke="#6aa7c0" stroke-width="2" fill="none" opacity="0.9"/>
+      <path d="M545,298 Q500,302 452,305" stroke="#6aa7c0" stroke-width="1.5" fill="none" opacity="0.8"/>
+      <path d="M565,342 Q510,340 457,336" stroke="#6aa7c0" stroke-width="1.5" fill="none" opacity="0.8"/>
+      <path d="M415,222 Q500,208 585,206 Q615,232 585,254 Q510,262 462,258 Q436,246 415,222 Z"
+            fill="#ee0000" opacity="0.15" stroke="#ee0000" stroke-width="1.2" stroke-opacity="0.55"/>
+      <path d="M446,294 L520,297 L534,352 L452,356 Q444,326 446,294 Z"
+            fill="#ee0000" opacity="0.15" stroke="#ee0000" stroke-width="1.2" stroke-opacity="0.55"/>
+      <ellipse cx="288" cy="206" rx="30" ry="14" fill="#ee0000" opacity="0.15" stroke="#ee0000" stroke-opacity="0.55"/>
+      <ellipse cx="108" cy="98" rx="20" ry="13" fill="#ee0000" opacity="0.15" stroke="#ee0000" stroke-opacity="0.55"/>
+      <path d="M330,214 L408,222 L420,240 L346,236 Z" fill="#f0ab00" opacity="0.2" stroke="#cc7a00" stroke-opacity="0.5"/>
+      <path d="M432,250 L452,262 L452,288 L436,282 Z" fill="#f0ab00" opacity="0.2" stroke="#cc7a00" stroke-opacity="0.5"/>
+      <ellipse cx="404" cy="399" rx="16" ry="9" fill="#f0ab00" opacity="0.2" stroke="#cc7a00" stroke-opacity="0.5"/>
+      <ellipse cx="376" cy="409" rx="14" ry="8" fill="#f0ab00" opacity="0.2" stroke="#cc7a00" stroke-opacity="0.5"/>
+      <ellipse cx="256" cy="441" rx="16" ry="9" fill="#f0ab00" opacity="0.2" stroke="#cc7a00" stroke-opacity="0.5"/>
+      <ellipse cx="222" cy="202" rx="24" ry="11" fill="#f0ab00" opacity="0.18" stroke="#cc7a00" stroke-opacity="0.45"/>
+      <path d="M88,168 Q120,158 156,176 Q146,200 116,204 Q94,192 88,168 Z"
+            fill="#3e8635" opacity="0.14" stroke="#3e8635" stroke-opacity="0.45"/>
+      <path d="M452,360 L474,362 L470,384 L448,378 Z" fill="#3e8635" opacity="0.14" stroke="#3e8635" stroke-opacity="0.45"/>
+      <defs>
+        <marker id="ahN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#0a6a6a"/></marker>
+        <marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#ee0000"/></marker>
+        <marker id="ahS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#cc7a00"/></marker>
+        <marker id="ahW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#27395c"/></marker>
+      </defs>
+      <g id="corNorth" class="arr">
+        <path class="flow" d="M470,108 Q360,110 268,158 Q210,182 168,190" fill="none"
+              stroke="#0a6a6a" stroke-width="3.5" marker-end="url(#ahN)"/>
+        <text x="330" y="96" font-family="'Red Hat Mono',monospace" font-size="12" fill="#0a6a6a" letter-spacing="1">N BREAK · off Vallejo</text>
+      </g>
+      <g id="corBay" class="arr">
+        <path class="flow" d="M655,214 Q560,224 492,240 Q462,252 452,272" fill="none"
+              stroke="#ee0000" stroke-width="3.5" marker-end="url(#ahB)"/>
+        <path class="flow" d="M540,300 Q500,314 468,326" fill="none"
+              stroke="#ee0000" stroke-width="3" marker-end="url(#ahB)"/>
+        <text x="530" y="188" font-family="'Red Hat Mono',monospace" font-size="12" fill="#ee0000" letter-spacing="1">VALLEY → BAY</text>
+      </g>
+      <g id="corSouth" class="arr">
+        <path class="flow" d="M582,452 Q500,438 428,412" fill="none"
+              stroke="#cc7a00" stroke-width="3.5" marker-end="url(#ahS)"/>
+        <text x="470" y="472" font-family="'Red Hat Mono',monospace" font-size="12" fill="#cc7a00" letter-spacing="1">S BRUSH · El Tuito</text>
+      </g>
+      <g id="corWide" class="arr">
+        <path class="flow" d="M148,318 Q250,300 360,292" fill="none"
+              stroke="#27395c" stroke-width="3.5" marker-end="url(#ahW)"/>
+        <text x="140" y="346" font-family="'Red Hat Mono',monospace" font-size="12" fill="#27395c" letter-spacing="1">MARINE PUSH</text>
+      </g>
+      <ellipse id="corInland" class="anchorpulse" cx="565" cy="330" rx="70" ry="52"
+               fill="none" stroke="#6a6e73" stroke-width="2.5" stroke-dasharray="4 5"/>
+      <g font-family="'Red Hat Mono',monospace" font-size="10.5" fill="#6a6e73">
+        <text x="70" y="86">Sayulita</text>
+        <text x="60" y="230">Punta Mita</text>
+        <text x="196" y="190">La Cruz</text>
+        <text x="262" y="238">Bucerías</text>
+        <text x="330" y="256">Nuevo</text>
+        <text x="452" y="222" fill="#3c3f42">Ameca</text>
+        <text x="466" y="252">Ixtapa · Las Juntas</text>
+        <text x="466" y="308">Pitillal</text>
+        <text x="470" y="344" fill="#3c3f42">Cuale · Centro</text>
+        <text x="404" y="386">Mismaloya</text>
+        <text x="332" y="446">Boca</text>
+        <text x="212" y="458">Yelapa</text>
+        <text x="88" y="524">C. Corrientes</text>
+        <text x="330" y="132" fill="#a89f90">SIERRA DE VALLEJO</text>
+        <text x="536" y="410" fill="#a89f90" transform="rotate(-62 536 410)">SIERRA EL TUITO</text>
+        <text x="596" y="248" fill="#a89f90">VALLE DE BANDERAS</text>
+        <text x="200" y="330" fill="#8fb6c4">BAHÍA DE BANDERAS</text>
+      </g>
+      <g>
+        <path d="M457,318 c-7,0 -12,5 -12,12 c0,9 12,20 12,20 s12,-11 12,-20 c0,-7 -5,-12 -12,-12 z"
+              fill="#0a6a6a" stroke="#ffffff" stroke-width="1.5"/>
+        <circle cx="457" cy="330" r="4" fill="#ffffff"/>
+        <text x="474" y="326" font-family="'Red Hat Mono',monospace" font-size="11" fill="#0a6a6a" font-weight="700">YOU</text>
+      </g>
+    </svg>
+    <div class="maplegend">
+      <span class="lg"><i style="background:rgba(238,0,0,.45)"></i>High impact — floodplain &amp; arroyo mouths</span>
+      <span class="lg"><i style="background:rgba(240,171,0,.5)"></i>Moderate — estero backup, cove debris fans</span>
+      <span class="lg"><i style="background:rgba(62,134,53,.4)"></i>Low — headlands &amp; ridge tops (drains fast)</span>
+    </div>
+    <div class="corridor-note" id="mapNote">No corridor armed — log the check-in above.</div>
+  </div>
+  <div class="rulebox">
+    <b>Why the zones sit where they sit.</b> The sierra sheds; the flats receive. The Ameca floodplain (Ixtapa–Las Juntas–Pitillal strip) collects the whole valley corridor. The Cuale and Pitillal drop ~1,000 m in under 15 km, so an "over the bay" night is an arroyo night for Centro and Romántica — the pin sits between their two outlets. Bucerías and Sayulita flood at their crossings; the south-shore coves take short, violent debris-fan pulses; the headlands just drain.
+  </div>
+
+  <h2><span class="n">04</span>Steering → break → who gets it</h2>
+  <p class="section-sub">The one-glance version — steering picks the watershed, the cold pool does the driving.</p>
+  <table>
+    <thead><tr><th>Steering / signal</th><th>Break</th><th>Under it</th></tr></thead>
+    <tbody>
+      <tr><td>E–ENE</td><td><span class="ctag n">North</span> complexes ride off Vallejo onto the Nayarit side</td><td><b>Bucerías–La Cruz–Sayulita.</b> The pin gets the strobe, not the rain.</td></tr>
+      <tr><td>ESE–SE</td><td><span class="ctag b">Bay</span> down the Ameca / over the Cuale range, 21:00–02:00 arrival</td><td><b>Airport strip, Pitillal, Centro–Romántica arroyos.</b> Direct-hit window.</td></tr>
+      <tr><td>SW / onshore</td><td><span class="ctag w">Wide</span> marine cells push onto the whole coast (wave or offshore low)</td><td><b>Everyone.</b> Esteros back up; highest Deluge handoff.</td></tr>
+      <tr><td>Ridge / light</td><td><span class="ctag i">Inland</span> anchored on the crest, decays before the coast</td><td><b>Nobody</b> — all flash, no rain. The strobe night.</td></tr>
+      <tr><td>GoC surge</td><td><span class="ctag n">North+</span> moisture rides up the Gulf of California corridor</td><td><b>Nayarit → Sinaloa</b> favored; bay quieter than the maps suggest.</td></tr>
+      <tr><td>Wave axis S of bay</td><td><span class="ctag s">South</span> deepest moisture and lift shift down-coast</td><td><b>South shore → Costalegre.</b> Watch El Tuito towers at 17:30.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="n">05</span>Deluge Index handoff</h2>
+  <p class="section-sub">The Pop Score is the convective feeder for the atlas' compound rainfall/inundation machinery.</p>
+  <div class="rulebox">
+    Tonight's score maps to the index's <b>rainfall term</b>:
+    <span class="mono">≤2 → 0 · 3–5 → 1 · 6–9 → 2 · ≥10 → 3</span>.
+    A score of <b>6+</b> arms the 72-hour preload (rivers charge, soils saturate), and <b>10+</b> means run the full compound check — rainfall stacked against the tropical, run-up, and tide terms. Two consecutive 6+ nights count as one 10.
+  </div>
+  <div class="tools">
+    <div class="tool"><b>14:00 · Windy / Meteored</b><span>700 &amp; 500 hPa wind, PWAT, CAPE/CIN model layers</span></div>
+    <div class="tool"><b>14:00 · WV loop + NHC EPAC</b><span>wave axis position, offshore lows, GoC surge</span></div>
+    <div class="tool"><b>17:30 · IR satellite</b><span>first cold tops vs. the Ameca valley line</span></div>
+    <div class="tool"><b>Dark · Lightning layer</b><span>flash rate + track — thin radar coast, this is the radar</span></div>
+  </div>
+
+  <p class="section-sub" style="margin-top:18px"><b>Live NOAA feeds</b> — the check-in's official sources, one tap each. All real-time, all free, all cover Jalisco.</p>
+  <div class="tools">
+    <a class="tool" href="https://www.star.nesdis.noaa.gov/goes/sector_band.php?sat=G19&amp;sector=mex&amp;band=EXTENT3&amp;length=12" target="_blank" rel="noopener"><b>GLM Lightning <em>·</em> Mexico sector</b><span>GOES-19 flash extent density over GeoColor — the NOAA lightning page. Night nowcast, from orbit.</span></a>
+    <a class="tool" href="https://www.star.nesdis.noaa.gov/goes/sector_band.php?sat=G19&amp;sector=mex&amp;band=09&amp;length=12" target="_blank" rel="noopener"><b>Water Vapor <em>·</em> Mexico sector</b><span>Mid-level WV loop — the 14:00 wave-axis read: is the moisture plume north, south, or overhead?</span></a>
+    <a class="tool" href="https://www.star.nesdis.noaa.gov/goes/sector_band.php?sat=G19&amp;sector=mex&amp;band=13&amp;length=12" target="_blank" rel="noopener"><b>Clean IR B13 <em>·</em> Mexico sector</b><span>Cold-top loop for the 17:30 first-towers check — Vallejo side or Cuale side of the valley?</span></a>
+    <a class="tool" href="https://www.star.nesdis.noaa.gov/smcd/emb/ff/HydroEst.php" target="_blank" rel="noopener"><b>Hydro-Estimator rainfall</b><span>Satellite-derived rain rates &amp; totals — the closest thing to radar this coast has.</span></a>
+    <a class="tool" href="https://aviationweather.gov/data/metar/?ids=MMPR&amp;hours=24&amp;decoded=yes" target="_blank" rel="noopener"><b>MMPR live obs <em>·</em> PV airport</b><span>Real-time METARs — wind, temp, dewpoint, rain at the field. The outflow tell, with numbers.</span></a>
+    <a class="tool" href="https://www.nhc.noaa.gov/?epac" target="_blank" rel="noopener"><b>NHC East Pacific</b><span>Tropical outlook &amp; advisories — the disturbance chip's source of truth.</span></a>
+  </div>
+</div>
+
+<footer>
+  <span class="rh">NOMMSWEY · ¿WHY-arta?</span> — Banderas Hazard Atlas · built on SMN, CONAGUA, NOAA/NESDIS, CENAPRED &amp; Atlas Nacional de Riesgos sources<br>
+  Styled per the Red Hat brand (Red Hat Display / Text, Red Hat Red #EE0000). Not affiliated with or endorsed by Red Hat, Inc.<br>
+  Hazard guidance is general &amp; educational — defer to official Protección Civil instructions in an emergency.
+</footer>
+
+<script>
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PV=[20.62,-105.23];
+
+document.getElementById('navlogo').innerHTML=`
+  <path d="M4 15 H40 l4 -8 l5 16 l4 -11 l3 6 H120 l5 -10 l4 15 l4 -11 l3 6 H214" fill="none" stroke="#ee0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="4" y="41" font-family="Red Hat Display" font-weight="900" font-size="24" letter-spacing="-1" fill="#fff">NOMMS<tspan fill="#ee0000">WEY</tspan></text>
+  <text x="4" y="53" font-family="Red Hat Mono" font-size="8.5" letter-spacing="1" fill="#9a9a9a">¿WHY-arta?  ·  nommswey.com.mx</text>`;
+document.getElementById('biglogo').innerHTML=`
+  <rect x="28" y="12" width="304" height="50" rx="11" fill="#ee0000"/>
+  <line x1="44" y1="37" x2="316" y2="37" stroke="#fff" stroke-width="1" opacity=".28"/>
+  <path d="M44 37 H78 l5 -15 l6 29 l5 -21 l4 11 H120 l7 -23 l5 35 l5 -27 l5 17 H176 l6 -12 l6 25 l5 -21 l4 10 H232 l6 -19 l6 31 l5 -25 l5 15 H286 l5 -14 l6 23 l5 -17 H316" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="116" text-anchor="middle" font-family="Red Hat Display" font-weight="900" font-size="38" fill="#151515" letter-spacing="-1.5">NOMMS<tspan fill="#ee0000">WEY</tspan></text>
+  <text x="180" y="139" text-anchor="middle" font-family="Red Hat Mono" font-size="12" fill="#6a6e73" letter-spacing="2">¿WHY-arta?</text>
+  <text x="180" y="156" text-anchor="middle" font-family="Red Hat Mono" font-size="8.5" fill="#b0b0b0" letter-spacing="1.5">NOMMSWey.com.mx</text>`;
+
+const pages=["home","vview","science","evac","flood","sediment","resorts","inland","moisture","pop"];
+let did={}, charts={}, maps={};
+function go(id){
+  pages.forEach(p=>document.getElementById(p).classList.toggle("on",p===id));
+  document.querySelectorAll("#drawer nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+  window.scrollTo({top:0});
+  if(id==="vview")setTimeout(()=>initVViewMap(),60);
+  if(id==="evac")setTimeout(()=>initEvacMap(),60);
+  if(id==="flood")setTimeout(()=>initFloodMap(),60);
+  if(id==="sediment")renderSed();
+  if(id==="resorts")renderResorts();
+  if(id==="inland")renderInland();
+  if(window.__lang==="es"){window.translateTo&&(window.__lang="en",window.translateTo("es"));}
+}
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>go(el.dataset.go)));
+/* ===== DRAWER (hamburger) ===== */
+(function(){
+  const body=document.body;
+  const setOpen=v=>{body.classList.toggle("nav-open",v);const h=document.getElementById("hamb");if(h){h.setAttribute("aria-expanded",v?"true":"false");h.setAttribute("aria-label",v?"Close menu":"Open menu");}};
+  const hamb=document.getElementById("hamb");if(hamb)hamb.addEventListener("click",()=>setOpen(!body.classList.contains("nav-open")));
+  const scrim=document.getElementById("scrim");if(scrim)scrim.addEventListener("click",()=>setOpen(false));
+  const dc=document.getElementById("drawerClose");if(dc)dc.addEventListener("click",()=>setOpen(false));
+  document.querySelectorAll("#drawer nav button").forEach(b=>b.addEventListener("click",()=>setOpen(false)));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false);});
+  const logo=document.querySelector(".bar .logo");if(logo)logo.addEventListener("click",()=>go("home"));
+})();
+
+const RHfont={family:"Red Hat Mono",size:10};
+function baseOpts(){return{responsive:true,maintainAspectRatio:false,
+  scales:{x:{grid:{display:false},ticks:{color:"#6a6e73",font:RHfont}},
+          y:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:RHfont},beginAtZero:true}}};}
+
+function renderSed(){
+  if(did.sed)return; did.sed=true;
+  document.getElementById("sedDiagram").innerHTML=`
+  <rect width="800" height="280" fill="#fff"/>
+  <path d="M560 280 Q650 120 800 90 L800 280 Z" fill="#9a9a9a"/>
+  <text x="690" y="200" fill="#fff" font-family="Red Hat Display" font-weight="700" font-size="15">BEDROCK</text>
+  <text x="690" y="218" fill="#e8e8e8" font-family="Red Hat Mono" font-size="10">hills · less shaking</text>
+  <rect x="0" y="190" width="560" height="90" fill="#cdbf9c"/><rect x="0" y="220" width="560" height="60" fill="#b89b6a"/>
+  <text x="60" y="215" fill="#5a4a28" font-family="Red Hat Display" font-weight="700" font-size="15">SOFT DELTA SEDIMENT</text>
+  <text x="60" y="233" fill="#6b5d36" font-family="Red Hat Mono" font-size="10">downtown · Malecón · amplified + liquefaction</text>
+  <path d="M40 270 q30 -18 60 0 t60 0 t60 0" fill="none" stroke="#ee0000" stroke-width="2.5"/>
+  <path d="M40 250 q30 -26 60 0 t60 0 t60 0" fill="none" stroke="#ee0000" stroke-width="3.5"/>
+  <text x="60" y="262" fill="#ee0000" font-family="Red Hat Mono" font-size="10">waves grow in soft soil ↑</text>
+  <path d="M610 250 q15 -7 30 0 t30 0" fill="none" stroke="#ee0000" stroke-width="2"/>
+  <text x="600" y="240" fill="#be0000" font-family="Red Hat Mono" font-size="10">smaller in rock</text>
+  <line x1="560" y1="90" x2="560" y2="280" stroke="#151515" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+}
+
+function initEvacMap(){
+  if(typeof L==="undefined")return;
+  if(maps.evac){maps.evac.invalidateSize();return;}
+  const m=L.map("evacMap",{scrollWheelZoom:false}).setView(PV,12);
+  L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,
+    attribution:"© OpenTopoMap (CC-BY-SA), © OpenStreetMap"}).addTo(m);
+  L.circleMarker(PV,{radius:8,color:"#ee0000",fillColor:"#ee0000",fillOpacity:.9})
+    .addTo(m).bindPopup("<b>Puerto Vallarta — coast / Malecón</b><br>Low ground. In strong shaking, move inland & uphill immediately.");
+  L.marker([20.585,-105.245]).addTo(m).bindPopup("Conchas Chinas / Amapas — higher ground south of downtown.");
+  maps.evac=m;
+}
+function initFloodMap(){
+  if(typeof L==="undefined")return;
+  if(maps.flood){maps.flood.invalidateSize();return;}
+  const m=L.map("floodMap",{scrollWheelZoom:false}).setView([20.66,-105.24],12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+    attribution:"© OpenStreetMap"}).addTo(m);
+  const mouths=[
+    [20.605,-105.240,"Río Cuale mouth — splits downtown; flash-flood pinch point"],
+    [20.690,-105.260,"Río Pitillal — northern hotel-zone drainage"],
+    [20.700,-105.290,"Río Ameca mouth — Jalisco–Nayarit boundary"]];
+  mouths.forEach(p=>L.circleMarker([p[0],p[1]],{radius:8,color:"#0066cc",fillColor:"#0066cc",fillOpacity:.85}).addTo(m).bindPopup("<b>"+p[2]+"</b>"));
+  L.circleMarker([20.64,-105.27],{radius:7,color:"#f0ab00",fillColor:"#f0ab00",fillOpacity:.7}).addTo(m).bindPopup("Low-lying bayfront — surge-prone in storms at high tide.");
+  maps.flood=m;
+}
+
+/* ---------- RESORTS ---------- */
+const RES={
+  months:["J","F","M","A","M","J","J","A","S","O","N","D"],
+  cities:[
+   {n:"Puerto Vallarta",pin:1, m:"IIIIGSSAASII", hi:[28,28,29,31,32,32,33,33,32,32,31,29], rain:1280, best:"Nov–Apr", hz:"Hurricanes Jun–Nov (bay & Sierra shield it); no sargassum"},
+   {n:"Cabo San Lucas",   m:"GGIIIGSAAGIG", hi:[24,25,26,28,30,32,34,34,33,31,28,25], rain:250,  best:"Oct–Jun", hz:"Pacific hurricanes Sep–Oct (direct hits possible); desert-dry"},
+   {n:"Acapulco",         m:"IIIGSAAAAAGI", hi:[31,31,31,32,32,32,32,32,32,32,32,31], rain:1300, best:"Dec–Apr", hz:"Hurricanes (Otis Cat 5, 2023); hot & humid year-round"},
+   {n:"Manzanillo",       m:"IIIGSAAAASGI", hi:[30,30,30,31,32,32,33,33,32,32,32,31], rain:900,  best:"Dec–Apr", hz:"Hurricanes Jun–Nov; hotter & stickier than PV"},
+   {n:"Mérida",           m:"IIGAASSSASII", hi:[31,33,35,36,36,34,34,34,33,32,31,30], rain:1000, best:"Nov–Feb", hz:"Inland; brutal Apr–May heat (36°C+); storm remnants"},
+   {n:"Cancún",           m:"IIISSSSAAAGI", hi:[28,29,30,31,32,33,33,33,32,31,29,28], rain:1300, best:"Dec–Apr", hz:"Caribbean hurricanes Jun–Nov; sargassum May–Aug"},
+   {n:"Tulum",            m:"IIGSAASAAAGI", hi:[28,29,30,31,32,32,32,32,32,31,29,28], rain:1150, best:"Dec–Mar", hz:"Hurricanes; the worst sargassum exposure of the set"},
+   {n:"Cozumel",          m:"IIIGSSSAAAGI", hi:[28,29,30,31,32,32,32,32,32,31,29,28], rain:1500, best:"Nov–Apr", hz:"Hurricanes; island currents = less sargassum than mainland"},
+   {n:"Veracruz",         m:"SSGIGSSSAASS", hi:[25,26,28,30,32,32,32,32,31,30,28,26], rain:1700, best:"Mar–May", hz:"Winter 'nortes' (cold fronts); Gulf storms; very wet"},
+   {n:"Mexico City ⚙",    m:"GGIIGSSSSGIG", hi:[22,24,26,27,26,24,23,23,23,23,23,22], rain:750,  best:"Mar–May", hz:"CONTROL — no beach/hurricane; altitude, PM storms May–Oct"},
+   {n:"Tijuana",          m:"SSGGGGIIIGSS", hi:[20,20,21,22,23,24,26,27,27,26,23,20], rain:250,  best:"Jul–Oct", hz:"Cool Mediterranean; no tropical hazards; marine layer"}
+  ]
+};
+let didRes=false;
+function renderResorts(){
+  if(didRes)return; didRes=true;
+  const C={I:["#3e8635","#fff"],G:["#86c97a","#143d0e"],S:["#f0ab00","#3a2c00"],A:["#ee0000","#fff"]};
+  const LB={I:"Ideal",G:"Good",S:"Shoulder",A:"Avoid"};
+  const W={I:5,G:1,S:-1,A:-5};
+  // score every city, start 100
+  RES.cities.forEach(c=>{c.sc=100+[...c.m].reduce((t,k)=>t+W[k],0);});
+  const ranked=[...RES.cities].sort((a,b)=>b.sc-a.sc);
+  ranked.forEach((c,i)=>c.rank=i+1);
+
+  // ---- score leaderboard (ranked bar) ----
+  charts.score=new Chart(document.getElementById("scoreChart"),{type:"bar",
+    data:{labels:ranked.map(c=>c.n.replace(" ⚙","")),datasets:[{data:ranked.map(c=>c.sc),
+      backgroundColor:ranked.map(c=>c.n.indexOf("Vallarta")>=0?"#ee0000":c.n.indexOf("Mexico City")>=0?"#0066cc":"#151515")}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"base score "+c.parsed.x}}},
+      scales:{x:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:{family:"Red Hat Mono",size:10}},suggestedMin:85,suggestedMax:120,title:{display:true,text:"climate score (start 100)",color:"#9a9a9a",font:{family:"Red Hat Mono",size:10}}},
+              y:{grid:{display:false},ticks:{color:"#3c3f42",font:{family:"Red Hat Text",size:11}}}}}});
+  const top=ranked[0],last=ranked[ranked.length-1];
+  document.getElementById("scoreText").innerHTML=
+    `<b>${top.n}</b> tops the table at <b>${top.sc}</b> — the most ideal months with the fewest write-offs — and it's the data's call, not a homer pick. The cool, hazard-free outliers (<b>Tijuana</b> and the <b>Mexico City</b> control) score high precisely because they dodge the tropical summer that drags the beach towns down. At the bottom, <b>${last.n}</b> (${last.sc}) gets punished for a long stretch of shoulder/avoid months. Spread top to bottom: ${top.sc-last.sc} points.`;
+
+  // ---- matrix (ranked) ----
+  let html='<thead><tr><th style="text-align:center">#</th><th class="l">City</th>';
+  RES.months.forEach(m=>html+='<th style="text-align:center;padding:6px 0">'+m+'</th>');
+  html+='<th style="text-align:center">Score</th><th class="l" style="padding-left:12px">Best window</th></tr></thead><tbody>';
+  ranked.forEach(c=>{
+    const pin=c.pin?' style="background:#fff5f5"':'';
+    html+='<tr'+pin+'><td class="mono" style="text-align:center;font-weight:700;color:#6a6e73">'+c.rank+'</td>'
+        +'<td class="l" style="font-weight:'+(c.pin?700:500)+';white-space:nowrap;'+(c.pin?'color:#ee0000':'')+'">'+c.n+'</td>';
+    for(let i=0;i<12;i++){const k=c.m[i];const col=C[k];
+      html+='<td title="'+c.n+' · '+RES.months[i]+': '+LB[k]+' ('+(W[k]>0?'+':'')+W[k]+')" style="text-align:center;background:'+col[0]+';color:'+col[1]+';font-family:Red Hat Mono;font-weight:700;font-size:11px;border:2px solid #fff;border-radius:3px">'+k+'</td>';}
+    html+='<td class="mono" style="text-align:center;font-weight:700;color:'+(c.pin?'#ee0000':'#151515')+'">'+c.sc+'</td>'
+        +'<td class="l mono" style="padding-left:12px;color:#3c3f42">'+c.best+'</td></tr>';
+    html+='<tr'+pin+'><td></td><td></td><td colspan="12" style="font-size:11px;color:#6a6e73;padding:2px 4px 9px;border-bottom:1px solid #e0e0e0">'+c.hz+'</td><td style="border-bottom:1px solid #e0e0e0"></td></tr>';
+  });
+  html+='</tbody>';
+  document.getElementById("matrixTable").innerHTML=html;
+
+  // temperature chart
+  const ds=RES.cities.map(c=>{
+    const pv=c.n.indexOf("Vallarta")>=0, cdmx=c.n.indexOf("Mexico City")>=0;
+    return {label:c.n,data:c.hi,borderColor:pv?"#ee0000":cdmx?"#0066cc":"#c9c9c9",
+      borderWidth:pv?3.2:cdmx?2.2:1.3,borderDash:cdmx?[6,4]:[],pointRadius:0,tension:.35,
+      order:pv?0:cdmx?1:2};
+  });
+  charts.temp=new Chart(document.getElementById("tempChart"),{type:"line",
+    data:{labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"nearest",intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+": "+c.parsed.y+"°C"}}},
+      scales:{x:{grid:{display:false},ticks:{color:"#6a6e73",font:{family:"Red Hat Mono",size:10}}},
+              y:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:{family:"Red Hat Mono",size:10},callback:v=>v+"°"},title:{display:true,text:"avg high °C",color:"#9a9a9a",font:{family:"Red Hat Mono",size:10}}}}}});
+
+  // rainfall sorted bar
+  const sorted=[...RES.cities].sort((a,b)=>a.rain-b.rain);
+  charts.rain=new Chart(document.getElementById("rainChart"),{type:"bar",
+    data:{labels:sorted.map(c=>c.n.replace(" ⚙","")),datasets:[{data:sorted.map(c=>c.rain),
+      backgroundColor:sorted.map(c=>c.n.indexOf("Vallarta")>=0?"#ee0000":c.n.indexOf("Mexico City")>=0?"#0066cc":"#c9c9c9")}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+" mm/yr"}}},
+      scales:{x:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:{family:"Red Hat Mono",size:10},callback:v=>v+"mm"},beginAtZero:true},
+              y:{grid:{display:false},ticks:{color:"#3c3f42",font:{family:"Red Hat Text",size:11}}}}}});
+}
+
+/* ---------- INLAND ---------- */
+const INL={
+  months:["J","F","M","A","M","J","J","A","S","O","N","D"],
+  cities:[
+   {n:"Guadalajara",   m:"IIIGSSSSSGII", hi:[24,26,28,31,32,30,27,27,27,27,26,24], rain:1000, best:"Oct–Dec, Mar–May", hz:"Highland mild (1560m); rainy Jun–Oct afternoon storms; hail, air quality"},
+   {n:"Chapala",       m:"IIIIGSSSSIII", hi:[24,25,27,29,30,28,26,26,26,26,25,24], rain:800,  best:"Oct–May", hz:"Lake-moderated 'best climate'; rainy Jun–Oct; no tropical hazards"},
+   {n:"Ajijic",        m:"IIIIGSSSSIII", hi:[24,25,27,29,30,28,26,26,26,26,25,24], rain:800,  best:"Oct–May", hz:"Same Lake Chapala microclimate; the expat-favorite mildness"},
+   {n:"Toluca",        m:"SSGGGSSSSGSS", hi:[20,21,23,24,24,22,21,21,21,21,21,20], rain:800,  best:"Mar–May", hz:"Highest major city (2660m); cold nights & frost; rainy Jun–Sep"},
+   {n:"Puebla",        m:"IIIGSSSSSGII", hi:[23,24,26,27,27,25,24,24,23,23,23,22], rain:850,  best:"Nov–Apr", hz:"Highland mild (2135m); rainy May–Oct; Popocatépetl ashfall risk"},
+   {n:"Oaxaca",        m:"IIGSSSSSSIII", hi:[28,30,31,32,31,28,27,27,27,28,28,27], rain:700,  best:"Oct–Apr", hz:"Mild valley; hot Apr–May; rainy Jun–Sep; seismic zone"},
+   {n:"San Cristóbal de las Casas", m:"GGIISAAAASGG", hi:[21,22,24,25,24,22,22,22,22,21,21,20], rain:1200, best:"Nov–Apr", hz:"Cool damp highland (2200m); chilly nights; very wet May–Oct"},
+   {n:"San Miguel de Allende", m:"IIISSSSSSIII", hi:[23,25,28,30,31,29,26,26,25,25,24,22], rain:600, best:"Oct–Apr", hz:"Mild high-desert (1900m); hot Apr–May; rainy Jun–Sep; dry & sunny"},
+   {n:"Monterrey",     m:"GGIGSAAASIIG", hi:[20,22,26,29,32,34,35,35,31,28,24,20], rain:600,  best:"Oct–Apr", hz:"Hot, humid summers (35°C); flash floods; Gulf storm remnants"},
+   {n:"Chihuahua",     m:"SSGISASSGIGS", hi:[17,20,24,29,33,35,32,31,29,27,21,17], rain:380,  best:"Apr–May, Sep–Oct", hz:"Desert; hot summers, freezing/snowy winters; dust storms"},
+   {n:"Ciudad Juárez", m:"SSGIGAAAGISS", hi:[13,17,22,27,32,37,36,34,31,26,18,13], rain:240,  best:"Apr–May, Sep–Oct", hz:"Chihuahuan desert; extreme heat & cold; dust storms; border"},
+   {n:"Mérida",        m:"IIGAASSSASII", hi:[31,33,35,36,36,34,34,34,33,32,31,30], rain:1000, best:"Nov–Feb", hz:"Lowland Yucatán (carried over); brutal Apr–May heat; rainy summer"},
+   {n:"Mexico City ⚙", m:"GGIIGSSSSGIG", hi:[22,24,26,27,26,24,23,23,23,23,23,22], rain:750,  best:"Mar–May", hz:"CONTROL — temperate altitude; rainy-PM May–Oct; air quality"}
+  ]
+};
+let didInl=false;
+function renderInland(){
+  if(didInl)return; didInl=true;
+  const C={I:["#3e8635","#fff"],G:["#86c97a","#143d0e"],S:["#f0ab00","#3a2c00"],A:["#ee0000","#fff"]};
+  const LB={I:"Ideal",G:"Good",S:"Shoulder",A:"Avoid"};
+  const W={I:5,G:1,S:-1,A:-5};
+  INL.cities.forEach(c=>{c.sc=100+[...c.m].reduce((t,k)=>t+W[k],0);});
+  const ranked=[...INL.cities].sort((a,b)=>b.sc-a.sc);
+  ranked.forEach((c,i)=>c.rank=i+1);
+  const isCtl=c=>c.n.indexOf("Mexico City")>=0;
+  const isLake=c=>c.n==="Chapala"||c.n==="Ajijic";
+
+  charts.scoreI=new Chart(document.getElementById("scoreChartI"),{type:"bar",
+    data:{labels:ranked.map(c=>c.n.replace(" ⚙","")),datasets:[{data:ranked.map(c=>c.sc),
+      backgroundColor:ranked.map(c=>isCtl(c)?"#0066cc":isLake(c)?"#ee0000":"#151515")}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"base score "+c.parsed.x}}},
+      scales:{x:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:{family:"Red Hat Mono",size:10}},suggestedMin:85,suggestedMax:135,title:{display:true,text:"climate score (start 100)",color:"#9a9a9a",font:{family:"Red Hat Mono",size:10}}},
+              y:{grid:{display:false},ticks:{color:"#3c3f42",font:{family:"Red Hat Text",size:11}}}}}});
+  const top=ranked[0],last=ranked[ranked.length-1];
+  document.getElementById("scoreTextI").innerHTML=
+    `<b>${top.n}</b> and its Lake Chapala twin lead at <b>${top.sc}</b> — the flattest, mildest year on the board, which is exactly why that strip of Jalisco fills with retirees. The temperate-highland pack (Puebla, Oaxaca, San Miguel, the CDMX control) bunches just behind. At the bottom, <b>${last.n}</b> (${last.sc}) and the desert north pay for stacked extremes — soaking wet or scorching/freezing. Spread top to bottom: ${top.sc-last.sc} points.`;
+
+  let html='<thead><tr><th style="text-align:center">#</th><th class="l">City</th>';
+  INL.months.forEach(m=>html+='<th style="text-align:center;padding:6px 0">'+m+'</th>');
+  html+='<th style="text-align:center">Score</th><th class="l" style="padding-left:12px">Best window</th></tr></thead><tbody>';
+  ranked.forEach(c=>{
+    const hl=isLake(c)?' style="background:#fff5f5"':'';
+    html+='<tr'+hl+'><td class="mono" style="text-align:center;font-weight:700;color:#6a6e73">'+c.rank+'</td>'
+        +'<td class="l" style="font-weight:'+(isLake(c)?700:500)+';white-space:nowrap;'+(isLake(c)?'color:#ee0000':'')+'">'+c.n+'</td>';
+    for(let i=0;i<12;i++){const k=c.m[i];const col=C[k];
+      html+='<td title="'+c.n+' · '+INL.months[i]+': '+LB[k]+' ('+(W[k]>0?'+':'')+W[k]+')" style="text-align:center;background:'+col[0]+';color:'+col[1]+';font-family:Red Hat Mono;font-weight:700;font-size:11px;border:2px solid #fff;border-radius:3px">'+k+'</td>';}
+    html+='<td class="mono" style="text-align:center;font-weight:700;color:'+(isLake(c)?'#ee0000':'#151515')+'">'+c.sc+'</td>'
+        +'<td class="l mono" style="padding-left:12px;color:#3c3f42">'+c.best+'</td></tr>';
+    html+='<tr'+hl+'><td></td><td></td><td colspan="12" style="font-size:11px;color:#6a6e73;padding:2px 4px 9px;border-bottom:1px solid #e0e0e0">'+c.hz+'</td><td style="border-bottom:1px solid #e0e0e0"></td></tr>';
+  });
+  html+='</tbody>';
+  document.getElementById("matrixTableI").innerHTML=html;
+
+  const ds=INL.cities.map(c=>({label:c.n,data:c.hi,
+    borderColor:isCtl(c)?"#0066cc":isLake(c)?"#ee0000":"#c9c9c9",
+    borderWidth:isCtl(c)?2.4:isLake(c)?2.6:1.3,borderDash:isCtl(c)?[6,4]:[],pointRadius:0,tension:.35,
+    order:isCtl(c)?1:isLake(c)?0:2}));
+  charts.tempI=new Chart(document.getElementById("tempChartI"),{type:"line",
+    data:{labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"nearest",intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+": "+c.parsed.y+"°C"}}},
+      scales:{x:{grid:{display:false},ticks:{color:"#6a6e73",font:{family:"Red Hat Mono",size:10}}},
+              y:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:{family:"Red Hat Mono",size:10},callback:v=>v+"°"},title:{display:true,text:"avg high °C",color:"#9a9a9a",font:{family:"Red Hat Mono",size:10}}}}}});
+
+  const sorted=[...INL.cities].sort((a,b)=>a.rain-b.rain);
+  charts.rainI=new Chart(document.getElementById("rainChartI"),{type:"bar",
+    data:{labels:sorted.map(c=>c.n.replace(" ⚙","")),datasets:[{data:sorted.map(c=>c.rain),
+      backgroundColor:sorted.map(c=>isCtl(c)?"#0066cc":isLake(c)?"#ee0000":"#c9c9c9")}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+" mm/yr"}}},
+      scales:{x:{grid:{color:"#ededed"},ticks:{color:"#9a9a9a",font:{family:"Red Hat Mono",size:10},callback:v=>v+"mm"},beginAtZero:true},
+              y:{grid:{display:false},ticks:{color:"#3c3f42",font:{family:"Red Hat Text",size:11}}}}}});
+}
+
+
+/* ===== MOISTURE TAB CHARTS (scoped, self-contained) ===== */
+(function(){
+/* ============ DATA ============ */
+const MO=['J','F','M','A','M','J','J','A','S','O','N','D'];
+const MOF=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const RAIN=[18,5,3,2,6,165,270,285,340,135,25,18];
+const WDAY=[1,0,0,0,1,11,21,22,21,10,2,1];
+const PWAT=[24,22,21,22,28,44,52,55,57,42,30,26];
+const DRIVER=[
+  {name:'Diurnal orographic (monsoon)', v:[0,0,0,0,0,2,3,3,3,1,0,0]},
+  {name:'Easterly / tropical waves',     v:[0,0,0,0,0,1,2,3,3,2,0,0]},
+  {name:'EPAC cyclones & remnants',      v:[0,0,0,0,1,2,2,2,3,2,1,0]},
+  {name:'ITCZ / monsoon trough N',       v:[0,0,0,0,0,1,2,3,3,1,0,0]},
+  {name:'Gulf-of-California transport',  v:[0,0,0,0,0,1,2,2,1,0,0,0]},
+  {name:'Nortes / frontal spillover',    v:[2,1,1,0,0,0,0,0,0,0,1,2]},
+];
+const DOM=['Subsidence','Subsidence','Subsidence','Subsidence','Onset edge','Monsoon onset','Orographic','Orographic','TC overprint','Retreat / TC','Nortes','Nortes'];
+
+const SVGNS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const txt=(x,y,s,a={})=>{const t=el('text',Object.assign({x,y},a));t.textContent=s;return t;};
+const FM='Red Hat Mono, monospace', FD='Red Hat Display, sans-serif';
+
+/* ---------- FIG 1 annual ---------- */
+(function(){
+  const s=document.getElementById('fig-annual');
+  const W=920,H=360, L=58,R=58,T=24,B=46;
+  const pw=W-L-R, ph=H-T-B;
+  const maxR=360, maxD=24;
+  // TC season shading Jun..Nov (idx5..10)
+  const bw=pw/12;
+  // gridlines
+  for(let g=0;g<=4;g++){const y=T+ph-ph*g/4;
+    s.appendChild(el('line',{x1:L,y1:y,x2:L+pw,y2:y,stroke:'#ece7e1','stroke-width':1}));
+    s.appendChild(txt(L-10,y+4,(maxR*g/4)+'',{'font-family':FM,'font-size':10,fill:'#8c857d','text-anchor':'end'}));
+  }
+  // TC window
+  s.appendChild(el('rect',{x:L+bw*5,y:T,width:bw*6,height:ph,fill:'#f0d9d9',opacity:.5}));
+  s.appendChild(txt(L+bw*8,T+14,'EPAC TC season',{'font-family':FM,'font-size':10,fill:'#b06',  'text-anchor':'middle',opacity:.8}));
+  // bars
+  RAIN.forEach((v,i)=>{
+    const h=ph*v/maxR, x=L+bw*i+bw*0.18, w=bw*0.64, y=T+ph-h;
+    s.appendChild(el('rect',{x,y,width:w,height:h,fill:'#1769d6',rx:3}));
+    if(i===8) s.appendChild(txt(x+w/2,y-6,v+'mm',{'font-family':FM,'font-size':10.5,fill:'#EE0000','text-anchor':'middle','font-weight':700}));
+    s.appendChild(txt(L+bw*i+bw/2,H-26,MO[i],{'font-family':FM,'font-size':12,fill:'#1b1a18','text-anchor':'middle'}));
+  });
+  // wet-day line (right axis)
+  let d='';
+  WDAY.forEach((v,i)=>{const x=L+bw*i+bw/2,y=T+ph-ph*v/maxD;d+=(i?'L':'M')+x+' '+y+' ';});
+  s.appendChild(el('path',{d,fill:'none',stroke:'#0a6a6a','stroke-width':2.4,'stroke-linejoin':'round'}));
+  WDAY.forEach((v,i)=>{const x=L+bw*i+bw/2,y=T+ph-ph*v/maxD;s.appendChild(el('circle',{cx:x,cy:y,r:3.2,fill:'#fff',stroke:'#0a6a6a','stroke-width':2}));});
+  for(let g=0;g<=4;g++){const y=T+ph-ph*g/4;s.appendChild(txt(L+pw+10,y+4,(maxD*g/4)+'',{'font-family':FM,'font-size':10,fill:'#0a6a6a','text-anchor':'start'}));}
+  s.appendChild(txt(L-10,T-8,'mm',{'font-family':FM,'font-size':10,fill:'#8c857d','text-anchor':'end'}));
+  s.appendChild(txt(L+pw+10,T-8,'days',{'font-family':FM,'font-size':10,fill:'#0a6a6a','text-anchor':'start'}));
+})();
+
+/* annual table */
+(function(){
+  const tb=document.getElementById('annual-rows');
+  RAIN.forEach((v,i)=>{
+    const tr=document.createElement('tr');
+    const peak=i===8?' class="peak"':'';
+    tr.innerHTML=`<td>${MOF[i]}</td><td${peak}>${v}</td><td>${WDAY[i]}</td><td>${PWAT[i]}</td><td style="text-align:left;color:var(--mut)">${DOM[i]}</td>`;
+    tb.appendChild(tr);
+  });
+})();
+
+/* ---------- FIG 2 diurnal ---------- */
+(function(){
+  const s=document.getElementById('fig-diurnal');
+  const W=920,H=340,L=48,R=24,T=24,B=46, pw=W-L-R, ph=H-T-B;
+  const land=[.12,.10,.08,.07,.06,.05,.05,.05,.06,.08,.10,.13,.18,.28,.45,.62,.80,.95,1.00,.92,.78,.58,.38,.22];
+  const bay =[.45,.55,.66,.78,.85,.88,.82,.70,.55,.40,.28,.20,.15,.13,.14,.18,.24,.30,.34,.36,.38,.40,.42,.44];
+  const xt=h=>L+pw*h/23, yt=v=>T+ph-ph*v;
+  for(let g=0;g<=4;g++){const y=T+ph-ph*g/4;s.appendChild(el('line',{x1:L,y1:y,x2:L+pw,y2:y,stroke:'#ece7e1','stroke-width':1}));}
+  // daylight band 06-19
+  s.appendChild(el('rect',{x:xt(6),y:T,width:xt(19)-xt(6),height:ph,fill:'#fff7e6',opacity:.7}));
+  s.appendChild(txt((xt(6)+xt(19))/2,T+13,'daylight',{'font-family':FM,'font-size':10,fill:'#b8860b','text-anchor':'middle'}));
+  const area=(arr,fill,op)=>{let d='M'+xt(0)+' '+(T+ph)+' ';arr.forEach((v,h)=>d+='L'+xt(h)+' '+yt(v)+' ');d+='L'+xt(23)+' '+(T+ph)+' Z';s.appendChild(el('path',{d,fill,opacity:op}));};
+  const line=(arr,st)=>{let d='';arr.forEach((v,h)=>d+=(h?'L':'M')+xt(h)+' '+yt(v)+' ');s.appendChild(el('path',{d,fill:'none',stroke:st,'stroke-width':2.6,'stroke-linejoin':'round'}));};
+  area(bay,'#27395c',.14); area(land,'#1769d6',.16);
+  line(bay,'#27395c'); line(land,'#1769d6');
+  // peak markers
+  s.appendChild(el('line',{x1:xt(14),y1:T,x2:xt(14),y2:T+ph,stroke:'#EE0000','stroke-width':1,'stroke-dasharray':'3 3',opacity:.55}));
+  s.appendChild(txt(xt(14)+4,T+ph-8,'initiation ~14:00',{'font-family':FM,'font-size':10,fill:'#EE0000'}));
+  s.appendChild(txt(xt(18.5),yt(1.0)-8,'peak 18–20',{'font-family':FM,'font-size':10.5,fill:'#1769d6','text-anchor':'middle','font-weight':700}));
+  s.appendChild(txt(xt(4.5),yt(.88)-8,'offshore nocturnal max',{'font-family':FM,'font-size':10,fill:'#27395c','text-anchor':'middle','font-weight':700}));
+  [0,3,6,9,12,15,18,21,23].forEach(h=>s.appendChild(txt(xt(h),H-26,(h<10?'0':'')+h+':00',{'font-family':FM,'font-size':10,fill:'#1b1a18','text-anchor':'middle'})));
+  s.appendChild(txt(L-8,T+6,'rel.',{'font-family':FM,'font-size':9.5,fill:'#8c857d','text-anchor':'end'}));
+})();
+
+/* ---------- FIG 3 cross-section ---------- */
+(function(){
+  const s=document.getElementById('fig-xsec');
+  const W=920,H=430;
+  // sky
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfbfd'}));
+  // ocean
+  s.appendChild(el('rect',{x:0,y:330,width:300,height:H-330,fill:'#dcefef'}));
+  s.appendChild(el('path',{d:'M0 330 H300',stroke:'#0a6a6a','stroke-width':2}));
+  // terrain (coast plain then Sierra)
+  const ter='M300 330 L430 322 L520 300 L600 250 L680 175 L760 110 L860 70 L920 60 L920 430 L300 430 Z';
+  s.appendChild(el('path',{d:ter,fill:'#efe7dd',stroke:'#cdbfae','stroke-width':1.5}));
+  s.appendChild(txt(40,360,'Banderas Bay',{'font-family':FM,'font-size':12,fill:'#0a6a6a','font-weight':700}));
+  s.appendChild(txt(360,348,'coastal plain · CP 483xx',{'font-family':FM,'font-size':10.5,fill:'#8a6d4a'}));
+  s.appendChild(txt(740,250,'Sierra El Cuale / Madre Occ.',{'font-family':FM,'font-size':10.5,fill:'#8a6d4a','transform':'rotate(-30 740 250)'}));
+  // morning inversion lid
+  s.appendChild(el('line',{x1:60,y1:230,x2:560,y2:215,stroke:'#cc7a00','stroke-width':1.6,'stroke-dasharray':'6 4'}));
+  s.appendChild(txt(70,222,'morning inversion / cap',{'font-family':FM,'font-size':10,fill:'#cc7a00'}));
+  // sea-breeze inflow arrows (low level)
+  const arrow=(x1,y1,x2,y2,c,w=2.4)=>{
+    s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'marker-end':'url(#ah)'}));
+  };
+  const defs=el('defs',{});
+  const mk=el('marker',{id:'ah',markerWidth:9,markerHeight:9,refX:7,refY:3,orient:'auto'});
+  mk.appendChild(el('path',{d:'M0 0 L7 3 L0 6 Z',fill:'#1769d6'}));
+  defs.appendChild(mk);
+  const mk2=el('marker',{id:'ah2',markerWidth:9,markerHeight:9,refX:7,refY:3,orient:'auto'});
+  mk2.appendChild(el('path',{d:'M0 0 L7 3 L0 6 Z',fill:'#27395c'}));
+  defs.appendChild(mk2); s.appendChild(defs);
+  arrow(90,318,250,312,'#1769d6'); arrow(250,318,420,308,'#1769d6'); arrow(420,316,560,300,'#1769d6');
+  s.appendChild(txt(150,305,'sea-breeze inflow (moist, SW→NE)',{'font-family':FM,'font-size':10,fill:'#1769d6','font-weight':700}));
+  // sea-breeze front / convergence
+  s.appendChild(el('line',{x1:560,y1:300,x2:560,y2:200,stroke:'#1769d6','stroke-width':1.4,'stroke-dasharray':'2 3',opacity:.7}));
+  s.appendChild(txt(566,196,'sea-breeze front',{'font-family':FM,'font-size':9.5,fill:'#1769d6'}));
+  // updraft over foothills
+  for(const ux of [600,640]){
+    s.appendChild(el('path',{d:`M${ux} 250 q -14 -60 8 -120 q 18 -48 -4 -100`,fill:'none',stroke:'#1769d6','stroke-width':2,opacity:.55,'marker-end':'url(#ah)'}));
+  }
+  // Cb cloud
+  const cb='M560 120 q -6 -34 34 -40 q 8 -36 56 -30 q 30 -30 70 -6 q 44 -10 50 26 q 40 4 28 44 q 10 30 -34 32 L560 142 Z';
+  s.appendChild(el('path',{d:cb.replace(/L560 142/,'L560 142'),fill:'#eef1f6',stroke:'#cfd6e2','stroke-width':1.5,transform:'translate(70,-8)'}));
+  s.appendChild(txt(720,80,'Cb',{'font-family':FD,'font-size':15,fill:'#5a6478','font-weight':800,transform:'translate(0,0)'}));
+  // anvil sheared east by easterlies aloft
+  s.appendChild(el('path',{d:'M780 78 q 70 -6 130 4 q -50 14 -130 8 Z',fill:'#eef1f6',stroke:'#cfd6e2','stroke-width':1}));
+  // easterly flow aloft (E -> W, top), drawn pointing onshore from right
+  arrow(900,46,560,52,'#27395c',2);
+  s.appendChild(txt(620,40,'easterly flow aloft → steers waves onshore (monsoon-ridge S flank)',{'font-family':FM,'font-size':10,fill:'#27395c','font-weight':700}));
+  // freezing level
+  s.appendChild(el('line',{x1:560,y1:150,x2:910,y2:140,stroke:'#9aa','stroke-width':1,'stroke-dasharray':'4 4'}));
+  s.appendChild(txt(566,146,'≈0 °C level',{'font-family':FM,'font-size':9.5,fill:'#889'}));
+  // rain shafts
+  for(let i=0;i<7;i++){const x=620+i*16;s.appendChild(el('line',{x1:x,y1:138,x2:x-8,y2:200,stroke:'#1769d6','stroke-width':1.4,opacity:.6}));}
+  s.appendChild(txt(690,210,'orographic core',{'font-family':FM,'font-size':10,fill:'#1769d6','text-anchor':'middle','font-weight':700}));
+})();
+
+/* ---------- FIG 4 drivers matrix ---------- */
+(function(){
+  const s=document.getElementById('fig-drivers');
+  const W=920,H=360, L=230,R=20,T=40,B=30;
+  const rows=DRIVER.length, cols=12;
+  const cw=(W-L-R)/cols, ch=(H-T-B)/rows;
+  const col=v=>['#f3e7e7','#e69a9a','#dd5555','#cc0000'][v];
+  // month headers
+  MO.forEach((m,i)=>s.appendChild(txt(L+cw*i+cw/2,T-12,m,{'font-family':FM,'font-size':11,fill:'#1b1a18','text-anchor':'middle'})));
+  DRIVER.forEach((row,r)=>{
+    s.appendChild(txt(L-12,T+ch*r+ch/2+4,row.name,{'font-family':FM,'font-size':11.5,fill:'#1b1a18','text-anchor':'end'}));
+    row.v.forEach((v,c)=>{
+      s.appendChild(el('rect',{x:L+cw*c+1.5,y:T+ch*r+1.5,width:cw-3,height:ch-3,rx:3,fill:col(v)}));
+    });
+  });
+})();
+
+/* ---------- FIG 5 PWAT ---------- */
+(function(){
+  const s=document.getElementById('fig-pwat');
+  const W=920,H=300,L=52,R=24,T=24,B=44, pw=W-L-R, ph=H-T-B;
+  const max=70, bw=pw/12;
+  const yt=v=>T+ph-ph*v/max;
+  for(let g=0;g<=70;g+=10){s.appendChild(el('line',{x1:L,y1:yt(g),x2:L+pw,y2:yt(g),stroke:'#ece7e1','stroke-width':1}));s.appendChild(txt(L-9,yt(g)+4,g+'',{'font-family':FM,'font-size':9.5,fill:'#8c857d','text-anchor':'end'}));}
+  // threshold bands
+  s.appendChild(el('rect',{x:L,y:yt(60),width:pw,height:yt(50)-yt(60),fill:'#fff1e6',opacity:.8}));
+  s.appendChild(el('rect',{x:L,y:T,width:pw,height:yt(60)-T,fill:'#ffe3e3',opacity:.6}));
+  s.appendChild(el('line',{x1:L,y1:yt(50),x2:L+pw,y2:yt(50),stroke:'#0a6a6a','stroke-width':1.4,'stroke-dasharray':'5 4'}));
+  s.appendChild(txt(L+pw-4,yt(50)-6,'loaded ≥50',{'font-family':FM,'font-size':10,fill:'#0a6a6a','text-anchor':'end','font-weight':700}));
+  s.appendChild(el('line',{x1:L,y1:yt(60),x2:L+pw,y2:yt(60),stroke:'#EE0000','stroke-width':1.4,'stroke-dasharray':'5 4'}));
+  s.appendChild(txt(L+pw-4,yt(60)-6,'extreme ≥60',{'font-family':FM,'font-size':10,fill:'#EE0000','text-anchor':'end','font-weight':700}));
+  // area + line
+  let d='M'+(L+bw/2)+' '+(T+ph)+' ';
+  PWAT.forEach((v,i)=>d+='L'+(L+bw*i+bw/2)+' '+yt(v)+' ');
+  d+='L'+(L+bw*11+bw/2)+' '+(T+ph)+' Z';
+  s.appendChild(el('path',{d,fill:'#0a6a6a',opacity:.12}));
+  let dl='';PWAT.forEach((v,i)=>dl+=(i?'L':'M')+(L+bw*i+bw/2)+' '+yt(v)+' ');
+  s.appendChild(el('path',{d:dl,fill:'none',stroke:'#0a6a6a','stroke-width':2.6,'stroke-linejoin':'round'}));
+  PWAT.forEach((v,i)=>{s.appendChild(el('circle',{cx:L+bw*i+bw/2,cy:yt(v),r:3.2,fill:'#fff',stroke:'#0a6a6a','stroke-width':2}));
+    s.appendChild(txt(L+bw*i+bw/2,H-26,MO[i],{'font-family':FM,'font-size':11,fill:'#1b1a18','text-anchor':'middle'}));});
+  s.appendChild(txt(L-9,T+4,'mm',{'font-family':FM,'font-size':9.5,fill:'#8c857d','text-anchor':'end'}));
+})();
+})();
+
+
+/* ===== LANGUAGE TOGGLE (EN / es-MX) — non-invasive DOM text swap ===== */
+(function(){
+  const PAIRS=[["Home","Inicio"],["Seismic","Sísmico"],["The Gap","La Brecha"],["Science","Ciencia"],["Evacuation","Evacuación"],["Flooding","Inundaciones"],["Sediment","Sedimento"],["Resorts","Playas"],["Inland","Interior"],["Moisture","Humedad"],["The Banderas","El Atlas de"],["Hazard","Peligros"],["Atlas","de Banderas"],["¿WHY-arta? · nommswey.com.mx · since the data says so","¿WHY-arta? · nommswey.com.mx · porque los datos lo dicen"],["Monsoon storm science with live model feeds, plus official flood, tsunami and ground-response sources — for the Bahía de Banderas. Facts, with the math shown.","54 años de datos sísmicos del SSN, la ciencia publicada sobre la Brecha de Vallarta, y fuentes oficiales de inundación, tsunami y respuesta del terreno — para la Bahía de Banderas. Hechos, con las matemáticas a la vista."],["Seismic Trends & Recurrence","Tendencias y Recurrencia Sísmica"],["The Vallarta Gap","La Brecha de Vallarta"],["Tectonics & Monitoring","Tectónica y Monitoreo"],["Tsunami Evacuation","Evacuación por Tsunami"],["Sediment & Site Response","Sedimento y Respuesta del Sitio"],["Vallarta vs. Mexico's Resorts","Vallarta vs. los Destinos de México"],["Inland Mexico","México del Interior"],["Moisture & Convection","Humedad y Convección"],["Every M6.5+ since 1972, the real intervals, a Poisson test of randomness, and the answer to the Jan/Sep/Oct question.","Cada M6.5+ desde 1972, los intervalos reales, una prueba de Poisson de aleatoriedad, y la respuesta a la cuestión de enero/septiembre/octubre."],["The 1932 great quakes, the 77-year recurrence estimate, GPS fault-locking, and why it's the one fact that matters.","Los grandes sismos de 1932, el estimado de recurrencia de 77 años, el acoplamiento de la falla por GPS, y por qué es el dato que importa."],["The triple junction, the Rivera plate, the networks watching it, and what InSAR, GNSS & space-weather research actually show.","La triple unión, la placa de Rivera, las redes que la vigilan, y lo que la investigación de InSAR, GNSS y clima espacial realmente muestra."],["Natural warning signs, an interactive terrain map of high ground, and the official CENAPRED routes.","Señales naturales de alerta, un mapa interactivo del terreno alto, y las rutas oficiales de CENAPRED."],["The Cuale, Pitillal & Ameca, a live map of the river mouths, and the Atlas Nacional flood-point viewer.","El Cuale, Pitillal y Ameca, un mapa en vivo de las desembocaduras, y el visor de puntos de inundación del Atlas Nacional."],["Why downtown shakes harder than the hills — soft delta soil, amplification, liquefaction.","Por qué el centro tiembla más fuerte que los cerros — suelo blando de delta, amplificación, licuefacción."],["Month-by-month weather compared across 11 beach & control cities — best times, heat, rain, hurricanes, sargassum.","Clima mes a mes comparado entre 11 ciudades de playa y control — mejores épocas, calor, lluvia, huracanes, sargazo."],["The highland & desert cities — Chapala, Guadalajara, Oaxaca, Monterrey, Chihuahua & more — scored and ranked the same way.","Las ciudades de altiplano y desierto — Chapala, Guadalajara, Oaxaca, Monterrey, Chihuahua y más — calificadas y clasificadas igual."],["The meteorologist's lookbook — annual & diurnal rain rhythm, the orographic engine, PWAT thresholds & nowcasting clues.","El cuaderno del meteorólogo — ritmo de lluvia anual y diurno, el motor orográfico, umbrales de PWAT y pistas de pronóstico inmediato."],["Open the data →","Ver los datos →"],["The real risk →","El riesgo real →"],["The science →","La ciencia →"],["Know before it hits →","Sépalo antes →"],["See the water →","Ver el agua →"],["Dig in →","A fondo →"],["Compare →","Comparar →"],["Read the sky →","Leer el cielo →"],["SSN Catalog · 1972–2026","Catálogo SSN · 1972–2026"],["The Puerto Vallarta Seismic Gap · published science","La Brecha Sísmica de Puerto Vallarta · ciencia publicada"],["Tectonics & Monitoring · the deeper picture","Tectónica y Monitoreo · el panorama profundo"],["Tsunami · minutes, not days","Tsunami · minutos, no días"],["Hydrometeorological · every rainy season","Hidrometeorológico · cada temporada de lluvias"],["Ground response · geology meets the quake","Respuesta del terreno · la geología y el sismo"],["Atmospheric comparison · 11 cities","Comparación atmosférica · 11 ciudades"],["Atmospheric comparison · inland & highland","Comparación atmosférica · interior y altiplano"],["Is there a pattern in the big ones?","¿Hay un patrón en los grandes?"],["The one fact that actually matters","El único dato que de verdad importa"],["How this coast is built — and how it's watched","Cómo está hecha esta costa — y cómo se vigila"],["If the ground shakes hard, don't wait for an alarm","Si la tierra tiembla fuerte, no esperes una alarma"],["Rivers, runoff, and storm surge","Ríos, escurrimiento y marea de tormenta"],["Same quake, different shaking","Mismo sismo, distinto temblor"],["How Vallarta stacks up against Mexico's resort towns","Cómo se compara Vallarta con los destinos de México"],["Inland Mexico — the highland & desert cities","México del Interior — las ciudades de altiplano y desierto"],["Ideal","Ideal"],["Good","Bueno"],["Shoulder","Intermedio"],["Avoid","Evitar"],["City","Ciudad"],["Score","Puntaje"],["Best window","Mejor época"],["km from PV","km de PV"],["Interval","Intervalo"],["Location","Ubicación"],["Years since prev →","Años desde el previo →"],["Climate score & ranking","Puntaje climático y ranking"],["Best-time-to-visit matrix","Matriz de mejor época para visitar"],["Temperature — Vallarta vs the pack","Temperatura — Vallarta vs el resto"],["Annual rainfall — wet vs dry","Lluvia anual — húmedo vs seco"],["The deltas — and where Banderas wins","Las diferencias — y dónde gana Banderas"],["Temperature — altitude vs desert","Temperatura — altitud vs desierto"],["Annual rainfall","Lluvia anual"],["The read — and where Jalisco's highlands land","La lectura — y dónde queda el altiplano de Jalisco"],["Every M6.5+ earthquake, and the gap before it","Cada sismo M6.5+, y la brecha previa"],["What \"random\" lets you actually say","Lo que \"aleatorio\" sí permite decir"],["The January / September / October question","La cuestión de enero / septiembre / octubre"],["How it's monitored now","Cómo se monitorea hoy"],["Open Atlas Nacional de Riesgos →","Abrir el Atlas Nacional de Riesgos →"],["Open flood-point viewer →","Abrir el visor de puntos de inundación →"],["— Banderas Hazard Atlas · built on SSN, CENAPRED, Atlas Nacional de Riesgos & peer-reviewed Vallarta Gap literature","— Atlas de Peligros de Banderas · basado en SSN, CENAPRED, Atlas Nacional de Riesgos y literatura revisada sobre la Brecha de Vallarta"],["Hazard guidance is general & educational — defer to official Protección Civil instructions in an emergency.","La guía de peligros es general y educativa — siga las instrucciones oficiales de Protección Civil en una emergencia."],["Reading the","Leyendo la"],["Moisture","Máquina de Humedad"],["Machine over Banderas Bay","sobre la Bahía de Banderas"],["The annual rhythm","El ritmo anual"],["The daily rhythm","El ritmo diario"],["The mesoscale engine","El motor de mesoescala"],["Driver-by-driver — what to blame, by month","Mecanismo por mecanismo — a qué culpar, por mes"],["Operational clue checklist — nowcasting the dump","Lista de pistas operativas — pronóstico inmediato del aguacero"],["This season — 2026 standing watch","Esta temporada — vigilancia 2026"],["El Niño & Puerto Vallarta — what it usually means","El Niño y Puerto Vallarta — qué suele significar"],["El Niño years in living memory on this coast","Años de El Niño en la memoria de esta costa"],["Live tools — satellite, radar & ENSO","Herramientas en vivo — satélite, radar y ENSO"],["What El Niño does to the bay","Qué le hace El Niño a la bahía"],["The paradox for routine rain","La paradoja de la lluvia rutinaria"],["Live Seismo","Sismos en Vivo"],["Live Seismicity Layers","Capas de Sismicidad en Vivo"],["Sources","Fuentes"],["Sources & notes","Fuentes y notas"],["Sources & explore further","Fuentes y más"],["Vallarta View","Vista Vallarta"],["Vallarta View · Tonight, in plain words","Vista Vallarta · Esta noche, en palabras simples"],["Will It","¿Nos Va a"],["Rain On Us","Llover"],["Tonight?","Esta Noche?"],["WHERE","DÓNDE"],["HOW MUCH","CUÁNTO"],["WHEN","CUÁNDO"],["Tonight's map — neighborhoods to watch","Mapa de esta noche — colonias a vigilar"],["Dive deeper","Ir a fondo"],["Tonight's read →","La lectura de hoy →"],["Live NOAA feeds","Feeds NOAA en vivo"],["Watch tonight's lightning live — NOAA GOES →","Ver los rayos de esta noche en vivo — NOAA GOES →"],["Monsoon storm science with live model feeds, plus official flood, tsunami and ground-response sources — for the Bahía de Banderas. Facts, with the math shown.","Ciencia de las tormentas del monzón con datos de modelo en vivo, más fuentes oficiales de inundación, tsunami y respuesta del terreno — para la Bahía de Banderas. Hechos, con las matemáticas a la vista."],["— Banderas Hazard Atlas · built on SMN, CONAGUA, NOAA/NESDIS, CENAPRED & Atlas Nacional de Riesgos sources","— Atlas de Peligros de Banderas · basado en fuentes de SMN, CONAGUA, NOAA/NESDIS, CENAPRED y el Atlas Nacional de Riesgos"],["Afternoon Pop","Chubasco Vespertino"],["The Afternoon Pop","El Chubasco Vespertino"],["Where Cells Fire &","Dónde Nacen las Celdas y"],["Which Way They Break","Hacia Dónde Rompen"],["Log the day in three passes — steering, first towers, night lightning — and the maps call the corridor and who gets the water.","Registra el día en tres pasadas — dirección del flujo, primeras torres, rayos nocturnos — y los mapas señalan el corredor y a quién le toca el agua."],["Score the night →","Calificar la noche →"],["The daily check-in","La bitácora diaria"],["Tonight's warning map","Mapa de aviso de esta noche"],["The break map","El mapa de rompimiento"],["Steering → break → who gets it","Dirección → rompimiento → a quién le toca"],["Deluge Index handoff","Enlace al Índice de Diluvio"],["The Setup","El Montaje"],["First Towers","Primeras Torres"],["Night Nowcast","Pronóstico Nocturno"]];
+  const EN2ES={},ES2EN={};
+  PAIRS.forEach(([en,es])=>{EN2ES[en]=es;ES2EN[es]=en;});
+  window.__lang="en";
+  function swap(map){
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode(n){const p=n.parentNode&&n.parentNode.nodeName;
+        if(p==="SCRIPT"||p==="STYLE")return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{const raw=n.nodeValue,key=raw.trim();
+      if(map[key]!==undefined){const i=raw.indexOf(key);n.nodeValue=raw.slice(0,i)+map[key]+raw.slice(i+key.length);}});
+  }
+  window.translateTo=function(lang){
+    if(lang===window.__lang)return;
+    swap(lang==="es"?EN2ES:ES2EN);
+    window.__lang=lang;
+    document.documentElement.lang=lang==="es"?"es-MX":"en";
+    document.querySelectorAll("#langPill button").forEach(b=>{
+      const on=b.dataset.lang===lang;
+      b.style.background=on?"#ee0000":"transparent";
+      b.style.color=on?"#fff":"#cdd2d8";});
+  };
+  window.applyLangCurrent=function(){ if(window.__lang==="es"){const m=ES2EN;/*ensure newly rendered EN gets ES*/ swap(EN2ES);} };
+  // build the pill and drop it in the bar
+  function build(){
+    const bar=document.querySelector(".bar");if(!bar)return;
+    const pill=document.createElement("div");pill.id="langPill";
+    pill.style.cssText="display:inline-flex;align-items:center;gap:2px;margin-left:auto;border:1px solid #ffffff2e;border-radius:9px;padding:2px;background:#ffffff10";
+    pill.innerHTML='<span style="display:inline-flex;align-items:center;padding:0 5px 0 7px" title="Language / Idioma">'
+      +'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#cdd2d8" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg></span>'
+      +'<button data-lang="en" style="background:#ee0000;color:#fff;border:none;border-radius:7px;font-family:Red Hat Mono,monospace;font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer">EN</button>'
+      +'<button data-lang="es" style="background:transparent;color:#cdd2d8;border:none;border-radius:7px;font-family:Red Hat Mono,monospace;font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer">ES</button>';
+    const nav=bar.querySelector("nav");
+    if(nav)bar.insertBefore(pill,nav);else bar.appendChild(pill);
+    pill.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>translateTo(btn.dataset.lang)));
+  }
+  build();
+})();
+
+
+/* ===== FG07 · AFTERNOON POP — scorer, corridors, warning map, live fetch ===== */
+(function(){
+  "use strict";
+  var picks = {};
+  var curDateIso = "2026-08-02";
+  var curDateTxt = "dom 02 ago";
+  var PRECIP = null;
+
+  var WHY = {
+    steer: {
+      "E–ENE":"Complexes ride the easterlies off Vallejo — Nayarit corridor night.",
+      "ESE–SE":"Aimed down the Ameca and over the Cuale range — the bay is the target.",
+      "SW / onshore":"Marine intrusion: cells come in off the water. Bay-wide soak potential.",
+      "Ridge overhead / light":"No steering — storms anchor on the peaks and die inland. Strobe night."
+    },
+    pwat: {
+      "< 45 mm":"Tank is low. Hard to sustain deep cores.",
+      "45–55":"Seasonal baseline — pulse storms possible.",
+      "55–65":"Loaded. Efficient warm-rain cores, heavy rates.",
+      "≥ 65 mm":"Saturated column — tropical downpour efficiency."
+    },
+    wave: {
+      "Nothing nearby":"Diurnal engine only.",
+      "GoC surge running":"Moisture rides north — Nayarit/Sinaloa favored over the bay.",
+      "Wave axis inbound from SE":"Lift and moisture stacking down-coast first — watch the south.",
+      "Axis overhead / offshore low":"Organized forcing on top of the terrain engine. Big night possible."
+    },
+    cap: {
+      "Capped, then breaks ~noon":"Loaded spring — CAPE builds under the lid, then releases hard.",
+      "No cap — storms early":"Energy spends early; evening round usually softer.",
+      "Cap never breaks":"Lid holds — heat, haze, and nothing else."
+    },
+    init: {
+      "Vallejo side (N of valley)":"Cold pool drains toward Bucerías–Sayulita. North corridor.",
+      "Cuale–El Tuito side (E/SE)":"Cold pool drains at the city. Bay corridor armed.",
+      "Both ranges":"Two complexes, possible merger over the valley — widespread.",
+      "Valley head / plateau only":"Inland day unless outflow trains new cells downhill.",
+      "Nothing by 18:00":"The engine didn't fire. Likely quiet."
+    },
+    night: {
+      "Rising + tracking at the pin":"Nowcast beats the model — it's coming.",
+      "Cool gusty E wind arrives":"Outflow at the coast. A new cell can pop over the bay within 30 min.",
+      "Steady, distant strobe":"Anvil crawler show — enjoy from the terrace.",
+      "Flash rate collapsing":"Complex is dying. Night's over."
+    }
+  };
+
+  var BAKED = {
+    picks:{steer:"E–ENE", pwat:"55–65", wave:"GoC surge running",
+           init:"Vallejo side (N of valley)", night:"Steady, distant strobe"},
+    why:{
+      steer:"Inferred — monsoon ridge S-flank easterlies (SMN system map) + the observed north break in the 21:38 loop.",
+      pwat:"Estimated, no sounding read: SMN carries 75–150 mm point totals for S Nayarit — that's a loaded column.",
+      wave:"SMN: monsoon core + upper divergence over Sinaloa–Nayarit–Durango = GoC surge. Wave 23 axis far south (Guerrero); wave 24 inbound. Genevieve post-tropical (NHC).",
+      cap:"No read today — cap term unlogged (+0).",
+      init:"Observed (the IR loop): complex matured over Vallejo–interior Nayarit, north of the valley line.",
+      night:"Observed (terrace): distant strobe, little rain at the pin; forecast frames collapse it by ~02:05."
+    }
+  };
+
+  var ZONES = [
+    {id:"wSayulita",  cor:"north", base:2},
+    {id:"wBucerias",  cor:"north", base:2},
+    {id:"wLaCruz",    cor:"north", base:1},
+    {id:"wPuntaMita", cor:"north", base:0},
+    {id:"wNuevo",     cor:"north", base:1},
+    {id:"wAmeca",     cor:"bay",   base:2},
+    {id:"wMarina",    cor:"bay",   base:1},
+    {id:"wCuale",     cor:"bay",   base:2},
+    {id:"wConchas",   cor:"bay",   base:0},
+    {id:"wCoves",     cor:"south", base:1}
+  ];
+
+  function deviceDate(){
+    var d = new Date();
+    var iso = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    var txt = d.toLocaleDateString("es-MX",{weekday:"short",day:"2-digit",month:"short"}).replace(/[.,]/g,"");
+    return {iso:iso, txt:txt};
+  }
+
+  var qEls = document.querySelectorAll("#pop .q[data-q]");
+  qEls.forEach(function(q){
+    var name = q.getAttribute("data-q");
+    var whyEl = q.querySelector("[data-why]");
+    q.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        q.querySelectorAll(".chip").forEach(function(c){ c.className = "chip"; });
+        chip.className = "chip " + chip.getAttribute("data-cls");
+        var label = chip.textContent.replace(/[+−-]?\d+$/,"").trim();
+        picks[name] = {
+          pts: parseInt(chip.getAttribute("data-pts"),10),
+          cor: chip.getAttribute("data-cor") || null,
+          label: label
+        };
+        if (whyEl) whyEl.textContent = (WHY[name] && WHY[name][label]) || "";
+        render();
+      });
+    });
+  });
+
+  function selectChip(qname, label, why){
+    var q = document.querySelector('#pop .q[data-q="'+qname+'"]');
+    if (!q) return;
+    q.querySelectorAll(".chip").forEach(function(chip){
+      var l = chip.textContent.replace(/[+−-]?\d+$/,"").trim();
+      if (l === label) chip.click();
+    });
+    if (why) setWhy(qname, why);
+  }
+  function setWhy(qname, txt){
+    var q = document.querySelector('#pop .q[data-q="'+qname+'"]');
+    var w = q && q.querySelector("[data-why]");
+    if (w) w.textContent = txt;
+  }
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    picks = {};
+    document.querySelectorAll("#pop .chip").forEach(function(c){ c.className="chip"; });
+    document.querySelectorAll("#pop [data-why]").forEach(function(w){ w.textContent=""; });
+    render();
+  });
+
+  var BANDS = [
+    {min:10, txt:"DELUGE — RUN THE INDEX", col:"#ee0000",
+     v:"Arm the compound check: rainfall term maxed. Rivers and esteros are in play."},
+    {min:6,  txt:"SOAK LIKELY", col:"#ee0000",
+     v:"Bay in play tonight. Arroyos load 21:00–02:00 — mind the crossings."},
+    {min:3,  txt:"BRUSH — CORRIDOR NIGHT", col:"#f0ab00",
+     v:"Somebody gets it; the warning map shows who."},
+    {min:-9, txt:"STROBE — ALL FLASH, NO RAIN", col:"#3e8635",
+     v:"Distant anvil crawlers at most. Terrace weather."}
+  ];
+
+  function corridorWeights(){
+    var w = {north:0, bay:0, south:0, inland:0, wide:0};
+    var p;
+    if ((p=picks.steer)){
+      if (p.cor==="north") w.north+=2;
+      if (p.cor==="bay")   w.bay+=3;
+      if (p.cor==="wide")  {w.wide+=3; w.bay+=1;}
+      if (p.cor==="inland")w.inland+=3;
+    }
+    if ((p=picks.wave)){
+      if (p.cor==="north") w.north+=2;
+      if (p.cor==="south") w.south+=2;
+      if (p.cor==="wide")  w.wide+=2;
+    }
+    if ((p=picks.init)){
+      if (p.cor==="north") w.north+=2;
+      if (p.cor==="bay")   {w.bay+=2; w.south+=1;}
+      if (p.cor==="wide")  {w.wide+=2; w.north+=1; w.bay+=1;}
+      if (p.cor==="inland")w.inland+=2;
+    }
+    if ((p=picks.night)){
+      if (p.cor==="bay")    w.bay+=2;
+      if (p.cor==="inland") w.inland+=1;
+    }
+    return w;
+  }
+
+  var NOTE = {
+    north:"N BREAK armed — complexes drain toward Bucerías–La Cruz–Sayulita. Pin gets the light show.",
+    bay:"VALLEY → BAY armed — direct-hit window ~21:00–02:00. Cuale & Pitillal arroyos load.",
+    south:"S BRUSH armed — action favors the south shore toward Costalegre.",
+    wide:"MARINE PUSH armed — onshore intrusion, bay-wide. Watch the esteros.",
+    inland:"INLAND ANCHOR — storms pinned on the crest. All flash, no rain at the coast.",
+    none:"No corridor armed — log the check-in above."
+  };
+
+  function render(){
+    var keys = Object.keys(picks);
+    var score = keys.reduce(function(s,k){ return s+picks[k].pts; },0);
+    document.getElementById("scoreNum").textContent = score;
+
+    var bandTxt = document.getElementById("bandTxt"),
+        bandDot = document.getElementById("bandDot"),
+        verdict = document.getElementById("verdictTxt"),
+        handoff = document.getElementById("handoffNum");
+
+    if (!keys.length){
+      bandTxt.textContent="NO LOG YET"; bandDot.style.background="#9a9a9a";
+      verdict.textContent="Tap through the check-in below. Every chip updates the score and both maps.";
+      handoff.textContent="0";
+    } else {
+      var band = BANDS.find(function(b){ return score>=b.min; }) || BANDS[BANDS.length-1];
+      bandTxt.textContent = band.txt; bandDot.style.background = band.col;
+      verdict.textContent = band.v;
+      handoff.textContent = score>=10?3 : score>=6?2 : score>=3?1 : 0;
+    }
+
+    var w = corridorWeights();
+    var best="none", bv=0;
+    ["north","bay","south","wide","inland"].forEach(function(k){
+      if (w[k]>bv){bv=w[k];best=k;}
+    });
+    var thresh = Math.max(2, bv-1);
+    toggle("corNorth",  w.north >= thresh && w.north>0);
+    toggle("corBay",    w.bay   >= thresh && w.bay>0);
+    toggle("corSouth",  w.south >= thresh && w.south>0);
+    toggle("corWide",   w.wide  >= thresh && w.wide>0);
+    var inlandOn = best==="inland" && bv>0;
+    document.getElementById("corInland").setAttribute("class", inlandOn ? "anchorpulse on" : "anchorpulse");
+    document.getElementById("mapNote").textContent = NOTE[bv>0?best:"none"];
+    paintWarning(w, score, keys.length>0, best, bv);
+  }
+
+  function paintWarning(w, score, hasLog, best, bv){
+    var stamp = document.getElementById("warnStamp");
+    var thresh = Math.max(2, bv-1);
+    var armed = {
+      north: w.north>=thresh && w.north>0,
+      bay:   w.bay>=thresh   && w.bay>0,
+      south: w.south>=thresh && w.south>0
+    };
+    if (w.wide>=thresh && w.wide>0){ armed.north=true; armed.bay=true; armed.south=true; }
+    var zoneT={};
+    ZONES.forEach(function(z){
+      var el = document.getElementById(z.id);
+      if (!el) return;
+      var t = 0;
+      if (hasLog){
+        var a = armed[z.cor] ? 1 : 0;
+        t = z.base + a + (score>=6 ? 1 : 0);
+        var cap = score>=6 ? 3 : (score>=3 ? (a?3:1) : 1);
+        if (best==="inland") cap = 0;
+        t = Math.min(t, cap);
+      }
+      el.setAttribute("class","wz t"+t);
+      zoneT[z.id]=t;
+    });
+    if (!hasLog){ stamp.textContent = "No log — warning map idle."; publish(0,"NO LOG",best,armed,zoneT,false); return; }
+    var lead = best==="north" ? "Alert: Sayulita & north-shore crossings" :
+               best==="bay"   ? "Alert: Ameca floodplain & city arroyos" :
+               best==="south" ? "Watch: south-shore coves" :
+               best==="wide"  ? "Alert: bay-wide — esteros & every crossing" :
+                                "Coast quiet — storms pinned inland";
+    stamp.textContent = "TONIGHT · " + curDateTxt + " · score " + score + " · " + lead;
+    publish(score, document.getElementById("bandTxt").textContent, best, armed, zoneT, true);
+  }
+
+  function publish(score, band, best, armed, zoneT, hasLog){
+    window.__popState = {score:score, band:band, best:best, armed:armed, zoneT:zoneT, hasLog:hasLog, date:curDateTxt, precip:PRECIP};
+    document.dispatchEvent(new CustomEvent("pop:update"));
+  }
+
+  function toggle(id,on){
+    document.getElementById(id).setAttribute("class", on ? "arr on" : "arr");
+  }
+
+  /* ---- live fetch: Open-Meteo model terms for the current device date ---- */
+  function fetchToday(){
+    var fs = document.getElementById("fetchStatus");
+    var dev = deviceDate();
+    if (fs) fs.textContent = "Fetching Open-Meteo…";
+    var base = "https://api.open-meteo.com/v1/forecast?latitude=20.62&longitude=-105.23&timezone=America%2FMexico_City&forecast_days=2&hourly=";
+    var full = "wind_speed_700hPa,wind_direction_700hPa,wind_speed_500hPa,wind_direction_500hPa,cape,convective_inhibition,precipitation,total_column_integrated_water_vapour";
+    var reduced = "wind_speed_700hPa,wind_direction_700hPa,wind_speed_500hPa,wind_direction_500hPa,cape,convective_inhibition,precipitation";
+    fetch(base+full)
+      .then(function(r){
+        if (r.ok) return r.json();
+        return fetch(base+reduced).then(function(r2){ if(!r2.ok) throw 0; return r2.json(); });
+      })
+      .then(function(j){ applyFetch(j, dev, fs); })
+      .catch(function(){
+        if (fs) fs.textContent = "Fetch failed (offline?) — baked "+curDateTxt+" log shown. Model terms need a connection.";
+      });
+  }
+
+  function applyFetch(j, dev, fs){
+    var H = j.hourly || {};
+    var times = H.time || [];
+    var i14=-1, i08=-1, i13=-1;
+    for (var i=0;i<times.length;i++){
+      if (times[i].slice(0,10)===dev.iso){
+        var hh = times[i].slice(11,13);
+        if (hh==="14") i14=i;
+        if (hh==="08") i08=i;
+        if (hh==="13") i13=i;
+      }
+    }
+    if (i14<0){ if(fs) fs.textContent="No 14:00 row for today in the feed — baked log kept."; return; }
+    function pick(idx,arr){ return (arr && typeof arr[idx]==="number") ? arr[idx] : null; }
+
+    var d7=pick(i14,H.wind_direction_700hPa), s7=pick(i14,H.wind_speed_700hPa),
+        d5=pick(i14,H.wind_direction_500hPa), s5=pick(i14,H.wind_speed_500hPa);
+    if (d7!==null && d5!==null && s7!==null && s5!==null){
+      var rad=Math.PI/180;
+      var x=Math.cos(d7*rad)+Math.cos(d5*rad), y=Math.sin(d7*rad)+Math.sin(d5*rad);
+      var dm=(Math.atan2(y,x)/rad+360)%360, sm=(s7+s5)/2;
+      var steerLabel, extra="";
+      if (sm<11){ steerLabel="Ridge overhead / light"; extra=", light steering"; }
+      else if (dm>=55 && dm<100)  steerLabel="E–ENE";
+      else if (dm>=100 && dm<165) steerLabel="ESE–SE";
+      else if (dm>=165 && dm<285) steerLabel="SW / onshore";
+      else { steerLabel="Ridge overhead / light"; extra=", northerly — dry-side flow"; }
+      selectChip("steer", steerLabel,
+        "Fetched "+dev.txt+" 14:00 — 700 hPa "+Math.round(d7)+"°/"+Math.round(s7)+" km/h · 500 hPa "+
+        Math.round(d5)+"°/"+Math.round(s5)+" km/h (mean "+Math.round(dm)+"°"+extra+").");
+    } else {
+      setWhy("steer","Pressure-level winds not in feed — keep the manual read.");
+    }
+
+    var pw = pick(i14, H.total_column_integrated_water_vapour);
+    if (pw!==null){
+      var pl = pw<45 ? "< 45 mm" : pw<55 ? "45–55" : pw<65 ? "55–65" : "≥ 65 mm";
+      selectChip("pwat", pl, "Fetched: PWAT "+Math.round(pw)+" mm at 14:00.");
+    } else {
+      setWhy("pwat","PWAT not in this feed — keep the manual read.");
+    }
+
+    var c08 = i08>=0 ? pick(i08,H.convective_inhibition) : null;
+    var c13 = i13>=0 ? pick(i13,H.convective_inhibition) : null;
+    var cape = pick(i14,H.cape);
+    if (c08!==null && c13!==null){
+      var a08=Math.abs(c08), a13=Math.abs(c13);
+      var cl = (a13>75) ? "Cap never breaks" : (a08>50 && a13<25) ? "Capped, then breaks ~noon" : "No cap — storms early";
+      selectChip("cap", cl, "Fetched: |CIN| "+Math.round(a08)+"→"+Math.round(a13)+" J/kg (08→13h), CAPE "+(cape===null?"—":Math.round(cape))+" J/kg at 14:00.");
+    }
+
+
+    // tonight's precip: 18:00 today -> 06:00 tomorrow
+    (function(){
+      var tom=null;
+      for (var k=0;k<times.length;k++){ var dt=times[k].slice(0,10); if (dt>dev.iso){ tom=dt; break; } }
+      var mm=0, wet=[], pkV=0, pkH=null;
+      for (var k2=0;k2<times.length;k2++){
+        var dt2=times[k2].slice(0,10), hh2=parseInt(times[k2].slice(11,13),10);
+        var tonight=(dt2===dev.iso&&hh2>=18)||(tom&&dt2===tom&&hh2<6);
+        if(!tonight) continue;
+        var pv=pick(k2,H.precipitation); if(pv===null) continue;
+        mm+=pv;
+        if(pv>=0.5) wet.push(hh2);
+        if(pv>pkV){pkV=pv;pkH=hh2;}
+      }
+      function h12(hn){var d=hn%12;if(d===0)d=12;return d+" "+(hn<12?"AM":"PM");}
+      PRECIP={ got:true, mm:mm, inches:mm/25.4,
+        from: wet.length?h12(wet[0]):null,
+        to:   wet.length?h12((wet[wet.length-1]+1)%24):null,
+        peak: (pkH!==null&&pkV>=0.5)?h12(pkH):null };
+    })();
+    curDateIso = dev.iso; curDateTxt = dev.txt;
+    var tag = document.getElementById("autoTag");
+    if (tag){ tag.textContent = "Auto-log · "+dev.txt+" · model terms fetched"; tag.style.background=""; tag.style.color=""; }
+    if (fs) fs.textContent = "Model terms set for "+dev.txt+". Wave axis, first towers & the night are eyeball reads — log those by hand.";
+    render();
+  }
+
+  var fb = document.getElementById("fetchToday");
+  if (fb) fb.addEventListener("click", fetchToday);
+
+  /* ---- baked auto-log (dom 02 ago), then staleness + auto-fetch ---- */
+  qEls.forEach(function(q){
+    var name = q.getAttribute("data-q");
+    var want = BAKED.picks[name];
+    if (want) selectChip(name, want);
+    if (BAKED.why[name]) setWhy(name, BAKED.why[name]);
+  });
+  render();
+
+  var dev0 = deviceDate();
+  if (dev0.iso !== curDateIso){
+    var tag0 = document.getElementById("autoTag");
+    if (tag0){ tag0.textContent = "Auto-log · "+curDateTxt+" · STALE"; tag0.style.background="#ee0000"; tag0.style.color="#fff"; }
+    var fs0 = document.getElementById("fetchStatus");
+    if (fs0) fs0.textContent = "Baked log is from "+curDateTxt+" — fetching today's model terms…";
+    fetchToday();
+  }
+})();
+
+/* ===== VALLARTA VIEW — plain-language layer over the pop state ===== */
+(function(){
+  "use strict";
+  var VZ = [
+    {id:"wSayulita",  ll:[20.868,-105.440], r:1500, name:"Sayulita river mouth"},
+    {id:"wBucerias",  ll:[20.753,-105.333], r:1600, name:"Bucerías arroyo crossings"},
+    {id:"wLaCruz",    ll:[20.746,-105.377], r:1300, name:"La Cruz foothill drainages"},
+    {id:"wPuntaMita", ll:[20.771,-105.517], r:1800, name:"Punta Mita headland"},
+    {id:"wNuevo",     ll:[20.703,-105.297], r:2000, name:"Nuevo Vallarta & Flamingos esteros"},
+    {id:"wAmeca",     ll:[20.690,-105.225], r:3200, name:"Ameca floodplain — Ixtapa · Las Juntas · Pitillal"},
+    {id:"wMarina",    ll:[20.660,-105.253], r:1200, name:"Marina Vallarta estero"},
+    {id:"wCuale",     ll:[20.615,-105.228], r:2000, name:"Centro & Romántica — Cuale/Pitillal arroyos"},
+    {id:"wConchas",   ll:[20.583,-105.243], r:900,  name:"Conchas Chinas ridge"},
+    {id:"wCoves",     ll:[20.532,-105.295], r:900,  name:"Mismaloya cove"},
+    {id:"wCoves",     ll:[20.516,-105.316], r:900,  name:"Boca de Tomatlán"},
+    {id:"wCoves",     ll:[20.496,-105.446], r:1100, name:"Yelapa"}
+  ];
+  var TSTYLE = {
+    3:{color:"#ee0000", fillColor:"#ee0000", fillOpacity:.35, opacity:.9,  weight:2},
+    2:{color:"#cc7a00", fillColor:"#f0ab00", fillOpacity:.30, opacity:.85, weight:2},
+    1:{color:"#f0ab00", fillColor:"#f0ab00", fillOpacity:.14, opacity:.55, weight:1.5},
+    0:{color:"#9aa0a6", fillColor:"#9aa0a6", fillOpacity:.08, opacity:.35, weight:1}
+  };
+  var TWORD = {3:"Stay alert tonight",2:"Keep an eye tonight",1:"Just aware",0:"Quiet tonight"};
+  var circles = [];
+
+  window.initVViewMap = function(){
+    if (maps.vview){ maps.vview.invalidateSize(); return; }
+    var div = document.getElementById("vviewMap");
+    if (typeof L === "undefined"){
+      if (div) div.innerHTML = "<div style='padding:60px 20px;text-align:center;color:#8c857d;font-size:13px'>The street map needs an internet connection.<br>Tonight's guidance still lives in the cards above and the Afternoon Pop tab.</div>";
+      return;
+    }
+    var m = L.map("vviewMap",{scrollWheelZoom:false}).setView([20.66,-105.31],11);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+      attribution:"© OpenStreetMap"}).addTo(m);
+    var st = (window.__popState && window.__popState.zoneT) || {};
+    VZ.forEach(function(z){
+      var t = st[z.id] || 0;
+      var c = L.circle(z.ll, Object.assign({radius:z.r}, TSTYLE[t])).addTo(m);
+      c.bindPopup("<b>"+z.name+"</b><br>"+TWORD[t]);
+      circles.push({zone:z, layer:c});
+    });
+    L.circleMarker([20.62,-105.23],{radius:7,color:"#0a6a6a",fillColor:"#0a6a6a",fillOpacity:.95})
+      .addTo(m).bindPopup("<b>The pin</b> — Vallarta View's home base.");
+    maps.vview = m;
+    restyle();
+  };
+
+  function restyle(){
+    if (!maps.vview) return;
+    var st = (window.__popState && window.__popState.zoneT) || {};
+    circles.forEach(function(c){
+      var t = st[c.zone.id] || 0;
+      c.layer.setStyle(TSTYLE[t]);
+      c.layer.setPopupContent("<b>"+c.zone.name+"</b><br>"+TWORD[t]);
+    });
+  }
+
+  var WHERE = {
+    north:{b:"North shore", s:"Sayulita, Bucerías & La Cruz side — town mostly gets the light show."},
+    bay:{b:"Right over town", s:"Centro, the river neighborhoods and the Ameca valley are the target."},
+    south:{b:"South shore", s:"The coves — Mismaloya, Boca, Yelapa — take it; town brushes."},
+    wide:{b:"All around the bay", s:"Marine push — everyone gets a share tonight."},
+    inland:{b:"Up in the mountains", s:"Storms stay pinned on the crest — flashes on the horizon, dry streets."},
+    none:{b:"No signal yet", s:"Today's log hasn't been filled in."}
+  };
+  function bandInches(score){
+    return score>=10 ? "3–6+ in" : score>=6 ? "1–3 in" : score>=3 ? "¼–1 in" : "under ¼ in";
+  }
+  function verdictText(st){
+    if (!st || !st.hasLog) return "No storm log yet today — tap into the Afternoon Pop tab (or let the auto-fetch run) and this page fills itself in.";
+    var s = st.score, b = st.best;
+    if (b==="inland" || s<=2) return "Quiet-ish night for the bay: a lightning show on the horizon at most, dry streets in town.";
+    if (b==="north") return "Tonight looks like the north shore's night — town gets the lightning show while Sayulita and the Bucerías crossings get the water.";
+    if (b==="bay")   return "Tonight aims at town — rain over Centro and the river neighborhoods in the late evening. Give the arroyo crossings respect.";
+    if (b==="south") return "The south-shore coves take tonight's water — town sees the edge of it.";
+    if (b==="wide")  return "Wet for everyone tonight — storms push in off the water around the whole bay. Esteros and crossings fill.";
+    return "Storms in play around the bay tonight — check the map below for your neighborhood.";
+  }
+
+  function renderVV(){
+    var st = window.__popState;
+    var V = function(id){ return document.getElementById(id); };
+    if (!V("vvVerdict")) return;
+    V("vvVerdict").textContent = verdictText(st);
+    if (!st || !st.hasLog){
+      V("vvWhere").textContent="—"; V("vvWhereSub").textContent="";
+      V("vvHow").textContent="—";  V("vvHowSub").textContent="";
+      V("vvWhen").textContent="—"; V("vvWhenSub").textContent="";
+      V("vvStamp").textContent="No log yet — the map shows the quiet baseline.";
+      restyle(); return;
+    }
+    var w = WHERE[st.best] || WHERE.none;
+    V("vvWhere").textContent = w.b;
+    V("vvWhereSub").textContent = w.s;
+
+    var quiet = (st.best==="inland" || st.score<=2);
+    var p = st.precip;
+    if (p && p.got){
+      V("vvHow").textContent = (p.inches<0.05) ? "Barely any in town" : ("~"+p.inches.toFixed(1)+" in in town");
+      V("vvHowSub").textContent = "Model total for town, 6 PM–6 AM ("+Math.round(p.mm)+" mm). Where a storm parks — the red circles — it can run double or more.";
+    } else {
+      V("vvHow").textContent = quiet ? "Under ¼ in" : bandInches(st.score)+" where it hits";
+      V("vvHowSub").textContent = "Score-based estimate — connect once and the model puts a number on town. (1 in = 25 mm.)";
+    }
+
+    if (p && p.got && p.from){
+      V("vvWhen").textContent = p.from+" – "+p.to;
+      V("vvWhenSub").textContent = "Model's wettest stretch tonight"+(p.peak?(" · peak around "+p.peak):"")+".";
+    } else if (quiet){
+      V("vvWhen").textContent = "Likely never";
+      V("vvWhenSub").textContent = "If anything sneaks in, it's the usual 9 PM–2 AM window.";
+    } else {
+      V("vvWhen").textContent = "9 PM – 2 AM";
+      V("vvWhenSub").textContent = "The bay's classic arrival window — storms ride down off the sierra after dark.";
+    }
+    V("vvStamp").textContent = "From today's log · "+st.date+" · score "+st.score+" · "+st.band;
+    restyle();
+  }
+
+  document.addEventListener("pop:update", renderVV);
+  renderVV();
+})();
+
+go("home");
+</script>
+</body>
+</html>
