@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the season: a chat assistant with the 2026 hurricane data loaded</title>
+<meta name="description" content="A chat assistant grounded on the 2026 eastern Pacific hurricane season: every number comes from a tool over the verified forecast archive. Runs offline with a built-in answerer, or with a real language model on a laptop or on OpenShift AI.">
+<link rel="stylesheet" href="../../demo/fonts/fonts.css">
+<style>
+:root{--bg:#fff;--ink:#151515;--muted:#4d4d4d;--soft:#f2f2f2;--line:#d2d2d2;--red:#ee0000;--blue:#0066cc;--ai:#5e40be;--phys:#c46100;--ok:#3d7317;--term:#151515}
+:root[data-theme=dark]{--bg:#151515;--ink:#f2f2f2;--muted:#c7c7c7;--soft:#1f1f1f;--line:#3d3d3d;--blue:#92c5f9;--ai:#b6a6e9;--phys:#f8ae54;--ok:#afdc8f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Red Hat Text",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;margin:0;letter-spacing:-.01em}
+a{color:var(--blue)}
+code,pre,.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+header{background:#151515;color:#fff;border-bottom:4px solid var(--red);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:700}
+header .sub{color:#c7c7c7;font-size:13px}
+header .sp{flex:1}
+header button,header select{font:inherit;font-size:13px;background:#292929;color:#fff;border:1px solid #4d4d4d;border-radius:3px;padding:6px 10px;cursor:pointer}
+header button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.mode{display:flex;gap:0}
+.mode button{border-radius:0}.mode button:first-child{border-radius:3px 0 0 3px}.mode button:last-child{border-radius:0 3px 3px 0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+@media (max-width:900px){main{grid-template-columns:1fr}#tracepane{border-left:0;border-top:1px solid var(--line);max-height:45vh}}
+#chatpane{display:flex;flex-direction:column;min-height:0}
+#log{flex:1;overflow:auto;padding:18px 20px 8px}
+.msg{max-width:860px;margin:0 0 14px}
+.msg .who{font:700 12px "Red Hat Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.msg .body{padding:10px 14px;border-radius:6px;background:var(--soft);white-space:pre-wrap}
+.msg.user .body{background:var(--ink);color:var(--bg)}
+.msg.bot .body{border-left:4px solid var(--red)}
+.msg.refuse .body{border-left-color:var(--muted)}
+.tag{font:700 11px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.real{border-color:var(--ok);color:var(--ok)}
+.tag.llm{border-color:var(--ai);color:var(--ai)}
+.tag.warn{border-color:var(--phys);color:var(--phys)}
+table.mini{border-collapse:collapse;margin:8px 0 2px;font-size:13px;white-space:normal}
+table.mini th,table.mini td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.mini th:first-child,table.mini td:first-child{text-align:left}
+table.mini th{background:#151515;color:#fff}
+.ai{color:var(--ai);font-weight:700}.physics{color:var(--phys);font-weight:700}
+#chips{display:flex;gap:8px;flex-wrap:wrap;padding:8px 20px}
+#chips button{font:inherit;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;text-align:left}
+#chips button:hover{border-color:var(--red)}
+form#ask{display:flex;gap:8px;padding:10px 20px 16px;border-top:1px solid var(--line)}
+form#ask input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink)}
+form#ask button{font:700 15px "Red Hat Text",sans-serif;background:var(--red);color:#fff;border:0;border-radius:3px;padding:0 18px;cursor:pointer}
+#tracepane{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--soft)}
+#tracepane h2{font-size:16px;padding:14px 18px 4px}
+#tracepane .hint{font-size:13px;color:var(--muted);padding:0 18px 8px}
+#trace{flex:1;overflow:auto;padding:0 18px 18px}
+.call{background:var(--term);color:#e0e0e0;border-radius:4px;margin:10px 0;font-size:12.5px;overflow:hidden}
+.call .h{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;background:#292929;color:#fff;font:700 12px "Red Hat Text",sans-serif}
+.call pre{margin:0;padding:8px 10px;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.call .args{color:#f8ae54}
+#settings{display:none;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}
+#settings.on{display:block}
+#settings .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:8px}
+#settings label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px}
+#settings input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);min-width:220px}
+#settings button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;padding:6px 10px;cursor:pointer}
+#settings .note{color:var(--muted);font-size:12.5px;max-width:1100px}
+.banner{padding:8px 20px;font-size:13px;background:#fff4cc;color:#151515;border-bottom:1px solid #f0d78c}
+:root[data-theme=dark] .banner{background:#3d2c00;color:#ffe072;border-color:#73480b}
+label.tools{display:flex;gap:6px;align-items:center;font-size:13px;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Ask the season</h1>
+    <div class="sub">A chat assistant with the 2026 eastern Pacific hurricane data loaded. The language does the talking; the tools supply every number.</div>
+  </div>
+  <span class="sp"></span>
+  <label class="tools" title="Turn the data tools off to see what a chat assistant says with no data: path one"><input type="checkbox" id="tools" checked> Data tools on</label>
+  <div class="mode" role="group" aria-label="Answerer">
+    <button id="m-builtin" aria-pressed="true" title="No language model: fixed templates fill in the tool's numbers. Works offline.">Built-in (offline)</button>
+    <button id="m-llm" aria-pressed="false" title="A real language model on an OpenAI-compatible endpoint: Ollama or RamaLama on a laptop, vLLM behind Models-as-a-Service on OpenShift AI">Connect a model</button>
+  </div>
+  <button id="theme" title="Dark or light">Dark / light</button>
+  <button id="reset" title="Clear the conversation">Clear</button>
+</header>
+<div class="banner" id="banner"></div>
+<section id="settings" aria-label="Model endpoint">
+  <div class="row">
+    <label>Endpoint base URL (OpenAI-compatible)<input id="base" placeholder="http://localhost:11434/v1"></label>
+    <label>Model name<input id="model" placeholder="granite3.3:8b"></label>
+    <label>API key or token (optional, kept in this browser only)<input id="key" type="password" placeholder="for MaaS: your token"></label>
+    <button data-preset="ollama">Preset: Ollama on this laptop</button>
+    <button data-preset="ramalama">Preset: RamaLama / llama.cpp on this laptop</button>
+    <button data-preset="maas">Preset: OpenShift AI MaaS</button>
+    <button id="test">Test connection</button>
+  </div>
+  <div class="note">The page calls <code>POST {base}/chat/completions</code> with the five tools below as OpenAI-style function definitions and runs the tools itself, in this browser, over the same season file the built-in answerer uses. The model must support tool calling. A page opened from github.io can call a model on <code>localhost</code>, but the model server must allow the origin: for Ollama start it with <code>OLLAMA_ORIGINS="*" ollama serve</code>; or download this repository and open the page from disk or from <code>python3 -m http.server</code>. Nothing is sent anywhere except the endpoint you type.</div>
+  <div class="note" id="teststatus"></div>
+</section>
+<main>
+  <section id="chatpane">
+    <div id="log" aria-live="polite"></div>
+    <div id="chips"></div>
+    <form id="ask"><input id="q" autocomplete="off" placeholder="Ask about the 2026 eastern Pacific hurricanes, for example: How close did Simon get to Puerto Vallarta?"><button>Ask</button></form>
+  </section>
+  <aside id="tracepane">
+    <h2>Tool trace</h2>
+    <div class="hint">Every tool call the assistant makes, with its arguments and the exact result. If a number in the answer is not in a result here, it did not come from the data.</div>
+    <div id="trace"></div>
+  </aside>
+</main>
+<script src="../../demo/data/season.js"></script>
+<script>
+'use strict';
+const D = window.WX && WX.season;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- places (approximate city-centre coordinates) ---------- */
+const PLACES = {
+  'puerto vallarta': [20.65, -105.23], 'vallarta': [20.65, -105.23], 'cabo corrientes': [20.41, -105.70],
+  'manzanillo': [19.05, -104.32], 'mazatlan': [23.22, -106.42], 'mazatlán': [23.22, -106.42],
+  'cabo san lucas': [22.89, -109.91], 'los cabos': [22.89, -109.91], 'acapulco': [16.85, -99.88],
+  'zihuatanejo': [17.64, -101.55], 'lazaro cardenas': [17.96, -102.20], 'lázaro cárdenas': [17.96, -102.20],
+  'la paz': [24.14, -110.31], 'san blas': [21.54, -105.29], 'huatulco': [15.77, -96.13], 'hilo': [19.72, -155.08], 'honolulu': [21.31, -157.86]
+};
+const placeName = k => k.replace(/\b\w/g, c => c.toUpperCase());
+
+/* ---------- maths, ported from tools/ask.py ---------- */
+function hav(a, b, c, d) { const r = 6371, R = Math.PI / 180, p1 = a * R, p2 = c * R, dp = (c - a) * R, dl = (d - b) * R; const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 2 * r * Math.asin(Math.sqrt(h)); }
+const T = s => Date.parse(s);
+function fmtT(ms) { return new Date(ms).toISOString().slice(0, 16) + 'Z'; }
+function stormBy(x) {
+  if (!x) return null; const s = String(x).trim().toLowerCase();
+  return D.storms.find(t => t.id.toLowerCase() === s || t.name.toLowerCase() === s || t.id.toLowerCase() === s + 'e' || ('ep' + t.id.slice(0, 2)).toLowerCase() === s) || null;
+}
+function observedAt(st, when) {
+  const obs = st.obs.map(o => [T(o[0]), o[1], o[2], o[3], o[4]]);
+  for (const o of obs) if (o[0] === when) return { lat: o[1], lon: o[2], kt: o[3], hpa: o[4], how: 'fix' };
+  const b = obs.filter(o => o[0] < when), a = obs.filter(o => o[0] > when);
+  if (!b.length || !a.length) return null;
+  const p = b[b.length - 1], q = a[0], f = (when - p[0]) / (q[0] - p[0]);
+  return { lat: p[1] + f * (q[1] - p[1]), lon: p[2] + f * (q[2] - p[2]), kt: p[3] + f * (q[3] - p[3]), hpa: p[4] + f * (q[4] - p[4]), how: 'interpolated' };
+}
+function resolvePlace(name, lat, lon) {
+  if (lat != null && lon != null && isFinite(lat) && isFinite(lon)) return { name: name || `${lat},${lon}`, lat: +lat, lon: +lon };
+  if (!name) return null; const k = String(name).toLowerCase().trim();
+  const hit = PLACES[k] || Object.entries(PLACES).find(([n]) => k.includes(n))?.[1];
+  return hit ? { name: placeName(PLACES[k] ? k : Object.keys(PLACES).find(n => k.includes(n))), lat: hit[0], lon: hit[1] } : { error: `unknown place "${name}"; known: ${Object.keys(PLACES).map(placeName).join(', ')}; or pass lat and lon` };
+}
+const r1 = x => Math.round(x * 10) / 10;
+const SRC = () => 'demo/data/season.js generated ' + D.generated + ' (open model output from NOAA and ECMWF, verified against NHC/JTWC TCVitals fixes)';
+
+/* ---------- the tools ---------- */
+const TOOLS = {
+  list_storms() {
+    return { season: '2026 eastern Pacific', storms: D.storms.map(s => ({ id: s.id, name: s.name, peak_kt: s.peak_kt, min_hpa: s.min_hpa, forecast_cycles: Object.keys(s.runs).length, first_cycle: Object.keys(s.runs).sort()[0], last_cycle: Object.keys(s.runs).sort().slice(-1)[0] })),
+      models: D.models, featured: D.featured, source: SRC() };
+  },
+  season_scorecard({ lead_h = 72 } = {}) {
+    const L = String(lead_h), hom = D.stats.homogeneous, all = D.stats.all;
+    if (!hom.AIFS[L]) return { error: `no statistics at ${lead_h} h; leads: ${Object.keys(hom.AIFS).join(', ')}` };
+    return { lead_h: +L,
+      mean_track_error_km_same_cases: Object.fromEntries(['AIFS', 'IFS', 'AIGFS', 'GFS'].map(m => [m, hom[m][L] ? r1(hom[m][L].track_km) : null])), cases: hom.AIFS[L].n,
+      peak_wind_bias_kt_all_cases: Object.fromEntries(['AIFS', 'AIGFS', 'IFS', 'GFS', 'HAFS-A'].map(m => [m, all[m][L] ? r1(all[m][L].int_bias_kt) : null])),
+      note: 'negative bias = forecast too weak. Track: same cases for the four global models. HAFS-A is a regional hurricane model with a ~2 km moving nest.', source: SRC() };
+  },
+  storm_scorecard({ storm, lead_h = 72 } = {}) {
+    const st = stormBy(storm); if (!st) return { error: `unknown storm "${storm}"` };
+    const p = D.stats.per_storm[st.id] || {}, L = String(lead_h);
+    return { storm: st.id, name: st.name, peak_kt: st.peak_kt, lead_h: +L,
+      mean_track_error_km: Object.fromEntries(Object.entries(p).map(([m, v]) => [m, v[L] ? { km: r1(v[L].track_km), n: v[L].n } : null])),
+      note: 'all cycles this model has at this lead; case counts differ by model, so compare with care', source: SRC() };
+  },
+  forecast_guidance({ storm, init, lead_h = 72, place, lat, lon } = {}) {
+    const st = stormBy(storm); if (!st) return { error: `unknown storm "${storm}"` };
+    const cyc = Object.keys(st.runs).sort();
+    let key = init ? cyc.find(k => k.startsWith(String(init).slice(0, 13))) || cyc.find(k => k.startsWith(String(init).slice(0, 10))) : (D.featured[st.id] || cyc[0]);
+    if (!key) return { error: `no forecast cycle ${init} for ${st.name}; cycles: ${cyc.join(', ')}` };
+    const pl = resolvePlace(place, lat, lon); if (pl && pl.error) return pl;
+    const valid = T(key) + lead_h * 3600e3, ob = observedAt(st, valid), rows = [];
+    for (const [m, tr] of Object.entries(st.runs[key])) {
+      const pt = tr.find(x => x[0] === +lead_h); if (!pt) continue;
+      const row = { model: m, family: (D.models[m] || {}).family || 'physics', lat: r1(pt[1]), lon: r1(pt[2]), kt: Math.round(pt[3]), hpa: r1(pt[4]) };
+      if (ob) { row.track_error_km = Math.round(hav(pt[1], pt[2], ob.lat, ob.lon)); row.intensity_error_kt = Math.round(pt[3] - ob.kt); }
+      if (pl) row.km_to_place = Math.round(hav(pt[1], pt[2], pl.lat, pl.lon));
+      rows.push(row);
+    }
+    rows.sort((a, b) => (a.track_error_km ?? 9e9) - (b.track_error_km ?? 9e9));
+    const out = { storm: st.id, name: st.name, init: key, lead_h: +lead_h, valid: fmtT(valid), cycles_available: cyc.length,
+      observed: ob ? { lat: r1(ob.lat), lon: r1(ob.lon), kt: Math.round(ob.kt), hpa: r1(ob.hpa), how: ob.how } : null,
+      peak_kt: st.peak_kt, models: rows, source: SRC(), note: 'model guidance from an archive, not an official forecast; warnings come from NHC and SMN' };
+    if (pl) { out.place = pl; if (ob) out.observed.km_to_place = Math.round(hav(ob.lat, ob.lon, pl.lat, pl.lon)); }
+    if (!rows.length) out.error = `no model has a ${lead_h} h point from ${key}`;
+    return out;
+  },
+  closest_approach({ storm, place, lat, lon } = {}) {
+    const st = stormBy(storm); if (!st) return { error: `unknown storm "${storm}"` };
+    const pl = resolvePlace(place || 'Puerto Vallarta', lat, lon); if (pl.error) return pl;
+    let best = null;
+    for (const o of st.obs) { const k = hav(o[1], o[2], pl.lat, pl.lon); if (!best || k < best.km) best = { km: Math.round(k), time: o[0], lat: o[1], lon: o[2], kt: o[3], hpa: o[4] }; }
+    return { storm: st.id, name: st.name, place: pl, closest_observed_fix: best, note: 'nearest 6-hourly TCVitals centre fix; the wind field extends well beyond the centre', source: SRC() };
+  }
+};
+const TOOL_DEFS = [
+  { name: 'list_storms', description: 'List the 2026 eastern Pacific hurricanes in the archive: ids, names, peak wind, forecast cycles, and the forecast models (AI or physics).', parameters: { type: 'object', properties: {} } },
+  { name: 'season_scorecard', description: 'Whole-season verification: mean track error (km) for AIFS, IFS, AIGFS, GFS on the same cases, and peak-wind bias (kt) including HAFS-A, at one lead time.', parameters: { type: 'object', properties: { lead_h: { type: 'integer', description: 'lead time in hours: 24, 48, 72, 96 or 120', default: 72 } } } },
+  { name: 'storm_scorecard', description: 'Mean track error by model for one storm at one lead time.', parameters: { type: 'object', properties: { storm: { type: 'string', description: 'storm name or id, e.g. Simon or 20E' }, lead_h: { type: 'integer', default: 72 } }, required: ['storm'] } },
+  { name: 'forecast_guidance', description: 'What each model forecast for one storm from one forecast cycle at one lead time, with the observed position and intensity at that time, track and intensity errors, and optional distance to a place.', parameters: { type: 'object', properties: { storm: { type: 'string' }, init: { type: 'string', description: 'forecast cycle, e.g. 2026-10-09T00:00Z; omit for the featured cycle' }, lead_h: { type: 'integer', default: 72 }, place: { type: 'string', description: 'e.g. Puerto Vallarta' }, lat: { type: 'number' }, lon: { type: 'number' } }, required: ['storm'] } },
+  { name: 'closest_approach', description: 'How close the observed storm centre came to a place, and how strong it was then.', parameters: { type: 'object', properties: { storm: { type: 'string' }, place: { type: 'string' }, lat: { type: 'number' }, lon: { type: 'number' } }, required: ['storm'] } }
+];
+const SYSTEM = `You are a briefing assistant for the 2026 eastern Pacific hurricane season. You have tools over a verified archive of forecasts from five models (AI: AIFS from ECMWF, AIGFS from NOAA; physics: IFS from ECMWF, GFS and the hurricane model HAFS-A from NOAA) scored against the observed storm positions.
+Rules: every number you state must come from a tool result in this conversation; call a tool rather than recall. Name the model and the forecast cycle behind each number. If the question needs a live or future forecast (today, tomorrow, this weekend), say you only hold the 2026 archive and point to the National Hurricane Center and Mexico's Servicio Meteorológico Nacional. Say that this is model guidance, not a warning. Be brief: three to six sentences, plain language, a short table if it helps.`;
+
+/* ---------- UI plumbing ---------- */
+let mode = 'builtin', history = [], busy = false;
+const st0 = JSON.parse(localStorage.getItem('wx-chat-llm') || '{}');
+$('base').value = st0.base || ''; $('model').value = st0.model || ''; $('key').value = st0.key || '';
+['base', 'model', 'key'].forEach(id => $(id).addEventListener('change', () => localStorage.setItem('wx-chat-llm', JSON.stringify({ base: $('base').value, model: $('model').value, key: $('key').value }))));
+function banner() {
+  const tools = $('tools').checked;
+  $('banner').innerHTML = mode === 'builtin'
+    ? (tools ? '<b>Built-in answerer, no language model.</b> A keyword router picks the tool and fixed sentence templates fill in its numbers, so it works offline and never invents a figure. Switch to <b>Connect a model</b> to put a real language model in front of the same tools.'
+             : '<b>Data tools off.</b> This is path one: an assistant with no data. The built-in reply is a scripted example of the honest answer; a real model in this mode may instead guess. Turn the tools back on to ground it.')
+    : (tools ? '<b>Live language model</b> at the endpoint below, with the five data tools. The model chooses the tool and writes the sentences; the tool supplies the numbers. Check the trace.'
+             : '<b>Live language model with no tools.</b> Path one: whatever it says about these storms comes from its training text, not the data. Compare with the tools on.');
+}
+function addMsg(role, html, tags = [], cls = '') {
+  const d = document.createElement('div'); d.className = 'msg ' + role + ' ' + cls;
+  d.innerHTML = `<div class="who">${role === 'user' ? 'You' : 'Assistant'}${tags.map(t => `<span class="tag ${t[1] || ''}">${esc(t[0])}</span>`).join('')}</div><div class="body">${html}</div>`;
+  $('log').appendChild(d); $('log').scrollTop = 1e9; return d;
+}
+function addTrace(name, args, result) {
+  const d = document.createElement('div'); d.className = 'call';
+  const err = result && result.error;
+  d.innerHTML = `<div class="h"><span>${esc(name)}()</span><span>${err ? 'error' : 'ran in this browser over season.js'}</span></div><pre><span class="args">args ${esc(JSON.stringify(args))}</span>\n${esc(JSON.stringify(result, null, 1))}</pre>`;
+  $('trace').appendChild(d); $('trace').scrollTop = 1e9;
+}
+function runTool(name, args) { const f = TOOLS[name]; const res = f ? f(args || {}) : { error: 'no such tool ' + name }; addTrace(name, args || {}, res); return res; }
+const fam = f => `<span class="${f}">${f === 'ai' ? 'AI' : 'physics'}</span>`;
+
+/* ---------- built-in answerer: router + templates ---------- */
+function parse(q) {
+  const s = q.toLowerCase();
+  const storm = D.storms.find(t => new RegExp('\\b' + t.name.toLowerCase() + '\\b').test(s) || new RegExp('\\b' + t.id.toLowerCase() + '\\b').test(s));
+  const lm = s.match(/(\d{2,3})\s*(?:-|\s)?(?:h\b|hr|hour)/); const dm = s.match(/(\d)\s*(?:-|\s)?day/);
+  const lead = lm ? +lm[1] : dm ? +dm[1] * 24 : null;
+  const place = Object.keys(PLACES).sort((a, b) => b.length - a.length).find(p => s.includes(p));
+  const im = s.match(/(\d{1,2})\s*oct(?:ober)?\b|oct(?:ober)?\s*(\d{1,2})\b/); const hm = s.match(/\b(00|12)\s*z\b/);
+  let init = null; if (im && storm) { const day = String(im[1] || im[2]).padStart(2, '0'); init = `2026-10-${day}T${hm ? hm[1] : '00'}:00Z`; }
+  return { s, storm, lead, place, init };
+}
+function builtin(q) {
+  const p = parse(q), s = p.s, tag = [['built-in, no LLM', ''], ['numbers from tools', 'real']];
+  if (!$('tools').checked) {
+    return addMsg('bot', esc('I can’t tell you that from here. I have no data connected and no forecast model; anything I said about a storm’s track or strength would be a guess written to sound like an answer. For official forecasts, watches and warnings go to the National Hurricane Center and Mexico’s Servicio Meteorológico Nacional. Turn my data tools on and I can answer from the verified 2026 archive.'), [['scripted example of path one', 'warn']], 'refuse');
+  }
+  if (/\b(tomorrow|today|tonight|this week(end)?|right now|currently|next week|will it rain|rain)\b/.test(s)) {
+    runTool('list_storms', {});
+    return addMsg('bot', esc('I don’t hold a live forecast. My tools cover the 2026 eastern Pacific hurricane season after the fact: what five models forecast and where the storms really went. For tomorrow’s weather in a real place, the right tool is the national forecast (NWS in the US, SMN in Mexico) or the forecast model behind it, not a chat assistant on its own. Ask me how a model did on a 2026 storm instead.'), [['built-in, no LLM', ''], ['right tool, right time', 'warn']], 'refuse');
+  }
+  if (/\b(list|which storms|what storms|how many|season summary|hurricanes were)\b/.test(s) && !p.storm) {
+    const r = runTool('list_storms', {});
+    const rows = r.storms.map(x => `<tr><td>${x.name} (${x.id})</td><td>${x.peak_kt}</td><td>${x.min_hpa}</td><td>${x.forecast_cycles}</td></tr>`).join('');
+    return addMsg('bot', `The archive holds ${r.storms.length} hurricanes from the 2026 eastern Pacific season, each forecast by five models (AIFS and AIGFS are AI; IFS, GFS and HAFS-A are physics).<table class="mini"><tr><th>Storm</th><th>peak kt</th><th>min hPa</th><th>cycles</th></tr>${rows}</table>`, tag);
+  }
+  if (p.storm && /\b(close|closest|near|nearest|distance|hit|landfall|pass)\b/.test(s) && !p.lead) {
+    const r = runTool('closest_approach', { storm: p.storm.name, place: p.place ? placeName(p.place) : 'Puerto Vallarta' });
+    const b = r.closest_observed_fix;
+    return addMsg('bot', esc(`${r.name}’s observed centre came closest to ${r.place.name} at ${b.time}: about ${b.km} km away, at ${b.lat.toFixed(1)}N ${Math.abs(b.lon).toFixed(1)}W, with ${b.kt} kt winds and ${b.hpa} hPa. That is the nearest 6-hourly centre fix; the wind and rain extend well beyond the centre, so distance alone is not the risk.`), tag);
+  }
+  if (p.storm && /\b(scorecard|on average|overall|all forecasts|mean)\b/.test(s)) {
+    const r = runTool('storm_scorecard', { storm: p.storm.name, lead_h: p.lead || 72 });
+    const rows = Object.entries(r.mean_track_error_km).filter(([, v]) => v).sort((a, b) => a[1].km - b[1].km).map(([m, v]) => `<tr><td>${m} ${fam(D.models[m].family)}</td><td>${v.km}</td><td>${v.n}</td></tr>`).join('');
+    return addMsg('bot', `Mean track error for ${r.name} at ${r.lead_h} h, every forecast cycle each model had at that lead:<table class="mini"><tr><th>model</th><th>km</th><th>cases</th></tr>${rows}</table>${esc('Case counts differ by model, so treat a small storm sample with care; the season scorecard compares the same cases.')}`, tag);
+  }
+  if (p.storm) {
+    const args = { storm: p.storm.name, lead_h: p.lead || 72 }; if (p.init) args.init = p.init; if (p.place) args.place = placeName(p.place); else if (p.storm.id === '20E') args.place = 'Puerto Vallarta';
+    const r = runTool('forecast_guidance', args);
+    if (r.error) return addMsg('bot', esc(`The tool says: ${r.error}.`), tag);
+    const ob = r.observed, best = r.models[0];
+    const rows = r.models.map(m => `<tr><td>${m.model} ${fam(m.family)}</td><td>${m.track_error_km ?? '–'}</td><td>${m.kt}</td><td>${m.intensity_error_kt != null ? (m.intensity_error_kt > 0 ? '+' : '') + m.intensity_error_kt : '–'}</td>${r.place ? `<td>${m.km_to_place}</td>` : ''}</tr>`).join('');
+    const strong = /\b(strong|intensity|wind|kt|knots|category|weak|peak)\b/.test(s);
+    let lead = `From the ${r.init} forecast cycle, looking ${r.lead_h} h ahead (valid ${r.valid}): `;
+    lead += ob ? `${r.name} was observed at ${ob.lat}N ${Math.abs(ob.lon)}W with ${ob.kt} kt${r.place && ob.km_to_place != null ? `, ${ob.km_to_place} km from ${r.place.name}` : ''}. ` : 'there is no observed fix at that time to score against. ';
+    if (ob && best) lead += strong
+      ? `On strength, every model was too weak at this lead; the closest was ${r.models.slice().sort((a, b) => Math.abs(a.intensity_error_kt) - Math.abs(b.intensity_error_kt))[0].model}. The AI models place storms well but blur the eyewall, which is why intensity needs a high-resolution physics model or a correction.`
+      : `The closest track was ${best.model} (${best.family === 'ai' ? 'AI' : 'physics'}), ${best.track_error_km} km off.`;
+    return addMsg('bot', esc(lead) + `<table class="mini"><tr><th>model</th><th>track err km</th><th>fcst kt</th><th>kt err</th>${r.place ? `<th>km to ${esc(r.place.name)}</th>` : ''}</tr>${rows}</table>` + esc(`Storm peak: ${r.peak_kt} kt. Model guidance from an archive, not an official forecast.`), tag);
+  }
+  if (/\b(best|which model|scorecard|track|accurate|ai vs|versus|physics|winner|season|intensity|strong|bias)\b/.test(s)) {
+    const r = runTool('season_scorecard', { lead_h: p.lead || 72 });
+    if (r.error) return addMsg('bot', esc(r.error), tag);
+    const t = r.mean_track_error_km_same_cases, b = r.peak_wind_bias_kt_all_cases;
+    const tr = Object.entries(t).sort((a, c) => a[1] - c[1]).map(([m, v]) => `<tr><td>${m} ${fam(D.models[m].family)}</td><td>${v}</td><td>${b[m] > 0 ? '+' : ''}${b[m]}</td></tr>`).join('') + `<tr><td>HAFS-A ${fam('physics')}</td><td>–</td><td>${b['HAFS-A'] > 0 ? '+' : ''}${b['HAFS-A']}</td></tr>`;
+    const order = Object.entries(t).sort((a, c) => a[1] - c[1]);
+    return addMsg('bot', esc(`Across the season at ${r.lead_h} h (${r.cases} cases shared by the four global models), the best track was ${order[0][0]} at ${order[0][1]} km mean error, against ${order.slice(1).map(([m, v]) => `${m} ${v}`).join(', ')}. On strength the picture flips: the AI models ran weakest. Right tool, right time: AI for where, a hurricane physics model for how strong.`) + `<table class="mini"><tr><th>model</th><th>track err km</th><th>peak-wind bias kt</th></tr>${tr}</table>`, tag);
+  }
+  runTool('list_storms', {});
+  return addMsg('bot', esc('I answer questions about the 2026 eastern Pacific hurricanes from a verified forecast archive. Try a storm name (Simon, Polo, Trudy, Vance…), a lead time (48 h, 3 days), a place (Puerto Vallarta, Cabo San Lucas, Manzanillo), or ask which model was best this season.'), [['built-in, no LLM', '']]);
+}
+
+/* ---------- live model over an OpenAI-compatible endpoint ---------- */
+async function llm(q) {
+  const base = ($('base').value || 'http://localhost:11434/v1').replace(/\/+$/, ''), model = $('model').value || 'granite3.3:8b', key = $('key').value;
+  const useTools = $('tools').checked;
+  history.push({ role: 'user', content: q });
+  const msgs = [{ role: 'system', content: useTools ? SYSTEM : 'You are a helpful assistant.' }, ...history];
+  const pending = addMsg('bot', '<i>thinking…</i>', [[model, 'llm']]);
+  try {
+    for (let round = 0; round < 6; round++) {
+      const body = { model, messages: msgs, temperature: 0.1 };
+      if (useTools) body.tools = TOOL_DEFS.map(f => ({ type: 'function', function: f }));
+      const res = await fetch(base + '/chat/completions', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, key ? { Authorization: 'Bearer ' + key } : {}), body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      const j = await res.json(), m = j.choices && j.choices[0] && j.choices[0].message;
+      if (!m) throw new Error('no message in the response');
+      msgs.push(m);
+      if (m.tool_calls && m.tool_calls.length) {
+        for (const tc of m.tool_calls) {
+          let a = {}; try { a = typeof tc.function.arguments === 'string' ? JSON.parse(tc.function.arguments || '{}') : (tc.function.arguments || {}); } catch (e) { a = { _unparsed: tc.function.arguments }; }
+          const r = runTool(tc.function.name, a);
+          msgs.push({ role: 'tool', tool_call_id: tc.id, name: tc.function.name, content: JSON.stringify(r) });
+        }
+        continue;
+      }
+      history.push({ role: 'assistant', content: m.content || '' });
+      const usedTools = msgs.some(x => x.role === 'tool');
+      pending.querySelector('.who').innerHTML = `Assistant<span class="tag llm">${esc(model)}</span>${useTools ? (usedTools ? '<span class="tag real">grounded: see trace</span>' : '<span class="tag warn">answered without calling a tool</span>') : '<span class="tag warn">no data: path one</span>'}`;
+      pending.querySelector('.body').textContent = m.content || '(empty reply)';
+      return;
+    }
+    throw new Error('too many tool rounds');
+  } catch (e) {
+    history.pop();
+    pending.classList.add('refuse');
+    pending.querySelector('.body').innerHTML = esc(`Could not reach the model: ${e.message}. `) + 'Check the endpoint, the model name, CORS (for Ollama: <code>OLLAMA_ORIGINS="*" ollama serve</code>), and that the model supports tool calling. Switch to <b>Built-in (offline)</b> to keep presenting.';
+  }
+}
+
+/* ---------- wiring ---------- */
+const CHIPS = [
+  'Which model had the best track at 72 hours this season?',
+  'What did each model forecast for Simon 72 hours out from 9 Oct 00Z?',
+  'How strong did the models think Simon would be at 72 h?',
+  'How close did Simon get to Puerto Vallarta?',
+  'Trudy 96 h from 14 Oct 00Z',
+  'Vance 96 h from 24 Oct 12Z',
+  'Which storms were in the season?',
+  'Will it rain tomorrow in Puerto Vallarta?'
+];
+$('chips').innerHTML = CHIPS.map(c => `<button type="button">${esc(c)}</button>`).join('');
+$('chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { $('q').value = e.target.textContent; ask(); } });
+async function ask() {
+  const q = $('q').value.trim(); if (!q || busy) return; $('q').value = ''; busy = true;
+  addMsg('user', esc(q));
+  try { if (mode === 'builtin') builtin(q); else await llm(q); } finally { busy = false; $('q').focus(); }
+}
+$('ask').addEventListener('submit', e => { e.preventDefault(); ask(); });
+function setMode(m) { mode = m; $('m-builtin').setAttribute('aria-pressed', m === 'builtin'); $('m-llm').setAttribute('aria-pressed', m === 'llm'); $('settings').classList.toggle('on', m === 'llm'); banner(); }
+$('m-builtin').onclick = () => setMode('builtin'); $('m-llm').onclick = () => setMode('llm');
+$('tools').onchange = banner;
+$('reset').onclick = () => { $('log').innerHTML = ''; $('trace').innerHTML = ''; history = []; intro(); };
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+  const p = { ollama: ['http://localhost:11434/v1', 'granite3.3:8b'], ramalama: ['http://localhost:8080/v1', 'granite'], maas: ['https://<your MaaS gateway route>/<model path>/v1', '<model id from the MaaS catalogue>'] }[b.dataset.preset];
+  $('base').value = p[0]; $('model').value = p[1]; $('base').dispatchEvent(new Event('change'));
+});
+$('test').onclick = async () => {
+  const base = ($('base').value || 'http://localhost:11434/v1').replace(/\/+$/, ''); $('teststatus').textContent = 'testing ' + base + '/models …';
+  try { const r = await fetch(base + '/models', { headers: $('key').value ? { Authorization: 'Bearer ' + $('key').value } : {} }); const j = await r.json(); $('teststatus').textContent = `reachable: ${r.status}; models: ${(j.data || []).map(x => x.id).slice(0, 12).join(', ') || '(none listed)'}`; }
+  catch (e) { $('teststatus').textContent = 'not reachable from this page: ' + e.message + ' (often CORS; see the note above)'; }
+};
+$('theme').onclick = () => { const d = document.documentElement, on = d.getAttribute('data-theme') !== 'dark'; d.setAttribute('data-theme', on ? 'dark' : 'light'); try { localStorage.setItem('wx-theme', on ? 'dark' : 'light'); } catch (e) {} };
+try { if (localStorage.getItem('wx-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+function intro() { addMsg('bot', esc(`Loaded: ${D.storms.length} hurricanes from the 2026 eastern Pacific season, ${D.storms.reduce((n, s) => n + Object.keys(s.runs).length, 0)} storm-forecast cycles from five models, verified against the observed tracks (archive built ${D.generated}). Ask me about a storm, a model or a place, or pick a question below.`), [['data loaded', 'real']]); }
+const qp = new URLSearchParams(location.search);
+if (qp.get('mode') === 'llm') setMode('llm'); else setMode('builtin');
+if (qp.get('tools') === 'off') { $('tools').checked = false; banner(); }
+intro();
+if (qp.get('q')) { $('q').value = qp.get('q'); ask(); }
+</script>
+</body>
+</html>
