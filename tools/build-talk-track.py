@@ -114,6 +114,20 @@ S = [  # (stop heading or None, slides, title, start, length, kind, say, bridge,
     (None, [36], 'Leave-behind and Questions', '19:45', '0:15 spare', 'Slides',
      '"Every demo is linked here, and the deck is on Pages as slides and as PowerPoint." Take one question.', '', ''),
 ]
+QA = [  # (slides, question, say, light) - the untimed Q&A backup after the appendix lead
+    ([39], 'Could an AI forecast model just use a finer grid?',
+     "Yes in principle; the graph mesh can be refined. What holds it at about a quarter degree is what it learns from. ERA5 is a 31 km record, and hurricanes in it are too weak, so the network never sees a sharp eyewall. Training scores a global average error, so a 30 km ring barely registers. And halving the spacing means four times the points. People are pushing finer: Aurora at 0.1 degree, CorrDiff down to 2 km over Taiwan. But notice where the fine data comes from: physics models. Hybrid again.",
+     "You can't learn to draw eyelashes from a passport photo."),
+    ([40], 'What is ERA5?',
+     "ECMWF's reanalysis. Take one frozen version of the forecast model, replay every observation since 1940 through data assimilation, and you get a consistent hourly picture of the whole atmosphere on a quarter-degree grid. It's free and it's what every AI weather model trained on. It isn't ground truth: it's the best model-plus-observation estimate, and it's soft on hurricanes.",
+     "ERA5 is the textbook every AI weather model studied. Great textbook. Blurry photos of hurricanes."),
+    ([41], 'How is an AI forecast model trained?',
+     "Cut decades of ERA5 into 6-hour pairs. The network learns to turn one state into the next, and the error against ERA5 is what training reduces. Then it practises on its own predictions for several steps so it doesn't drift, and it's fine-tuned on today's operational analyses. GraphCast took about three weeks on 32 TPUs, AIFS about a week on 64 GPUs. After that, a 10-day forecast is a minute or two.",
+     "Three weeks of training, then it works for minutes a day. Honestly, I'd like that contract."),
+    ([42], 'What does "the 6-hour step" mean?',
+     "The model learned one move: now to 6 hours from now. To reach day 10, it feeds its own answer back in, 40 times. Six hours matches the 00, 06, 12 and 18 UTC analyses it learned from. The catch is that small errors compound step to step, which is why training practises several steps in a row and why far-out AI forecasts look smoother.",
+     "A forecaster who can only see 6 hours ahead, but is allowed to ask themselves 40 times in a row."),
+]
 BREAKS = [
     ("Season replay won't load", 'Open the backup slide with the two-minute recorded walkthrough. "Here\'s one I made earlier."'),
     ("The live model won't answer", 'Switch Ask the season to Built-in (offline). "The model is thinking. The tools never needed it."'),
@@ -174,6 +188,11 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{padding:8px 10px
                  f'<div class="lab">Say</div><div class="say">{escape(say)}</div>'
                  + (f'<div class="lab">Bridge</div><div class="bridge">{escape(bridge)}</div>' if bridge else '')
                  + (f'<div class="lab">Light touch</div><div class="light">{escape(light)}</div>' if light else '') + '</div></section>')
+    h.append('<h2 class="stop">Q&amp;A backup (after the appendix lead, not timed)</h2>')
+    for slides, q, say, light in QA:
+        th = ''.join(f'<a href="slides.html#{n}"><img src="img/slides/s{n:02d}.jpg" alt="Slide {n}" loading="lazy"></a>' for n in slides)
+        h.append(f'<section class="entry"><div class="thumbs">{th}</div><div><div class="meta">Slide {slides[0]} · if asked</div><h3>{escape(q)}</h3>'
+                 f'<div class="lab">Say</div><div class="say">{escape(say)}</div><div class="lab">Light touch</div><div class="light">{escape(light)}</div></div></section>')
     h.append('<h2 class="stop">If something breaks</h2><table><tr><th>What happened</th><th>What to do and say</th></tr>'
              + ''.join(f'<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>' for a, b in BREAKS) + '</table>')
     h.append('<p style="color:#6a6e73;font-size:13px;margin-top:30px">Numbers: weather-ai demo/data/season.js (2026 eastern Pacific, verified against NHC/JTWC fixes, preliminary) and the sources on each slide. The grid-window storm is idealized. Agency use cases are discovery ideas.</p></main></body></html>')
@@ -190,6 +209,9 @@ def md():
             out += [f'**Bridge:** {bridge}', '']
         if light:
             out += [f'**Light touch:** {light}', '']
+    out += ['## Q&A backup (after the appendix lead, not timed)', '']
+    for slides, q, say, light in QA:
+        out += [f'### {q} (slide {slides[0]})', '', ' '.join(f'![Slide {n}](img/slides/s{n:02d}.jpg)' for n in slides), '', f'**Say:** {say}', '', f'**Light touch:** {light}', '']
     out += ['## If something breaks', '', '| What happened | What to do and say |', '| --- | --- |'] + [f'| {a} | {b} |' for a, b in BREAKS]
     return '\n'.join(out) + '\n'
 
@@ -209,6 +231,10 @@ def notes():
             else:
                 txt = f'Continues "{e[2]}" from slide {e[1][0]}.'
             parts[n] = part + '\n\n<!--\nTALK TRACK · ' + txt.replace('--', '-') + '\n-->\n'
+    for slides, q, say, light in QA:
+        n = slides[0]
+        part = NOTE.sub('\n', parts[n]).rstrip('\n')
+        parts[n] = part + '\n\n<!--\nTALK TRACK · Say: ' + say.replace('--', '-') + '\n\nLight touch: ' + light + '\n-->\n'
     open(path, 'w').write('\n---\n'.join(parts))
     print('wrote talk track into the notes of presentation/right-tool-20/deck.md')
 

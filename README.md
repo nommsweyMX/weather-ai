@@ -201,6 +201,8 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   the next slide puts each AI model beside the physics model that starts from the same analysis (season
   72 h track error, 48 h peak-wind bias and Simon) to show the grid buys the eyewall but not the track; the third shows the training cost
   paid up front. Slide 22 is the open-data chain from bucket to human judgement.
+- Q&A backup (slides 38 to 42, after the appendix lead, not timed): finer AI grids, ERA5, how the
+  models are trained, the 6-hour step. Sources in each footer; notes and talk track included.
 - `tools/retime-deck.py deck.md` rewrites every slide clock and note time from each slide's own length.
 - `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
   JPEG slides, notes and live buttons kept, videos replaced by links (the Google Drive connector takes

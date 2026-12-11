@@ -917,6 +917,130 @@ TALK TRACK · Say: "Every demo is linked here, and the deck is on Pages as slide
 
 <!-- _class: lead -->
 
+# Q&A backup
+
+## The four questions this talk gets: finer AI grids, ERA5, how the models are trained, and the 6-hour step
+
+<!--
+Q&A backup. Not timed. Jump here when someone asks; each slide answers one question in under a minute.
+-->
+
+---
+
+<!-- _class: small -->
+
+## Q: Could an AI forecast model just use a finer grid?
+
+**Short answer: yes in principle. The mesh is not the ceiling; the training data is.**
+
+| What holds it at ~0.25° | Why |
+|---|---|
+| **The teacher is 0.25°** | ERA5, the only long, consistent global record, is on a ~31 km grid. Storms in it are too weak: "TC intensity is still strongly underestimated in ERA5" (Dulac et al., 2024). A model cannot learn an eyewall its teacher never saw. |
+| **The loss is a global average** | Training scores the error over the whole globe, weighted by area and pressure level. A 30 km eyewall is a tiny share of that, so blurring it costs the model almost nothing. |
+| **Compute grows fast** | Halving the grid spacing means four times the grid points, more memory per training step and per 6-hour step of every 10-day rollout. |
+
+- **Moves toward finer:** Microsoft's Aurora was fine-tuned at 0.1° on ECMWF IFS HRES analyses (2016 to 2022). NVIDIA's CorrDiff learns 25 km → 2 km over Taiwan; for Typhoon Haikui it lifted peak wind from 22 to 33 m/s, against 45 m/s in the 2 km physics model. AIFS is fine-tuned on IFS operational analyses, but on its own ~31 km grid.
+- **So:** finer AI needs finer training data, and that data comes from physics models. Hybrid again.
+
+<!-- _footer: "Dulac et al. (2024) Clim. Dyn. 62, 223-238; Lam et al. GraphCast (arXiv 2212.12794); Bodnar et al. Aurora (arXiv 2405.13063); Mardani et al. CorrDiff (arXiv 2309.15214); Lang et al. AIFS (arXiv 2406.01465)." -->
+
+<!--
+If asked whether AI can go finer. The graph mesh can be refined; what stops it is what it learns from. ERA5 is 0.25 degrees and under-reports hurricane winds, the loss is a global average that barely notices a 30 km ring, and compute grows four times for every halving of the spacing. People are pushing: Aurora at 0.1 degree, CorrDiff at 2 km over Taiwan. Notice where the fine data comes from: physics models. That is the hybrid point again.
+-->
+
+<!--
+TALK TRACK · Say: Yes in principle; the graph mesh can be refined. What holds it at about a quarter degree is what it learns from. ERA5 is a 31 km record, and hurricanes in it are too weak, so the network never sees a sharp eyewall. Training scores a global average error, so a 30 km ring barely registers. And halving the spacing means four times the points. People are pushing finer: Aurora at 0.1 degree, CorrDiff down to 2 km over Taiwan. But notice where the fine data comes from: physics models. Hybrid again.
+
+Light touch: You can't learn to draw eyelashes from a passport photo.
+-->
+
+---
+
+<!-- _class: small -->
+
+## Q: What is ERA5?
+
+**ECMWF's reanalysis for the Copernicus Climate Change Service: the atmosphere's past, rebuilt one consistent way.**
+
+- **How it is made:** one fixed version of ECMWF's IFS forecast model is re-run over the historical observations with data assimilation. Every 12 hours a short forecast is blended with the observations available then to give a new best estimate. Because the model never changes, a 1950 day and a 2020 day are made the same way.
+- **What you get:** 1940 to the present, **hourly**, on a **0.25°** grid, with a 10-member ensemble that samples the uncertainty every three hours. Free to use.
+- **Why the AI models learn from it:** 80-plus years, global, consistent and open: the only record long enough to teach a network how weather moves.
+- **Why it is not the truth:** it is a model's best estimate, not observations. Where observations are sparse (the early decades, the open ocean) it leans on the model, and it smooths small, sharp things such as hurricane eyewalls.
+
+> **The one-liner:** ERA5 is the textbook every AI weather model studied. It is a very good textbook, with blurry photos of hurricanes.
+
+<!-- _footer: "Copernicus Climate Data Store: ERA5 hourly data on single levels from 1940 to present; Dulac et al. (2024) on tropical cyclones in ERA5." -->
+
+<!--
+If asked what ERA5 is. A reanalysis: take one frozen forecast model, replay every observation since 1940 through data assimilation, and you get a consistent hourly map of the atmosphere. It is what all the AI forecast models train on. It is not ground truth; it is the best model-plus-observation estimate, and it is soft on hurricanes, which is why the AI inherits soft hurricanes.
+-->
+
+<!--
+TALK TRACK · Say: ECMWF's reanalysis. Take one frozen version of the forecast model, replay every observation since 1940 through data assimilation, and you get a consistent hourly picture of the whole atmosphere on a quarter-degree grid. It's free and it's what every AI weather model trained on. It isn't ground truth: it's the best model-plus-observation estimate, and it's soft on hurricanes.
+
+Light touch: ERA5 is the textbook every AI weather model studied. Great textbook. Blurry photos of hurricanes.
+-->
+
+---
+
+<!-- _class: small -->
+
+## Q: How is an AI forecast model trained?
+
+1. **Make pairs from ERA5.** Take the state of the atmosphere now and 6 hours later, for decades of history. GraphCast used 1979 to 2017 and kept 2018 for testing.
+2. **Learn the 6-hour change.** The network sees the current state (GraphCast also the one 6 hours before) and predicts the next one. The error against ERA5, weighted by area and pressure level, is what training reduces.
+3. **Practise on its own output.** Training then feeds its predictions back in for several steps (GraphCast went from 2 to 12), so it learns not to drift over a long forecast.
+4. **Fine-tune on today's analyses.** The model is finished on recent operational analyses, the same kind of starting data it will get every day (AIFS: IFS operational; Aurora: IFS HRES).
+5. **Pay once, run cheaply.**
+
+| | Training (once) | One 10-day forecast (every day) |
+|---|---|---|
+| GraphCast | About 3 weeks on 32 Cloud TPU v4 | Under 60 seconds on one TPU v4 |
+| AIFS | About 1 week on 64 A100 GPUs | About 2.5 minutes on one A100 |
+
+<!-- _footer: "Lam et al., GraphCast (arXiv 2212.12794); Lang et al., AIFS (arXiv 2406.01465); Bodnar et al., Aurora (arXiv 2405.13063)." -->
+
+<!--
+If asked how the AI is trained. Decades of ERA5 cut into 6-hour pairs; the network learns the jump; then it practises on its own predictions so it does not drift; then it is fine-tuned on the operational analyses it will start from. Weeks of training once, then a minute or two per forecast. That front-loaded cost is the point of slide 13.
+-->
+
+<!--
+TALK TRACK · Say: Cut decades of ERA5 into 6-hour pairs. The network learns to turn one state into the next, and the error against ERA5 is what training reduces. Then it practises on its own predictions for several steps so it doesn't drift, and it's fine-tuned on today's operational analyses. GraphCast took about three weeks on 32 TPUs, AIFS about a week on 64 GPUs. After that, a 10-day forecast is a minute or two.
+
+Light touch: Three weeks of training, then it works for minutes a day. Honestly, I'd like that contract.
+-->
+
+---
+
+<!-- _class: small -->
+
+## Q: What does "the 6-hour step" mean?
+
+**The model learned exactly one move: from now to 6 hours from now. Everything else is that move, repeated.**
+
+- **To reach day 10** it takes its own 6-hour answer as the next starting point, 40 times. That is called an autoregressive rollout.
+- **Why 6 hours:** that is the cadence of the analyses it learned from and starts from (00, 06, 12 and 18 UTC). It is long enough for the weather to change meaningfully and short enough for one step to be learned well.
+- **What it costs:** small errors in each step are carried into the next, so they compound. That is why training practises multi-step rollouts, and why long-range AI forecasts tend to look smoother than reality.
+- **In our demo:** every forecast in the season replay is scored every 6 hours, from 0 to 120 hours. That is 20 of the model's steps.
+
+> **The one-liner:** a forecaster who can only look 6 hours ahead, but is allowed to ask themselves 40 times in a row.
+
+<!-- _footer: "Rollout: Lam et al., GraphCast (10 days = 40 steps); verification steps: weather-ai season.js (0 to 120 h every 6 h)." -->
+
+<!--
+If asked about the 6-hour step. One learned jump of 6 hours, applied 40 times to reach 10 days, each time feeding its own output back. It matches the 00/06/12/18 UTC analysis cycle. The catch is that errors compound, which is why the training practises several steps in a row and why far-out AI forecasts get smoother.
+-->
+
+<!--
+TALK TRACK · Say: The model learned one move: now to 6 hours from now. To reach day 10, it feeds its own answer back in, 40 times. Six hours matches the 00, 06, 12 and 18 UTC analyses it learned from. The catch is that small errors compound step to step, which is why training practises several steps in a row and why far-out AI forecasts look smoother.
+
+Light touch: A forecaster who can only see 6 hours ahead, but is allowed to ask themselves 40 times in a row.
+-->
+
+---
+
+<!-- _class: lead -->
+
 # Appendix · the hero graphics
 
 ## Thirteen full-slide graphics, one per slide, for reuse in any deck
