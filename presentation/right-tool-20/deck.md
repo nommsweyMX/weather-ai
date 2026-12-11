@@ -1,6 +1,6 @@
 ---
 marp: true
-title: Right tool, right time
+title: "Will it rain tomorrow? Forecasting the Storm"
 description: Two kinds of AI in weather forecasting, a demo of each, a chat assistant with the data loaded, the laptop, scale, other territories and takeaways. 20 minutes.
 paginate: true
 size: 16:9
@@ -43,7 +43,9 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Right tool, right time
+# Will it rain tomorrow?
+
+## Forecasting the Storm
 
 ### Two kinds of AI in weather forecasting, a demo of each, a chat assistant with the data loaded, and what it means for the systems we sell
 

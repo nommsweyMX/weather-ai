@@ -172,7 +172,7 @@ gateway with identity, token quotas and showback.
 - Every number on the season slide comes from `demo/data/season.js`; every federal or product
   claim carries the page it was read from and the date.
 
-## Right tool, right time: the 20-minute talk
+## Will it rain tomorrow? Forecasting the Storm: the 20-minute talk
 
 `presentation/right-tool-20/` holds a 20-minute cut in eight stops: the two kinds of AI, a demo of
 the forecast AI (season replay), chat assistant examples (season simulation scenes 6 to 8), the chat

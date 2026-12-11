@@ -85,7 +85,7 @@ def route():
     b += t(1540, 160, 'Pink = live or simulated demo · 1:30 open (title, social contract, map, route) · 18:15 of content · 0:15 spare', 14, 400, MUTED, 'end')
     return frame('Twenty minutes: two kinds of AI, one right tool at a time',
                  'Eight stops in the order of the talk, with the clock. Four of them are on screen as demos.', b,
-                 'Right tool, right time · weather-ai talk-20 · demos: season replay, season simulation, Ask the season chat, laptop session. Times are targets; if a demo runs long, cut the four-rungs slide in stop 6.')
+                 'Will it rain tomorrow? Forecasting the Storm · weather-ai talk-20 · demos: season replay, season simulation, Ask the season chat, laptop session. Times are targets; if a demo runs long, cut the four-rungs slide in stop 6.')
 
 
 def scale():
