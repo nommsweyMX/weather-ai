@@ -203,6 +203,7 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   paid up front. Slide 23 is the open-data chain from bucket to human judgement.
 - Q&A backup (slides 40 to 45, after the appendix lead, not timed): finer AI grids, ERA5, how the
   models are trained, the 6-hour step, how the demos were made and where they are hosted (with links to this repository). Sources in each footer; notes and talk track included.
+- Route breadcrumbs: each stop's section title slide shows that stop's box from the route slide (`presentation/assets/stop-1.svg` to `stop-8.svg`, written by `tools/build-right-tool-heroes.py` with the route).
 - `tools/retime-deck.py deck.md` rewrites every slide clock and note time from each slide's own length.
 - `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
   JPEG slides, notes and live buttons kept, videos replaced by links (the Google Drive connector takes

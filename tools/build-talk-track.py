@@ -30,7 +30,7 @@ TAKEAWAYS = [
 ]
 # first slide of an entry -> why to lean on it
 HIGHLIGHT = {
-    2: 'The map. If the room only remembers one picture, make it this one.',
+    3: 'The map. If the room only remembers one picture, make it this one.',
     6: 'The line people quote back: measurably wrong vs fluently wrong.',
     7: 'The proof. Real forecasts, scored against reality, AI beating physics on track.',
     13: 'The "it\'s not just the grid" argument. Steering and eyewall, both columns.',
@@ -40,7 +40,7 @@ HIGHLIGHT = {
 }
 # first slide of an entry -> (call, why). OPEN = click into it live; PLAY = it runs inside the slide; POINT = point and move on
 DEMO = {
-    3: ('POINT', 'The launch buttons are for later. Opening a tab now costs 20 seconds and the room\'s attention.'),
+    2: ('POINT', 'The launch buttons are for later. Opening a tab now costs 20 seconds and the room\'s attention.'),
     7: ('OPEN', 'Use the copy embedded in slide 9. It is static files on Pages, so the risk is low, and it is the proof everything else leans on. If it will not load, jump to the backup recording.'),
     11: ('PLAY', 'Animated graphic, not a demo. Let it loop once while you talk; do not wait for it.'),
     12: ('PLAY', 'Animated graphic. One loop is enough.'),
@@ -53,15 +53,15 @@ DEMO = {
 S = [  # (stop heading or None, slides, title, start, length, kind, say, bridge, light)
     ('Open and stop 1: two kinds of AI', [1], 'Title', '0:00', '0:15', 'Slides',
      "Hi everyone, I'm Benedittu, and today is about two very different things we both call AI, shown working, on one real hurricane season. And yes, read the stamp: certified not made by AI. AI helped with the graphics, thanks Robert. The rest of the bad decisions are all mine.",
-     'The promise: two AIs, real demos, a job for SAs. Next, how it all connects.',
+     'The promise: two AIs, real demos, a job for SAs. Next, the route: eight stops and a clock.',
      "Twenty minutes, two kinds of AI and zero org charts. I checked twice."),
-    (None, [2], 'How it all connects', '', '', 'Slides',
+    (None, [2], 'The route', '0:15', '0:15', 'Slides',
+     "Eight stops, four demos. One question carries all of it: will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision? Hold on to that question. And watch for these boxes: each one comes back on its section title, so you always know where we are.",
+     'That question comes back in stop 4, when the chat assistant politely refuses to answer it. Next, how the stops connect.', ''),
+    (None, [3], 'How it all connects', '', '', 'Slides',
      "Here's the whole talk on one page. Top: one use case, the 2026 eastern Pacific hurricane season and Hurricane Simon off Puerto Vallarta. Under it: one scored data file, 222 forecasts from five models, checked against where the storms actually went. Every pink box is a demo, and every demo reads that same file: the season replay, the chatbot examples, Ask the season, and the laptop. The grey band is the same platform from edge to data centre to cloud. Thesis: two kinds of AI, right tool, right time, right size, and a human makes the call.",
-     'Same stops, now with a clock on them.',
+     'Now, stop 1. Watch for the stop box on each section title: it is the same box as on the route.',
      "If you only photograph one slide today, make it this one. Phones up, I'll wait two seconds."),
-    (None, [3], 'The route', '0:15', '0:15', 'Slides',
-     "Eight stops, four demos. One question carries all of it: will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision? Hold on to that question.",
-     'It comes back in stop 4, when the chat assistant politely refuses to answer it.', ''),
     (None, [4, 5], 'Two ways to forecast', '0:30', '1:00', 'Slides',
      "Quick show of hands: who has used a chatbot this week? Keep it up if you've used an AI weather model. Right, that gap is the talk. Physics models solve the equations, hours on a supercomputer. AI forecast models, GraphCast, AIFS, AIGFS, learned the six-hour jump from 40-plus years of past weather and do it in minutes on one GPU. Same observations in. And along the bottom: a graph neural network is not a chatbot.",
      'That is the forecasting AI. Next, side by side with the chat kind.',
