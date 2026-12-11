@@ -712,7 +712,7 @@ ramalama serve <a tool-calling model>
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#laptop" target="_blank" rel="noopener">Laptop demo ↗</a></div>
 
 <!--
-TALK TRACK · DEMO: PLAY. Recording, not live typing. A live terminal at minute 11 is how talks run long. Only run the scorecard query live if you are ahead.
+TALK TRACK · DEMO: PLAY. Recording, not live typing. A live terminal at minute 14 is how talks run long. Only run the scorecard query live if you are ahead.
 
 Say: Let it play. "Three commands. Replay and score a storm in a container, no GPU. Run the same query tool the chat calls. Serve a small model locally with RamaLama and point Ask the season at it. The commands are real; the output is shortened."
 

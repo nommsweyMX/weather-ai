@@ -46,7 +46,7 @@ DEMO = {
     13: ('PLAY', 'Animated graphic. One loop is enough.'),
     18: ('PLAY', 'Scripted simulation in slide 19. Play scene 6 to 8 (about 20 seconds each). Behind schedule? Skip to scene 8 and point at the real tool table.'),
     20: ('OPEN', 'Use the copy in slide 22, built-in (offline) mode. No network or model needed, and it is the moment the talk turns on. Only connect a real model if you rehearsed it on this exact Wi-Fi.'),
-    27: ('PLAY', 'Recording, not live typing. A live terminal at minute 11 is how talks run long. Only run the scorecard query live if you are ahead.'),
+    27: ('PLAY', 'Recording, not live typing. A live terminal at minute 14 is how talks run long. Only run the scorecard query live if you are ahead.'),
     29: ('PLAY', 'Animated zoom-out. Talk over it; it is the bridge to the second half.'),
     38: ('POINT', 'Point at the links and say "it\'s all on Pages". Opening one now eats your 15 seconds of spare.'),
 }
