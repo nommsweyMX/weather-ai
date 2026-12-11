@@ -206,11 +206,20 @@ platform, other territories (discovery ideas) and five takeaways. Each slide has
 - Route breadcrumbs: each stop's section title slide shows that stop's box from the route slide (`presentation/assets/stop-1.svg` to `stop-8.svg`, written by `tools/build-right-tool-heroes.py` with the route).
 - `tools/retime-deck.py deck.md` rewrites every (hidden) slide clock and note time from each slide's own length.
 - `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
-  JPEG slides, notes and live buttons kept, videos replaced by links (the Google Drive connector takes
+  JPEG slides, notes and live buttons kept, small videos replaced by links and full-slide animation videos dropped (the still picture stays) (the Google Drive connector takes
   about 7 MB at most).
-- `talk-track.html` / `talk-track.md`: what to say on every slide, how it bridges to the next, and
-  one optional light joke, written by `tools/build-talk-track.py` (thumbnails in `img/slides/`), which also
-  writes the same text into each slide's presenter notes in `deck.md` (marked TALK TRACK).
+- `talk-track.html` / `talk-track.md`: the presenter page. Presenter directions (setup, keys, timing
+  checkpoints, demos, questions) at the top, then one row per slide in three columns: the slide picture;
+  what to say, how it bridges to the next and one optional light joke; and a background column (two kinds
+  of AI, physics vs learned models, graph neural networks, training, and which Q&A slide answers what).
+  Buttons switch to two columns or a plain script. Written by `tools/build-talk-track.py` (BACKGROUND and
+  DIRECTIONS dicts; thumbnails in `img/slides/`), which also writes Say/Bridge/joke into each slide's
+  presenter notes in `deck.md` (marked TALK TRACK).
+- Animation videos: `presentation/media/hero-eyewall.mp4`, `hero-steering.mp4` and `hero-zoomout.mp4`
+  (with `-poster.png`) are the three animated graphics recorded frame by frame from the SVGs. Spans with
+  `data-pptx-box="full"` in `deck.md` make `tools/pptx-embed.py` place them full-slide in
+  `right-tool-20.pptx` (slides 11, 12 and 29), so they play in PowerPoint. The Google copy gets them as
+  Drive videos with a red Play animation button.
 - `tools/build-animated-heroes.py` writes the two animated graphics (SMIL inside the SVG, so they play
   wherever the SVG is shown in a browser, with no script) and a still copy of each for PowerPoint:
   `hero-eyewall.svg`, the grid window (an idealized 134 kt vortex averaged over 28, 13, 9 and 2 km

@@ -52,7 +52,7 @@ style: |
 
 ### Two kinds of AI in weather forecasting, a demo of each, a chat assistant with the data loaded, and what it means for the systems we sell
 
-**Benedittu** · Solution Architecture · December 2026 · 20 minutes
+**Brad Michael Scalio** · Solution Architecture · December 2026 · 20 minutes
 
 > Every section ends with **What it is**, **Why it matters** and **How an account SA shows the value**. Demo slides carry a red pill at the top right that opens the demo; the tags say what is **live**, **simulated** or **recorded**.
 
@@ -67,7 +67,7 @@ style: |
 <!--
 TALK TRACK · THESIS: Two kinds of AI. Right tool, right time, right size. A human makes the call.
 
-Say: Hi everyone, I'm Benedittu, and today is about two very different things we both call AI, shown working, on one real hurricane season. And yes, read the stamp: certified not made by AI. AI helped with the graphics, thanks Robert. The rest of the bad decisions are all mine.
+Say: Hi everyone, I'm Brad Michael Scalio, and today is about two very different things we both call AI, shown working, on one real hurricane season. And yes, read the stamp: certified not made by AI. AI helped with the graphics, thanks Robert. The rest of the bad decisions are all mine.
 
 Bridge: The promise: two AIs, real demos, a job for SAs. Next, the route: eight stops and a clock.
 
@@ -293,6 +293,8 @@ Bridge: Now the why, in three slides: the eyewall, the steering, both side by si
 
 ![w:1200](../assets/hero-eyewall.svg)
 
+<span data-pptx-video="../media/hero-eyewall.mp4" data-pptx-poster="../media/hero-eyewall-poster.png" data-pptx-box="full"></span>
+
 <div class="clock">5:45 · 0:45</div>
 
 <!--
@@ -314,6 +316,8 @@ Light touch: Through a 28-kilometre box, a Category 4 eyewall looks like a stiff
 <!-- _class: hero -->
 
 ![w:1200](../assets/hero-steering.svg)
+
+<span data-pptx-video="../media/hero-steering.mp4" data-pptx-poster="../media/hero-steering-poster.png" data-pptx-box="full"></span>
 
 <div class="clock">6:30 · 0:30</div>
 
@@ -775,6 +779,8 @@ Light touch: Every architecture slide eventually zooms out until it's a logo. I 
 
 ![w:1200](../assets/hero-zoomout.svg)
 
+<span data-pptx-video="../media/hero-zoomout.mp4" data-pptx-poster="../media/hero-zoomout-poster.png" data-pptx-box="full"></span>
+
 <div class="clock">15:00 · 1:00</div>
 
 <!--
@@ -978,7 +984,7 @@ Light touch: And if anyone asks the chatbot about tomorrow, it'll say it doesn't
 
 # Questions?
 
-Benedittu · Solution Architecture
+Brad Michael Scalio · Solution Architecture
 
 <div class="clock">19:45 · 0:15 spare</div>
 

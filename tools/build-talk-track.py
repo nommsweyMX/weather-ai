@@ -3,7 +3,7 @@
 
     python3 tools/build-talk-track.py
 
-  presentation/right-tool-20/talk-track.html   slide pictures + Say / Bridge / Light touch, linked to the slides
+  presentation/right-tool-20/talk-track.html   presenter directions, then per slide: picture | Say / Bridge / Light touch | Background and Q&A
   presentation/right-tool-20/talk-track.md     the same in Markdown
 
 Slide pictures are presentation/right-tool-20/img/slides/sNN.jpg (NN = slide number in deck.md).
@@ -52,7 +52,7 @@ DEMO = {
 }
 S = [  # (stop heading or None, slides, title, start, length, kind, say, bridge, light)
     ('Open and stop 1: two kinds of AI', [1], 'Title', '0:00', '0:15', 'Slides',
-     "Hi everyone, I'm Benedittu, and today is about two very different things we both call AI, shown working, on one real hurricane season. And yes, read the stamp: certified not made by AI. AI helped with the graphics, thanks Robert. The rest of the bad decisions are all mine.",
+     "Hi everyone, I'm Brad Michael Scalio, and today is about two very different things we both call AI, shown working, on one real hurricane season. And yes, read the stamp: certified not made by AI. AI helped with the graphics, thanks Robert. The rest of the bad decisions are all mine.",
      'The promise: two AIs, real demos, a job for SAs. Next, the route: eight stops and a clock.',
      "Twenty minutes, two kinds of AI and zero org charts. I checked twice."),
     (None, [2], 'The route', '0:15', '0:15', 'Slides',
@@ -179,6 +179,74 @@ BREAKS = [
     ('Running long', 'Cut the four-rungs slide (0:30) or the up-front cost slide (0:30), and shorten stop 7 to the accounts graphic.'),
 ]
 
+BACKGROUND = {  # first slide of an entry -> [(heading, text)]: depth to draw on if asked, not to read out
+    1: [('The two kinds of AI in one line', 'Predictive AI maps measurements to a number you can check later (a forecast, a track, a risk score). Generative AI maps a prompt to likely next words. Both are neural networks; what they are trained on and how they are scored is what separates them.'),
+        ('If someone asks "is this a sales pitch?"', 'The numbers come from open NOAA and ECMWF data, scored by the repo\'s own pipeline. Red Hat shows up as the place it runs, not as the source of the science.')],
+    3: [('What each box is', 'Replay = the season scored against observed tracks (predictive AI). Simulation = three scripted answers to the same question. Ask the season = a chat assistant whose numbers come from tools over the same data file (generative AI with tools). Laptop = the same containers offline.')],
+    4: [('Physics NWP (IFS, GFS, HAFS)', 'Solves the fluid-dynamics and thermodynamics equations of the atmosphere on a 3D grid, stepping forward in minutes. Data assimilation (for example 4D-Var at ECMWF) blends millions of observations with the last forecast to make the starting analysis. IFS runs at about 9 km; HAFS nests down to 2 km around a hurricane.'),
+        ('Learned models (GraphCast, AIFS, AIGFS, Pangu, FourCastNet)', 'No equations at run time. A neural network learned from decades of ERA5 how the atmosphere changes in 6 hours, and repeats that step. It still needs the physics system\'s analysis to start from.'),
+        ('Graph neural network, plainly', 'The globe becomes a graph: points are nodes, links between neighbours are edges. Each round of "message passing" every node collects messages from its neighbours and updates itself. GraphCast encodes the 0.25° grid onto an icosahedral multi-mesh (about 40,000 nodes, edges from short to thousands of km), runs 16 rounds of message passing, and decodes back to the grid. About 36.7 million parameters.'),
+        ('AIFS architecture', 'ECMWF\'s model, operational since 2025: a graph encoder and decoder around a transformer processor (attention over the mesh), roughly 31 km grid. Pre-trained on ERA5, then fine-tuned on ECMWF operational analyses.'),
+        ('Related Q&A', 'Slides 40 (finer grid), 41 (ERA5), 42 (training), 43 (6-hour step).')],
+    6: [('Why "report card" matters', 'Every forecast verifies: 72 hours later the storm is somewhere, and the error in km is a fact. Language output has no such daily ground truth, so quality has to be checked with tests, traces and humans.'),
+        ('Is a GNN a kind of LLM?', 'No. Both can use attention or transformer blocks, but a forecast model\'s inputs and outputs are physical fields on a grid, not text tokens, and it is trained to minimise error against the atmosphere, not to predict the next word.')],
+    7: [('What the replay computes', 'For every advisory time in the 2026 eastern Pacific season it pulls each model\'s forecast track, finds the storm with the repo\'s tracker, and measures great-circle distance to the observed position at 24 to 120 hours. Data: season.js in demo/data.'),
+        ('Where the data comes from', 'NOAA open data on AWS (GFS, AIGFS, HAFS-A), ECMWF open data on Google Cloud (IFS, AIFS), observed tracks from TCVitals. Preliminary until NHC\'s Tropical Cyclone Reports are final.')],
+    10: [('Why AI is weak on strength', 'Training minimises average error over the whole globe; sharp peaks cost little and get smoothed. ERA5 itself under-represents hurricane peak winds. Result: tracks good, intensity biased low (here 30 to 41 kt too weak at 48 h).'),
+         ('One season caveat', 'One basin, one season, our own tracker. NHC\'s 2025 verification (GDMI 87.3 nm at 120 h vs official 111.9) points the same way, but say "consistent with", not "proves".')],
+    11: [('What the animation shows', 'An idealized storm, not model output. The red square is the smallest feature a grid can resolve (several grid boxes). At 28 km the eyewall fits inside one window and the peak averages away; at 13, 9 and finally 2 km it appears.'),
+         ('Related Q&A', 'Slide 40: why not just run AI on a finer grid.')],
+    12: [('Steering flow', 'Large-scale winds through the depth of the troposphere (a subtropical ridge, a trough) carry the storm. They are thousands of km wide, so every global grid resolves them; skill comes from how well the model predicts their evolution, which is what learning from 40-plus years of data is good at.')],
+    13: [('Fair comparison', 'AIFS vs IFS is the cleanest pair: same centre, same starting analysis, different engine. AIGFS vs GFS is the NOAA pair. Grid alone does not explain the track result because AIFS is coarser than IFS and still wins.')],
+    14: [('Training cost in numbers', 'AIFS: about a week on 64 A100 GPUs. GraphCast: about 3 weeks on 32 TPU v4. The weights file is about 1 GB. Inference: a 10-day forecast in a couple of minutes on one GPU, against about an hour on thousands of CPU cores for a physics run.'),
+         ('What did not get cheaper', 'Observations and data assimilation. The analysis every model starts from still comes from the physics system.')],
+    15: [('Three paths for a chat assistant', 'Alone: the model generates plausible weather text from training data, with no current information. Search: it relays a page it found, so quality is the page\'s. Tool: it calls a function that returns verified numbers and only writes the words around them.'),
+         ('Why tools, not fine-tuning', 'Fine-tuning changes style and recall, not freshness. Tomorrow\'s forecast did not exist at training time; only a tool can fetch it.')],
+    17: [('What the simulation is', 'A scripted replay, labelled simulated: the three answers are written to show the three paths, and the tool numbers are real values from season.js.')],
+    19: [('How Ask the season works', 'Offline mode: a built-in answerer routes the question to one of five tools and fills a template, so there is no model at all. Live mode: an OpenAI-compatible model (Ollama, RamaLama or OpenShift AI) chooses the tool, the page runs it, and the model writes the answer. The trace shows each call.'),
+         ('Why it declines "will it rain tomorrow?"', 'No tool holds tomorrow\'s forecast, so the honest answer is "I don\'t have that". That refusal is the feature.')],
+    22: [('The pattern to reuse', 'Tool calling: the model emits a structured request (tool name plus arguments), the application runs it and returns JSON, the model answers from that. Swap season.js for claims, cases or tickets and nothing else changes.')],
+    23: [('The open data chain', 'NOAA and ECMWF publish forecasts openly on AWS and Google Cloud. One container ingests, tracks and verifies daily. The chat assistant reads only verified numbers. A person makes the call. Every link can be inspected.')],
+    24: [('What runs where', 'Analysis and physics runs: national supercomputers. AI forecast: one GPU (about 2.5 minutes for 10 days on an A100). Season comparison and chat: a laptop container. Small local language model: a laptop or edge box.')],
+    27: [('Tier 3 detail', 'Two cores and 2 GB is enough to serve a cached forecast and the built-in chat; it does not run the AI model. That is the point for disconnected sites.')],
+    28: [('Bridge into the platform half', 'Edge (MicroShift), data centre (OpenShift), cloud (OpenShift on any cloud): the same container images, so the laptop demo is the production shape.')],
+    30: [('Three scales in the sky', 'Synoptic (thousands of km, days): AI strong. Mesoscale core (tens of km, hours): high-resolution physics. Convective and tornado scale (hundreds of m, minutes): radar, nowcasting and a forecaster.')],
+    31: [('Platform words, plainly', 'OpenShift AI: model serving and pipelines on OpenShift. KServe: the component that serves the forecast model as an endpoint. Models-as-a-Service: a shared language-model endpoint with per-team quotas. MicroShift: a small OpenShift for edge devices that keeps running offline.')],
+    32: [('Data, information, knowledge, judgement', 'Data: raw fields. Information: verified forecast numbers. Knowledge: explanation and context, where a chat assistant helps. Judgement: the forecaster or emergency manager. The assistant must never be the information rung.')],
+    33: [('Discovery ideas, not claims', 'FEMA staging, Bureau of Prisons evacuations, Coast Guard port conditions, IRS disaster relief and contact-centre surge are questions to ask, not statements about what those agencies run.')],
+    35: [('How to use the two questions', '"What is your steering current?" finds the slow, forecastable signal (demand, caseload, claims). "What is your tornado?" finds the rare fast event that needs detection and a human (fraud spike, outage, surge).')],
+    40: [('Grid spacings in this talk', 'GraphCast 0.25° (about 28 km), AIFS about 31 km, IFS about 9 km, HAFS-A nest 2 km. Halving spacing means about 4 times the points and more training compute.')],
+    41: [('ERA5 facts', '1940 to present, hourly, 0.25° grid, 137 levels, made with a fixed IFS version and 4D-Var. Free from the Copernicus Climate Data Store.')],
+    42: [('What is minimised', 'A weighted squared error between predicted and ERA5 fields, weighted by grid-cell area and level. Later training stages roll several 6-hour steps forward so the model learns from its own errors.')],
+    43: [('Other step choices', 'GenCast (Google DeepMind\'s ensemble model) uses 12-hour steps. Pangu-Weather chains separate 1, 3, 6 and 24-hour models to cut the number of steps.')],
+    44: [('Where to point', 'Pipeline and data: demo/data/season.js. Chat: presentation/right-tool-20/chat.html. Slides: deck.md built with Marp. All in the public weather-ai repository.')],
+    45: [('Hosting in one line', 'GitHub Pages for the static demos, the same container image on OpenShift with a daily CronJob, and Podman on a laptop for offline.')],
+    36: [('If you only remember one thing', 'Two kinds of AI, each with a job. Measure the predictive one, tool the generative one, and run both where the decision is made.')],
+}
+
+DIRECTIONS = [
+    ('Before you start (10 minutes before)', [
+        'Open <a href="slides.html">slides.html</a> in Chrome or Edge. Press <b>P</b> for presenter view: it opens a window with the current slide, the next slide, the notes (Say, Bridge, joke) and a timer. Put that window on your laptop screen and the slides on the projector.',
+        'Click through to slides 9, 18 and 21 once so the embedded demos load and cache.',
+        'Set Ask the season (slide 21) to <b>Built-in (offline)</b> unless you rehearsed a live model on this Wi-Fi.',
+        'Have <a href="right-tool-20.pptx">right-tool-20.pptx</a> on the desktop as the no-network fallback (it has the videos embedded).',
+        'Keep this page open on a phone or second screen. The middle column is what to say; the right column is backup for questions.']),
+    ('Keys in slides.html', [
+        '<b>→ / Space / Page Down</b> next, <b>← / Page Up</b> back. A presentation clicker works.',
+        '<b>F</b> fullscreen. <b>P</b> presenter view (notes and timer). <b>O</b> overview of all slides; click one to jump.',
+        'Type a slide number in the address bar as <code>slides.html#21</code> to jump straight there.',
+        'Inside an embedded demo, click into it to use it; click outside it (on the slide edge) before pressing the arrow keys again.']),
+    ('Timing', [
+        '19:45 with 15 seconds spare. Times are not on the slides; they are in each row below and in the presenter notes.',
+        'Checkpoints: replay demo (slide 9) at 3:35, chat demo (slide 19) at 10:15, zoom-out (slide 28) at 15:00, takeaways (slide 36) at 19:00.',
+        'Running long: cut the four-rungs slide or the up-front cost slide (30 seconds each), shorten stop 7 to the accounts graphic.']),
+    ('Demos', [
+        '<b>OPEN</b> = click into it live. <b>PLAY</b> = it runs by itself while you talk. <b>POINT</b> = point and move on. The full list is in the table below; each row also shows it.',
+        'The three animations (slides 11, 12, 29) play by themselves in slides.html and in PowerPoint. In the Google Slides copy, click the red <b>Play animation</b> button on the slide.']),
+    ('Questions', [
+        'After slide 37, press <b>→</b> three times to reach the first Q&amp;A backup slide (40 to 45), or jump with <code>slides.html#40</code>. The right column below tells you which backup slide answers which question.']),
+]
+
 
 CLOCK = re.compile(r'<div class="clock">([0-9:]+) · ([^<]+)</div>')
 
@@ -201,6 +269,12 @@ def deck_times():
     return out
 
 
+def bgcol(n):
+    items = BACKGROUND.get(n, [])
+    body = ''.join(f'<h4>{escape(a)}</h4><p>{escape(b)}</p>' for a, b in items) or '<p style="color:#6a6e73">Nothing extra needed here.</p>'
+    return f'<div class="bg"><div class="lab">Background</div>{body}</div>'
+
+
 def page():
     css = """:root{--ink:#151515;--muted:#4d4d4d;--soft:#f2f2f2;--line:#d2d2d2;--red:#ee0000;--blue:#0066cc}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
@@ -208,8 +282,14 @@ h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;margin:0 0 .4e
 a{color:var(--blue)}.mast{background:#151515;color:#fff;border-bottom:4px solid var(--red);padding:20px 5vw}
 .mast h1{font-size:clamp(26px,3.4vw,40px)}.mast p{color:#c7c7c7;margin:.2em 0 0}.mast a{color:#92c5f9}
 main{max-width:1240px;margin:0 auto;padding:24px 5vw 60px}h2.stop{margin:40px 0 12px;padding-bottom:6px;border-bottom:4px solid var(--red);font-size:28px}
-.entry{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
-@media(max-width:820px){.entry{grid-template-columns:1fr}}
+.entry{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.bg{background:#f5f9fd;border-left:4px solid var(--blue);padding:4px 14px 10px;font-size:14.5px}.bg .lab{color:var(--blue)}.bg h4{font:700 14px "Red Hat Display",sans-serif;margin:10px 0 2px}.bg p{margin:0}
+.colhead{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1.15fr) minmax(0,1fr);gap:24px;position:sticky;top:0;background:#fff;z-index:2;padding:8px 0;border-bottom:2px solid var(--ink);font:700 13px "Red Hat Text",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:8px 0 18px}.dir div{border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px;padding:10px 14px}.dir h3{font-size:17px}.dir ul{margin:0;padding-left:18px}.dir li{margin:4px 0}
+.views{position:fixed;right:14px;bottom:14px;z-index:5;background:#151515;border-radius:6px;padding:6px;display:flex;gap:4px}.views button{font:700 13px "Red Hat Text",sans-serif;background:#333;color:#fff;border:0;border-radius:4px;padding:6px 10px;cursor:pointer}.views button.on{background:var(--red)}
+body.nobg .bg,body.nobg .colhead span:nth-child(3){display:none}body.nobg .entry,body.nobg .colhead{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+body.script .thumbs,body.script .bg,body.script .colhead,body.script .hl,body.script .demo,body.script .bridge,body.script .light,body.script .lab{display:none}body.script .entry{grid-template-columns:1fr;padding:8px 0}body.script .say{font-size:19px}
+@media(max-width:980px){.entry,.colhead{grid-template-columns:1fr}.colhead{display:none}}
 .thumbs{display:grid;gap:8px}.thumbs img{width:100%;border:1px solid var(--line);border-radius:3px;display:block}
 .meta{font:700 13px "Red Hat Mono",monospace;color:var(--muted);margin-bottom:4px}.kind{display:inline-block;font:700 12px "Red Hat Text",sans-serif;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:8px;color:var(--muted)}
 .kind.live{border-color:#3d7317;color:#3d7317}.kind.sim{border-color:#c46100;color:#c46100}
@@ -221,17 +301,19 @@ h3{font-size:21px}.lab{font:700 12px "Red Hat Text",sans-serif;letter-spacing:.0
 .demo{border:2px solid var(--ink);border-radius:4px;padding:8px 12px;margin-top:8px}.demo b.c{font:700 13px "Red Hat Mono",monospace;padding:1px 8px;border-radius:3px;color:#fff;background:#3d7317;margin-right:6px}.demo b.c.POINT{background:#6a6e73}.demo b.c.PLAY{background:#c46100}
 ol.tk li{margin:4px 0}
 table{border-collapse:collapse;width:100%;margin-top:10px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#151515;color:#fff}
-@media print{.mast{background:#fff;color:#151515}.entry{break-inside:avoid}}"""
+@media print{.mast{background:#fff;color:#151515}.entry{break-inside:avoid}.views{display:none}}"""
     h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
          '<title>Will it rain tomorrow? Forecasting the Storm: talk track</title><link rel="stylesheet" href="../../demo/fonts/fonts.css">', f'<style>{css}</style></head><body>',
          '<header class="mast"><h1>Will it rain tomorrow? Forecasting the Storm: talk track</h1>',
-         '<p>The 20-minute talk, slide by slide: the thesis, the highlights to lean on, whether to open each demo or just point at it, what to say, and one optional joke per slide. 19:45 with 15 seconds spare; times are not shown on the slides, only here and in the presenter notes. '
+         '<p>Everything for the 20-minute talk on one page: presenter directions, the thesis, what to say on each slide, and a background column with the deeper detail (two kinds of AI, physics vs learned models, graph networks, training) and which Q&amp;A slide answers which question. 19:45 with 15 seconds spare; times are not shown on the slides, only here and in the presenter notes. '
          '<a href="slides.html">Slides</a> · <a href="right-tool-20.pptx">PowerPoint</a> · <a href="chat.html">Ask the season</a> · <a href="../../script.html">Script and page index</a></p></header><main>',
          f'<div class="thesis"><b>Thesis.</b> {escape(THESIS)}</div>',
+         '<h2>Presenter directions</h2><div class="dir">' + ''.join(f'<div><h3>{escape(t)}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul></div>' for t, items in DIRECTIONS) + '</div>',
          '<h2>The five takeaways</h2><ol class="tk">' + ''.join(f'<li><b>{escape(a)}</b> {escape(b)}</li>' for a, b in TAKEAWAYS) + '</ol>',
          '<h2>Highlights: lean on these slides</h2><table><tr><th>Slide</th><th>Why</th></tr>' + ''.join(f'<tr><td><a href="slides.html#{n}">{n}</a></td><td>{escape(w)}</td></tr>' for n, w in sorted(HIGHLIGHT.items())) + '</table>',
          '<h2>Demos: open it, let it play, or just point</h2><p><b>OPEN</b> = click into it live. <b>PLAY</b> = it runs inside the slide while you talk. <b>POINT</b> = point at it and move on.</p><table><tr><th>Slide</th><th>Call</th><th>Why</th></tr>' + ''.join(f'<tr><td><a href="slides.html#{n}">{n}</a></td><td><b>{c}</b></td><td>{escape(w)}</td></tr>' for n, (c, w) in sorted(DEMO.items())) + '</table>',
-         '<h2>Slide by slide</h2><p><b>Say</b> is written to be spoken. <b>Bridge</b> ties the slide to the ones around it. <b>Light touch</b> is one optional joke: use it if the room is warm, skip it if you are behind. Click a slide picture to open that slide.</p>']
+         '<h2>Slide by slide</h2><p><b>Say</b> is written to be spoken. <b>Bridge</b> ties the slide to the ones around it. <b>Light touch</b> is one optional joke: use it if the room is warm, skip it if you are behind. <b>Background</b> is for you and for questions, not to read out. Click a slide picture to open that slide. The buttons at the bottom right switch between all three columns, no background, and a plain script to read straight through.</p>',
+         '<div class="colhead"><span>Slide</span><span>Say it</span><span>Background and Q&amp;A</span></div>']
     for stop, slides, title, start, length, kind, say, bridge, light in S:
         if stop:
             h.append(f'<h2 class="stop">{escape(stop)}</h2>')
@@ -243,21 +325,23 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{padding:8px 10px
         h.append(f'<section class="entry"><div class="thumbs">{th}</div><div><div class="meta">{start} · {escape(length)}<span class="kind {k}">{escape(kind)}</span>{star}</div><h3>{escape(title)}</h3>{extra}'
                  f'<div class="lab">Say</div><div class="say">{escape(say)}</div>'
                  + (f'<div class="lab">Bridge</div><div class="bridge">{escape(bridge)}</div>' if bridge else '')
-                 + (f'<div class="lab">Light touch</div><div class="light">{escape(light)}</div>' if light else '') + '</div></section>')
+                 + (f'<div class="lab">Light touch</div><div class="light">{escape(light)}</div>' if light else '') + '</div>' + bgcol(n0) + '</section>')
     h.append('<h2 class="stop">Q&amp;A backup (after the appendix lead, not timed)</h2>')
     for slides, q, say, light in QA:
         th = ''.join(f'<a href="slides.html#{n}"><img src="img/slides/s{n:02d}.jpg" alt="Slide {n}" loading="lazy"></a>' for n in slides)
         h.append(f'<section class="entry"><div class="thumbs">{th}</div><div><div class="meta">Slide {slides[0]} · if asked</div><h3>{escape(q)}</h3>'
-                 f'<div class="lab">Say</div><div class="say">{escape(say)}</div><div class="lab">Light touch</div><div class="light">{escape(light)}</div></div></section>')
+                 f'<div class="lab">Say</div><div class="say">{escape(say)}</div><div class="lab">Light touch</div><div class="light">{escape(light)}</div></div>' + bgcol(slides[0]) + '</section>')
     h.append('<h2 class="stop">If something breaks</h2><table><tr><th>What happened</th><th>What to do and say</th></tr>'
              + ''.join(f'<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>' for a, b in BREAKS) + '</table>')
-    h.append('<p style="color:#6a6e73;font-size:13px;margin-top:30px">Numbers: weather-ai demo/data/season.js (2026 eastern Pacific, verified against NHC/JTWC fixes, preliminary) and the sources on each slide. The grid-window storm is idealized. Agency use cases are discovery ideas.</p></main></body></html>')
+    h.append('<p style="color:#6a6e73;font-size:13px;margin-top:30px">Numbers: weather-ai demo/data/season.js (2026 eastern Pacific, verified against NHC/JTWC fixes, preliminary) and the sources on each slide. The grid-window storm is idealized. Agency use cases are discovery ideas. Background figures: GraphCast (Lam et al., Science 2023), AIFS (ECMWF documentation), ERA5 (Copernicus).</p></main>'
+             '<div class="views" role="group" aria-label="View"><button data-v="" class="on">3 columns</button><button data-v="nobg">No background</button><button data-v="script">Script only</button></div>'
+             '<script>document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.body.className=b.dataset.v;document.querySelectorAll(".views button").forEach(x=>x.classList.toggle("on",x===b));});</script></body></html>')
     return '\n'.join(h)
 
 
 def md():
     out = ['# Will it rain tomorrow? Forecasting the Storm: talk track', '', 'The 20-minute talk, slide by slide. 19:45 with 15 seconds spare; times are not shown on the slides, only here and in the presenter notes. [Slides](slides.html) · [PowerPoint](right-tool-20.pptx) · [Ask the season](chat.html)', '',
-           f'> **Thesis.** {THESIS}', '', '## The five takeaways', ''] + [f'{i}. **{a}** {b}' for i, (a, b) in enumerate(TAKEAWAYS, 1)] + ['',
+           f'> **Thesis.** {THESIS}', '', '## Presenter directions', ''] + sum(([f'### {t}', ''] + ['- ' + re.sub(r'<[^>]+>', '', x).replace('&amp;', '&') for x in items] + [''] for t, items in DIRECTIONS), []) + ['## The five takeaways', ''] + [f'{i}. **{a}** {b}' for i, (a, b) in enumerate(TAKEAWAYS, 1)] + ['',
            '## Highlights: lean on these slides', '', '| Slide | Why |', '| --- | --- |'] + [f'| {n} | {w} |' for n, w in sorted(HIGHLIGHT.items())] + ['',
            '## Demos: open it, let it play, or just point', '', 'OPEN = click into it live. PLAY = it runs inside the slide while you talk. POINT = point at it and move on.', '', '| Slide | Call | Why |', '| --- | --- | --- |'] + [f'| {n} | **{c}** | {w} |' for n, (c, w) in sorted(DEMO.items())] + ['', '## Slide by slide', '']
     for stop, slides, title, start, length, kind, say, bridge, light in S:
@@ -270,13 +354,15 @@ def md():
         if n0 in DEMO:
             out += [f'**Demo: {DEMO[n0][0]}.** {DEMO[n0][1]}', '']
         out += [f'**Say:** {say}', '']
+        for a, b in BACKGROUND.get(n0, []):
+            out += [f'> **Background, {a}:** {b}', '']
         if bridge:
             out += [f'**Bridge:** {bridge}', '']
         if light:
             out += [f'**Light touch:** {light}', '']
     out += ['## Q&A backup (after the appendix lead, not timed)', '']
     for slides, q, say, light in QA:
-        out += [f'### {q} (slide {slides[0]})', '', ' '.join(f'![Slide {n}](img/slides/s{n:02d}.jpg)' for n in slides), '', f'**Say:** {say}', '', f'**Light touch:** {light}', '']
+        out += [f'### {q} (slide {slides[0]})', '', ' '.join(f'![Slide {n}](img/slides/s{n:02d}.jpg)' for n in slides), '', f'**Say:** {say}', '', f'**Light touch:** {light}', ''] + sum(([f'> **Background, {a}:** {b}', ''] for a, b in BACKGROUND.get(slides[0], [])), [])
     out += ['## If something breaks', '', '| What happened | What to do and say |', '| --- | --- |'] + [f'| {a} | {b} |' for a, b in BREAKS]
     return '\n'.join(out) + '\n'
 

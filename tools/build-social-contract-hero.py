@@ -3,7 +3,7 @@
 
     python3 tools/build-social-contract-hero.py      # writes presentation/assets/hero-social-contract.svg
 
-Wording is the presenter's (Benedittu, 11 Dec 2026); the "try instead" lines are light suggestions."""
+Wording is the presenter's (Brad Michael Scalio, 11 Dec 2026); the "try instead" lines are light suggestions."""
 from __future__ import annotations
 
 import os

@@ -56,7 +56,8 @@ for s in a.slides:
         n.shapes.add_picture(jpeg(s.part.related_part(rid).blob), 0, 0, W, H)
     for shp in s.shapes:
         if shp.shape_type == MSO_SHAPE_TYPE.MEDIA:
-            has_movie = True
+            if shp.width < W:  # full-slide animation videos are added in Google Slides from Drive instead
+                has_movie = True
             continue
         if shp.shape_type == MSO_SHAPE_TYPE.PICTURE:
             n.shapes.add_picture(jpeg(shp.image.blob), shp.left, shp.top, shp.width, shp.height)
