@@ -45,13 +45,13 @@ def frame(title, sub, body, foot):
 def route():
     stops = [
         ('1', 'Two kinds of AI', '2:30', 'Forecast models vs', 'chat assistants', 'Slides', False),
-        ('2', 'Forecast AI, live', '3:15', 'Replay Simon, then', 'the grid window', 'Live demo', True),
+        ('2', 'Forecast AI, live', '5:00', 'Replay Simon, grid', 'window, steering', 'Live demo', True),
         ('3', 'Chatbot examples', '2:00', 'Three ways a chat', 'assistant answers', 'Simulation', True),
-        ('4', 'Chatbot + data', '2:30', 'Same question, with', 'the season loaded', 'Live demo', True),
-        ('5', 'Small form factor', '2:30', 'Laptop, desk node,', 'edge box', 'Recording + live', True),
-        ('6', 'Scale = systems', '3:00', 'Right tool, right', 'time, right size', 'Slides', False),
-        ('7', 'Other territories', '2:00', 'Fed Civ, LEJ,', 'Financials, DoD', 'Discovery ideas', False),
-        ('8', 'Takeaways', '1:30', 'Five lines to', 'say tomorrow', 'Slides', False),
+        ('4', 'Chatbot + data', '3:00', 'Same question, with', 'the season loaded', 'Live demo', True),
+        ('5', 'Small form factor', '2:00', 'Laptop, desk node,', 'edge box', 'Recording + live', True),
+        ('6', 'Scale = systems', '2:45', 'Right tool, right', 'time, right size', 'Slides', False),
+        ('7', 'Other territories', '1:15', 'Fed Civ, LEJ,', 'Financials, DoD', 'Discovery ideas', False),
+        ('8', 'Takeaways', '0:45', 'Five lines to', 'say tomorrow', 'Slides', False),
     ]
     w, g, x0, y0 = 170, 15, 60, 190
     b = ''

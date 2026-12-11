@@ -187,7 +187,7 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   **Connect a model** sends the same tools to any OpenAI-compatible endpoint with tool calling:
   Ollama (`OLLAMA_ORIGINS="*" ollama serve`) or RamaLama (`ramalama serve`) on a laptop, or vLLM
   behind Models-as-a-Service on OpenShift AI. URL options: `?mode=llm`, `?tools=off`, `?q=...`.
-- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the twelve hero graphics one per
+- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the thirteen hero graphics one per
   slide): `CHROME_PATH=<chromium> marp --html --allow-local-files --pptx deck.md -o right-tool-20.pptx`.
   Marp writes each slide as a picture with the presenter notes attached, so text is not editable.
 - Embedded demos: slides 8, 14 and 17 of `slides.html` hold the season replay, the simulation
@@ -196,8 +196,18 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   the laptop session and walkthrough mp4s as real videos:
   `python3 tools/pptx-variant.py deck.md _pp-deck.md`, marp `--pptx` on `_pp-deck.md`, then
   `python3 tools/pptx-embed.py _pp-deck.md raw.pptx right-tool-20.pptx` (python-pptx).
+- Steering and cost (stop 2, slides 11 to 13): `presentation/assets/hero-steering.svg` (animated, from
+  `tools/build-steering-hero.py`) shows why every global grid sees the steering flow but not the eyewall;
+  the next slide puts each AI model beside the physics model that starts from the same analysis (season
+  72 h track error and Simon) to show the track win is not grid spacing; the third shows the training cost
+  paid up front. Slide 22 is the open-data chain from bucket to human judgement.
+- `tools/retime-deck.py deck.md` rewrites every slide clock and note time from each slide's own length.
+- `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
+  JPEG slides, notes and live buttons kept, videos replaced by links (the Google Drive connector takes
+  about 7 MB at most).
 - `talk-track.html` / `talk-track.md`: what to say on every slide, how it bridges to the next, and
-  one optional light joke, written by `tools/build-talk-track.py` (thumbnails in `img/slides/`).
+  one optional light joke, written by `tools/build-talk-track.py` (thumbnails in `img/slides/`), which also
+  writes the same text into each slide's presenter notes in `deck.md` (marked TALK TRACK).
 - `tools/build-animated-heroes.py` writes the two animated graphics (SMIL inside the SVG, so they play
   wherever the SVG is shown in a browser, with no script) and a still copy of each for PowerPoint:
   `hero-eyewall.svg`, the grid window (an idealized 134 kt vortex averaged over 28, 13, 9 and 2 km

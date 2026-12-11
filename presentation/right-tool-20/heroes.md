@@ -1,7 +1,7 @@
 ---
 marp: true
 title: Hero graphics
-description: The twelve full-slide hero graphics of the weather-ai talks, one per slide.
+description: The thirteen full-slide hero graphics of the weather-ai talks, one per slide.
 paginate: true
 size: 16:9
 style: |
@@ -69,6 +69,16 @@ hero-scale.svg · Scale picks the tool, in the sky and in the data centre.
 
 <!--
 hero-eyewall.svg · The grid window: why AI sees where, but not how strong (animated).
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-steering.svg)
+
+<!--
+hero-steering.svg · Steering is big enough for every grid; the eyewall is not (animated).
 -->
 
 ---

@@ -28,6 +28,8 @@ style: |
   section.embed { padding: 40px 40px 16px; } section.embed h2 { font-size: 26px; margin: 0 0 8px; padding-bottom: 4px; }
   section.embed iframe, section.embed video { display: block; width: 100%; height: 590px; border: 1px solid #d2d2d2; border-radius: 4px; background: #fff; }
   .pptxonly { display: none; }
+  .chain { display: flex; gap: 10px; margin: 10px 0 14px; } .chain div { flex: 1; border: 2px solid #151515; border-radius: 6px; padding: 10px 12px; font-size: 16px; line-height: 1.3; }
+  .chain b { display: block; font: 700 19px 'Red Hat Display', sans-serif; margin-bottom: 4px; } .chain div.end { background: #EE0000; border-color: #EE0000; color: #fff; } .chain div.end b { color: #fff; }
   section.demo h2 { border-color: #5e40be; }
   .clock { position: absolute; top: 14px; left: 64px; font: 700 13px "Red Hat Mono", monospace; color: #6A6E73; }
   section.lead .clock { color: #c7c7c7; }
@@ -43,7 +45,7 @@ style: |
 
 ### Two kinds of AI in weather forecasting, a demo of each, a chat assistant with the data loaded, and what it means for the systems we sell
 
-[Presenter name] · Solution Architecture · December 2026 · 20 minutes
+**Benedittu** · Solution Architecture · December 2026 · 20 minutes
 
 > Every section ends with **What it is**, **Why it matters** and **How an account SA shows the value**. Demo slides carry a red pill at the top right that opens the demo; the tags say what is **live**, **simulated** or **recorded**.
 
@@ -51,6 +53,14 @@ style: |
 
 <!--
 0:00 to 0:15. One sentence: "Today I'll show you that there are two very different things we call AI in weather, show you each one working, and then show you why picking the right one, at the right size, is the job of the people in this room."
+-->
+
+<!--
+TALK TRACK · Say: Today I'll show you two very different things we both call AI in weather. I'll show each one working. Then I'll show why picking the right one, at the right size, is the job of the people in this room.
+
+Bridge: This sets the promise: two AIs, demos and a job for SAs. The next slide is the map.
+
+Light touch: Twenty minutes, two kinds of AI, zero slides of org charts. I checked.
 -->
 
 ---
@@ -67,6 +77,12 @@ style: |
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Season replay ↗</a></div>
 
+<!--
+TALK TRACK · Say: Eight stops, and four of them are live or simulated demos, the pink ones. One question carries the whole thing: will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision?
+
+Bridge: That question comes back in stop 4, when the chat assistant politely declines to answer it.
+-->
+
 ---
 
 <!-- _class: lead -->
@@ -76,6 +92,14 @@ style: |
 ## One predicts the atmosphere. One predicts the next word.
 
 <div class="clock">0:30 · stop 1 of 8</div>
+
+<!--
+TALK TRACK · Say: Forecasting kind first. Physics models solve the equations, and that takes hours on a supercomputer. The AI forecast models, Google DeepMind's GraphCast, ECMWF's AIFS and NOAA's AIGFS, learned the six-hour jump from 40-plus years of past weather. They do the same job in minutes on one GPU. Both start from the same observations. And along the bottom: a graph neural network is not a chatbot.
+
+Bridge: This is the forecasting AI. The next slide puts it side by side with the chat kind.
+
+Light touch: Training took about a week on 64 GPUs. Running it takes minutes on one. It's the only thing in IT that gets faster after the project ends.
+-->
 
 ---
 
@@ -87,6 +111,10 @@ style: |
 
 <!--
 0:30 to 1:30. The forecast kind first. Physics models solve the equations, hours on a supercomputer. The AI forecast models (Google DeepMind's GraphCast and WeatherNext, ECMWF's AIFS, NOAA's AIGFS built on GraphCast) learned the six-hour jump from 40-plus years of past weather and recall it in minutes on one GPU. Both start from the same observations. Bottom row: a graph neural network is not a chatbot. Same idea, predict the next step, very different step.
+-->
+
+<!--
+TALK TRACK · Continues "Two ways to forecast" from slide 3.
 -->
 
 ---
@@ -111,6 +139,14 @@ style: |
 1:30 to 3:00. Walk the table on the right, top to bottom, but only read three rows aloud: predicts, scored, fails by. The forecast model gets a report card every day; the chat assistant does not. Land the one-liner: predictive gives a number, generative gives language. Then: "Let me show you each one."
 -->
 
+<!--
+TALK TRACK · Say: Read only three rows of the table: predicts, scored, fails by. "The forecast model gets a report card every day against what actually happened. The chat assistant does not. When the forecast model is wrong, you can measure it. When the chat assistant is wrong, it sounds great. Predictive gives a number. Generative gives language."
+
+Bridge: "Let me show you each one," and go to the season replay.
+
+Light touch: One of them is measurably wrong. The other is fluently wrong. I've managed both kinds of engineer.
+-->
+
 ---
 
 <!-- _class: lead -->
@@ -120,6 +156,14 @@ style: |
 ## Twelve hurricanes, five models, every forecast scored
 
 <div class="clock">3:00 · stop 2 of 8</div>
+
+<!--
+TALK TRACK · Say: Here are all twelve hurricanes of the 2026 eastern Pacific season. Five models forecast each one, and every forecast is scored against where the storm actually went. This is Simon, forecast made on 9 October. The white line is reality. At 72 hours AIFS was 34 kilometres off. The European physics model was 119 and GFS 206. Now click Peak wind. Simon hit 134 knots, and AIFS said 27. It got the place right and the strength wrong.
+
+Bridge: This is the first of the two AIs from the last slide, running. The next slide explains why it is good at where and weak on strength.
+
+Light touch: 34 kilometres after three days. My GPS has done worse in a parking garage.
+-->
 
 ---
 
@@ -148,6 +192,10 @@ style: |
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Season replay ↗</a></div>
 
+<!--
+TALK TRACK · Continues "Live: replay Hurricane Simon" from slide 6.
+-->
+
 ---
 
 <!-- _class: embed -->
@@ -163,6 +211,10 @@ style: |
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Season replay ↗</a></div>
 
 <span data-pptx-link="https://nommsweymx.github.io/weather-ai/demo/index.html" data-pptx-label="Season replay" data-pptx-img="img/demo-replay.png"></span>
+
+<!--
+TALK TRACK · Continues "Live: replay Hurricane Simon" from slide 6.
+-->
 
 ---
 
@@ -184,6 +236,12 @@ style: |
 5:00 to 5:30. Back to slides. One breath: AI won where, physics won how strong. Hold on "hybrid, not replacement". This is the first appearance of right tool, right time.
 -->
 
+<!--
+TALK TRACK · Say: Across the season the AI models won on track. AIFS averaged 89 km at 72 hours against 114 for the physics model it was built beside. On intensity they lost: 30 to 41 knots too weak at 48 hours. So it's hybrid, not replacement.
+
+Bridge: This states the pattern. The next three slides give the reasons: the grid window, steering and the learning.
+-->
+
 ---
 
 <!-- _class: hero -->
@@ -196,6 +254,102 @@ style: |
 5:30 to 6:15. Why AI sees where but not how strong. Left: an idealized hurricane with Simon's 134 kt peak; the red square is the smallest feature a grid can really resolve, about seven grid lengths. Middle: what the grid sees. It steps from the 28 km AI grid (AIFS, GraphCast, AIGFS) to GFS, IFS and the 2 km HAFS nest. At 28 km the window is wider than the whole eye and eyewall, so the peak is averaged away; at 2 km the eyewall appears. Say clearly: this is an illustration, not model output; the real season numbers are bottom right of the chart. Right tool, right time.
 -->
 
+<!--
+TALK TRACK · Say: Here's why. A model can only see features several grid boxes wide; the red square is that window. On the 28-kilometre AI grid, the window is wider than the whole eyewall, so the peak gets averaged away. Watch it step down to 2 kilometres, the hurricane model's nest, and the eyewall appears. This storm is idealized, an illustration, not model output. The real season numbers are on the right.
+
+Bridge: This is the first time scale shows up. It comes back in stop 6, where it applies to systems too.
+
+Light touch: Through a 28-kilometre box, a Category 4 eyewall looks like a stiff breeze. It's the weather version of a 240p video call.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-steering.svg)
+
+<div class="clock">6:15 · 0:30</div>
+
+<!--
+6:15 to 6:45. The other half of the scale story. A hurricane is carried by the flow around a ridge thousands of kilometres wide; watch the storm ride it. The purple box is the 28 km AI grid window, about 200 km. The ridge is some fifteen windows wide, so every global grid, AI or physics, sees the steering. The eyewall, about 30 km, fits inside one window, which is why only the 2 km nest gets the strength. So the grid cannot be why AI won the track. Illustration, typical sizes, not Simon's analysis.
+-->
+
+<!--
+TALK TRACK · Say: Now the other half of the scale story. A hurricane doesn't steer itself; it's carried by the flow around a ridge thousands of kilometres wide. Watch the storm ride it. The purple box is the AI grid's window, about 200 km. The ridge is some fifteen windows wide, so every global model, AI or physics, sees the steering. The eyewall fits inside one window, which is why only the 2 km nest gets the strength.
+
+Bridge: If every grid sees the steering, the grid cannot explain why AI won the track. The next slide tests that with the season.
+
+Light touch: The hurricane is basically a cork in a river. The AI didn't need a better microscope; it needed a better map of the river.
+-->
+
+---
+
+<!-- _class: small -->
+
+## Would a finer physics grid have won the track? The season says no
+
+| Model | Kind | Native grid | Starts from the same analysis as | 72 h track error, season (145 same cases) | Simon, 9 Oct 00Z, 72 h |
+|---|---|---|---|---|---|
+| **AIFS** | AI | ~31 km | IFS | **89 km** | **34 km** |
+| IFS | physics | ~9 km | AIFS | 114 km | 119 km |
+| **AIGFS** | AI | 0.25° (~28 km) | GFS | **121 km** | not in this cycle |
+| GFS | physics | ~13 km | AIGFS | 143 km | 206 km |
+| HAFS-A | physics | 2 km moving nest | GFS-based | not in the same-case sample | 259 km |
+
+- **Not the grid:** each AI model beat the physics model that starts from the same analysis, with a grid about three times coarser. For Simon the finest grid, HAFS-A at 2 km, had the largest track error.
+- **The learning:** the AI models learned from 40-plus years of ERA5 reanalysis how ridges and troughs evolve, trained directly to cut the error of each 6-hour step. Physics models carry small errors, such as convection, that can bend the large-scale flow over days; a finer grid does not fix that on its own.
+- **Caveats:** one season, one tracker, everything scored on 0.25° output; the AI models are still the weakest on strength.
+
+> **What it is:** a like-for-like test: same starting data, different engine. **Why it matters:** "just buy a bigger supercomputer" does not buy a better track. **How an SA shows the value:** show the twin rows, AIFS beside IFS, before anyone says "resolution".
+
+<!-- _footer: "weather-ai season.js via tools/ask.py. Grids: AIFS N320 (arXiv 2406.01465), AIGFS 0.25° (Unidata), GFS ~13 km, IFS ~9 km. Finer grid vs track: GFDL T-SHiELD (2023)." -->
+
+<div class="clock">6:45 · 0:45</div>
+
+<!--
+6:45 to 7:30. Read the two twin rows: AIFS 89 against IFS 114, AIGFS 121 against GFS 143, same starting data, coarser AI grid. Then Simon: HAFS-A, the finest grid in the room, was 259 km off at 72 hours. So the AI win on track is not grid spacing. It is what the network learned: four decades of how big weather patterns move, trained against the error itself. GFDL found that going to 3 km can even hurt the track when convection runs wild and bends the steering ridge. Say the caveats out loud: one season, our own tracker.
+-->
+
+<!--
+TALK TRACK · Say: Read the twin rows. AIFS and IFS start from the same analysis; AIFS was 89 km at 72 hours and IFS 114, with a grid three times finer. Same for AIGFS and GFS, 121 against 143. And for Simon, HAFS-A, the finest grid in the room at 2 km, was 259 km off. So the win on track is not spacing. It is what the network learned: four decades of how big patterns move, trained directly against the forecast error. Physics models can carry small errors, like convection, that bend the steering over days, and GFDL found a finer grid can even make that worse. One season, our own tracker: say that out loud.
+
+Bridge: If it is not the grid, it is the learning. The next slide shows what that learning cost, and when it was paid.
+
+Light touch: If resolution were everything, the 2 km model would have nailed it. Instead it missed by 259 km. Turns out a sharper picture of the wrong place is still the wrong place.
+-->
+
+---
+
+## Not just the grid: the cost was paid once, up front
+
+| | Physics forecast model (IFS, GFS) | AI forecast model (AIFS) |
+|---|---|---|
+| **How it learns the atmosphere** | Equations and tuning, built up by people over decades | About **one week on 64 A100 GPUs**, from 40-plus years of ERA5 reanalysis |
+| **Each 10-day forecast** | Hours on a supercomputer, on the order of 1,000 CPUs | About **2.5 minutes on one A100**, input and output included |
+| **Where it can run** | A national centre | One GPU: OpenShift AI, a desk-side node, a laptop GPU, slowly on CPU |
+| **What it still needs** | An analysis from data assimilation | **The same analysis**: the AI does not replace the observing system |
+
+- The training bill is paid once, by ECMWF and NOAA. Every forecast after that is minutes, so you can run more of them, re-run them, verify them every day and move them closer to the decision.
+- That is the bridge to the rest of the talk: once the forecast is cheap, the question is which tool, at what size, where.
+
+> **What it is:** a model whose cost is front-loaded into training. **Why it matters:** cheap inference makes AI forecasts deployable anywhere a GPU or container runs. **How an SA shows the value:** ask "how many forecasts would you run if each one took two minutes?"
+
+<!-- _footer: "AIFS: training ~1 week on 64 A100 (40 GB), 10-day forecast ~2 min 30 s on one A100 (Lang et al., arXiv 2406.01465). Physics cost: O(1000) CPUs, same paper's introduction." -->
+
+<div class="clock">7:30 · 0:30</div>
+
+<!--
+7:30 to 8:00. One line per row. Physics: knowledge built by people over decades, paid for again on every run. AI: about a week of training on 64 GPUs, then two and a half minutes per forecast on one. The bill is paid up front. And be honest on the last row: both still start from the same analysis, so the observing system and data assimilation matter as much as ever.
+-->
+
+<!--
+TALK TRACK · Say: One line per row. Physics: knowledge built by people over decades, and you pay for it again on every run, on a supercomputer. AI: about a week of training on 64 GPUs, paid once by ECMWF, then about two and a half minutes a forecast on one GPU. Be honest on the last row: both still start from the same analysis, so the observing system matters as much as ever.
+
+Bridge: Cheap forecasts change the question from 'can we afford to run it?' to 'where should it run?', which is the second half of the talk. First, the other AI.
+
+Light touch: It's like a gym membership that actually works: all the pain up front, and then it's just showing up for two and a half minutes.
+-->
+
 ---
 
 <!-- _class: lead -->
@@ -204,7 +358,15 @@ style: |
 
 ## Same question, three ways to answer it
 
-<div class="clock">6:15 · stop 3 of 8</div>
+<div class="clock">8:00 · stop 3 of 8</div>
+
+<!--
+TALK TRACK · Say: Now the other AI. Ask a chat assistant 'will it rain tomorrow?' and it can answer three ways. On its own, it continues weather-shaped text. With search, it relays someone else's forecast. With a tool, the numbers come from the tool. One study replayed 117 cases built from real weather-service alerts. With no alert feed, the assistant gave false reassurance in 37.7 percent of the alert cases. Real data fixed that; a disclaimer did not.
+
+Bridge: This sets up the simulation, which plays all three paths on Simon.
+
+Light touch: Path one is my uncle at Thanksgiving: confident, fluent, and he has never looked at a radar.
+-->
 
 ---
 
@@ -216,10 +378,14 @@ Measured: in 117 frozen cases built from NWS alerts, an assistant **with no aler
 
 <!-- _footer: "Sources: OpenAI cookbook and Anthropic tool-use docs (weather lookup examples); arXiv 2611.05290 (alerts replay)." -->
 
-<div class="clock">6:15 · 0:45</div>
+<div class="clock">8:00 · 0:45</div>
 
 <!--
-6:15 to 7:00. Path one: the model alone, a continuation of weather text. Path two: search, it relays someone else's forecast. Path three: a tool call, the number is the tool's. Read the 37.7% line slowly: the fix was wiring, not prompting.
+8:00 to 8:45. Path one: the model alone, a continuation of weather text. Path two: search, it relays someone else's forecast. Path three: a tool call, the number is the tool's. Read the 37.7% line slowly: the fix was wiring, not prompting.
+-->
+
+<!--
+TALK TRACK · Continues "Three paths, only one is a forecast" from slide 14.
 -->
 
 ---
@@ -238,13 +404,19 @@ Measured: in 117 frozen cases built from NWS alerts, an assistant **with no aler
 
 > **What it is:** a language model in front of the forecast, not instead of it. **Why it matters:** the same fluent sentence can come from a model, a web page or nothing at all. **How an SA shows the value:** ask the customer's chatbot owner "which path does yours take, and can you show me the trace?"
 
-<div class="clock">7:00 · 0:15</div>
+<div class="clock">8:45 · 0:15</div>
 
 <!--
-7:00 to 7:15. Open scene 6 (pill). Press space to play each scene; about 20 seconds each. Say plainly: the words are scripted to show the three documented paths; in scene 8 the table is real tool output. Close on "path three is the only one with numbers. Now let's load the data and make it live."
+8:45 to 9:00. Open scene 6 (pill). Press space to play each scene; about 20 seconds each. Say plainly: the words are scripted to show the three documented paths; in scene 8 the table is real tool output. Close on "path three is the only one with numbers. Now let's load the data and make it live."
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html?scene=6&autoplay=0" target="_blank" rel="noopener">Season simulation ↗</a></div>
+
+<!--
+TALK TRACK · Say: Play scenes 6, 7 and 8, about 20 seconds each. "The assistant's words are scripted to show the three documented paths. In scene 8 the table is real tool output. Only path three has numbers you could act on."
+
+Bridge: "So let's load the data and make it live."
+-->
 
 ---
 
@@ -256,11 +428,15 @@ Measured: in 117 frozen cases built from NWS alerts, an assistant **with no aler
 
 <iframe src="../two-kinds-of-ai/demo.html?scene=6&autoplay=0" loading="lazy" title="In the slide: the season simulation, scenes 6 to 8"></iframe>
 
-<div class="clock">7:15 · 1:00</div>
+<div class="clock">9:00 · 1:00</div>
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html?scene=6&autoplay=0" target="_blank" rel="noopener">Season simulation ↗</a></div>
 
 <span data-pptx-link="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html?scene=6&autoplay=0" data-pptx-label="Season simulation" data-pptx-img="img/demo-simulation.png"></span>
+
+<!--
+TALK TRACK · Continues "Simulated: three answers on Simon" from slide 16.
+-->
 
 ---
 
@@ -270,7 +446,15 @@ Measured: in 117 frozen cases built from NWS alerts, an assistant **with no aler
 
 ## Ask the season: the language does the talking, the tools supply every number
 
-<div class="clock">8:15 · stop 4 of 8</div>
+<div class="clock">10:00 · stop 4 of 8</div>
+
+<!--
+TALK TRACK · Say: "This assistant has the season loaded. In this mode there's no language model at all. It picks a tool and fills a template, so it can't invent a number. Watch the trace on the right." Ask questions 1 to 3, then question 4, Will it rain tomorrow in Puerto Vallarta?, and let it decline. If you rehearsed a model, connect it and ask question 2 again. Finally, untick Data tools and ask once more to show path one live.
+
+Bridge: The refusal is right tool, right time in miniature: the assistant knows which question isn't its job.
+
+Light touch: On the refusal: "It is the only AI I know that says 'I don't know' on the first try. I'm told that's a feature."
+-->
 
 ---
 
@@ -290,13 +474,17 @@ Click the suggested questions in this order, and keep the **Tool trace** pane in
 
 <!-- _footer: "Built-in mode: a keyword router and fixed templates, no language model, works offline. Connect a model: any OpenAI-compatible endpoint with tool calling (Ollama or RamaLama on a laptop, vLLM behind Models-as-a-Service on OpenShift AI). Rehearse your model first." -->
 
-<div class="clock">8:15 · 0:20</div>
+<div class="clock">10:00 · 0:20</div>
 
 <!--
-8:15 to 8:35. Open the pill. Say what mode it is in: "This first run has no language model at all; it routes the question to a tool and fills a template, so it can't invent a number." Ask 1, 2, 3, then 4 and pause on the refusal. If you rehearsed a model, click Connect a model, preset Ollama or RamaLama, and ask question 2 again: same tool call in the trace, the model's own sentences. Then untick data tools and ask once more to show path one live.
+10:00 to 10:20. Open the pill. Say what mode it is in: "This first run has no language model at all; it routes the question to a tool and fills a template, so it can't invent a number." Ask 1, 2, 3, then 4 and pause on the refusal. If you rehearsed a model, click Connect a model, preset Ollama or RamaLama, and ask question 2 again: same tool call in the trace, the model's own sentences. Then untick data tools and ask once more to show path one live.
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a></div>
+
+<!--
+TALK TRACK · Continues "Live: Ask the season" from slide 18.
+-->
 
 ---
 
@@ -308,11 +496,15 @@ Click the suggested questions in this order, and keep the **Tool trace** pane in
 
 <iframe src="chat.html" loading="lazy" title="In the slide: Ask the season"></iframe>
 
-<div class="clock">8:35 · 1:40</div>
+<div class="clock">10:20 · 1:40</div>
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a></div>
 
 <span data-pptx-link="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" data-pptx-label="Ask the season" data-pptx-img="img/demo-ask.png"></span>
+
+<!--
+TALK TRACK · Continues "Live: Ask the season" from slide 18.
+-->
 
 ---
 
@@ -333,10 +525,44 @@ answer   ◄── sentences written by the model, numbers copied from the resul
 
 > **What it is:** retrieval by tool call: the forecast model's output, relayed with a trace. **Why it matters:** the assistant becomes auditable; every number points at a result. **How an SA shows the value:** swap `season.js` for the customer's own data (cases, claims, tickets) and the pattern holds.
 
-<div class="clock">10:15 · 0:30</div>
+<div class="clock">12:00 · 0:30</div>
 
 <!--
-10:15 to 10:45. The diagram in one sentence: the model picks the tool and writes the words, the tool supplies the numbers. Same five tools whether the model is on this laptop or behind the MaaS gateway on OpenShift AI.
+12:00 to 12:30. The diagram in one sentence: the model picks the tool and writes the words, the tool supplies the numbers. Same five tools whether the model is on this laptop or behind the MaaS gateway on OpenShift AI.
+-->
+
+<!--
+TALK TRACK · Say: Five tools and one data file. The model picks the tool and writes the words; the tool supplies every number. Swap the season file for an account's cases, claims or tickets and the pattern holds.
+
+Bridge: The wiring is the knowledge rung. The next slide shows the whole chain from open data to a decision.
+-->
+
+---
+
+## Open data, verified the same day, in front of a person
+
+<div class="chain"><div><b>Open data</b>NOAA on AWS (public domain), ECMWF open data (CC-BY-4.0)</div><div><b>One pipeline</b>the same container on a laptop, an edge box or OpenShift</div><div><b>Verified</b>every forecast scored against observed fixes, re-run daily</div><div><b>Knowledge</b>the chat assistant reads the verified numbers through tools, with a trace</div><div class="end"><b>Judgement</b>a forecaster, an emergency manager, a point of care or sale decides</div></div>
+
+- **Democratized data:** nothing to license or negotiate, so any deployment size can connect to it, from one laptop to a cluster.
+- **Immediate verification:** the forecast is checked against what happened as soon as it happens, so trust is earned every day, not assumed.
+- **Knowledge leads judgement:** the assistant explains the verified numbers; the person makes the call.
+
+> **What it is:** an open-data chain from bucket to decision. **Why it matters:** every site works from the same verified facts. **How an SA shows the value:** ask which link in this chain the customer is missing today.
+
+<!-- _footer: "Data and licences: weather-ai README. Verification: pipeline/build_season.py against NHC/JTWC TCVitals; OpenShift CronJob reruns it daily at 06:00 UTC." -->
+
+<div class="clock">12:30 · 0:30</div>
+
+<!--
+12:30 to 13:00. Walk the five boxes left to right. Open data anyone can reach; one pipeline in one container wherever you need it; verification the same day; a chat assistant that reads only verified numbers; and a person at the end. That is how open data scales to any deployment and still ends in human judgement.
+-->
+
+<!--
+TALK TRACK · Say: Walk the five boxes left to right. Open data anyone can reach, with nothing to license. One pipeline in one container, wherever you need it. Every forecast verified against what happened, re-run daily. A chat assistant that reads only those verified numbers, with a trace. And a person at the end who makes the call. That is why it scales to any deployment and still ends in human judgement.
+
+Bridge: Next question: how small can the box get?
+
+Light touch: Open data is the only buffet where the food gets checked against reality every morning.
 -->
 
 ---
@@ -347,7 +573,15 @@ answer   ◄── sentences written by the model, numbers copied from the resul
 
 ## The same thing on a laptop, a desk-side node and an edge box
 
-<div class="clock">10:45 · stop 5 of 8</div>
+<div class="clock">13:00 · stop 5 of 8</div>
+
+<!--
+TALK TRACK · Say: Be honest about what moved. The starting state still comes from a supercomputer at ECMWF and NOAA. But a 10-day AI forecast is about 1 GB of weights and roughly two and a half minutes on one A100. Comparing a whole season fits in a laptop container. And the chat assistant you just saw can run on a small local model.
+
+Bridge: That's the claim. The next slide shows it on a laptop.
+
+Light touch: The laptop does not replace the supercomputer. It just removes the queue, and the queue was most of the forecast.
+-->
 
 ---
 
@@ -365,10 +599,14 @@ The laptop doesn't replace the supercomputer. It removes the queue between a new
 
 <!-- _footer: "Sources: ECMWF AIFS model card; Hugging Face AIFS-single-2.0-on-all-GPUs README; weather-ai README; Red Hat blog “Run containerized AI models locally with RamaLama”; Podman AI Lab product page." -->
 
-<div class="clock">10:45 · 0:45</div>
+<div class="clock">13:00 · 0:30</div>
 
 <!--
-10:45 to 11:30. One row at a time, but fast. The new row is the fourth: the chat assistant you just saw can run with a small local model, no cloud account. Data assimilation stays on the supercomputer: say that, it keeps you honest.
+13:00 to 13:30. One row at a time, but fast. The new row is the fourth: the chat assistant you just saw can run with a small local model, no cloud account. Data assimilation stays on the supercomputer: say that, it keeps you honest.
+-->
+
+<!--
+TALK TRACK · Continues "What runs where, honestly" from slide 23.
 -->
 
 ---
@@ -395,13 +633,21 @@ ramalama serve <a tool-calling model>
 
 <!-- _footer: "weather-ai README and tools/ask.py; RamaLama (github.com/containers/ramalama). Pick and rehearse a model that supports tool calling before the talk." -->
 
-<div class="clock">11:30 · 1:00</div>
+<div class="clock">13:30 · 1:00</div>
 
 <!--
-11:30 to 12:30. Let the recording loop on the right. Read the three steps. If you have the laptop on the network-free table: run step 2 live in a terminal, it prints the scorecard in a second. The point is not the commands; it is that nothing here needed a cluster or a cloud account.
+13:30 to 14:30. Let the recording loop on the right. Read the three steps. If you have the laptop on the network-free table: run step 2 live in a terminal, it prints the scorecard in a second. The point is not the commands; it is that nothing here needed a cluster or a cloud account.
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/index.html#laptop" target="_blank" rel="noopener">Laptop demo ↗</a></div>
+
+<!--
+TALK TRACK · Say: Let the recording play. "Three commands. Replay and score a storm in a container, no GPU. Run the same query tool the chat calls. Serve a small model locally with RamaLama, and point Ask the season at it. The recording is a mock: the commands are real and the output is shortened." If you have a terminal, run the scorecard query from tools/ask.py live. It takes about a second.
+
+Bridge: From one laptop to the next slide's four tiers.
+
+Light touch: This is the only hurricane model that has flown economy class.
+-->
 
 ---
 
@@ -422,10 +668,16 @@ The demos in this talk need no GPU.
 
 <!-- _footer: "Sources: Red Hat single-node OpenShift docs (minimum profile); MicroShift docs; ECMWF aifs-ens-1.0 card; OpenShift Local 2.44 docs." -->
 
-<div class="clock">12:30 · 0:45</div>
+<div class="clock">14:30 · 0:30</div>
 
 <!--
-12:30 to 13:15. Point at tier 3: two cores and two gigabytes. That is a forecast cache at a port or a clinic. Then the SA line.
+14:30 to 15:00. Point at tier 3: two cores and two gigabytes. That is a forecast cache at a port or a clinic. Then the SA line.
+-->
+
+<!--
+TALK TRACK · Say: Point at tier 3. "Two cores and two gigabytes. That's a forecast cache at a port, a clinic or a ship, and it keeps working when the link fails at landfall."
+
+Bridge: Close the first half here. Everything so far has been about the two AIs. Now zoom out.
 -->
 
 ---
@@ -436,7 +688,15 @@ The demos in this talk need no GPU.
 
 ## Right tool, right time, right size
 
-<div class="clock">13:15 · stop 6 of 8</div>
+<div class="clock">15:00 · stop 6 of 8</div>
+
+<!--
+TALK TRACK · Say: Let the animation run. "It starts on the two AIs we just saw, the forecast model and the chat assistant calling it, side by side on OpenShift AI. Pull back and that pair sits in a data centre. It's fed by open data and burst capacity in the cloud, and it pushes forecasts out to laptops, ports and ships at the edge. Underneath all of it is one platform: RHEL, OpenShift, OpenShift AI, MicroShift, Ansible and ACM."
+
+Bridge: "That was the first half. Now the systems."
+
+Light touch: Every good architecture slide eventually zooms out until it's a logo. I promise to stop before that.
+-->
 
 ---
 
@@ -444,10 +704,14 @@ The demos in this talk need no GPU.
 
 ![w:1200](../assets/hero-zoomout.svg)
 
-<div class="clock">13:15 · 1:00</div>
+<div class="clock">15:00 · 1:00</div>
 
 <!--
-13:15 to 14:15. The hinge of the talk. The animation starts on the two kinds of AI you just saw, the forecast model and the chat assistant calling it, side by side on OpenShift AI. Then it zooms out: that pair sits in a data centre, fed by open data and burst capacity in the cloud, pushing forecasts to laptops, ports and ships at the edge. One platform under both halves: RHEL, OpenShift, OpenShift AI, MicroShift, Ansible, ACM. "Everything so far was the first half. Now the systems."
+15:00 to 16:00. The hinge of the talk. The animation starts on the two kinds of AI you just saw, the forecast model and the chat assistant calling it, side by side on OpenShift AI. Then it zooms out: that pair sits in a data centre, fed by open data and burst capacity in the cloud, pushing forecasts to laptops, ports and ships at the edge. One platform under both halves: RHEL, OpenShift, OpenShift AI, MicroShift, Ansible, ACM. "Everything so far was the first half. Now the systems."
+-->
+
+<!--
+TALK TRACK · Continues "Zoom out (animated)" from slide 27.
 -->
 
 ---
@@ -458,10 +722,16 @@ The demos in this talk need no GPU.
 
 <!-- _footer: "Season figures: weather-ai season.js. Scales and tools: ECMWF Newsletter 187; NOAA HAFS (SCN 23-60); NWS tornado guidance. Full list in the Two kinds of AI companion note." -->
 
-<div class="clock">14:15 · 0:30</div>
+<div class="clock">16:00 · 0:15</div>
 
 <!--
-14:15 to 14:45. A grid only resolves what is many times wider than its spacing. Steering flow: thousands of kilometres, any global grid, AI wins. Inner core: tens of kilometres, a 2 km nest, physics wins. Tornado: hundreds of metres, radar and a forecaster. Three scales, three tools, one person deciding.
+16:00 to 16:15. A grid only resolves what is many times wider than its spacing. Steering flow: thousands of kilometres, any global grid, AI wins. Inner core: tens of kilometres, a 2 km nest, physics wins. Tornado: hundreds of metres, radar and a forecaster. Three scales, three tools, one person deciding.
+-->
+
+<!--
+TALK TRACK · Say: Three scales. The steering flow is thousands of kilometres, and any global grid sees it, so AI wins. The inner core is tens of kilometres and needs a 2 km nest, so physics wins. A tornado is hundreds of metres, so you need radar and a forecaster.
+
+Bridge: This recalls the grid window from stop 2, ready for the turn on the next slide.
 -->
 
 ---
@@ -470,10 +740,18 @@ The demos in this talk need no GPU.
 
 ![w:1200](../assets/hero-scale.svg)
 
-<div class="clock">14:45 · 1:00</div>
+<div class="clock">16:15 · 1:00</div>
 
 <!--
-14:45 to 15:45. The turn of the talk. The same rule holds for systems and solutions. One storm and one analyst: a laptop. Their storm and their sites: a desk-side node. Every cycle for many users: a cluster with OpenShift AI, the forecast model on KServe, the language model on vLLM behind Models-as-a-Service with quotas and showback. The site where the link fails: MicroShift. Read the black bar. That is right tool, right time, right size.
+16:15 to 17:15. The turn of the talk. The same rule holds for systems and solutions. One storm and one analyst: a laptop. Their storm and their sites: a desk-side node. Every cycle for many users: a cluster with OpenShift AI, the forecast model on KServe, the language model on vLLM behind Models-as-a-Service with quotas and showback. The site where the link fails: MicroShift. Read the black bar. That is right tool, right time, right size.
+-->
+
+<!--
+TALK TRACK · Say: The same rule holds for systems. One storm and one analyst need a laptop. Their storm and their sites need a desk-side node. Every cycle for many users needs a cluster with OpenShift AI, with the forecast model on KServe and the language model behind Models-as-a-Service with quotas. A site where the link fails needs MicroShift. That's right tool, right time, right size.
+
+Bridge: This is the thesis of the talk. The four rungs on the next slide say who owns what.
+
+Light touch: Nobody buys a cluster to answer one question about one storm. Well, nobody who has seen the invoice.
 -->
 
 ---
@@ -495,10 +773,16 @@ The failure mode: letting the knowledge rung invent the information rung.
 
 <!-- _footer: "Source: NWS, “AI in hurricane forecasting” (2 Nov 2026); arXiv 2608.24954 (LLMs on NWS forecast discussions)." -->
 
-<div class="clock">15:45 · 0:30</div>
+<div class="clock">17:15 · 0:30</div>
 
 <!--
-15:45 to 16:15. Four rungs. The chat assistant is a great knowledge rung and a terrible information rung. The platform's job is to keep each one in its lane and log who called what.
+17:15 to 17:45. Four rungs. The chat assistant is a great knowledge rung and a terrible information rung. The platform's job is to keep each one in its lane and log who called what.
+-->
+
+<!--
+TALK TRACK · Say: Data, information, knowledge, judgement. The chat assistant is a great knowledge rung and a terrible information rung. The forecaster still decides; asked whether AI replaces them, NHC's answer was 'a resounding no.'
+
+Bridge: If you're behind, this is the slide to cut. Next: beyond NOAA.
 -->
 
 ---
@@ -511,7 +795,15 @@ The failure mode: letting the knowledge rung invent the information rung.
 
 > These are **discovery ideas** to test with each account, not claims about what agencies do today.
 
-<div class="clock">16:15 · stop 7 of 8</div>
+<div class="clock">17:45 · stop 7 of 8</div>
+
+<!--
+TALK TRACK · Say: Beyond NOAA, these are discovery ideas, not claims about what agencies do today. Fed Civ: FEMA staging. For Trudy at 96 hours the AI was 20 km off and physics about 460, and that decides which state gets the trucks. LEJ: Bureau of Prisons evacuations and Coast Guard port conditions. Financials: IRS relief and the contact-centre surge after a declaration.
+
+Bridge: That's weather. The next slide makes it about any mission.
+
+Light touch: Four hundred and sixty kilometres is the difference between staging supplies in the right state and giving them a very scenic road trip.
+-->
 
 ---
 
@@ -519,10 +811,14 @@ The failure mode: letting the knowledge rung invent the information rung.
 
 ![w:1200](../assets/hero-accounts.svg)
 
-<div class="clock">16:15 · 1:00</div>
+<div class="clock">17:45 · 0:45</div>
 
 <!--
-16:15 to 17:15. Beyond NOAA. Fed Civ: FEMA staging, Trudy at 96 hours, AI 20 km off, physics about 460. LEJ: Bureau of Prisons evacuations, USCG port conditions. Financials: IRS relief and contact-centre surge after declarations. Each has a first bite. Say "discovery idea" out loud at least once.
+17:45 to 18:30. Beyond NOAA. Fed Civ: FEMA staging, Trudy at 96 hours, AI 20 km off, physics about 460. LEJ: Bureau of Prisons evacuations, USCG port conditions. Financials: IRS relief and contact-centre surge after declarations. Each has a first bite. Say "discovery idea" out loud at least once.
+-->
+
+<!--
+TALK TRACK · Continues "One forecast service, every account" from slide 32.
 -->
 
 ---
@@ -541,10 +837,18 @@ The failure mode: letting the knowledge rung invent the information rung.
 
 <!-- _footer: "Discovery ideas, not agency practice. Provenance and monitoring language: NOAA NAO 216-128 (AI in NOAA). Tax examples: Red Hat AI for Intelligent Tax Administration kit." -->
 
-<div class="clock">17:15 · 1:00</div>
+<div class="clock">18:30 · 0:30</div>
 
 <!--
-17:15 to 18:15. Bring it home for the non-weather accounts. Every mission has a steering current and a tornado. Two questions for the customer, and you have a discovery conversation, not a weather lecture.
+18:30 to 19:00. Bring it home for the non-weather accounts. Every mission has a steering current and a tornado. Two questions for the customer, and you have a discovery conversation, not a weather lecture.
+-->
+
+<!--
+TALK TRACK · Say: Every account has a steering current, the slow signal a model can forecast, and a tornado, the fast, rare event that needs a detector and a person on duty. Ask two questions: what's your steering current, and what's your tornado?
+
+Bridge: Those two questions lead into the takeaways.
+
+Light touch: If your customer says they have no tornadoes, ask about the last change freeze.
 -->
 
 ---
@@ -559,13 +863,21 @@ The failure mode: letting the knowledge rung invent the information rung.
 4. **It fits on a laptop.** Replay, forecast and chat run in Red Hat containers, then move unchanged to OpenShift and the edge.
 5. **Scale picks the tool and the platform.** Right tool, right time, right size, for every account with its own weather.
 
-<div class="clock">18:15 · 1:30</div>
+<div class="clock">19:00 · 0:45</div>
 
 <!--
-18:15 to 19:45. Read the five bold phrases only. Then: "Tomorrow, open the Ask the season page with a customer and ask it three questions. That is the whole demo." Leave 15 seconds for one question.
+19:00 to 19:45. Read the five bold phrases only. Then: "Tomorrow, open the Ask the season page with a customer and ask it three questions. That is the whole demo." Leave 15 seconds for one question.
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/takeaways.html" target="_blank" rel="noopener">Takeaways card ↗</a></div>
+
+<!--
+TALK TRACK · Say: Read only the five bold phrases: there are two kinds of AI; AI won where, physics won how strong; a chat assistant is only as good as the tool it calls; it fits on a laptop; scale picks the tool and the platform. Then: "Tomorrow, open Ask the season with a customer and ask it three questions. That's the whole demo."
+
+Bridge: Callback to the opening question: "So, will it rain tomorrow? Ask the forecast. Then ask the assistant to explain it."
+
+Light touch: And if anyone asks the chatbot about tomorrow, it will tell them it doesn't know. Which makes it the most honest forecaster in the building.
+-->
 
 ---
 
@@ -582,12 +894,18 @@ The failure mode: letting the knowledge rung invent the information rung.
 | 5 | OpenShift in six commands | Live or recording | <a href="https://nommsweymx.github.io/weather-ai/index.html#openshift" target="_blank">OpenShift ↗</a> |
 | 6 | Two kinds of AI: companion note, every source | Read | <a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/companion.html" target="_blank">Companion ↗</a> |
 | 7 | Accounts: bites, pod use cases, cost of doing nothing | Read | <a href="https://nommsweymx.github.io/weather-ai/landing.html#bites" target="_blank">Landing ↗</a> |
-| All | This deck as PowerPoint · the twelve hero graphics alone | Download | <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/right-tool-20.pptx">Deck .pptx ↗</a> · <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/hero-graphics.pptx">Heroes .pptx ↗</a> |
+| All | This deck as PowerPoint · the thirteen hero graphics alone | Download | <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/right-tool-20.pptx">Deck .pptx ↗</a> · <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/hero-graphics.pptx">Heroes .pptx ↗</a> |
 | Backup | Two-minute recorded walkthrough if the network fails | Recording | <a href="https://nommsweymx.github.io/weather-ai/presentation/media/ai-weather-demo-walkthrough.mp4" target="_blank">Video ↗</a> |
 
 # Questions?
 
+Benedittu · Solution Architecture
+
 <div class="clock">19:45 · 0:15 spare</div>
+
+<!--
+TALK TRACK · Say: "Every demo is linked here, and the deck is on Pages as slides and as PowerPoint." Take one question.
+-->
 
 ---
 
@@ -601,7 +919,7 @@ The failure mode: letting the knowledge rung invent the information rung.
 
 # Appendix · the hero graphics
 
-## Twelve full-slide graphics, one per slide, for reuse in any deck
+## Thirteen full-slide graphics, one per slide, for reuse in any deck
 
 > Download this deck as PowerPoint: <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/right-tool-20.pptx">right-tool-20.pptx</a> · the hero graphics alone: <a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/hero-graphics.pptx">hero-graphics.pptx</a>
 
@@ -612,7 +930,7 @@ The failure mode: letting the knowledge rung invent the information rung.
 ![w:1200](../assets/hero-route20.svg)
 
 <!--
-Hero 1 of 12 · hero-route20.svg · This talk on one page: eight stops, the clock, the demos.
+Hero 1 of 13 · hero-route20.svg · This talk on one page: eight stops, the clock, the demos.
 -->
 
 ---
@@ -622,7 +940,7 @@ Hero 1 of 12 · hero-route20.svg · This talk on one page: eight stops, the cloc
 ![w:1200](../assets/hero-two-ai.svg)
 
 <!--
-Hero 2 of 12 · hero-two-ai.svg · Two ways to forecast: physics solves the equations, AI recalls a learned jump.
+Hero 2 of 13 · hero-two-ai.svg · Two ways to forecast: physics solves the equations, AI recalls a learned jump.
 -->
 
 ---
@@ -632,7 +950,7 @@ Hero 2 of 12 · hero-two-ai.svg · Two ways to forecast: physics solves the equa
 ![w:1200](../assets/hero-scale.svg)
 
 <!--
-Hero 3 of 12 · hero-scale.svg · Scale picks the tool, in the sky and in the data centre.
+Hero 3 of 13 · hero-scale.svg · Scale picks the tool, in the sky and in the data centre.
 -->
 
 ---
@@ -642,7 +960,17 @@ Hero 3 of 12 · hero-scale.svg · Scale picks the tool, in the sky and in the da
 ![w:1200](../assets/hero-eyewall.svg)
 
 <!--
-Hero 4 of 12 · hero-eyewall.svg · The grid window: why AI sees where, but not how strong (animated).
+Hero 4 of 13 · hero-eyewall.svg · The grid window: why AI sees where, but not how strong (animated).
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-steering.svg)
+
+<!--
+Hero 5 of 13 · hero-steering.svg · Steering is big enough for every grid; the eyewall is not (animated).
 -->
 
 ---
@@ -652,7 +980,7 @@ Hero 4 of 12 · hero-eyewall.svg · The grid window: why AI sees where, but not 
 ![w:1200](../assets/hero-zoomout.svg)
 
 <!--
-Hero 5 of 12 · hero-zoomout.svg · Zoom out: one platform from the edge to the cloud (animated).
+Hero 6 of 13 · hero-zoomout.svg · Zoom out: one platform from the edge to the cloud (animated).
 -->
 
 ---
@@ -662,7 +990,7 @@ Hero 5 of 12 · hero-zoomout.svg · Zoom out: one platform from the edge to the 
 ![w:1200](../assets/hero-accounts.svg)
 
 <!--
-Hero 6 of 12 · hero-accounts.svg · One forecast service, every account that acts before landfall (discovery ideas).
+Hero 7 of 13 · hero-accounts.svg · One forecast service, every account that acts before landfall (discovery ideas).
 -->
 
 ---
@@ -672,7 +1000,7 @@ Hero 6 of 12 · hero-accounts.svg · One forecast service, every account that ac
 ![w:1200](../assets/hero-talk.svg)
 
 <!--
-Hero 7 of 12 · hero-talk.svg · The long talk, Forecasting the storm, on one page.
+Hero 8 of 13 · hero-talk.svg · The long talk, Forecasting the storm, on one page.
 -->
 
 ---
@@ -682,7 +1010,7 @@ Hero 7 of 12 · hero-talk.svg · The long talk, Forecasting the storm, on one pa
 ![w:1200](../assets/hero-value.svg)
 
 <!--
-Hero 8 of 12 · hero-value.svg · Land it: what a better track is worth.
+Hero 9 of 13 · hero-value.svg · Land it: what a better track is worth.
 -->
 
 ---
@@ -692,7 +1020,7 @@ Hero 8 of 12 · hero-value.svg · Land it: what a better track is worth.
 ![w:1200](../assets/hero-system.svg)
 
 <!--
-Hero 9 of 12 · hero-system.svg · One forecast service, from satellite to decision, with the Red Hat platform under it.
+Hero 10 of 13 · hero-system.svg · One forecast service, from satellite to decision, with the Red Hat platform under it.
 -->
 
 ---
@@ -702,7 +1030,7 @@ Hero 9 of 12 · hero-system.svg · One forecast service, from satellite to decis
 ![w:1200](../assets/hero-demo.svg)
 
 <!--
-Hero 10 of 12 · hero-demo.svg · The demo, on one page.
+Hero 11 of 13 · hero-demo.svg · The demo, on one page.
 -->
 
 ---
@@ -712,7 +1040,7 @@ Hero 10 of 12 · hero-demo.svg · The demo, on one page.
 ![w:1200](../assets/hero-bites.svg)
 
 <!--
-Hero 11 of 12 · hero-bites.svg · Bite by bite: the five-step adoption path.
+Hero 12 of 13 · hero-bites.svg · Bite by bite: the five-step adoption path.
 -->
 
 ---
@@ -722,7 +1050,7 @@ Hero 11 of 12 · hero-bites.svg · Bite by bite: the five-step adoption path.
 ![w:1200](../assets/hero-showcase.svg)
 
 <!--
-Hero 12 of 12 · hero-showcase.svg · Solution Showcase: 15 takeaways.
+Hero 13 of 13 · hero-showcase.svg · Solution Showcase: 15 takeaways.
 -->
 
 ---
