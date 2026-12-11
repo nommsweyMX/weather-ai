@@ -190,6 +190,14 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
 - `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the twelve hero graphics one per
   slide): `CHROME_PATH=<chromium> marp --html --allow-local-files --pptx deck.md -o right-tool-20.pptx`.
   Marp writes each slide as a picture with the presenter notes attached, so text is not editable.
+- Embedded demos: slides 8, 14 and 17 of `slides.html` hold the season replay, the simulation
+  (scene 6) and Ask the season in an iframe. A browser page cannot run inside PowerPoint, so the
+  .pptx build swaps each iframe for a screenshot in `img/` with a red "Open live" button, and embeds
+  the laptop session and walkthrough mp4s as real videos:
+  `python3 tools/pptx-variant.py deck.md _pp-deck.md`, marp `--pptx` on `_pp-deck.md`, then
+  `python3 tools/pptx-embed.py _pp-deck.md raw.pptx right-tool-20.pptx` (python-pptx).
+- `talk-track.html` / `talk-track.md`: what to say on every slide, how it bridges to the next, and
+  one optional light joke, written by `tools/build-talk-track.py` (thumbnails in `img/slides/`).
 - `tools/build-animated-heroes.py` writes the two animated graphics (SMIL inside the SVG, so they play
   wherever the SVG is shown in a browser, with no script) and a still copy of each for PowerPoint:
   `hero-eyewall.svg`, the grid window (an idealized 134 kt vortex averaged over 28, 13, 9 and 2 km
