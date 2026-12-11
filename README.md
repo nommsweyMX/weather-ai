@@ -199,7 +199,7 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
 - Steering and cost (stop 2, slides 11 to 13): `presentation/assets/hero-steering.svg` (animated, from
   `tools/build-steering-hero.py`) shows why every global grid sees the steering flow but not the eyewall;
   the next slide puts each AI model beside the physics model that starts from the same analysis (season
-  72 h track error and Simon) to show the track win is not grid spacing; the third shows the training cost
+  72 h track error, 48 h peak-wind bias and Simon) to show the grid buys the eyewall but not the track; the third shows the training cost
   paid up front. Slide 22 is the open-data chain from bucket to human judgement.
 - `tools/retime-deck.py deck.md` rewrites every slide clock and note time from each slide's own length.
 - `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,

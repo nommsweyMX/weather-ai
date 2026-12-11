@@ -239,7 +239,7 @@ TALK TRACK · Continues "Live: replay Hurricane Simon" from slide 6.
 <!--
 TALK TRACK · Say: Across the season the AI models won on track. AIFS averaged 89 km at 72 hours against 114 for the physics model it was built beside. On intensity they lost: 30 to 41 knots too weak at 48 hours. So it's hybrid, not replacement.
 
-Bridge: This states the pattern. The next three slides give the reasons: the grid window, steering and the learning.
+Bridge: This states the pattern. The next three slides give the reasons: the eyewall grid window, steering, and both side by side.
 -->
 
 ---
@@ -286,36 +286,36 @@ Light touch: The hurricane is basically a cork in a river. The AI didn't need a 
 
 <!-- _class: small -->
 
-## Would a finer physics grid have won the track? The season says no
+## Grid spacing wins the eyewall, not the steering: both comparisons
 
-| Model | Kind | Native grid | Starts from the same analysis as | 72 h track error, season (145 same cases) | Simon, 9 Oct 00Z, 72 h |
+| Model | Native grid | Same analysis as | STEERING: 72 h track error, season | EYEWALL: 48 h peak-wind bias, season | Simon 9 Oct 00Z + 48 h: track error · peak wind (observed 130 kt) |
 |---|---|---|---|---|---|
-| **AIFS** | AI | ~31 km | IFS | **89 km** | **34 km** |
-| IFS | physics | ~9 km | AIFS | 114 km | 119 km |
-| **AIGFS** | AI | 0.25° (~28 km) | GFS | **121 km** | not in this cycle |
-| GFS | physics | ~13 km | AIGFS | 143 km | 206 km |
-| HAFS-A | physics | 2 km moving nest | GFS-based | not in the same-case sample | 259 km |
+| **AIFS** AI | ~31 km | IFS | **89 km** | −41 kt | 48 km · 40 kt |
+| IFS physics | ~9 km | AIFS | 114 km | −21 kt | 79 km · 54 kt |
+| **AIGFS** AI | 0.25° | GFS | **121 km** | −30 kt | 73 km · 55 kt |
+| GFS physics | ~13 km | AIGFS | 143 km | −19 kt | 163 km · 80 kt |
+| HAFS-A physics | 2 km nest | GFS | not in this sample | **−5 kt** | 95 km · **110 kt** |
 
-- **Not the grid:** each AI model beat the physics model that starts from the same analysis, with a grid about three times coarser. For Simon the finest grid, HAFS-A at 2 km, had the largest track error.
-- **The learning:** the AI models learned from 40-plus years of ERA5 reanalysis how ridges and troughs evolve, trained directly to cut the error of each 6-hour step. Physics models carry small errors, such as convection, that can bend the large-scale flow over days; a finer grid does not fix that on its own.
-- **Caveats:** one season, one tracker, everything scored on 0.25° output; the AI models are still the weakest on strength.
+- **Steering is not about the grid:** each AI model beat the physics model that starts from the same analysis, on a grid about three times coarser, and the 2 km nest was not the best on track. That win is the learning: 40-plus years of ERA5 on how ridges and troughs move.
+- **The eyewall is about the grid:** strength bias shrinks as the grid shrinks, from −41 and −30 kt on the AI grids to about −20 for physics and −5 at 2 km. For Simon near its peak, HAFS-A said 110 kt and AIFS 40.
+- **Caveats:** one season, one tracker, everything scored on 0.25° output.
 
-> **What it is:** a like-for-like test: same starting data, different engine. **Why it matters:** "just buy a bigger supercomputer" does not buy a better track. **How an SA shows the value:** show the twin rows, AIFS beside IFS, before anyone says "resolution".
+> **What it is:** a like-for-like test of both questions: same starting data, different engine and grid. **Why it matters:** a bigger supercomputer buys the eyewall, not the track. **How an SA shows the value:** read the two upper-case columns side by side.
 
 <!-- _footer: "weather-ai season.js via tools/ask.py. Grids: AIFS N320 (arXiv 2406.01465), AIGFS 0.25° (Unidata), GFS ~13 km, IFS ~9 km. Finer grid vs track: GFDL T-SHiELD (2023)." -->
 
 <div class="clock">6:45 · 0:45</div>
 
 <!--
-6:45 to 7:30. Read the two twin rows: AIFS 89 against IFS 114, AIGFS 121 against GFS 143, same starting data, coarser AI grid. Then Simon: HAFS-A, the finest grid in the room, was 259 km off at 72 hours. So the AI win on track is not grid spacing. It is what the network learned: four decades of how big weather patterns move, trained against the error itself. GFDL found that going to 3 km can even hurt the track when convection runs wild and bends the steering ridge. Say the caveats out loud: one season, our own tracker.
+6:45 to 7:30. Two columns, two answers. Steering: AIFS 89 against IFS 114, AIGFS 121 against GFS 143, same starting data, coarser AI grid, so the track win is the learning, not the spacing. Eyewall: the bias shrinks with the grid, about −41 and −30 kt for AI, −20 for physics, −5 for the 2 km nest; Simon near its peak, HAFS-A 110 kt against AIFS 40 for an observed 130. GFDL found going to 3 km can even hurt the track when convection runs wild. Caveats out loud: one season, our own tracker.
 -->
 
 <!--
-TALK TRACK · Say: Read the twin rows. AIFS and IFS start from the same analysis; AIFS was 89 km at 72 hours and IFS 114, with a grid three times finer. Same for AIGFS and GFS, 121 against 143. And for Simon, HAFS-A, the finest grid in the room at 2 km, was 259 km off. So the win on track is not spacing. It is what the network learned: four decades of how big patterns move, trained directly against the forecast error. Physics models can carry small errors, like convection, that bend the steering over days, and GFDL found a finer grid can even make that worse. One season, our own tracker: say that out loud.
+TALK TRACK · Say: Two columns, two answers. Steering: AIFS and IFS start from the same analysis; AIFS was 89 km at 72 hours and IFS 114, on a grid three times coarser. AIGFS against GFS, 121 against 143. The 2 km nest wasn't the best on track either. So the track win is what the network learned: four decades of how big patterns move. Now the eyewall column: here the grid wins. The strength bias shrinks from about minus 40 knots on the AI grids to minus 20 for physics and minus 5 at 2 km. Simon near its peak: HAFS-A said 110 knots, AIFS said 40, for an observed 130. One season, our own tracker: say that out loud.
 
-Bridge: If it is not the grid, it is the learning. The next slide shows what that learning cost, and when it was paid.
+Bridge: So the grid buys the eyewall and the learning buys the steering. The next slide shows what that learning cost, and when it was paid.
 
-Light touch: If resolution were everything, the 2 km model would have nailed it. Instead it missed by 259 km. Turns out a sharper picture of the wrong place is still the wrong place.
+Light touch: A bigger supercomputer buys you a sharper eyewall. It does not buy you a better sense of direction. I've met people like that.
 -->
 
 ---
