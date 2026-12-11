@@ -225,7 +225,7 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{padding:8px 10px
     h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
          '<title>Will it rain tomorrow? Forecasting the Storm: talk track</title><link rel="stylesheet" href="../../demo/fonts/fonts.css">', f'<style>{css}</style></head><body>',
          '<header class="mast"><h1>Will it rain tomorrow? Forecasting the Storm: talk track</h1>',
-         '<p>The 20-minute talk, slide by slide: the thesis, the highlights to lean on, whether to open each demo or just point at it, what to say, and one optional joke per slide. 19:45 with 15 seconds spare. '
+         '<p>The 20-minute talk, slide by slide: the thesis, the highlights to lean on, whether to open each demo or just point at it, what to say, and one optional joke per slide. 19:45 with 15 seconds spare; times are not shown on the slides, only here and in the presenter notes. '
          '<a href="slides.html">Slides</a> · <a href="right-tool-20.pptx">PowerPoint</a> · <a href="chat.html">Ask the season</a> · <a href="../../script.html">Script and page index</a></p></header><main>',
          f'<div class="thesis"><b>Thesis.</b> {escape(THESIS)}</div>',
          '<h2>The five takeaways</h2><ol class="tk">' + ''.join(f'<li><b>{escape(a)}</b> {escape(b)}</li>' for a, b in TAKEAWAYS) + '</ol>',
@@ -256,7 +256,7 @@ table{border-collapse:collapse;width:100%;margin-top:10px}th,td{padding:8px 10px
 
 
 def md():
-    out = ['# Will it rain tomorrow? Forecasting the Storm: talk track', '', 'The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides.html) · [PowerPoint](right-tool-20.pptx) · [Ask the season](chat.html)', '',
+    out = ['# Will it rain tomorrow? Forecasting the Storm: talk track', '', 'The 20-minute talk, slide by slide. 19:45 with 15 seconds spare; times are not shown on the slides, only here and in the presenter notes. [Slides](slides.html) · [PowerPoint](right-tool-20.pptx) · [Ask the season](chat.html)', '',
            f'> **Thesis.** {THESIS}', '', '## The five takeaways', ''] + [f'{i}. **{a}** {b}' for i, (a, b) in enumerate(TAKEAWAYS, 1)] + ['',
            '## Highlights: lean on these slides', '', '| Slide | Why |', '| --- | --- |'] + [f'| {n} | {w} |' for n, w in sorted(HIGHLIGHT.items())] + ['',
            '## Demos: open it, let it play, or just point', '', 'OPEN = click into it live. PLAY = it runs inside the slide while you talk. POINT = point at it and move on.', '', '| Slide | Call | Why |', '| --- | --- | --- |'] + [f'| {n} | **{c}** | {w} |' for n, (c, w) in sorted(DEMO.items())] + ['', '## Slide by slide', '']

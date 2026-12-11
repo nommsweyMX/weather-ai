@@ -1,6 +1,6 @@
 # Will it rain tomorrow? Forecasting the Storm: talk track
 
-The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides.html) · [PowerPoint](right-tool-20.pptx) · [Ask the season](chat.html)
+The 20-minute talk, slide by slide. 19:45 with 15 seconds spare; times are not shown on the slides, only here and in the presenter notes. [Slides](slides.html) · [PowerPoint](right-tool-20.pptx) · [Ask the season](chat.html)
 
 > **Thesis.** There are two kinds of AI in weather: one predicts the atmosphere, one predicts the next word. Right tool, right time, right size means putting each on the right data, on the right box, for the right decision, with a person making the call. That is a platform job, and it is our job.
 

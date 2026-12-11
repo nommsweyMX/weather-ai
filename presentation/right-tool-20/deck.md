@@ -33,7 +33,7 @@ style: |
   .chain { display: flex; gap: 10px; margin: 10px 0 14px; } .chain div { flex: 1; border: 2px solid #151515; border-radius: 6px; padding: 10px 12px; font-size: 16px; line-height: 1.3; }
   .chain b { display: block; font: 700 19px 'Red Hat Display', sans-serif; margin-bottom: 4px; } .chain div.end { background: #EE0000; border-color: #EE0000; color: #fff; } .chain div.end b { color: #fff; }
   section.demo h2 { border-color: #5e40be; }
-  .clock { position: absolute; top: 14px; left: 64px; font: 700 13px "Red Hat Mono", monospace; color: #6A6E73; }
+  .clock { display: none; }
   section.lead .clock { color: #c7c7c7; }
   .stopbox { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); width: 250px; z-index: 4; }
   .stopbox img { width: 100%; display: block; }
@@ -1196,7 +1196,7 @@ Light touch: Same image on the laptop, the cluster and the edge. If that sounds 
 ![w:1200](../assets/hero-route20.svg)
 
 <!--
-Hero 1 of 14 · hero-route20.svg · This talk on one page: eight stops, the clock, the demos.
+Hero 1 of 14 · hero-route20.svg · This talk on one page: eight stops, their minutes, the demos.
 -->
 
 ---

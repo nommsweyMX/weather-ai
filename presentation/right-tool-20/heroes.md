@@ -38,7 +38,7 @@ style: |
 ![w:1200](../assets/hero-route20.svg)
 
 <!--
-hero-route20.svg · This talk on one page: eight stops, the clock, the demos.
+hero-route20.svg · This talk on one page: eight stops, their minutes, the demos.
 -->
 
 ---
