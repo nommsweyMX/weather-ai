@@ -1,7 +1,7 @@
 ---
 marp: true
 title: Hero graphics
-description: The fifteen full-slide hero graphics of the weather-ai talks, one per slide.
+description: The fourteen full-slide hero graphics of the weather-ai talks, one per slide.
 paginate: true
 size: 16:9
 style: |
@@ -159,16 +159,6 @@ hero-bites.svg · Bite by bite: the five-step adoption path.
 
 <!--
 hero-showcase.svg · Solution Showcase: 15 takeaways.
--->
-
----
-
-<!-- _class: hero -->
-
-![w:1200](../assets/hero-social-contract.svg)
-
-<!--
-hero-social-contract.svg · Social contract for this room: five ground rules.
 -->
 
 ---
