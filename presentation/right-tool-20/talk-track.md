@@ -60,7 +60,7 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Say:** Across the season the AI models won on track. AIFS averaged 89 km at 72 hours against 114 for the physics model it was built beside. On intensity they lost: 30 to 41 knots too weak at 48 hours. So it's hybrid, not replacement.
 
-**Bridge:** This states the pattern. The grid window shows the reason behind it.
+**Bridge:** This states the pattern. The next three slides give the reasons: the grid window, steering and the learning.
 
 ### The grid window (animated) (5:30, 0:45) · Slides
 
@@ -72,9 +72,39 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** Through a 28-kilometre box, a Category 4 eyewall looks like a stiff breeze. It's the weather version of a 240p video call.
 
-### Three paths, only one is a forecast (6:15, 0:45) · Slides
+### Steering is big enough for every grid (animated) (6:15, 0:30) · Slides
 
-![Slide 11](img/slides/s11.jpg) ![Slide 12](img/slides/s12.jpg)
+![Slide 11](img/slides/s11.jpg)
+
+**Say:** Now the other half of the scale story. A hurricane doesn't steer itself; it's carried by the flow around a ridge thousands of kilometres wide. Watch the storm ride it. The purple box is the AI grid's window, about 200 km. The ridge is some fifteen windows wide, so every global model, AI or physics, sees the steering. The eyewall fits inside one window, which is why only the 2 km nest gets the strength.
+
+**Bridge:** If every grid sees the steering, the grid cannot explain why AI won the track. The next slide tests that with the season.
+
+**Light touch:** The hurricane is basically a cork in a river. The AI didn't need a better microscope; it needed a better map of the river.
+
+### Would a finer physics grid have won the track? (6:45, 0:45) · Slides
+
+![Slide 12](img/slides/s12.jpg)
+
+**Say:** Read the twin rows. AIFS and IFS start from the same analysis; AIFS was 89 km at 72 hours and IFS 114, with a grid three times finer. Same for AIGFS and GFS, 121 against 143. And for Simon, HAFS-A, the finest grid in the room at 2 km, was 259 km off. So the win on track is not spacing. It is what the network learned: four decades of how big patterns move, trained directly against the forecast error. Physics models can carry small errors, like convection, that bend the steering over days, and GFDL found a finer grid can even make that worse. One season, our own tracker: say that out loud.
+
+**Bridge:** If it is not the grid, it is the learning. The next slide shows what that learning cost, and when it was paid.
+
+**Light touch:** If resolution were everything, the 2 km model would have nailed it. Instead it missed by 259 km. Turns out a sharper picture of the wrong place is still the wrong place.
+
+### The cost was paid once, up front (7:30, 0:30) · Slides
+
+![Slide 13](img/slides/s13.jpg)
+
+**Say:** One line per row. Physics: knowledge built by people over decades, and you pay for it again on every run, on a supercomputer. AI: about a week of training on 64 GPUs, paid once by ECMWF, then about two and a half minutes a forecast on one GPU. Be honest on the last row: both still start from the same analysis, so the observing system matters as much as ever.
+
+**Bridge:** Cheap forecasts change the question from 'can we afford to run it?' to 'where should it run?', which is the second half of the talk. First, the other AI.
+
+**Light touch:** It's like a gym membership that actually works: all the pain up front, and then it's just showing up for two and a half minutes.
+
+### Three paths, only one is a forecast (8:00, 0:45) · Slides
+
+![Slide 14](img/slides/s14.jpg) ![Slide 15](img/slides/s15.jpg)
 
 **Say:** Now the other AI. Ask a chat assistant 'will it rain tomorrow?' and it can answer three ways. On its own, it continues weather-shaped text. With search, it relays someone else's forecast. With a tool, the numbers come from the tool. One study replayed 117 cases built from real weather-service alerts. With no alert feed, the assistant gave false reassurance in 37.7 percent of the alert cases. Real data fixed that; a disclaimer did not.
 
@@ -82,17 +112,17 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** Path one is my uncle at Thanksgiving: confident, fluent, and he has never looked at a radar.
 
-### Simulated: three answers on Simon (7:00, 1:15) · Simulated, in the slide
+### Simulated: three answers on Simon (8:45, 1:15) · Simulated, in the slide
 
-![Slide 13](img/slides/s13.jpg) ![Slide 14](img/slides/s14.jpg)
+![Slide 16](img/slides/s16.jpg) ![Slide 17](img/slides/s17.jpg)
 
 **Say:** Play scenes 6, 7 and 8, about 20 seconds each. "The assistant's words are scripted to show the three documented paths. In scene 8 the table is real tool output. Only path three has numbers you could act on."
 
 **Bridge:** "So let's load the data and make it live."
 
-### Live: Ask the season (8:15, 2:00) · Live, in the slide
+### Live: Ask the season (10:00, 2:00) · Live, in the slide
 
-![Slide 15](img/slides/s15.jpg) ![Slide 16](img/slides/s16.jpg) ![Slide 17](img/slides/s17.jpg)
+![Slide 18](img/slides/s18.jpg) ![Slide 19](img/slides/s19.jpg) ![Slide 20](img/slides/s20.jpg)
 
 **Say:** "This assistant has the season loaded. In this mode there's no language model at all. It picks a tool and fills a template, so it can't invent a number. Watch the trace on the right." Ask questions 1 to 3, then question 4, Will it rain tomorrow in Puerto Vallarta?, and let it decline. If you rehearsed a model, connect it and ask question 2 again. Finally, untick Data tools and ask once more to show path one live.
 
@@ -100,19 +130,29 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** On the refusal: "It is the only AI I know that says 'I don't know' on the first try. I'm told that's a feature."
 
-### How the chat assistant is wired (10:15, 0:30) · Slides
+### How the chat assistant is wired (12:00, 0:30) · Slides
 
-![Slide 18](img/slides/s18.jpg)
+![Slide 21](img/slides/s21.jpg)
 
 **Say:** Five tools and one data file. The model picks the tool and writes the words; the tool supplies every number. Swap the season file for an account's cases, claims or tickets and the pattern holds.
 
-**Bridge:** Next question: how small can this get?
+**Bridge:** The wiring is the knowledge rung. The next slide shows the whole chain from open data to a decision.
+
+### Open data, verified the same day, in front of a person (12:30, 0:30) · Slides
+
+![Slide 22](img/slides/s22.jpg)
+
+**Say:** Walk the five boxes left to right. Open data anyone can reach, with nothing to license. One pipeline in one container, wherever you need it. Every forecast verified against what happened, re-run daily. A chat assistant that reads only those verified numbers, with a trace. And a person at the end who makes the call. That is why it scales to any deployment and still ends in human judgement.
+
+**Bridge:** Next question: how small can the box get?
+
+**Light touch:** Open data is the only buffet where the food gets checked against reality every morning.
 
 ## Stops 5 and 6: small boxes, big picture
 
-### What runs where, honestly (10:45, 0:45) · Slides
+### What runs where, honestly (13:00, 0:30) · Slides
 
-![Slide 19](img/slides/s19.jpg) ![Slide 20](img/slides/s20.jpg)
+![Slide 23](img/slides/s23.jpg) ![Slide 24](img/slides/s24.jpg)
 
 **Say:** Be honest about what moved. The starting state still comes from a supercomputer at ECMWF and NOAA. But a 10-day AI forecast is about 1 GB of weights and roughly two and a half minutes on one A100. Comparing a whole season fits in a laptop container. And the chat assistant you just saw can run on a small local model.
 
@@ -120,27 +160,27 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** The laptop does not replace the supercomputer. It just removes the queue, and the queue was most of the forecast.
 
-### On a laptop (11:30, 1:00) · Recording
+### On a laptop (13:30, 1:00) · Recording
 
-![Slide 21](img/slides/s21.jpg)
+![Slide 25](img/slides/s25.jpg)
 
-**Say:** Let the recording play. "Three commands. Replay and score a storm in a container, no GPU. Run the same query tool the chat calls. Serve a small model locally with RamaLama, and point Ask the season at it. The recording is a mock: the commands are real and the output is shortened." If you have a terminal, run python3 tools/ask.py --scorecard live. It takes about a second.
+**Say:** Let the recording play. "Three commands. Replay and score a storm in a container, no GPU. Run the same query tool the chat calls. Serve a small model locally with RamaLama, and point Ask the season at it. The recording is a mock: the commands are real and the output is shortened." If you have a terminal, run the scorecard query from tools/ask.py live. It takes about a second.
 
 **Bridge:** From one laptop to the next slide's four tiers.
 
 **Light touch:** This is the only hurricane model that has flown economy class.
 
-### Hardware in four tiers (12:30, 0:45) · Slides
+### Hardware in four tiers (14:30, 0:30) · Slides
 
-![Slide 22](img/slides/s22.jpg)
+![Slide 26](img/slides/s26.jpg)
 
 **Say:** Point at tier 3. "Two cores and two gigabytes. That's a forecast cache at a port, a clinic or a ship, and it keeps working when the link fails at landfall."
 
 **Bridge:** Close the first half here. Everything so far has been about the two AIs. Now zoom out.
 
-### Zoom out (animated) (13:15, 1:00) · Slides
+### Zoom out (animated) (15:00, 1:00) · Slides
 
-![Slide 23](img/slides/s23.jpg) ![Slide 24](img/slides/s24.jpg)
+![Slide 27](img/slides/s27.jpg) ![Slide 28](img/slides/s28.jpg)
 
 **Say:** Let the animation run. "It starts on the two AIs we just saw, the forecast model and the chat assistant calling it, side by side on OpenShift AI. Pull back and that pair sits in a data centre. It's fed by open data and burst capacity in the cloud, and it pushes forecasts out to laptops, ports and ships at the edge. Underneath all of it is one platform: RHEL, OpenShift, OpenShift AI, MicroShift, Ansible and ACM."
 
@@ -148,17 +188,17 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** Every good architecture slide eventually zooms out until it's a logo. I promise to stop before that.
 
-### In the atmosphere, scale picks the tool (14:15, 0:30) · Slides
+### In the atmosphere, scale picks the tool (16:00, 0:15) · Slides
 
-![Slide 25](img/slides/s25.jpg)
+![Slide 29](img/slides/s29.jpg)
 
 **Say:** Three scales. The steering flow is thousands of kilometres, and any global grid sees it, so AI wins. The inner core is tens of kilometres and needs a 2 km nest, so physics wins. A tornado is hundreds of metres, so you need radar and a forecaster.
 
 **Bridge:** This recalls the grid window from stop 2, ready for the turn on the next slide.
 
-### Scale picks the tool, in the sky and in the data centre (14:45, 1:00) · Slides
+### Scale picks the tool, in the sky and in the data centre (16:15, 1:00) · Slides
 
-![Slide 26](img/slides/s26.jpg)
+![Slide 30](img/slides/s30.jpg)
 
 **Say:** The same rule holds for systems. One storm and one analyst need a laptop. Their storm and their sites need a desk-side node. Every cycle for many users needs a cluster with OpenShift AI, with the forecast model on KServe and the language model behind Models-as-a-Service with quotas. A site where the link fails needs MicroShift. That's right tool, right time, right size.
 
@@ -166,9 +206,9 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** Nobody buys a cluster to answer one question about one storm. Well, nobody who has seen the invoice.
 
-### Four rungs, one platform (15:45, 0:30) · Slides
+### Four rungs, one platform (17:15, 0:30) · Slides
 
-![Slide 27](img/slides/s27.jpg)
+![Slide 31](img/slides/s31.jpg)
 
 **Say:** Data, information, knowledge, judgement. The chat assistant is a great knowledge rung and a terrible information rung. The forecaster still decides; asked whether AI replaces them, NHC's answer was 'a resounding no.'
 
@@ -176,9 +216,9 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 ## Stops 7 and 8: other territories and takeaways
 
-### One forecast service, every account (16:15, 1:00) · Slides
+### One forecast service, every account (17:45, 0:45) · Slides
 
-![Slide 28](img/slides/s28.jpg) ![Slide 29](img/slides/s29.jpg)
+![Slide 32](img/slides/s32.jpg) ![Slide 33](img/slides/s33.jpg)
 
 **Say:** Beyond NOAA, these are discovery ideas, not claims about what agencies do today. Fed Civ: FEMA staging. For Trudy at 96 hours the AI was 20 km off and physics about 460, and that decides which state gets the trucks. LEJ: Bureau of Prisons evacuations and Coast Guard port conditions. Financials: IRS relief and the contact-centre surge after a declaration.
 
@@ -186,19 +226,19 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Light touch:** Four hundred and sixty kilometres is the difference between staging supplies in the right state and giving them a very scenic road trip.
 
-### Every mission has a steering current and a tornado (17:15, 1:00) · Slides
+### Every mission has a steering current and a tornado (18:30, 0:30) · Slides
 
-![Slide 30](img/slides/s30.jpg)
+![Slide 34](img/slides/s34.jpg)
 
-**Say:** Every account has a steering current, the slow signal a predictive model can forecast: filing-season load, claims volume, demand by place. Every account also has a tornado, the fast, rare event that needs a detector and a person on duty. Ask two questions: what's your steering current, and what's your tornado? Now you're in a discovery conversation, not a weather lecture.
+**Say:** Every account has a steering current, the slow signal a model can forecast, and a tornado, the fast, rare event that needs a detector and a person on duty. Ask two questions: what's your steering current, and what's your tornado?
 
 **Bridge:** Those two questions lead into the takeaways.
 
 **Light touch:** If your customer says they have no tornadoes, ask about the last change freeze.
 
-### Takeaways (18:15, 1:30) · Slides
+### Takeaways (19:00, 0:45) · Slides
 
-![Slide 31](img/slides/s31.jpg)
+![Slide 35](img/slides/s35.jpg)
 
 **Say:** Read only the five bold phrases: there are two kinds of AI; AI won where, physics won how strong; a chat assistant is only as good as the tool it calls; it fits on a laptop; scale picks the tool and the platform. Then: "Tomorrow, open Ask the season with a customer and ask it three questions. That's the whole demo."
 
@@ -208,7 +248,7 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 ### Leave-behind and Questions (19:45, 0:15 spare) · Slides
 
-![Slide 32](img/slides/s32.jpg)
+![Slide 36](img/slides/s36.jpg)
 
 **Say:** "Every demo is linked here, and the deck is on Pages as slides and as PowerPoint." Take one question.
 
@@ -219,4 +259,4 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 | Season replay won't load | Open the backup slide with the two-minute recorded walkthrough. "Here's one I made earlier." |
 | The live model won't answer | Switch Ask the season to Built-in (offline). "The model is thinking. The tools never needed it." |
 | No network at all | The PowerPoint has the walkthrough and laptop videos embedded, and the built-in chat runs from a downloaded copy of the repository. |
-| Running long | Cut the four-rungs slide (0:30) and shorten stop 7 to the accounts graphic. |
+| Running long | Cut the four-rungs slide (0:30) or the up-front cost slide (0:30), and shorten stop 7 to the accounts graphic. |

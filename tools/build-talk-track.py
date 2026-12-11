@@ -39,71 +39,108 @@ S = [  # (stop heading or None, slides, title, start, length, kind, say, bridge,
      '34 kilometres after three days. My GPS has done worse in a parking garage.'),
     (None, [9], 'What the forecast AI showed', '5:00', '0:30', 'Slides',
      'Across the season the AI models won on track. AIFS averaged 89 km at 72 hours against 114 for the physics model it was built beside. On intensity they lost: 30 to 41 knots too weak at 48 hours. So it\'s hybrid, not replacement.',
-     'This states the pattern. The grid window shows the reason behind it.', ''),
+     'This states the pattern. The next three slides give the reasons: the grid window, steering and the learning.', ''),
     (None, [10], 'The grid window (animated)', '5:30', '0:45', 'Slides',
      "Here's why. A model can only see features several grid boxes wide; the red square is that window. On the 28-kilometre AI grid, the window is wider than the whole eyewall, so the peak gets averaged away. Watch it step down to 2 kilometres, the hurricane model's nest, and the eyewall appears. This storm is idealized, an illustration, not model output. The real season numbers are on the right.",
      'This is the first time scale shows up. It comes back in stop 6, where it applies to systems too.',
      "Through a 28-kilometre box, a Category 4 eyewall looks like a stiff breeze. It's the weather version of a 240p video call."),
-    (None, [11, 12], 'Three paths, only one is a forecast', '6:15', '0:45', 'Slides',
+    (None, [11], 'Steering is big enough for every grid (animated)', '', '', 'Slides',
+     "Now the other half of the scale story. A hurricane doesn't steer itself; it's carried by the flow around a ridge thousands of kilometres wide. Watch the storm ride it. The purple box is the AI grid's window, about 200 km. The ridge is some fifteen windows wide, so every global model, AI or physics, sees the steering. The eyewall fits inside one window, which is why only the 2 km nest gets the strength.",
+     'If every grid sees the steering, the grid cannot explain why AI won the track. The next slide tests that with the season.',
+     "The hurricane is basically a cork in a river. The AI didn't need a better microscope; it needed a better map of the river."),
+    (None, [12], 'Would a finer physics grid have won the track?', '', '', 'Slides',
+     'Read the twin rows. AIFS and IFS start from the same analysis; AIFS was 89 km at 72 hours and IFS 114, with a grid three times finer. Same for AIGFS and GFS, 121 against 143. And for Simon, HAFS-A, the finest grid in the room at 2 km, was 259 km off. So the win on track is not spacing. It is what the network learned: four decades of how big patterns move, trained directly against the forecast error. Physics models can carry small errors, like convection, that bend the steering over days, and GFDL found a finer grid can even make that worse. One season, our own tracker: say that out loud.',
+     'If it is not the grid, it is the learning. The next slide shows what that learning cost, and when it was paid.',
+     "If resolution were everything, the 2 km model would have nailed it. Instead it missed by 259 km. Turns out a sharper picture of the wrong place is still the wrong place."),
+    (None, [13], 'The cost was paid once, up front', '', '', 'Slides',
+     'One line per row. Physics: knowledge built by people over decades, and you pay for it again on every run, on a supercomputer. AI: about a week of training on 64 GPUs, paid once by ECMWF, then about two and a half minutes a forecast on one GPU. Be honest on the last row: both still start from the same analysis, so the observing system matters as much as ever.',
+     "Cheap forecasts change the question from 'can we afford to run it?' to 'where should it run?', which is the second half of the talk. First, the other AI.",
+     "It's like a gym membership that actually works: all the pain up front, and then it's just showing up for two and a half minutes."),
+    (None, [14, 15], 'Three paths, only one is a forecast', '6:15', '0:45', 'Slides',
      "Now the other AI. Ask a chat assistant 'will it rain tomorrow?' and it can answer three ways. On its own, it continues weather-shaped text. With search, it relays someone else's forecast. With a tool, the numbers come from the tool. One study replayed 117 cases built from real weather-service alerts. With no alert feed, the assistant gave false reassurance in 37.7 percent of the alert cases. Real data fixed that; a disclaimer did not.",
      'This sets up the simulation, which plays all three paths on Simon.',
      'Path one is my uncle at Thanksgiving: confident, fluent, and he has never looked at a radar.'),
-    (None, [13, 14], 'Simulated: three answers on Simon', '7:00', '1:15', 'Simulated, in the slide',
+    (None, [16, 17], 'Simulated: three answers on Simon', '7:00', '1:15', 'Simulated, in the slide',
      'Play scenes 6, 7 and 8, about 20 seconds each. "The assistant\'s words are scripted to show the three documented paths. In scene 8 the table is real tool output. Only path three has numbers you could act on."',
      '"So let\'s load the data and make it live."', ''),
-    (None, [15, 16, 17], 'Live: Ask the season', '8:15', '2:00', 'Live, in the slide',
+    (None, [18, 19, 20], 'Live: Ask the season', '8:15', '2:00', 'Live, in the slide',
      '"This assistant has the season loaded. In this mode there\'s no language model at all. It picks a tool and fills a template, so it can\'t invent a number. Watch the trace on the right." Ask questions 1 to 3, then question 4, Will it rain tomorrow in Puerto Vallarta?, and let it decline. If you rehearsed a model, connect it and ask question 2 again. Finally, untick Data tools and ask once more to show path one live.',
      "The refusal is right tool, right time in miniature: the assistant knows which question isn't its job.",
      "On the refusal: \"It is the only AI I know that says 'I don't know' on the first try. I'm told that's a feature.\""),
-    (None, [18], 'How the chat assistant is wired', '10:15', '0:30', 'Slides',
+    (None, [21], 'How the chat assistant is wired', '10:15', '0:30', 'Slides',
      'Five tools and one data file. The model picks the tool and writes the words; the tool supplies every number. Swap the season file for an account\'s cases, claims or tickets and the pattern holds.',
-     'Next question: how small can this get?', ''),
-    ('Stops 5 and 6: small boxes, big picture', [19, 20], 'What runs where, honestly', '10:45', '0:45', 'Slides',
+     'The wiring is the knowledge rung. The next slide shows the whole chain from open data to a decision.', ''),
+    (None, [22], 'Open data, verified the same day, in front of a person', '', '', 'Slides',
+     'Walk the five boxes left to right. Open data anyone can reach, with nothing to license. One pipeline in one container, wherever you need it. Every forecast verified against what happened, re-run daily. A chat assistant that reads only those verified numbers, with a trace. And a person at the end who makes the call. That is why it scales to any deployment and still ends in human judgement.',
+     'Next question: how small can the box get?',
+     "Open data is the only buffet where the food gets checked against reality every morning."),
+    ('Stops 5 and 6: small boxes, big picture', [23, 24], 'What runs where, honestly', '10:45', '0:45', 'Slides',
      'Be honest about what moved. The starting state still comes from a supercomputer at ECMWF and NOAA. But a 10-day AI forecast is about 1 GB of weights and roughly two and a half minutes on one A100. Comparing a whole season fits in a laptop container. And the chat assistant you just saw can run on a small local model.',
      "That's the claim. The next slide shows it on a laptop.",
      'The laptop does not replace the supercomputer. It just removes the queue, and the queue was most of the forecast.'),
-    (None, [21], 'On a laptop', '11:30', '1:00', 'Recording',
-     'Let the recording play. "Three commands. Replay and score a storm in a container, no GPU. Run the same query tool the chat calls. Serve a small model locally with RamaLama, and point Ask the season at it. The recording is a mock: the commands are real and the output is shortened." If you have a terminal, run python3 tools/ask.py --scorecard live. It takes about a second.',
+    (None, [25], 'On a laptop', '11:30', '1:00', 'Recording',
+     'Let the recording play. "Three commands. Replay and score a storm in a container, no GPU. Run the same query tool the chat calls. Serve a small model locally with RamaLama, and point Ask the season at it. The recording is a mock: the commands are real and the output is shortened." If you have a terminal, run the scorecard query from tools/ask.py live. It takes about a second.',
      "From one laptop to the next slide's four tiers.",
      'This is the only hurricane model that has flown economy class.'),
-    (None, [22], 'Hardware in four tiers', '12:30', '0:45', 'Slides',
+    (None, [26], 'Hardware in four tiers', '12:30', '0:45', 'Slides',
      'Point at tier 3. "Two cores and two gigabytes. That\'s a forecast cache at a port, a clinic or a ship, and it keeps working when the link fails at landfall."',
      'Close the first half here. Everything so far has been about the two AIs. Now zoom out.', ''),
-    (None, [23, 24], 'Zoom out (animated)', '13:15', '1:00', 'Slides',
+    (None, [27, 28], 'Zoom out (animated)', '13:15', '1:00', 'Slides',
      "Let the animation run. \"It starts on the two AIs we just saw, the forecast model and the chat assistant calling it, side by side on OpenShift AI. Pull back and that pair sits in a data centre. It's fed by open data and burst capacity in the cloud, and it pushes forecasts out to laptops, ports and ships at the edge. Underneath all of it is one platform: RHEL, OpenShift, OpenShift AI, MicroShift, Ansible and ACM.\"",
      '"That was the first half. Now the systems."',
      "Every good architecture slide eventually zooms out until it's a logo. I promise to stop before that."),
-    (None, [25], 'In the atmosphere, scale picks the tool', '14:15', '0:30', 'Slides',
+    (None, [29], 'In the atmosphere, scale picks the tool', '14:15', '0:30', 'Slides',
      'Three scales. The steering flow is thousands of kilometres, and any global grid sees it, so AI wins. The inner core is tens of kilometres and needs a 2 km nest, so physics wins. A tornado is hundreds of metres, so you need radar and a forecaster.',
      'This recalls the grid window from stop 2, ready for the turn on the next slide.', ''),
-    (None, [26], 'Scale picks the tool, in the sky and in the data centre', '14:45', '1:00', 'Slides',
+    (None, [30], 'Scale picks the tool, in the sky and in the data centre', '14:45', '1:00', 'Slides',
      "The same rule holds for systems. One storm and one analyst need a laptop. Their storm and their sites need a desk-side node. Every cycle for many users needs a cluster with OpenShift AI, with the forecast model on KServe and the language model behind Models-as-a-Service with quotas. A site where the link fails needs MicroShift. That's right tool, right time, right size.",
      'This is the thesis of the talk. The four rungs on the next slide say who owns what.',
      'Nobody buys a cluster to answer one question about one storm. Well, nobody who has seen the invoice.'),
-    (None, [27], 'Four rungs, one platform', '15:45', '0:30', 'Slides',
+    (None, [31], 'Four rungs, one platform', '15:45', '0:30', 'Slides',
      "Data, information, knowledge, judgement. The chat assistant is a great knowledge rung and a terrible information rung. The forecaster still decides; asked whether AI replaces them, NHC's answer was 'a resounding no.'",
      "If you're behind, this is the slide to cut. Next: beyond NOAA.", ''),
-    ('Stops 7 and 8: other territories and takeaways', [28, 29], 'One forecast service, every account', '16:15', '1:00', 'Slides',
+    ('Stops 7 and 8: other territories and takeaways', [32, 33], 'One forecast service, every account', '16:15', '1:00', 'Slides',
      'Beyond NOAA, these are discovery ideas, not claims about what agencies do today. Fed Civ: FEMA staging. For Trudy at 96 hours the AI was 20 km off and physics about 460, and that decides which state gets the trucks. LEJ: Bureau of Prisons evacuations and Coast Guard port conditions. Financials: IRS relief and the contact-centre surge after a declaration.',
      "That's weather. The next slide makes it about any mission.",
      'Four hundred and sixty kilometres is the difference between staging supplies in the right state and giving them a very scenic road trip.'),
-    (None, [30], 'Every mission has a steering current and a tornado', '17:15', '1:00', 'Slides',
-     "Every account has a steering current, the slow signal a predictive model can forecast: filing-season load, claims volume, demand by place. Every account also has a tornado, the fast, rare event that needs a detector and a person on duty. Ask two questions: what's your steering current, and what's your tornado? Now you're in a discovery conversation, not a weather lecture.",
+    (None, [34], 'Every mission has a steering current and a tornado', '17:15', '1:00', 'Slides',
+     "Every account has a steering current, the slow signal a model can forecast, and a tornado, the fast, rare event that needs a detector and a person on duty. Ask two questions: what's your steering current, and what's your tornado?",
      'Those two questions lead into the takeaways.',
      'If your customer says they have no tornadoes, ask about the last change freeze.'),
-    (None, [31], 'Takeaways', '18:15', '1:30', 'Slides',
+    (None, [35], 'Takeaways', '18:15', '1:30', 'Slides',
      'Read only the five bold phrases: there are two kinds of AI; AI won where, physics won how strong; a chat assistant is only as good as the tool it calls; it fits on a laptop; scale picks the tool and the platform. Then: "Tomorrow, open Ask the season with a customer and ask it three questions. That\'s the whole demo."',
      'Callback to the opening question: "So, will it rain tomorrow? Ask the forecast. Then ask the assistant to explain it."',
      "And if anyone asks the chatbot about tomorrow, it will tell them it doesn't know. Which makes it the most honest forecaster in the building."),
-    (None, [32], 'Leave-behind and Questions', '19:45', '0:15 spare', 'Slides',
+    (None, [36], 'Leave-behind and Questions', '19:45', '0:15 spare', 'Slides',
      '"Every demo is linked here, and the deck is on Pages as slides and as PowerPoint." Take one question.', '', ''),
 ]
 BREAKS = [
     ("Season replay won't load", 'Open the backup slide with the two-minute recorded walkthrough. "Here\'s one I made earlier."'),
     ("The live model won't answer", 'Switch Ask the season to Built-in (offline). "The model is thinking. The tools never needed it."'),
     ('No network at all', 'The PowerPoint has the walkthrough and laptop videos embedded, and the built-in chat runs from a downloaded copy of the repository.'),
-    ('Running long', 'Cut the four-rungs slide (0:30) and shorten stop 7 to the accounts graphic.'),
+    ('Running long', 'Cut the four-rungs slide (0:30) or the up-front cost slide (0:30), and shorten stop 7 to the accounts graphic.'),
 ]
+
+
+CLOCK = re.compile(r'<div class="clock">([0-9:]+) · ([^<]+)</div>')
+
+
+def deck_times():
+    """Start and length of every entry, read from the slide clocks in deck.md."""
+    parts = open(os.path.join(DIR, 'deck.md')).read().split('\n---\n')[1:]
+    clocks = {}
+    for n, part in enumerate(parts, 1):
+        m = CLOCK.search(part)
+        if m:
+            clocks[n] = (m.group(1), m.group(2).strip())
+    out = []
+    for e in S:
+        timed = [clocks[n] for n in e[1] if n in clocks and re.match(r'\d+:\d\d( spare)?$', clocks[n][1])]
+        start = timed[0][0]
+        secs = sum(int(d.split()[0].split(':')[0]) * 60 + int(d.split()[0].split(':')[1]) for _, d in timed)
+        length = f'{secs // 60}:{secs % 60:02d}' + (' spare' if timed[-1][1].endswith('spare') else '')
+        out.append(e[:3] + (start, length) + e[5:])
+    return out
 
 
 def page():
@@ -157,7 +194,29 @@ def md():
     return '\n'.join(out) + '\n'
 
 
+NOTE = re.compile(r'\n*<!--\nTALK TRACK[\s\S]*?-->\n?')
+
+
+def notes():
+    """Put the talk track into the presenter notes of deck.md (a second note per slide, marked TALK TRACK)."""
+    path = os.path.join(DIR, 'deck.md')
+    parts = open(path).read().split('\n---\n')
+    for e in S:
+        for i, n in enumerate(e[1]):
+            part = NOTE.sub('\n', parts[n]).rstrip('\n')
+            if i == 0:
+                txt = f'Say: {e[6]}' + (f'\n\nBridge: {e[7]}' if e[7] else '') + (f'\n\nLight touch: {e[8]}' if e[8] else '')
+            else:
+                txt = f'Continues "{e[2]}" from slide {e[1][0]}.'
+            parts[n] = part + '\n\n<!--\nTALK TRACK · ' + txt.replace('--', '-') + '\n-->\n'
+    open(path, 'w').write('\n---\n'.join(parts))
+    print('wrote talk track into the notes of presentation/right-tool-20/deck.md')
+
+
 def main():
+    global S
+    S = deck_times()
+    notes()
     for name, txt in (('talk-track.html', page()), ('talk-track.md', md())):
         with open(os.path.join(DIR, name), 'w', encoding='utf-8') as f:
             f.write(txt)
