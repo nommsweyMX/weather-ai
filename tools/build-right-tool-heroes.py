@@ -44,10 +44,10 @@ def frame(title, sub, body, foot):
 
 def route():
     stops = [
-        ('1', 'Two kinds of AI', '2:30', 'Forecast models vs', 'chat assistants', 'Slides', False),
+        ('1', 'Two kinds of AI', '2:15', 'Forecast models vs', 'chat assistants', 'Slides', False),
         ('2', 'Forecast AI, live', '5:00', 'Replay Simon, grid', 'window, steering', 'Live demo', True),
         ('3', 'Chatbot examples', '2:00', 'Three ways a chat', 'assistant answers', 'Simulation', True),
-        ('4', 'Chatbot + data', '3:00', 'Same question, with', 'the season loaded', 'Live demo', True),
+        ('4', 'Chatbot + data', '2:45', 'Same question, with', 'the season loaded', 'Live demo', True),
         ('5', 'Small form factor', '2:00', 'Laptop, desk node,', 'edge box', 'Recording + live', True),
         ('6', 'Scale = systems', '2:45', 'Right tool, right', 'time, right size', 'Slides', False),
         ('7', 'Other territories', '1:15', 'Fed Civ, LEJ,', 'Financials, DoD', 'Discovery ideas', False),
@@ -55,7 +55,7 @@ def route():
     ]
     w, g, x0, y0 = 170, 15, 60, 190
     b = ''
-    clock = 0.5
+    clock = 1.0
     for i, (n, name, mins, a, c, kind, demo) in enumerate(stops):
         x = x0 + i * (w + g)
         b += rect(x, y0, w, 250, PINK if demo else '#fff', RED if demo else LINE, 2 if demo else 1.5)
@@ -82,7 +82,7 @@ def route():
     for i, (h, l1, l2) in enumerate(cols):
         x = 60 + i * 500
         b += f'<rect x="{x}" y="680" width="480" height="6" fill="{RED}"/>' + t(x, 718, h, 19, 700, font=DSP) + lines(x, 748, [l1, l2], 15, 21, fill=MUTED)
-    b += t(1540, 160, 'Pink = live or simulated demo · 0:30 open · 19:15 of content · 0:15 spare', 14, 400, MUTED, 'end')
+    b += t(1540, 160, 'Pink = live or simulated demo · 1:00 open (title, social contract, route) · 18:45 of content · 0:15 spare', 14, 400, MUTED, 'end')
     return frame('Twenty minutes: two kinds of AI, one right tool at a time',
                  'Eight stops in the order of the talk, with the clock. Four of them are on screen as demos.', b,
                  'Right tool, right time · weather-ai talk-20 · demos: season replay, season simulation, Ask the season chat, laptop session. Times are targets; if a demo runs long, cut the four-rungs slide in stop 6.')
