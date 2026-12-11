@@ -25,6 +25,9 @@ style: |
   section.lead .launch a { background: #fff; color: #151515 !important; }
   section.hero .launch { top: 4px; }
   section.small { font-size: 18px; } section.small h2 { font-size: 30px; } section.small ul { margin: 6px 0; }
+  section.embed { padding: 40px 40px 16px; } section.embed h2 { font-size: 26px; margin: 0 0 8px; padding-bottom: 4px; }
+  section.embed iframe, section.embed video { display: block; width: 100%; height: 590px; border: 1px solid #d2d2d2; border-radius: 4px; background: #fff; }
+  .pptxonly { display: none; }
   section.demo h2 { border-color: #5e40be; }
   .clock { position: absolute; top: 14px; left: 64px; font: 700 13px "Red Hat Mono", monospace; color: #6A6E73; }
   section.lead .clock { color: #c7c7c7; }
@@ -137,13 +140,29 @@ style: |
 
 <!-- _footer: "weather-ai demo/data/season.js (222 forecasts, 20 Jul to 28 Oct 2026), verified against NHC/JTWC TCVitals fixes, not yet the NHC best track: treat as preliminary. Backup: recorded walkthrough in the appendix." -->
 
-<div class="clock">3:00 · 2:00</div>
+<div class="clock">3:00 · 0:20</div>
 
 <!--
-3:00 to 5:00. Switch to the browser (pill: Season replay). Let the Simon replay play; point at the white line and the AIFS line staying with it. Say the four numbers in step 2. Click Peak wind and pause on the gap: 134 kt observed, AI around 27 to 42 kt. Then the scorecard tab for ten seconds. If the network fails, use the recorded walkthrough in the appendix.
+3:00 to 3:20. Switch to the browser (pill: Season replay). Let the Simon replay play; point at the white line and the AIFS line staying with it. Say the four numbers in step 2. Click Peak wind and pause on the gap: 134 kt observed, AI around 27 to 42 kt. Then the scorecard tab for ten seconds. If the network fails, use the recorded walkthrough in the appendix.
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Season replay ↗</a></div>
+
+---
+
+<!-- _class: embed -->
+
+## In the slide: the season replay
+
+<span class="tag">live</span> runs inside the slide · click into it to use it · the pill opens it full screen
+
+<iframe src="../../demo/index.html" loading="lazy" title="In the slide: the season replay"></iframe>
+
+<div class="clock">3:20 · 1:40</div>
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Season replay ↗</a></div>
+
+<span data-pptx-link="https://nommsweymx.github.io/weather-ai/demo/index.html" data-pptx-label="Season replay" data-pptx-img="img/demo-replay.png"></span>
 
 ---
 
@@ -219,13 +238,29 @@ Measured: in 117 frozen cases built from NWS alerts, an assistant **with no aler
 
 > **What it is:** a language model in front of the forecast, not instead of it. **Why it matters:** the same fluent sentence can come from a model, a web page or nothing at all. **How an SA shows the value:** ask the customer's chatbot owner "which path does yours take, and can you show me the trace?"
 
-<div class="clock">7:00 · 1:15</div>
+<div class="clock">7:00 · 0:15</div>
 
 <!--
-7:00 to 8:15. Open scene 6 (pill). Press space to play each scene; about 20 seconds each. Say plainly: the words are scripted to show the three documented paths; in scene 8 the table is real tool output. Close on "path three is the only one with numbers. Now let's load the data and make it live."
+7:00 to 7:15. Open scene 6 (pill). Press space to play each scene; about 20 seconds each. Say plainly: the words are scripted to show the three documented paths; in scene 8 the table is real tool output. Close on "path three is the only one with numbers. Now let's load the data and make it live."
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html?scene=6&autoplay=0" target="_blank" rel="noopener">Season simulation ↗</a></div>
+
+---
+
+<!-- _class: embed -->
+
+## In the slide: the season simulation, scenes 6 to 8
+
+<span class="tag sim">simulated</span> runs inside the slide · click into it to use it · the pill opens it full screen
+
+<iframe src="../two-kinds-of-ai/demo.html?scene=6&autoplay=0" loading="lazy" title="In the slide: the season simulation, scenes 6 to 8"></iframe>
+
+<div class="clock">7:15 · 1:00</div>
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html?scene=6&autoplay=0" target="_blank" rel="noopener">Season simulation ↗</a></div>
+
+<span data-pptx-link="https://nommsweymx.github.io/weather-ai/presentation/two-kinds-of-ai/demo.html?scene=6&autoplay=0" data-pptx-label="Season simulation" data-pptx-img="img/demo-simulation.png"></span>
 
 ---
 
@@ -255,13 +290,29 @@ Click the suggested questions in this order, and keep the **Tool trace** pane in
 
 <!-- _footer: "Built-in mode: a keyword router and fixed templates, no language model, works offline. Connect a model: any OpenAI-compatible endpoint with tool calling (Ollama or RamaLama on a laptop, vLLM behind Models-as-a-Service on OpenShift AI). Rehearse your model first." -->
 
-<div class="clock">8:15 · 2:00</div>
+<div class="clock">8:15 · 0:20</div>
 
 <!--
-8:15 to 10:15. Open the pill. Say what mode it is in: "This first run has no language model at all; it routes the question to a tool and fills a template, so it can't invent a number." Ask 1, 2, 3, then 4 and pause on the refusal. If you rehearsed a model, click Connect a model, preset Ollama or RamaLama, and ask question 2 again: same tool call in the trace, the model's own sentences. Then untick data tools and ask once more to show path one live.
+8:15 to 8:35. Open the pill. Say what mode it is in: "This first run has no language model at all; it routes the question to a tool and fills a template, so it can't invent a number." Ask 1, 2, 3, then 4 and pause on the refusal. If you rehearsed a model, click Connect a model, preset Ollama or RamaLama, and ask question 2 again: same tool call in the trace, the model's own sentences. Then untick data tools and ask once more to show path one live.
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a></div>
+
+---
+
+<!-- _class: embed -->
+
+## In the slide: Ask the season
+
+<span class="tag">live</span> runs inside the slide · click into it to use it · the pill opens it full screen
+
+<iframe src="chat.html" loading="lazy" title="In the slide: Ask the season"></iframe>
+
+<div class="clock">8:35 · 1:40</div>
+
+<div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a></div>
+
+<span data-pptx-link="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" data-pptx-label="Ask the season" data-pptx-img="img/demo-ask.png"></span>
 
 ---
 
@@ -339,6 +390,8 @@ ramalama serve <a tool-calling model>
 ```
 
 <span class="tag rec">recording</span> mock session: commands are real, output shortened; the verification numbers are the demo's own.
+
+<span data-pptx-video="../assets/laptop-session.mp4" data-pptx-poster="img/poster-laptop.png" data-pptx-box="right"></span>
 
 <!-- _footer: "weather-ai README and tools/ask.py; RamaLama (github.com/containers/ramalama). Pick and rehearse a model that supports tool calling before the talk." -->
 
@@ -677,6 +730,8 @@ Hero 12 of 12 · hero-showcase.svg · Solution Showcase: 15 takeaways.
 ## Backup: the recorded walkthrough
 
 <video src="../media/ai-weather-demo-walkthrough.mp4" controls width="820" style="display:block;margin:0 auto"></video>
+
+<span data-pptx-video="../media/ai-weather-demo-walkthrough.mp4" data-pptx-poster="img/poster-walkthrough.png" data-pptx-box="center"></span>
 
 <span class="tag rec">recording</span> two minutes, silent. Use it if the season replay will not load.
 
