@@ -18,6 +18,16 @@ DSP = "'Red Hat Display','Helvetica Neue',Arial,sans-serif"
 MONO = "'Red Hat Mono',ui-monospace,monospace"
 RED, INK, MUTED, LINE, SOFT, PINK = '#ee0000', '#151515', '#4d4d4d', '#d2d2d2', '#f2f2f2', '#fae0e0'
 AI, PHYS = '#5e40be', '#c46100'
+STOPS = [
+    ('1', 'Two kinds of AI', '2:15', 'Forecast models vs', 'chat assistants', 'Slides', False),
+    ('2', 'Forecast AI, live', '5:00', 'Replay Simon, grid', 'window, steering', 'Live demo', True),
+    ('3', 'Chatbot examples', '2:00', 'Three ways a chat', 'assistant answers', 'Simulation', True),
+    ('4', 'Chatbot + data', '2:45', 'Same question, with', 'the season loaded', 'Live demo', True),
+    ('5', 'Small form factor', '2:00', 'Laptop, desk node,', 'edge box', 'Recording + live', True),
+    ('6', 'Scale = systems', '2:45', 'Right tool, right', 'time, right size', 'Slides', False),
+    ('7', 'Other territories', '1:15', 'Fed Civ, LEJ,', 'Financials, DoD', 'Discovery ideas', False),
+    ('8', 'Takeaways', '0:45', 'Five lines to', 'say tomorrow', 'Slides', False),
+]
 
 
 def t(x, y, s, size=16, weight=400, fill=INK, anchor='start', font=TXT):
@@ -42,32 +52,41 @@ def frame(title, sub, body, foot):
             + f'<line x1="60" y1="858" x2="1540" y2="858" stroke="{LINE}"/>' + t(60, 880, foot, 13, 400, '#8a8d90') + '</svg>')
 
 
+
+def stop_box(stop, x, y0, w, clock):
+    """One stop of the route, as drawn on hero-route20.svg (also written alone as stop-N.svg)."""
+    n, name, mins, a, c, kind, demo = stop
+    b = rect(x, y0, w, 250, PINK if demo else '#fff', RED if demo else LINE, 2 if demo else 1.5)
+    b += f'<circle cx="{x + 26}" cy="{y0 + 30}" r="16" fill="{RED if demo else INK}"/>' + t(x + 26, y0 + 36, n, 17, 700, '#fff', 'middle')
+    b += t(x + w - 14, y0 + 37, mins, 18, 700, RED if demo else INK, 'end', MONO)
+    words = name.split(' ')
+    nm = [name] if len(name) <= 15 else [' '.join(words[:len(words) // 2 + (len(words) % 2)]), ' '.join(words[len(words) // 2 + (len(words) % 2):])]
+    b += lines(x + 14, y0 + 82, nm, 20, 25, weight=700, font=DSP)
+    b += lines(x + 14, y0 + 150, [a, c], 15, 20, fill=MUTED)
+    b += t(x + 14, y0 + 228, kind, 13, 700, RED if demo else MUTED)
+    mm = int(clock); ss = int(round((clock - mm) * 60))
+    b += t(x + 14, y0 + 278, f'starts {mm}:{ss:02d}', 13, 400, MUTED, font=MONO)
+    return b
+
+
+def stop_svgs():
+    """stop-1.svg ... stop-8.svg: each stop's box alone, for the breadcrumb on its section title slide."""
+    out, clock = {}, 1.0
+    for s in STOPS:
+        body = stop_box(s, 6, 6, 170, clock).replace(f'fill="{MUTED}" text-anchor="start" font-family="{MONO}">starts', 'fill="#c7c7c7" text-anchor="start" font-family="' + MONO + '">starts')
+        out[f'stop-{s[0]}.svg'] = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 296" width="182" height="296" font-family="{TXT}">'
+                                   f'<title>Stop {s[0]} of 8: {escape(s[1])}</title>{body}</svg>')
+        m, sec = s[2].split(':'); clock += int(m) + int(sec) / 60
+    return out
+
 def route():
-    stops = [
-        ('1', 'Two kinds of AI', '2:15', 'Forecast models vs', 'chat assistants', 'Slides', False),
-        ('2', 'Forecast AI, live', '5:00', 'Replay Simon, grid', 'window, steering', 'Live demo', True),
-        ('3', 'Chatbot examples', '2:00', 'Three ways a chat', 'assistant answers', 'Simulation', True),
-        ('4', 'Chatbot + data', '2:45', 'Same question, with', 'the season loaded', 'Live demo', True),
-        ('5', 'Small form factor', '2:00', 'Laptop, desk node,', 'edge box', 'Recording + live', True),
-        ('6', 'Scale = systems', '2:45', 'Right tool, right', 'time, right size', 'Slides', False),
-        ('7', 'Other territories', '1:15', 'Fed Civ, LEJ,', 'Financials, DoD', 'Discovery ideas', False),
-        ('8', 'Takeaways', '0:45', 'Five lines to', 'say tomorrow', 'Slides', False),
-    ]
+    stops = STOPS
     w, g, x0, y0 = 170, 15, 60, 190
     b = ''
     clock = 1.0
     for i, (n, name, mins, a, c, kind, demo) in enumerate(stops):
         x = x0 + i * (w + g)
-        b += rect(x, y0, w, 250, PINK if demo else '#fff', RED if demo else LINE, 2 if demo else 1.5)
-        b += f'<circle cx="{x + 26}" cy="{y0 + 30}" r="16" fill="{RED if demo else INK}"/>' + t(x + 26, y0 + 36, n, 17, 700, '#fff', 'middle')
-        b += t(x + w - 14, y0 + 37, mins, 18, 700, RED if demo else INK, 'end', MONO)
-        words = name.split(' ')
-        nm = [name] if len(name) <= 15 else [' '.join(words[:len(words) // 2 + (len(words) % 2)]), ' '.join(words[len(words) // 2 + (len(words) % 2):])]
-        b += lines(x + 14, y0 + 82, nm, 20, 25, weight=700, font=DSP)
-        b += lines(x + 14, y0 + 150, [a, c], 15, 20, fill=MUTED)
-        b += t(x + 14, y0 + 228, kind, 13, 700, RED if demo else MUTED)
-        mm = int(clock); ss = int(round((clock - mm) * 60))
-        b += t(x + 14, y0 + 278, f'starts {mm}:{ss:02d}', 13, 400, MUTED, font=MONO)
+        b += stop_box(stops[i], x, y0, w, clock)
         m, s = mins.split(':'); clock += int(m) + int(s) / 60
         if i < len(stops) - 1:
             b += f'<line x1="{x + w + 1}" y1="{y0 + 125}" x2="{x + w + g - 1}" y2="{y0 + 125}" stroke="#151515" stroke-width="2" marker-end="url(#ar)"/>'
@@ -82,7 +101,7 @@ def route():
     for i, (h, l1, l2) in enumerate(cols):
         x = 60 + i * 500
         b += f'<rect x="{x}" y="680" width="480" height="6" fill="{RED}"/>' + t(x, 718, h, 19, 700, font=DSP) + lines(x, 748, [l1, l2], 15, 21, fill=MUTED)
-    b += t(1540, 160, 'Pink = live or simulated demo · 1:00 open (title, map, route) · 18:45 of content · 0:15 spare', 14, 400, MUTED, 'end')
+    b += t(1540, 160, 'Pink = live or simulated demo · 1:00 open (title, route, map) · 18:45 of content · 0:15 spare', 14, 400, MUTED, 'end')
     return frame('Twenty minutes: two kinds of AI, one right tool at a time',
                  'Eight stops in the order of the talk, with the clock. Four of them are on screen as demos.', b,
                  'Will it rain tomorrow? Forecasting the Storm · weather-ai talk-20 · demos: season replay, season simulation, Ask the season chat, laptop session. Times are targets; if a demo runs long, cut the four-rungs slide in stop 6.')
@@ -131,7 +150,7 @@ def scale():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, svg in (('hero-route20.svg', route()), ('hero-scale.svg', scale())):
+    for name, svg in [('hero-route20.svg', route()), ('hero-scale.svg', scale())] + sorted(stop_svgs().items()):
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
             f.write(svg)
         print('wrote', os.path.join('presentation', 'assets', name))

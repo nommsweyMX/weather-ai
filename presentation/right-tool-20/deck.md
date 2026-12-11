@@ -35,6 +35,9 @@ style: |
   section.demo h2 { border-color: #5e40be; }
   .clock { position: absolute; top: 14px; left: 64px; font: 700 13px "Red Hat Mono", monospace; color: #6A6E73; }
   section.lead .clock { color: #c7c7c7; }
+  .stopbox { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); width: 250px; z-index: 4; }
+  .stopbox img { width: 100%; display: block; }
+  section.lead:has(.stopbox) { padding-right: 360px; }
   .tag { display: inline-block; font: 700 12px "Red Hat Text", sans-serif; padding: 2px 8px; border-radius: 999px; border: 1px solid #3d7317; color: #3d7317; margin-right: 6px; }
   .tag.sim { border-color: #c46100; color: #c46100; }
   .tag.rec { border-color: #6A6E73; color: #6A6E73; }
@@ -66,7 +69,7 @@ TALK TRACK · THESIS: Two kinds of AI. Right tool, right time, right size. A hum
 
 Say: Hi everyone, I'm Benedittu, and today is about two very different things we both call AI, shown working, on one real hurricane season. And yes, read the stamp: certified not made by AI. AI helped with the graphics, thanks Robert. The rest of the bad decisions are all mine.
 
-Bridge: The promise: two AIs, real demos, a job for SAs. Next, how it all connects.
+Bridge: The promise: two AIs, real demos, a job for SAs. Next, the route: eight stops and a clock.
 
 Light touch: Twenty minutes, two kinds of AI and zero org charts. I checked twice.
 -->
@@ -75,34 +78,12 @@ Light touch: Twenty minutes, two kinds of AI and zero org charts. I checked twic
 
 <!-- _class: hero -->
 
-![w:1200](../assets/hero-connect.svg)
-
-<div class="clock">0:15 · 0:30</div>
-
-<!--
-0:15 to 0:45. How it all connects. Top: the use case, the 2026 eastern Pacific season and Hurricane Simon. Middle: one scored data file, 222 forecasts from 5 models, built once. Pink: the four demos all read that same file (season replay, chatbot examples, Ask the season, small form factor). Grey band: the same platform from edge to cloud. Then other territories and takeaways.
--->
-
-<!--
-TALK TRACK · ★ HIGHLIGHT: The map. If the room only remembers one picture, make it this one.
-
-Say: Here's the whole talk on one page. Top: one use case, the 2026 eastern Pacific hurricane season and Hurricane Simon off Puerto Vallarta. Under it: one scored data file, 222 forecasts from five models, checked against where the storms actually went. Every pink box is a demo, and every demo reads that same file: the season replay, the chatbot examples, Ask the season, and the laptop. The grey band is the same platform from edge to data centre to cloud. Thesis: two kinds of AI, right tool, right time, right size, and a human makes the call.
-
-Bridge: Same stops, now with a clock on them.
-
-Light touch: If you only photograph one slide today, make it this one. Phones up, I'll wait two seconds.
--->
-
----
-
-<!-- _class: hero -->
-
 ![w:1200](../assets/hero-route20.svg)
 
-<div class="clock">0:45 · 0:15</div>
+<div class="clock">0:15 · 0:15</div>
 
 <!--
-0:45 to 1:00. The route on one page. Eight stops, four of them demos (pink). Read the black bar aloud: "Will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision?" That question carries the whole talk.
+0:15 to 0:30. The route on one page. Eight stops, four of them demos (pink). Read the black bar aloud: "Will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision?" That question carries the whole talk.
 -->
 
 <div class="launch"><a href="https://nommsweymx.github.io/weather-ai/presentation/right-tool-20/chat.html" target="_blank" rel="noopener">Ask the season ↗</a><a href="https://nommsweymx.github.io/weather-ai/demo/index.html" target="_blank" rel="noopener">Season replay ↗</a></div>
@@ -110,9 +91,31 @@ Light touch: If you only photograph one slide today, make it this one. Phones up
 <!--
 TALK TRACK · DEMO: POINT. The launch buttons are for later. Opening a tab now costs 20 seconds and the room's attention.
 
-Say: Eight stops, four demos. One question carries all of it: will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision? Hold on to that question.
+Say: Eight stops, four demos. One question carries all of it: will it rain tomorrow? Which AI answers it, with which data, on which box, for which decision? Hold on to that question. And watch for these boxes: each one comes back on its section title, so you always know where we are.
 
-Bridge: It comes back in stop 4, when the chat assistant politely refuses to answer it.
+Bridge: That question comes back in stop 4, when the chat assistant politely refuses to answer it. Next, how the stops connect.
+-->
+
+---
+
+<!-- _class: hero -->
+
+![w:1200](../assets/hero-connect.svg)
+
+<div class="clock">0:30 · 0:30</div>
+
+<!--
+0:30 to 1:00. How it all connects. Top: the use case, the 2026 eastern Pacific season and Hurricane Simon. Middle: one scored data file, 222 forecasts from 5 models, built once. Pink: the four demos all read that same file (season replay, chatbot examples, Ask the season, small form factor). Grey band: the same platform from edge to cloud. Then other territories and takeaways.
+-->
+
+<!--
+TALK TRACK · ★ HIGHLIGHT: The map. If the room only remembers one picture, make it this one.
+
+Say: Here's the whole talk on one page. Top: one use case, the 2026 eastern Pacific hurricane season and Hurricane Simon off Puerto Vallarta. Under it: one scored data file, 222 forecasts from five models, checked against where the storms actually went. Every pink box is a demo, and every demo reads that same file: the season replay, the chatbot examples, Ask the season, and the laptop. The grey band is the same platform from edge to data centre to cloud. Thesis: two kinds of AI, right tool, right time, right size, and a human makes the call.
+
+Bridge: Now, stop 1. Watch for the stop box on each section title: it is the same box as on the route.
+
+Light touch: If you only photograph one slide today, make it this one. Phones up, I'll wait two seconds.
 -->
 
 ---
@@ -122,6 +125,8 @@ Bridge: It comes back in stop 4, when the chat assistant politely refuses to ans
 # 1 · Two kinds of AI
 
 ## One predicts the atmosphere. One predicts the next word.
+
+<div class="stopbox"><img src="../assets/stop-1.svg" alt="Stop 1 of 8, as on the route slide"></div>
 
 <div class="clock">1:00 · stop 1 of 8</div>
 
@@ -188,6 +193,8 @@ Light touch: One is measurably wrong. The other is fluently wrong. I've managed 
 # 2 · Demo: the forecast AI
 
 ## Twelve hurricanes, five models, every forecast scored
+
+<div class="stopbox"><img src="../assets/stop-2.svg" alt="Stop 2 of 8, as on the route slide"></div>
 
 <div class="clock">3:15 · stop 2 of 8</div>
 
@@ -402,6 +409,8 @@ Light touch: It's a gym membership that actually works: all the pain up front, t
 
 ## Same question, three ways to answer it
 
+<div class="stopbox"><img src="../assets/stop-3.svg" alt="Stop 3 of 8, as on the route slide"></div>
+
 <div class="clock">8:15 · stop 3 of 8</div>
 
 <!--
@@ -493,6 +502,8 @@ TALK TRACK · Continues "Simulated: three answers on Simon" from slide 17.
 # 4 · Demo: the chat assistant with the data loaded
 
 ## Ask the season: the language does the talking, the tools supply every number
+
+<div class="stopbox"><img src="../assets/stop-4.svg" alt="Stop 4 of 8, as on the route slide"></div>
 
 <div class="clock">10:15 · stop 4 of 8</div>
 
@@ -625,6 +636,8 @@ Light touch: Open data: the only buffet where the food gets checked against real
 
 ## The same thing on a laptop, a desk-side node and an edge box
 
+<div class="stopbox"><img src="../assets/stop-5.svg" alt="Stop 5 of 8, as on the route slide"></div>
+
 <div class="clock">13:00 · stop 5 of 8</div>
 
 <!--
@@ -742,6 +755,8 @@ Bridge: First half done: that was the two AIs. Now zoom out to systems.
 
 ## Right tool, right time, right size
 
+<div class="stopbox"><img src="../assets/stop-6.svg" alt="Stop 6 of 8, as on the route slide"></div>
+
 <div class="clock">15:00 · stop 6 of 8</div>
 
 <!--
@@ -853,6 +868,8 @@ Bridge: Behind schedule? Cut this one. Next: beyond NOAA.
 
 > These are **discovery ideas** to test with each account, not claims about what agencies do today.
 
+<div class="stopbox"><img src="../assets/stop-7.svg" alt="Stop 7 of 8, as on the route slide"></div>
+
 <div class="clock">17:45 · stop 7 of 8</div>
 
 <!--
@@ -920,6 +937,8 @@ Light touch: If your customer says they have no tornadoes, ask about the last ch
 3. **A chat assistant is only as good as the tool it calls.** Load the data, show the trace, let it decline what it cannot know.
 4. **It fits on a laptop.** Replay, forecast and chat run in Red Hat containers, then move unchanged to OpenShift and the edge.
 5. **Scale picks the tool and the platform.** Right tool, right time, right size, for every account with its own weather.
+
+<div class="stopbox"><img src="../assets/stop-8.svg" alt="Stop 8 of 8, as on the route slide"></div>
 
 <div class="clock">19:00 · 0:45</div>
 
