@@ -187,22 +187,22 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   **Connect a model** sends the same tools to any OpenAI-compatible endpoint with tool calling:
   Ollama (`OLLAMA_ORIGINS="*" ollama serve`) or RamaLama (`ramalama serve`) on a laptop, or vLLM
   behind Models-as-a-Service on OpenShift AI. URL options: `?mode=llm`, `?tools=off`, `?q=...`.
-- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the fourteen hero graphics one per
+- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the fifteen hero graphics one per
   slide): `CHROME_PATH=<chromium> marp --html --allow-local-files --pptx deck.md -o right-tool-20.pptx`.
   Marp writes each slide as a picture with the presenter notes attached, so text is not editable.
-- Embedded demos: slides 8, 14 and 17 of `slides.html` hold the season replay, the simulation
+- Embedded demos: slides 10, 19 and 22 of `slides.html` hold the season replay, the simulation
   (scene 6) and Ask the season in an iframe. A browser page cannot run inside PowerPoint, so the
   .pptx build swaps each iframe for a screenshot in `img/` with a red "Open live" button, and embeds
   the laptop session and walkthrough mp4s as real videos:
   `python3 tools/pptx-variant.py deck.md _pp-deck.md`, marp `--pptx` on `_pp-deck.md`, then
   `python3 tools/pptx-embed.py _pp-deck.md raw.pptx right-tool-20.pptx` (python-pptx).
-- Steering and cost (stop 2, slides 11 to 13): `presentation/assets/hero-steering.svg` (animated, from
+- Steering and cost (stop 2, slides 13 to 15): `presentation/assets/hero-steering.svg` (animated, from
   `tools/build-steering-hero.py`) shows why every global grid sees the steering flow but not the eyewall;
   the next slide puts each AI model beside the physics model that starts from the same analysis (season
   72 h track error, 48 h peak-wind bias and Simon) to show the grid buys the eyewall but not the track; the third shows the training cost
-  paid up front. Slide 22 is the open-data chain from bucket to human judgement.
-- Q&A backup (slides 39 to 43, after the appendix lead, not timed): finer AI grids, ERA5, how the
-  models are trained, the 6-hour step. Sources in each footer; notes and talk track included.
+  paid up front. Slide 24 is the open-data chain from bucket to human judgement.
+- Q&A backup (slides 41 to 46, after the appendix lead, not timed): finer AI grids, ERA5, how the
+  models are trained, the 6-hour step, how the demos were made and where they are hosted (with links to this repository). Sources in each footer; notes and talk track included.
 - `tools/retime-deck.py deck.md` rewrites every slide clock and note time from each slide's own length.
 - `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
   JPEG slides, notes and live buttons kept, videos replaced by links (the Google Drive connector takes
