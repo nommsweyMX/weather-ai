@@ -32,11 +32,13 @@ for i, part in enumerate(parts):
     v = re.search(r'data-pptx-video="([^"]+)" data-pptx-poster="([^"]+)" data-pptx-box="(\w+)"', part)
     if v:
         mp4, poster, box = (os.path.join(base, v.group(1)), os.path.join(base, v.group(2)), v.group(3))
-        if box == 'right':
+        if box == 'full':
+            x, y, w = 0, 0, W
+        elif box == 'right':
             x, y, w = W // 2, int(H * 0.12), W // 2 - int(W * 0.01)
         else:
             w = int(W * 0.64); x, y = (W - w) // 2, int(H * 0.17)
-        h = int(w * 9 / 16)
+        h = H if box == 'full' else int(w * 9 / 16)
         slide.shapes.add_movie(mp4, x, y, w, h, poster_frame_image=poster, mime_type='video/mp4'); n_vid += 1
 prs.save(pptx_out)
 print('links', n_links, 'videos', n_vid)
