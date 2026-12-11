@@ -29,7 +29,12 @@ nav.tabs{position:sticky;top:0;z-index:5;background:#151515;border-bottom:4px so
 nav.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
 .nl{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;min-height:48px;display:flex;align-items:center}
 .nl:hover{color:#fff;background:#292929}.nl:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-#theme{margin-left:auto;flex:none;background:none;border:0;color:#e0e0e0;font:500 15px "Red Hat Text";cursor:pointer;padding:0 12px}
+.theme{flex:none;background:none;border:0;color:#e0e0e0;font:500 15px "Red Hat Text";cursor:pointer;padding:0 12px}
+.langsw{margin-left:auto;flex:none;display:flex;align-items:center;gap:0;padding:0 8px}
+.langsw button{background:none;border:1px solid #6a6e73;color:#e0e0e0;font:700 13px "Red Hat Text";padding:6px 10px;min-height:32px;cursor:pointer}
+.langsw button+button{border-left:0}
+.langsw button[aria-pressed=true]{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.langsw button:focus-visible,.theme:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .eyebrow{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .lead{font-size:18px;max-width:900px}
 .btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
@@ -71,8 +76,10 @@ th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 footer.site{background:#151515;color:#c7c7c7;font-size:13px}
 footer.site a{color:#92c5f9}
 @media(max-width:900px){.cards,.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.langsw{order:-1;margin-left:0;padding-left:0}}
 </style>
 
+<div class="lang-block" data-lang="en" lang="en">
 <header class="mast band"><div class="wrap"><b>Red Hat Tech Sales kit</b><span>Will it rain tomorrow? Forecasting the Storm · AI weather forecasting demo · by Brad Michael Scalio · <a href="../script.html">Every page</a> · <a href="https://github.com/nommsweyMX/weather-ai">Repository</a></span></div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
 <a class="nl" href="#start">Start</a>
@@ -82,7 +89,8 @@ footer.site a{color:#92c5f9}
 <a class="nl" href="#recreate">Recreate it</a>
 <a class="nl" href="#customise">Customise it</a>
 <a class="nl" href="#help">Get help</a>
-<button id="theme" type="button" aria-label="Switch dark or light">Dark / light</button>
+<span class="langsw" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="es-mx">ES-MX</button></span>
+<button class="theme" type="button" aria-label="Switch dark or light">Dark / light</button>
 </div></nav>
 
 <main>
@@ -311,8 +319,265 @@ oc create job refresh-now --from=cronjob/wx-refresh   <span class="c"># re-pull 
 </main>
 
 <footer class="site band"><div class="wrap">Red Hat Tech Sales kit · Will it rain tomorrow? Forecasting the Storm · Not an official forecast: follow NHC, SMN-CONAGUA and Protección Civil · Data: NOAA (public domain), ECMWF open data (CC BY 4.0) · <a href="https://github.com/nommsweyMX/weather-ai">nommsweyMX/weather-ai</a></div></footer>
+</div>
+<div class="lang-block" data-lang="es-mx" lang="es-MX" hidden>
+<header class="mast band"><div class="wrap"><b>Kit de Red Hat Tech Sales</b><span>Will it rain tomorrow? Forecasting the Storm (¿Lloverá mañana? Pronosticando la tormenta) · demo de pronóstico del tiempo con IA · por Brad Michael Scalio · <a href="../script.html">Todas las páginas</a> · <a href="https://github.com/nommsweyMX/weather-ai">Repositorio</a></span></div></header>
+<nav class="tabs" aria-label="Secciones"><div class="wrap">
+<a class="nl" href="#start-es">Inicio</a>
+<a class="nl" href="#assets-es">Materiales</a>
+<a class="nl" href="#audience-es">Audiencia</a>
+<a class="nl" href="#real-es">Qué es real</a>
+<a class="nl" href="#recreate-es">Recréalo</a>
+<a class="nl" href="#customise-es">Personalízalo</a>
+<a class="nl" href="#help-es">Ayuda</a>
+<span class="langsw" role="group" aria-label="Idioma"><button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="es-mx" aria-pressed="true">ES-MX</button></span>
+<button class="theme" type="button" aria-label="Cambiar a modo oscuro o claro">Oscuro / claro</button>
+</div></nav>
+
+<main>
+<section class="band" id="start-es"><div class="wrap">
+<div class="eyebrow">Para todo Red Hat Tech Sales · reutilízalo, vuélvelo a correr, hazlo tuyo</div>
+<h1>Una tormenta, dos tipos de IA, una plataforma. Todo lo que necesitas para dar esta plática o armar la tuya.</h1>
+<p class="lead">Esta página reúne todos los materiales detrás de la plática de 20 minutos <b>"Will it rain tomorrow? Forecasting the Storm"</b>: las diapositivas, el guion para quien presenta, los demos en vivo, las descargas y el documento que explica cómo se construyó. Te dice para quién es cada pieza y luego responde la pregunta que más nos hacen los compañeros: <b>¿cómo lo recreo, o cómo le pongo mi propia tormenta, región o cliente?</b> Todo está en un solo repositorio público y corre con datos abiertos, así que cada número lo puedes comprobar tú mismo.</p>
+<p><a class="btn primary" href="../presentation/right-tool-20/slides.html">Abrir las diapositivas</a><a class="btn" href="../presentation/right-tool-20/talk-track.html">Guion para presentar</a><a class="btn" href="../demo/index.html">Repetición de la temporada en vivo</a><a class="btn" href="../presentation/right-tool-20/chat.html">Ask the season</a><a class="btn" href="#recreate-es">Cómo recrearlo</a></p>
+<div class="scroll"><table>
+<thead><tr><th>Si quieres…</th><th>Haz esto</th></tr></thead>
+<tbody>
+<tr><td>Presentarlo tal cual</td><td>Abre las <a href="../presentation/right-tool-20/slides.html">diapositivas</a> en el navegador y ten el <a href="../presentation/right-tool-20/talk-track.html">guion</a> en una segunda pantalla. Si no hay conexión: el <a href="../presentation/right-tool-20/right-tool-20.pptx">PowerPoint</a>.</td></tr>
+<tr><td>Mostrar un solo demo en una junta con el cliente</td><td>Abre la <a href="../demo/index.html">repetición de la temporada</a> (funciona sin conexión una vez descargada) o <a href="../presentation/right-tool-20/chat.html">Ask the season</a>.</td></tr>
+<tr><td>Correrlo en tu laptop o en tu clúster</td><td><a href="#recreate-es">Niveles 2 a 5</a> más abajo: abrir desde disco, Podman, regenerar los datos, OpenShift.</td></tr>
+<tr><td>Adaptarlo a tu tormenta, región o cliente</td><td><a href="#customise-es">Personalízalo</a>: qué archivos tienen la tormenta, el mapa, los lugares y los textos.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band section alt" id="assets-es"><div class="wrap">
+<div class="eyebrow">Materiales</div>
+<h2>Qué trae el kit y para quién es cada pieza</h2>
+<p>Etiquetas: <span class="who" style="display:inline-flex"><i class="c">Clientes</i><i class="s">SAs de cuenta</i><i class="f">Equipos de gobierno y territorios</i></span>. "Clientes" quiere decir que se puede mostrar o enviar tal cual; "SAs de cuenta" es material para quien presenta; "Equipos de gobierno y territorios" quiere decir que incluye la historia de sector público y de otros territorios (marcada como ideas para descubrimiento, no como implementaciones probadas).</p>
+
+<h3>La plática</h3>
+<div class="tiles">
+<div class="tile first"><small>Diapositivas (web)</small><b>Will it rain tomorrow? Forecasting the Storm</b><span>La plática de 20 minutos en ocho paradas, con la repetición de la temporada, la simulación y Ask the season corriendo en vivo dentro de las diapositivas. Apéndice con todas las gráficas principales y diapositivas de respaldo para preguntas.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i><i class="f">Gobierno y territorios</i></div><div class="links"><a href="../presentation/right-tool-20/slides.html">Abrir</a><a href="../presentation/right-tool-20/deck.md">Fuente en Markdown</a></div></div>
+<div class="tile"><small>Página para presentar</small><b>Guion (talk track)</b><span>Indicaciones (preparación, teclas, puntos de control de tiempo) y, por diapositiva: la imagen, qué decir, cómo pasar a la siguiente, un chiste ligero opcional y contexto para las preguntas. Los tiempos viven aquí, no en las diapositivas. En inglés.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/right-tool-20/talk-track.html">Abrir</a><a href="../presentation/right-tool-20/talk-track.md">Markdown</a></div></div>
+<div class="tile"><small>Descarga</small><b>PowerPoint</b><span>La presentación completa con notas. Las diapositivas son imágenes (el texto no se puede editar); los demos en vivo se vuelven capturas de pantalla con botones rojos "Open live", y las animaciones y grabaciones van como videos incrustados.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/right-tool-20/right-tool-20.pptx" download>right-tool-20.pptx</a></div></div>
+<div class="tile"><small>Descarga</small><b>Copia para importar a Google Slides</b><span>Una copia más ligera (diapositivas en JPEG, con notas y botones en vivo; los videos se cambian por ligas) del tamaño adecuado para Google Drive. En Google Slides: Archivo, Importar diapositivas.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/right-tool-20/right-tool-20-google.pptx" download>right-tool-20-google.pptx</a></div></div>
+<div class="tile"><small>Descarga</small><b>Presentación de gráficas principales</b><span>Cada gráfica de pantalla completa, una por diapositiva, para que la agregues a tu propia presentación. Los SVG originales están en <code>presentation/assets/</code>.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/right-tool-20/hero-graphics.pptx" download>hero-graphics.pptx</a><a href="../presentation/right-tool-20/heroes.md">Markdown</a></div></div>
+<div class="tile"><small>Videos</small><b>Gráficas animadas</b><span>La ventana de malla sobre la pared del ojo (una tormenta idealizada, es una ilustración, no la salida de un modelo), el flujo de dirección y el acercamiento del borde al centro de datos y a la nube, en mp4 para cualquier herramienta.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/media/hero-eyewall.mp4">Pared del ojo</a><a href="../presentation/media/hero-steering.mp4">Dirección</a><a href="../presentation/media/hero-zoomout.mp4">Acercamiento</a></div></div>
+</div>
+
+<h3>Los demos</h3>
+<div class="tiles">
+<div class="tile first"><small>IA de pronóstico, calificada</small><b>Repetición de la temporada: física contra IA</b><span>Cada pronóstico que hicieron cuatro modelos globales para los doce huracanes de 2026 en el Pacífico oriental (222 pronósticos), comparado con la trayectoria real de las tormentas. Abre con el huracán Simon. Página estática, funciona sin conexión.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i><i class="f">Gobierno y territorios</i></div><div class="links"><a href="../demo/index.html">Abrir</a></div></div>
+<div class="tile"><small>Ejemplos de asistente de chat</small><b>Simulación de la temporada</b><span>Once escenas que se reproducen solas: terminal, asistente de chat, clúster y la mesa de decisión. Cada panel está marcado como real, derivado, representativo o guionizado. La plática usa las escenas 6 a 8.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/two-kinds-of-ai/demo.html">Abrir</a></div></div>
+<div class="tile"><small>Asistente de chat con los datos</small><b>Ask the season</b><span>Un asistente de chat con cinco herramientas sobre los datos de la temporada y un registro visible de cada llamada. Por defecto usa un respondedor integrado sin conexión (sin modelo de lenguaje, no puede inventar un número); opcionalmente, un modelo en vivo con Ollama, RamaLama u OpenShift AI.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i><i class="f">Gobierno y territorios</i></div><div class="links"><a href="../presentation/right-tool-20/chat.html">Abrir</a></div></div>
+<div class="tile"><small>Grabaciones</small><b>Sesión en laptop y recorrido</b><span>La sesión en laptop es una grabación simulada: comandos reales, salida recortada. El recorrido es un paseo de dos minutos por el demo, sin audio.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="../presentation/assets/laptop-session.mp4">Laptop</a><a href="../presentation/media/ai-weather-demo-walkthrough.mp4">Recorrido</a></div></div>
+<div class="tile"><small>Notebook</small><b>Workbench de OpenShift AI</b><span>Analiza tú mismo la verificación (por tormenta, horizonte de pronóstico, familia de modelo) con pandas en un workbench.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="https://github.com/nommsweyMX/weather-ai/blob/claude/project-thread-2hmehr/notebooks/explore.ipynb">explore.ipynb</a></div></div>
+<div class="tile"><small>Sin red</small><b>Presentación en un solo archivo</b><span>Una versión anterior, "Forecasting the storm", con todos los recursos incluidos, para salas sin conexión.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="../demodays/offline/forecasting-the-storm.html">Abrir</a></div></div>
+</div>
+
+<h3>Documentos y rutas</h3>
+<div class="tiles">
+<div class="tile first"><small>Cómo se construyó</small><b>How the demos are built and why they matter</b><span>La secuencia de construcción en diez pasos, dónde aparece cada pieza en la plática, cómo se hospeda y una tabla de qué es real, qué es guionizado y qué es una idea para descubrimiento. En inglés.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i><i class="f">Gobierno y territorios</i></div><div class="links"><a href="../presentation/right-tool-20/how-the-demos-are-built.md">Markdown</a><a href="../presentation/right-tool-20/how-the-demos-are-built.pdf">PDF</a><a href="../presentation/right-tool-20/how-the-demos-are-built.docx" download>Word</a></div></div>
+<div class="tile"><small>Referencia</small><b>README</b><span>Resultados, método y salvedades, cómo correrlo, cómo se generan los datos, licencias y una sección por plática. En inglés.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="https://github.com/nommsweyMX/weather-ai#readme">Abrir en GitHub</a></div></div>
+<div class="tile"><small>Ruta</small><b>Demo Days</b><span>Una versión de 15 minutos en cinco actos sobre el huracán Simon, con un casillero de demos. Su briefing interactivo trae cifras de un análisis preliminar; la página en sí usa los resultados propios del repositorio.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="../demodays/">Abrir</a></div></div>
+<div class="tile"><small>Ruta</small><b>Solutions Showcase</b><span>Ruta comercial de seis estaciones por el trabajo de clima, administración tributaria, Fed Civ, LEJ y Financials, y la plataforma.</span><div class="who"><i class="s">SAs de cuenta</i><i class="f">Gobierno y territorios</i></div><div class="links"><a href="../solutions-showcase.html">Abrir</a></div></div>
+<div class="tile"><small>Índice</small><b>Guion e índice de páginas</b><span>El orden numerado para presentar y una tabla con cada página publicada y qué es.</span><div class="who"><i class="s">SAs de cuenta</i></div><div class="links"><a href="../script.html">Abrir</a></div></div>
+<div class="tile"><small>Explicación</small><b>Two kinds of AI, one platform</b><span>La plática más larga que sostiene la tesis, un texto de acompañamiento y una página de conclusiones que se imprime en PDF.</span><div class="who"><i class="c">Clientes</i><i class="s">SAs de cuenta</i><i class="f">Gobierno y territorios</i></div><div class="links"><a href="../presentation/two-kinds-of-ai/index.html">Plática</a><a href="../presentation/two-kinds-of-ai/companion.html">Acompañamiento</a><a href="../docs/two-kinds-of-ai-takeaways.pdf">Conclusiones en PDF</a></div></div>
+</div>
+</div></section>
+
+<section class="band section" id="audience-es"><div class="wrap">
+<div class="eyebrow">Audiencia</div>
+<h2>Tres audiencias, una sola historia</h2>
+<p>La tesis es la misma para todos: <b>hay dos tipos de IA.</b> Los modelos de pronóstico predicen la atmósfera y se califican contra lo que realmente pasó; los asistentes de chat predicen la siguiente palabra y valen lo que valen las herramientas y los datos que tienen detrás. La herramienta correcta, en el momento correcto y del tamaño correcto, con una persona tomando la decisión.</p>
+<div class="cards">
+<div class="card"><h3>Clientes</h3><ul>
+<li><b>Lo que ven:</b> un resultado que pueden comprobar. En la temporada 2026, los modelos de IA tuvieron menor error de trayectoria (promedio a 72 horas: AIFS 89 km, IFS 114, AIGFS 121, GFS 143), pero pronosticaron tormentas mucho más débiles de lo observado. Híbrido, no reemplazo.</li>
+<li><b>Muestra:</b> la repetición de la temporada con Simon y luego Ask the season en modo sin conexión.</li>
+<li><b>Para dejarles:</b> el documento en PDF y las conclusiones en PDF.</li>
+</ul></div>
+<div class="card"><h3>SAs de cuenta</h3><ul>
+<li><b>Lo que recibes:</b> una plática de 20 minutos con página para presentar, tres demos en vivo y un PowerPoint de respaldo.</li>
+<li><b>La jugada:</b> separa la carga de trabajo según lo que necesita (patrón contra extremo, laptop contra clúster) y corre cada parte en la plataforma que el cliente ya tiene: una sola imagen UBI 9, desde Podman en una laptop hasta OpenShift y OpenShift AI.</li>
+<li><b>Pregúntale a la cuenta:</b> cuáles de sus cargas son un problema de "hacia dónde" y cuáles de "qué tan fuerte".</li>
+</ul></div>
+<div class="card"><h3>Equipos de gobierno y territorios</h3><ul>
+<li><b>Lo que se traslada:</b> los sitios remotos con enlaces débiles (barcos, puestos de mando, clínicas, sucursales) obtienen los mismos números, con el mismo código, que las oficinas centrales, aun sin conexión.</li>
+<li><b>De qué hablar:</b> la parada de "otros territorios" en la plática y las estaciones de Fed Civ, LEJ y Financials en el Solutions Showcase.</li>
+<li><b>Sé claro:</b> los usos más allá del clima son ideas para descubrimiento, no implementaciones probadas.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band section alt" id="real-es"><div class="wrap">
+<div class="eyebrow">Antes de citar cualquier cosa</div>
+<h2>Qué es real, qué es guionizado y qué es una idea</h2>
+<div class="scroll"><table>
+<thead><tr><th>Pieza</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>Calificaciones de la temporada (222 pronósticos, 12 huracanes)</td><td>Real: calculadas por el pipeline con datos abiertos de NOAA y ECMWF, verificadas contra las posiciones operativas de TCVitals. La trayectoria final (best track) del NHC será un poco distinta. No es un pronóstico oficial.</td></tr>
+<tr><td>Repetición de la temporada, Ask the season (respondedor integrado)</td><td>Real y corriendo en GitHub Pages; los números salen únicamente de <code>demo/data/season.js</code>.</td></tr>
+<tr><td>Simulación de la temporada</td><td>Escenas guionizadas; cada panel está marcado como real, derivado, representativo o guionizado.</td></tr>
+<tr><td>Ask the season con un modelo en vivo</td><td>Hecho para Ollama, RamaLama y Models-as-a-Service de OpenShift AI; probado solo contra un servidor sustituto. Ensaya primero con tu modelo.</td></tr>
+<tr><td>Video de la sesión en laptop</td><td>Grabación simulada: comandos reales, salida recortada.</td></tr>
+<tr><td>Animación de la ventana de malla sobre la pared del ojo</td><td>Ilustración a partir de una tormenta idealizada, no la salida de un modelo.</td></tr>
+<tr><td>Despliegue en OpenShift</td><td>Manifiestos en <code>deploy/openshift</code>; el BuildConfig construye la rama <code>main</code>.</td></tr>
+<tr><td>Borde con MicroShift, usos para clientes más allá del clima</td><td>Ideas de diseño y de descubrimiento, no implementaciones probadas.</td></tr>
+</tbody></table></div>
+<p class="note">Fuente: la tabla de estado en <a href="../presentation/right-tool-20/how-the-demos-are-built.md">How the demos are built</a> y el método y las salvedades del <a href="https://github.com/nommsweyMX/weather-ai#readme">README</a>.</p>
+</div></section>
+
+<section class="band section" id="recreate-es"><div class="wrap">
+<div class="eyebrow">Lo que nos piden, parte 1</div>
+<h2>Recréalo: desde abrir una página hasta correrlo en OpenShift</h2>
+<p>Elige el nivel que necesitas. Cada uno solo agrega algo al anterior.</p>
+
+<h3>Requisitos</h3>
+<div class="scroll"><table>
+<thead><tr><th>Para</th><th>Necesitas</th></tr></thead>
+<tbody>
+<tr><td>Presentar y los demos</td><td>Un navegador moderno. Nada más; los demos son archivos estáticos.</td></tr>
+<tr><td>Correrlo en tu computadora</td><td><code>git</code>, y <code>podman</code> para el contenedor (o <code>python3 -m http.server</code> para servir la carpeta).</td></tr>
+<tr><td>Regenerar los datos de la temporada</td><td>Python 3.10 o más reciente con <code>numpy</code> y <code>pygrib</code> (<code>requirements.txt</code>), y salida HTTPS hacia los buckets públicos de NOAA en AWS S3 y los datos abiertos de ECMWF en Google Cloud Storage. Unos 6 GB en peticiones pequeñas la primera vez que corres la temporada completa.</td></tr>
+<tr><td>Regenerar diapositivas y descargas</td><td>Node.js con <code>@marp-team/marp-cli</code> instalado localmente; Chromium para exportar a PowerPoint; Python con <code>python-pptx</code> y <code>Pillow</code> para el procesamiento del PowerPoint y las gráficas animadas; Playwright para <code>tools/render-*.js</code>.</td></tr>
+<tr><td>Modelo de chat en vivo</td><td>Un endpoint compatible con OpenAI que soporte llamadas a herramientas: Ollama o RamaLama en la laptop, o vLLM detrás de Models-as-a-Service en OpenShift AI.</td></tr>
+<tr><td>Clúster</td><td>Cualquier clúster OpenShift 4.x (el demo no necesita GPU), con sesión iniciada en <code>oc</code>. OpenShift AI para el notebook y para servir modelos.</td></tr>
+</tbody></table></div>
+
+<ol class="levels">
+<li><h3>Presenta desde el navegador <span class="pill">0 instalaciones</span></h3>
+<p>Abre las <a href="../presentation/right-tool-20/slides.html">diapositivas</a>; te mueves con las flechas y las notas traen el guion. La repetición, la simulación y Ask the season corren dentro de las diapositivas 9, 18 y 21. Sin red, usa <a href="../presentation/right-tool-20/right-tool-20.pptx">el PowerPoint</a> o el Nivel 2.</p></li>
+
+<li><h3>Córrelo en una laptop, sin conexión <span class="pill">git, podman</span></h3>
+<pre><code>git clone https://github.com/nommsweyMX/weather-ai.git
+cd weather-ai
+<span class="c"># sin instalar nada: abre demo/index.html en el navegador (datos y tipografías incluidos)</span>
+python3 -m http.server 8000          <span class="c"># o sirve toda la carpeta: http://localhost:8000/techsales/</span>
+
+<span class="c"># el mismo contenedor que corre en OpenShift (Red Hat UBI 9, sin root)</span>
+podman build -t wx-demo -f Containerfile .
+podman run --rm -p 8080:8080 wx-demo  <span class="c"># http://localhost:8080</span>
+
+<span class="c"># la herramienta de consulta que llama el asistente de chat</span>
+python3 tools/ask.py --scorecard
+python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 72 --place "Puerto Vallarta" --lat 20.65 --lon -105.23
+
+<span class="c"># el laboratorio de la temporada: simúlalo donde sea, o corre tools/ask.py de verdad</span>
+LAB_MODE=simulate bash labs/season/run.sh</code></pre>
+<p class="note">Opcional: <code>presentation/assets/Containerfile.aifs</code> corre el modelo AIFS de ECMWF en un contenedor UBI 9 (parche de la comunidad, con la GPU de la laptop o, más lento, en CPU; no es para uso operativo).</p></li>
+
+<li><h3>Regenera los datos de la temporada con datos abiertos <span class="pill">python, numpy, pygrib</span></h3>
+<pre><code>pip install -r requirements.txt
+python3 pipeline/build_season.py --cache /tmp/wx-cache --list          <span class="c"># muestra los ciclos de pronóstico que calificaría</span>
+python3 pipeline/build_season.py --cache /tmp/wx-cache --storms 20E    <span class="c"># una tormenta, unos 3 minutos</span>
+python3 pipeline/build_season.py --cache /tmp/wx-cache                 <span class="c"># temporada completa, 30 a 60 minutos; escribe demo/data/</span>
+python3 tools/build-season-demo.py --check                             <span class="c"># falla si una línea marcada como real ya no coincide</span></code></pre>
+<p>De dónde salen los datos (<code>pipeline/models.py</code>, <code>pipeline/tcvitals.py</code>): GFS, AIGFS, HAFS-A y TCVitals de NOAA Open Data Dissemination en AWS S3 (<code>noaa-gfs-bdp-pds</code>, <code>noaa-nws-graphcastgfs-pds</code>, <code>noaa-nws-hafs-pds</code>); IFS y AIFS de <code>storage.googleapis.com/ecmwf-open-data</code> (CC BY 4.0). Solo se descargan la presión a nivel del mar y el viento a 10 m, con peticiones HTTP por rangos.</p></li>
+
+<li><h3>Regenera las diapositivas, las descargas y la página para presentar <span class="pill">node, marp, python-pptx</span></h3>
+<pre><code>npm install @marp-team/marp-cli         <span class="c"># instálalo localmente; "npx @marp-team/marp-cli@latest" se puede quedar colgado</span>
+cd presentation/right-tool-20
+python3 ../../tools/build-talk-track.py  <span class="c"># talk-track.html/.md y las notas TALK TRACK dentro de deck.md</span>
+python3 ../../tools/retime-deck.py deck.md
+npx marp --html deck.md -o slides.html
+
+<span class="c"># PowerPoint: capturas + botones "Open live" en lugar de páginas en vivo, videos incrustados</span>
+python3 ../../tools/pptx-variant.py deck.md _pp-deck.md
+CHROME_PATH=/ruta/a/chromium npx marp --html --allow-local-files --pptx _pp-deck.md -o raw.pptx
+python3 ../../tools/pptx-embed.py _pp-deck.md raw.pptx right-tool-20.pptx
+python3 ../../tools/pptx-small.py right-tool-20.pptx right-tool-20-google.pptx   <span class="c"># la copia para Google Slides</span></code></pre>
+<p>Cada gráfica principal es un SVG que escribe un script en <code>tools/</code> (<code>build-right-tool-heroes.py</code>, <code>build-animated-heroes.py</code>, <code>build-steering-hero.py</code>, <code>build-connect-hero.py</code>), así que cambiar un número es volver a generar, no volver a dibujar.</p></li>
+
+<li><h3>Córrelo en OpenShift y OpenShift AI <span class="pill">oc</span></h3>
+<pre><code>oc new-project wx-demo
+oc apply -k deploy/openshift          <span class="c"># ImageStream, BuildConfig, PVC, Deployment, Service, Route, CronJob</span>
+oc start-build wx-demo --follow       <span class="c"># construye el Containerfile desde GitHub, rama main</span>
+oc get route wx-web
+oc create job refresh-now --from=cronjob/wx-refresh   <span class="c"># vuelve a descargar y verificar ahorita mismo</span></code></pre>
+<p>Una imagen, dos trabajos: sirve el demo en el puerto 8080 y vuelve a correr el pipeline como CronJob todos los días a las 06:00 UTC sobre un volumen compartido. El BuildConfig construye <code>main</code>, así que apúntalo a tu fork o a tu rama si cambias algo. Abre <code>notebooks/explore.ipynb</code> en un workbench de OpenShift AI para explorar los resultados.</p></li>
+</ol>
+
+<h3>Modos de chat de Ask the season</h3>
+<div class="scroll"><table>
+<thead><tr><th>Modo</th><th>Cómo</th><th>Cuándo usarlo</th></tr></thead>
+<tbody>
+<tr><td>Integrado (sin conexión)</td><td>Por defecto. Un enrutador de palabras clave con plantillas fijas llama a las cinco herramientas; sin modelo de lenguaje.</td><td>En cualquier sala y con cualquier red. Lo más seguro frente a clientes.</td></tr>
+<tr><td>Ollama en la laptop</td><td><code>OLLAMA_ORIGINS="*" ollama serve</code>, luego Connect a model, preset Ollama (<code>http://localhost:11434/v1</code>). El modelo debe soportar llamadas a herramientas.</td><td>Mostrar un modelo real en la laptop, sin nube.</td></tr>
+<tr><td>RamaLama en la laptop</td><td><code>ramalama serve</code>, luego el preset RamaLama (<code>http://localhost:8080/v1</code>).</td><td>Lo mismo, con RamaLama corriendo el modelo en un contenedor.</td></tr>
+<tr><td>Models-as-a-Service de OpenShift AI</td><td>Preset MaaS: la ruta de tu gateway, el id del modelo y tu token (se guarda solo en el navegador).</td><td>La historia del centro de datos: identidad, cuotas y showback.</td></tr>
+</tbody></table></div>
+<p class="note">Opciones en la URL: <code>?mode=llm</code>, <code>?tools=off</code> (para mostrar a un modelo adivinando sin herramientas), <code>?q=...</code>. Si abres la página desde github.io, el servidor del modelo local debe permitir ese origen; si no, abre la página desde tu clon.</p>
+</div></section>
+
+<section class="band section alt" id="customise-es"><div class="wrap">
+<div class="eyebrow">Lo que nos piden, parte 2</div>
+<h2>Personalízalo: tu tormenta, tu región, tu cliente</h2>
+<div class="ask">
+<div><b>Otra tormenta de la misma temporada</b>
+<ul>
+<li>La repetición ya trae los doce huracanes de 2026 en el Pacífico oriental: elige uno en el menú de tormentas, o usa <code>tools/ask.py --season</code> para ver los ids y los ciclos.</li>
+<li>Para que sea la principal, cambia la tormenta y el ciclo de apertura en las diapositivas (<code>deck.md</code>) y los ejemplos de <code>tools/ask.py</code> y <code>chat.html</code>.</li>
+<li>Los paneles de campos de viento solo existen para las tormentas en <code>HERO_BOX</code> de <code>pipeline/build_season.py</code> (hoy, Simon y Polo); agrega una caja y vuelve a correrlo.</li>
+</ul></div>
+<div><b>Otra cuenca, región o año</b>
+<ul>
+<li><code>pipeline/build_season.py</code>: las fechas de <code>SEASON</code> y <code>HERO_BOX</code>; la letra de la cuenca es el valor por defecto <code>basin="E"</code> de <code>tcvitals.parse</code> (<code>pipeline/tcvitals.py</code>), por ejemplo <code>L</code> para el Atlántico.</li>
+<li><code>pipeline/build_basemap.py</code>: los límites del mapa (<code>LAT0, LAT1, LON0, LON1</code>).</li>
+<li>Antes de una corrida larga, revisa que los archivos de los modelos en <code>pipeline/models.py</code> todavía tengan tus fechas: prueba primero <code>--storms</code> con una sola tormenta.</li>
+</ul></div>
+<div><b>Los lugares y las palabras de tu cliente</b>
+<ul>
+<li>Lugares: la tabla <code>PLACES</code> en <code>presentation/right-tool-20/chat.html</code> (coordenadas aproximadas) y <code>--place --lat --lon</code> en <code>tools/ask.py</code>.</li>
+<li>La historia: <code>deck.md</code> tiene las diapositivas; el texto del guion está en <code>tools/build-talk-track.py</code> (THESIS, TAKEAWAYS, HIGHLIGHT, DEMO, BACKGROUND). Regenera con el Nivel 4.</li>
+<li>Las diapositivas de territorios son ideas para descubrimiento: cámbialas por las cargas de trabajo reales de tu cuenta y conserva esa etiqueta hasta que algo esté probado.</li>
+</ul></div>
+<div><b>Tus propios datos o tu propio modelo</b>
+<ul>
+<li>Todos los demos leen un solo archivo, <code>demo/data/season.js</code>, que escribe <code>pipeline/package_demo.py</code>. Genera ese mismo formato desde tu fuente y la repetición y el chat funcionan sin cambios.</li>
+<li>Agrega un modelo: una entrada en <code>MODELS</code> de <code>pipeline/models.py</code> (patrón de URL y campos GRIB); el mismo rastreador lo califica de forma justa.</li>
+<li>Corre tu propio modelo de pronóstico: empieza con <code>Containerfile.aifs</code> y luego sírvelo en OpenShift AI.</li>
+</ul></div>
+</div>
+<p class="note">Antes de presentar una versión personalizada: vuelve a correr <code>tools/build-season-demo.py --check</code>, marca como preliminar lo que lo sea y conserva la leyenda "no es un pronóstico oficial".</p>
+</div></section>
+
+<section class="band section" id="help-es"><div class="wrap">
+<div class="eyebrow">Lo que nos piden, parte 3</div>
+<h2>Ayuda</h2>
+<div class="ask">
+<div><b>Lee primero</b><ul>
+<li><a href="../presentation/right-tool-20/how-the-demos-are-built.pdf">How the demos are built</a> (también en <a href="../presentation/right-tool-20/how-the-demos-are-built.md">Markdown</a>)</li>
+<li><a href="https://github.com/nommsweyMX/weather-ai#readme">README</a>: método, salvedades y cada comando de construcción</li>
+<li><a href="../presentation/right-tool-20/talk-track.html">Guion</a>: contexto para preguntas en cada diapositiva</li>
+</ul></div>
+<div><b>Pregunta</b><ul>
+<li>Abre un issue en <a href="https://github.com/nommsweyMX/weather-ai/issues">github.com/nommsweyMX/weather-ai/issues</a> con lo que corriste, el nivel de arriba y la salida.</li>
+<li>Si quieres presentarlo en conjunto o adaptarlo para una cuenta, busca al autor, Brad Michael Scalio, por los canales de siempre en Red Hat. Con gusto te echamos la mano.</li>
+<li>Las mejoras son bienvenidas como pull requests; los archivos de salida (diapositivas, guion, pptx) se generan, así que cambia la fuente y vuelve a generar.</li>
+</ul></div>
+</div>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Kit de Red Hat Tech Sales · Will it rain tomorrow? Forecasting the Storm · No es un pronóstico oficial: sigue al NHC, al SMN-CONAGUA y a Protección Civil · Datos: NOAA (dominio público), datos abiertos de ECMWF (CC BY 4.0) · <a href="https://github.com/nommsweyMX/weather-ai">nommsweyMX/weather-ai</a></div></footer>
+</div>
+
 <script>
-document.getElementById('theme').onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme.includes('dark')&&d.getAttribute('data-theme')!=='light'||d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('wx-theme',dark?'light':'dark')}catch(e){}};
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{const d=document.documentElement,dark=d.getAttribute('data-theme')==='dark'||(d.getAttribute('data-theme')!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('wx-theme',dark?'light':'dark')}catch(e){}});
 try{const t=localStorage.getItem('wx-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+const TITLES={en:document.title,'es-mx':'Kit de Tech Sales: ¿Lloverá mañana? Pronosticando la tormenta'};
+const MAP={start:'start-es',assets:'assets-es',audience:'audience-es',real:'real-es',recreate:'recreate-es',customise:'customise-es',help:'help-es'};
+function setLang(l,keep){l=l==='es-mx'?'es-mx':'en';
+ document.querySelectorAll('.lang-block').forEach(b=>b.hidden=b.dataset.lang!==l);
+ document.querySelectorAll('[data-set-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLang===l)));
+ document.documentElement.lang=l==='es-mx'?'es-MX':'en';document.title=TITLES[l];
+ try{localStorage.setItem('wx-lang',l)}catch(e){}
+ const u=new URL(location);u.searchParams.set('lang',l);
+ let h=location.hash.slice(1);if(h){const en=Object.keys(MAP).find(k=>MAP[k]===h);h=l==='es-mx'?(MAP[h]||h):(en||h);u.hash=h}
+ history.replaceState(null,'',u);if(keep&&h){const el=document.getElementById(h);if(el)el.scrollIntoView()}}
+document.querySelectorAll('[data-set-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.setLang,true));
+let L=new URLSearchParams(location.search).get('lang');if(!L){try{L=localStorage.getItem('wx-lang')}catch(e){}}
+if(!L&&/^es/i.test(navigator.language||'')&&/MX/i.test(navigator.language||''))L='es-mx';
+setLang((L||'en').toLowerCase(),true);
 </script>
 </html>
