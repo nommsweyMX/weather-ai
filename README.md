@@ -228,6 +228,14 @@ platform, other territories (discovery ideas) and five takeaways. Each slide has
 - `tools/build-right-tool-heroes.py` writes the two new full-slide graphics,
   `presentation/assets/hero-route20.svg` and `hero-scale.svg`.
 
+## Tech Sales kit
+
+`techsales/index.html` is the landing page for Red Hat Tech Sales: every asset of the 20-minute talk
+(slides, talk track, PowerPoint and Google Slides import copy, demos, write-ups), who each one is for,
+what is real versus scripted, and how to recreate or customise it, from opening a page to rebuilding the
+data, the slides and the OpenShift deployment. `presentation/right-tool-20/how-the-demos-are-built.md`
+(with `.pdf` and `.docx`) is the build write-up it links to.
+
 ## AI Solution Showcase: the offline folder
 
 `showcase/ai-asa-bscalio.261210/` is the whole set as one folder that opens from disk with no

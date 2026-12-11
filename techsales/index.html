@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Sales kit: Will it rain tomorrow? Forecasting the Storm</title>
+<meta name="description" content="For Red Hat Tech Sales: every asset of the AI weather forecasting demo, who each one is for, and how to recreate or customise it for your own storm, region or customer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--muted:light-dark(#4d4d4d,#c7c7c7);--soft:light-dark(#f2f2f2,#1f1f1f);--line:light-dark(#d2d2d2,#3d3d3d);--red:light-dark(#ee0000,#f56e6e);--redsolid:#ee0000;--blue:light-dark(#0066cc,#92c5f9);--card:light-dark(#fff,#1b1b1b);--code:light-dark(#f5f5f5,#101010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",Helvetica,Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700}h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}h3{font-size:20px;font-weight:700;margin-top:1.2em}
+a{color:var(--blue)}p{margin:0 0 1em}
+code{font:14px "Red Hat Mono",monospace;background:var(--code);padding:1px 5px;border-radius:3px}
+pre{font:13.5px/1.5 "Red Hat Mono",monospace;background:#151515;color:#f2f2f2;padding:14px 16px;overflow-x:auto;border-left:4px solid var(--redsolid);margin:10px 0 16px}
+pre code{background:none;padding:0;color:inherit;font:inherit}
+pre .c{color:#a3a3a3}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.mast{background:#151515;color:#fff;padding-top:22px;padding-bottom:18px}
+.mast .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.mast b{font:700 20px "Red Hat Display",sans-serif}.mast span{color:#c7c7c7;font-size:14px}
+.mast a{color:#92c5f9}
+nav.tabs{position:sticky;top:0;z-index:5;background:#151515;border-bottom:4px solid var(--redsolid);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+.nl{flex:none;color:#e0e0e0;text-decoration:none;font:500 15px "Red Hat Text",sans-serif;padding:14px 14px 12px;min-height:48px;display:flex;align-items:center}
+.nl:hover{color:#fff;background:#292929}.nl:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#theme{margin-left:auto;flex:none;background:none;border:0;color:#e0e0e0;font:500 15px "Red Hat Text";cursor:pointer;padding:0 12px}
+.eyebrow{font:700 13px "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.lead{font-size:18px;max-width:900px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border:1px solid var(--ink);border-radius:3px;color:var(--ink);text-decoration:none;font-weight:500;margin:4px 8px 4px 0}
+.btn.primary{background:var(--redsolid);border-color:var(--redsolid);color:#fff}
+.btn:hover{text-decoration:underline}
+.section{border-top:1px solid var(--line)}
+.alt{background:var(--soft)}
+.alt .tile,.alt .card{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:#151515;color:#fff;text-align:left;font-weight:700}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:8px 0 22px}
+.tile{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:14px 16px;color:var(--ink)}
+.tile:hover{border-color:var(--redsolid)}
+.tile small{font:700 12px "Red Hat Text";letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.tile b{font:700 17px/1.25 "Red Hat Display",sans-serif}
+.tile span{font-size:14px;color:var(--muted)}
+.tile .links{margin-top:auto;padding-top:6px;font-size:14px}
+.tile .links a{margin-right:10px;font-weight:500}
+.tile.first{border-top:4px solid var(--redsolid)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.who i{font:700 11px "Red Hat Text";font-style:normal;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);padding:2px 7px}
+.who i.c{border-color:#0066cc;color:var(--blue)}.who i.s{border-color:var(--redsolid);color:var(--red)}.who i.f{border-color:#5e40be;color:light-dark(#5e40be,#b6a6e9)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px}
+.card{border-top:4px solid var(--redsolid);background:var(--card);padding:16px 18px}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:18px;font-size:15px}.card li{margin-bottom:6px}
+.levels{counter-reset:l;list-style:none;padding:0;margin:16px 0}
+.levels>li{counter-increment:l;border-left:4px solid var(--redsolid);padding:2px 0 8px 18px;margin-bottom:22px}
+.levels>li>h3::before{content:"Level " counter(l) " · ";color:var(--red)}
+.levels>li>h3{margin-top:0}
+.pill{display:inline-block;font:700 12px "Red Hat Mono",monospace;border:1px solid var(--line);padding:2px 8px;margin-left:6px;color:var(--muted);vertical-align:middle}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ask div{border:1px solid var(--line);background:var(--card);padding:16px 18px}
+.ask b{display:block;font:700 17px "Red Hat Display",sans-serif;margin-bottom:6px}
+.ask p,.ask ul{font-size:15px;margin:0 0 8px}.ask ul{padding-left:18px}
+footer.site{background:#151515;color:#c7c7c7;font-size:13px}
+footer.site a{color:#92c5f9}
+@media(max-width:900px){.cards,.ask{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="mast band"><div class="wrap"><b>Red Hat Tech Sales kit</b><span>Will it rain tomorrow? Forecasting the Storm · AI weather forecasting demo · by Brad Michael Scalio · <a href="../script.html">Every page</a> · <a href="https://github.com/nommsweyMX/weather-ai">Repository</a></span></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+<a class="nl" href="#start">Start</a>
+<a class="nl" href="#assets">Assets</a>
+<a class="nl" href="#audience">Audience</a>
+<a class="nl" href="#real">What is real</a>
+<a class="nl" href="#recreate">Recreate it</a>
+<a class="nl" href="#customise">Customise it</a>
+<a class="nl" href="#help">Get help</a>
+<button id="theme" type="button" aria-label="Switch dark or light">Dark / light</button>
+</div></nav>
+
+<main>
+<section class="band" id="start"><div class="wrap">
+<div class="eyebrow">For all of Red Hat Tech Sales · reuse it, rerun it, make it yours</div>
+<h1>One storm, two kinds of AI, one platform. Everything you need to give this talk, or build your own.</h1>
+<p class="lead">This page collects every asset behind the 20-minute talk <b>"Will it rain tomorrow? Forecasting the Storm"</b>: the slides, the presenter talk track, the live demos, the downloads and the write-up of how it was built. It says who each piece is for, and then answers the question colleagues ask most: <b>how do I recreate this, or swap in my own storm, region or customer?</b> Everything here is in one public repository and runs from open data, so you can check every number yourself.</p>
+<p><a class="btn primary" href="../presentation/right-tool-20/slides.html">Open the slides</a><a class="btn" href="../presentation/right-tool-20/talk-track.html">Presenter talk track</a><a class="btn" href="../demo/index.html">Live season replay</a><a class="btn" href="../presentation/right-tool-20/chat.html">Ask the season</a><a class="btn" href="#recreate">How to recreate it</a></p>
+<div class="scroll"><table>
+<thead><tr><th>If you want to…</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td>Present it as is</td><td>Open the <a href="../presentation/right-tool-20/slides.html">slides</a> in a browser, keep the <a href="../presentation/right-tool-20/talk-track.html">talk track</a> on a second screen. Offline fallback: the <a href="../presentation/right-tool-20/right-tool-20.pptx">PowerPoint</a>.</td></tr>
+<tr><td>Show one demo in a customer meeting</td><td>Open the <a href="../demo/index.html">season replay</a> (works offline once downloaded) or <a href="../presentation/right-tool-20/chat.html">Ask the season</a>.</td></tr>
+<tr><td>Run it on your laptop or cluster</td><td><a href="#recreate">Levels 2 to 5</a> below: open from disk, Podman, rebuild the data, OpenShift.</td></tr>
+<tr><td>Make it about your storm, region or customer</td><td><a href="#customise">Customise it</a>: which files hold the storm, the map, the places and the words.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band section alt" id="assets"><div class="wrap">
+<div class="eyebrow">Assets</div>
+<h2>What is in the kit, and who each piece is for</h2>
+<p>Tags: <span class="who" style="display:inline-flex"><i class="c">Customers</i><i class="s">Account SAs</i><i class="f">Fed and territory teams</i></span>. "Customers" means safe to show or send as is; "Account SAs" means presenter material; "Fed and territory teams" means it carries the public-sector and other-territory story (labelled as discovery ideas, not tested deployments).</p>
+
+<h3>The talk</h3>
+<div class="tiles">
+<div class="tile first"><small>Slides (web)</small><b>Will it rain tomorrow? Forecasting the Storm</b><span>The 20-minute talk in eight stops, with the season replay, the simulation and Ask the season running live inside slides. Appendix with every hero graphic and Q&amp;A backup slides.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i><i class="f">Fed and territory</i></div><div class="links"><a href="../presentation/right-tool-20/slides.html">Open</a><a href="../presentation/right-tool-20/deck.md">Markdown source</a></div></div>
+<div class="tile"><small>Presenter page</small><b>Talk track</b><span>Directions (setup, keys, timing checkpoints), then per slide: the picture, what to say, the bridge to the next slide, an optional light joke, and background for questions. Timings live here, not on the slides.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/right-tool-20/talk-track.html">Open</a><a href="../presentation/right-tool-20/talk-track.md">Markdown</a></div></div>
+<div class="tile"><small>Download</small><b>PowerPoint</b><span>The full deck with presenter notes. Slides are pictures (text is not editable); live demos become screenshots with red "Open live" buttons, and the animations and recordings are embedded videos.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/right-tool-20/right-tool-20.pptx" download>right-tool-20.pptx</a></div></div>
+<div class="tile"><small>Download</small><b>Google Slides import copy</b><span>A smaller copy (JPEG slides, notes and live buttons kept, videos replaced by links) sized for Google Drive import. In Google Slides: File, Import slides.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/right-tool-20/right-tool-20-google.pptx" download>right-tool-20-google.pptx</a></div></div>
+<div class="tile"><small>Download</small><b>Hero graphics deck</b><span>Every full-slide graphic, one per slide, to drop into your own deck. Source SVGs are in <code>presentation/assets/</code>.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/right-tool-20/hero-graphics.pptx" download>hero-graphics.pptx</a><a href="../presentation/right-tool-20/heroes.md">Markdown</a></div></div>
+<div class="tile"><small>Videos</small><b>Animated graphics</b><span>The eyewall grid window (an idealized storm, an illustration, not model output), the steering flow, and the zoom-out from edge to data centre to cloud, as mp4 for any tool.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/media/hero-eyewall.mp4">Eyewall</a><a href="../presentation/media/hero-steering.mp4">Steering</a><a href="../presentation/media/hero-zoomout.mp4">Zoom-out</a></div></div>
+</div>
+
+<h3>The demos</h3>
+<div class="tiles">
+<div class="tile first"><small>Forecast AI, scored</small><b>Season replay: physics vs AI</b><span>Every forecast four global models made for the twelve 2026 eastern Pacific hurricanes (222 forecasts), replayed against where the storms went. Opens on Hurricane Simon. Static page, works offline.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i><i class="f">Fed and territory</i></div><div class="links"><a href="../demo/index.html">Open</a></div></div>
+<div class="tile"><small>Chat assistant examples</small><b>Season simulation</b><span>Eleven self-playing scenes: terminal, chat assistant, cluster and the judgement desk. Every pane is labelled real, derived, representative or scripted. The talk uses scenes 6 to 8.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/two-kinds-of-ai/demo.html">Open</a></div></div>
+<div class="tile"><small>Chat assistant with the data</small><b>Ask the season</b><span>A chat assistant with five tools over the season data and a visible tool trace. Built-in offline answerer by default (no language model, cannot invent a number); optional live model through Ollama, RamaLama or OpenShift AI.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i><i class="f">Fed and territory</i></div><div class="links"><a href="../presentation/right-tool-20/chat.html">Open</a></div></div>
+<div class="tile"><small>Recordings</small><b>Laptop session and walkthrough</b><span>The laptop session is a mock recording: real commands, shortened output. The walkthrough is a silent two-minute tour of the demo.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="../presentation/assets/laptop-session.mp4">Laptop</a><a href="../presentation/media/ai-weather-demo-walkthrough.mp4">Walkthrough</a></div></div>
+<div class="tile"><small>Notebook</small><b>OpenShift AI workbench</b><span>Slice the verification yourself (by storm, lead time, model family) with pandas in a workbench.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="https://github.com/nommsweyMX/weather-ai/blob/claude/project-thread-2hmehr/notebooks/explore.ipynb">explore.ipynb</a></div></div>
+<div class="tile"><small>No network</small><b>Offline single-file deck</b><span>An earlier "Forecasting the storm" deck with every asset inlined, for rooms with no connection.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="../demodays/offline/forecasting-the-storm.html">Open</a></div></div>
+</div>
+
+<h3>Write-ups and routes</h3>
+<div class="tiles">
+<div class="tile first"><small>How it was built</small><b>How the demos are built and why they matter</b><span>The build sequence in ten steps, where each piece shows up in the talk, how the talk is hosted, and a status table of what is real, scripted or a discovery idea.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i><i class="f">Fed and territory</i></div><div class="links"><a href="../presentation/right-tool-20/how-the-demos-are-built.md">Markdown</a><a href="../presentation/right-tool-20/how-the-demos-are-built.pdf">PDF</a><a href="../presentation/right-tool-20/how-the-demos-are-built.docx" download>Word</a></div></div>
+<div class="tile"><small>Reference</small><b>README</b><span>Results, method and caveats, how to run, how the data is made, licences, and a section per talk.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="https://github.com/nommsweyMX/weather-ai#readme">Open on GitHub</a></div></div>
+<div class="tile"><small>Route</small><b>Demo Days</b><span>A 15-minute, five-act version on Hurricane Simon with a demo locker. Its interactive briefing carries figures from a preliminary analysis; the page itself uses the repository's own results.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="../demodays/">Open</a></div></div>
+<div class="tile"><small>Route</small><b>Solutions Showcase</b><span>Six-station go-to-market route through the weather work, tax administration, Fed Civ, LEJ and Financials, and the platform.</span><div class="who"><i class="s">Account SAs</i><i class="f">Fed and territory</i></div><div class="links"><a href="../solutions-showcase.html">Open</a></div></div>
+<div class="tile"><small>Index</small><b>Script and every page</b><span>Numbered presenter order and a table of every published page, with what each one is.</span><div class="who"><i class="s">Account SAs</i></div><div class="links"><a href="../script.html">Open</a></div></div>
+<div class="tile"><small>Explainer</small><b>Two kinds of AI, one platform</b><span>The longer talk behind the thesis, a prose companion and a takeaways page that prints to PDF.</span><div class="who"><i class="c">Customers</i><i class="s">Account SAs</i><i class="f">Fed and territory</i></div><div class="links"><a href="../presentation/two-kinds-of-ai/index.html">Talk</a><a href="../presentation/two-kinds-of-ai/companion.html">Companion</a><a href="../docs/two-kinds-of-ai-takeaways.pdf">Takeaways PDF</a></div></div>
+</div>
+</div></section>
+
+<section class="band section" id="audience"><div class="wrap">
+<div class="eyebrow">Audience</div>
+<h2>Three audiences, one story</h2>
+<p>The thesis is the same for everyone: <b>there are two kinds of AI.</b> Forecast models predict the atmosphere and are scored against what happened; chat assistants predict the next word and are only as good as the tools and data behind them. Right tool, right time, right size, with a person making the call.</p>
+<div class="cards">
+<div class="card"><h3>Customers</h3><ul>
+<li><b>What they see:</b> a result they can check. On the 2026 season, the AI models had the smaller track error (72-hour mean: AIFS 89 km, IFS 114, AIGFS 121, GFS 143) but forecast storms much weaker than observed. Hybrid, not replacement.</li>
+<li><b>Show:</b> the season replay on Simon, then Ask the season in offline mode.</li>
+<li><b>Leave behind:</b> the PDF write-up and the takeaways PDF.</li>
+</ul></div>
+<div class="card"><h3>Account SAs</h3><ul>
+<li><b>What you get:</b> a 20-minute talk with a presenter page, three live demos and a PowerPoint fallback.</li>
+<li><b>The motion:</b> break the workload apart by what it needs (pattern vs extreme, laptop vs cluster), then run each piece on the platform the customer already has: one UBI 9 image from Podman on a laptop to OpenShift and OpenShift AI.</li>
+<li><b>Ask the account:</b> which of their workloads is a "where" problem and which is a "how strong" problem.</li>
+</ul></div>
+<div class="card"><h3>Fed and territory teams</h3><ul>
+<li><b>What carries over:</b> forward sites on weak links (ships, command posts, clinics, branches) get the same numbers from the same code as headquarters, offline.</li>
+<li><b>Talk about:</b> the "other territories" stop in the talk and the Solutions Showcase stations for Fed Civ, LEJ and Financials.</li>
+<li><b>Be clear:</b> uses beyond weather are discovery ideas, not tested deployments.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band section alt" id="real"><div class="wrap">
+<div class="eyebrow">Before you quote anything</div>
+<h2>What is real, what is scripted, what is an idea</h2>
+<div class="scroll"><table>
+<thead><tr><th>Piece</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Season scores (222 forecasts, 12 hurricanes)</td><td>Real: computed by the pipeline from open NOAA and ECMWF data, verified against operational TCVitals fixes. NHC's final best track will differ slightly. Not an official forecast.</td></tr>
+<tr><td>Season replay, Ask the season (built-in answerer)</td><td>Real and running on GitHub Pages; numbers come only from <code>demo/data/season.js</code>.</td></tr>
+<tr><td>Season simulation</td><td>Scripted scenes; every pane is labelled real, derived, representative or scripted.</td></tr>
+<tr><td>Ask the season with a live model</td><td>Built for Ollama, RamaLama and OpenShift AI Models-as-a-Service; tested only against a stand-in server. Rehearse with your model first.</td></tr>
+<tr><td>Laptop session video</td><td>Mock recording: real commands, shortened output.</td></tr>
+<tr><td>Eyewall grid-window animation</td><td>Illustration from an idealized storm, not model output.</td></tr>
+<tr><td>OpenShift deploy</td><td>Manifests in <code>deploy/openshift</code>; the BuildConfig builds the <code>main</code> branch.</td></tr>
+<tr><td>Edge with MicroShift, customer uses beyond weather</td><td>Design and discovery ideas, not tested deployments.</td></tr>
+</tbody></table></div>
+<p class="note">Source: the status table in <a href="../presentation/right-tool-20/how-the-demos-are-built.md">How the demos are built</a> and the method and caveats in the <a href="https://github.com/nommsweyMX/weather-ai#readme">README</a>.</p>
+</div></section>
+
+<section class="band section" id="recreate"><div class="wrap">
+<div class="eyebrow">The ask, part 1</div>
+<h2>Recreate it: from opening a page to running it on OpenShift</h2>
+<p>Pick the level you need. Each one only adds to the one before.</p>
+
+<h3>Prerequisites</h3>
+<div class="scroll"><table>
+<thead><tr><th>For</th><th>You need</th></tr></thead>
+<tbody>
+<tr><td>Presenting and the demos</td><td>A modern browser. Nothing else; the demos are static files.</td></tr>
+<tr><td>Running locally</td><td><code>git</code>, and <code>podman</code> for the container (or <code>python3 -m http.server</code> to serve the folder).</td></tr>
+<tr><td>Rebuilding the season data</td><td>Python 3.10 or newer with <code>numpy</code> and <code>pygrib</code> (<code>requirements.txt</code>), and outbound HTTPS to the public NOAA buckets on AWS S3 and ECMWF open data on Google Cloud Storage. About 6 GB of small range requests on a first full run.</td></tr>
+<tr><td>Rebuilding slides and downloads</td><td>Node.js with a local <code>@marp-team/marp-cli</code> install; Chromium for PowerPoint export; Python with <code>python-pptx</code> and <code>Pillow</code> for the PowerPoint post-processing and animated graphics; Playwright for <code>tools/render-*.js</code>.</td></tr>
+<tr><td>Live chat model</td><td>An OpenAI-compatible endpoint with tool calling: Ollama or RamaLama on a laptop, or vLLM behind Models-as-a-Service on OpenShift AI.</td></tr>
+<tr><td>Cluster</td><td>Any OpenShift 4.x cluster (no GPU needed for the demo), <code>oc</code> logged in. OpenShift AI for the notebook and model serving.</td></tr>
+</tbody></table></div>
+
+<ol class="levels">
+<li><h3>Present from the browser <span class="pill">0 installs</span></h3>
+<p>Open the <a href="../presentation/right-tool-20/slides.html">slides</a>; arrows move, and the presenter notes carry the talk track. The replay, simulation and Ask the season run inside slides 9, 18 and 21. With no network, use <a href="../presentation/right-tool-20/right-tool-20.pptx">the PowerPoint</a> or Level 2.</p></li>
+
+<li><h3>Run it from a laptop, offline <span class="pill">git, podman</span></h3>
+<pre><code>git clone https://github.com/nommsweyMX/weather-ai.git
+cd weather-ai
+<span class="c"># no install: open demo/index.html in a browser (data and fonts are bundled)</span>
+python3 -m http.server 8000          <span class="c"># or serve the whole folder: http://localhost:8000/techsales/</span>
+
+<span class="c"># the same container OpenShift runs (Red Hat UBI 9, non-root)</span>
+podman build -t wx-demo -f Containerfile .
+podman run --rm -p 8080:8080 wx-demo  <span class="c"># http://localhost:8080</span>
+
+<span class="c"># the query tool the chat assistant calls</span>
+python3 tools/ask.py --scorecard
+python3 tools/ask.py --storm 20E --init 2026-10-09T00:00Z --lead 72 --place "Puerto Vallarta" --lat 20.65 --lon -105.23
+
+<span class="c"># the season lab: simulate anywhere, or run tools/ask.py for real</span>
+LAB_MODE=simulate bash labs/season/run.sh</code></pre>
+<p class="note">Optional: <code>presentation/assets/Containerfile.aifs</code> runs ECMWF's AIFS model itself in a UBI 9 container (community patch, laptop GPU or slowly on CPU; not for operational use).</p></li>
+
+<li><h3>Rebuild the season data from open data <span class="pill">python, numpy, pygrib</span></h3>
+<pre><code>pip install -r requirements.txt
+python3 pipeline/build_season.py --cache /tmp/wx-cache --list          <span class="c"># show the forecast cycles it would score</span>
+python3 pipeline/build_season.py --cache /tmp/wx-cache --storms 20E    <span class="c"># one storm, about 3 minutes</span>
+python3 pipeline/build_season.py --cache /tmp/wx-cache                 <span class="c"># full season, 30 to 60 minutes; writes demo/data/</span>
+python3 tools/build-season-demo.py --check                             <span class="c"># fails if a line labelled real no longer matches</span></code></pre>
+<p>Where the data comes from (<code>pipeline/models.py</code>, <code>pipeline/tcvitals.py</code>): GFS, AIGFS, HAFS-A and TCVitals from NOAA Open Data Dissemination on AWS S3 (<code>noaa-gfs-bdp-pds</code>, <code>noaa-nws-graphcastgfs-pds</code>, <code>noaa-nws-hafs-pds</code>); IFS and AIFS from <code>storage.googleapis.com/ecmwf-open-data</code> (CC BY 4.0). Only sea-level pressure and 10 m wind are fetched, with HTTP range requests.</p></li>
+
+<li><h3>Rebuild the slides, downloads and presenter page <span class="pill">node, marp, python-pptx</span></h3>
+<pre><code>npm install @marp-team/marp-cli         <span class="c"># install locally; "npx @marp-team/marp-cli@latest" can hang</span>
+cd presentation/right-tool-20
+python3 ../../tools/build-talk-track.py  <span class="c"># talk-track.html/.md and the TALK TRACK presenter notes in deck.md</span>
+python3 ../../tools/retime-deck.py deck.md
+npx marp --html deck.md -o slides.html
+
+<span class="c"># PowerPoint: screenshots + "Open live" buttons in place of live pages, videos embedded</span>
+python3 ../../tools/pptx-variant.py deck.md _pp-deck.md
+CHROME_PATH=/path/to/chromium npx marp --html --allow-local-files --pptx _pp-deck.md -o raw.pptx
+python3 ../../tools/pptx-embed.py _pp-deck.md raw.pptx right-tool-20.pptx
+python3 ../../tools/pptx-small.py right-tool-20.pptx right-tool-20-google.pptx   <span class="c"># the Google Slides copy</span></code></pre>
+<p>Every hero graphic is an SVG written by a script in <code>tools/</code> (<code>build-right-tool-heroes.py</code>, <code>build-animated-heroes.py</code>, <code>build-steering-hero.py</code>, <code>build-connect-hero.py</code>), so a number change is a rebuild, not a redraw.</p></li>
+
+<li><h3>Run it on OpenShift and OpenShift AI <span class="pill">oc</span></h3>
+<pre><code>oc new-project wx-demo
+oc apply -k deploy/openshift          <span class="c"># ImageStream, BuildConfig, PVC, Deployment, Service, Route, CronJob</span>
+oc start-build wx-demo --follow       <span class="c"># builds the Containerfile from GitHub, branch main</span>
+oc get route wx-web
+oc create job refresh-now --from=cronjob/wx-refresh   <span class="c"># re-pull and re-verify now</span></code></pre>
+<p>One image, two jobs: it serves the demo on port 8080 and reruns the pipeline as a CronJob daily at 06:00 UTC into a shared volume. The BuildConfig builds <code>main</code>, so point it at your fork or branch if you change anything. Open <code>notebooks/explore.ipynb</code> in an OpenShift AI workbench to explore the results.</p></li>
+</ol>
+
+<h3>Chat modes for Ask the season</h3>
+<div class="scroll"><table>
+<thead><tr><th>Mode</th><th>How</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td>Built-in (offline)</td><td>Default. A keyword router with fixed templates calls the five tools; no language model.</td><td>Any room, any network. Safest for customers.</td></tr>
+<tr><td>Ollama on the laptop</td><td><code>OLLAMA_ORIGINS="*" ollama serve</code>, then Connect a model, preset Ollama (<code>http://localhost:11434/v1</code>). The model must support tool calling.</td><td>Show a real model on the laptop with no cloud.</td></tr>
+<tr><td>RamaLama on the laptop</td><td><code>ramalama serve</code>, then preset RamaLama (<code>http://localhost:8080/v1</code>).</td><td>Same, with RamaLama running the model in a container.</td></tr>
+<tr><td>OpenShift AI Models-as-a-Service</td><td>Preset MaaS: your gateway route, model id and token (kept in the browser only).</td><td>The data-centre story: identity, quotas and showback.</td></tr>
+</tbody></table></div>
+<p class="note">URL options: <code>?mode=llm</code>, <code>?tools=off</code> (to show a model guessing without tools), <code>?q=...</code>. If the page is opened from github.io, the local model server must allow the origin; otherwise open the page from your clone.</p>
+</div></section>
+
+<section class="band section alt" id="customise"><div class="wrap">
+<div class="eyebrow">The ask, part 2</div>
+<h2>Customise it: your storm, your region, your customer</h2>
+<div class="ask">
+<div><b>A different storm in the same season</b>
+<ul>
+<li>The replay already holds all twelve 2026 eastern Pacific hurricanes: pick one in the storm menu, or use <code>tools/ask.py --season</code> to see ids and cycles.</li>
+<li>To feature it, change the opening storm and cycle in the slides (<code>deck.md</code>) and the examples in <code>tools/ask.py</code> and <code>chat.html</code>.</li>
+<li>Wind-field panels exist only for storms in <code>HERO_BOX</code> in <code>pipeline/build_season.py</code> (Simon and Polo today); add a box and rerun.</li>
+</ul></div>
+<div><b>A different basin, region or year</b>
+<ul>
+<li><code>pipeline/build_season.py</code>: <code>SEASON</code> dates and <code>HERO_BOX</code>; the basin letter is the <code>basin="E"</code> default in <code>tcvitals.parse</code> (<code>pipeline/tcvitals.py</code>), for example <code>L</code> for the Atlantic.</li>
+<li><code>pipeline/build_basemap.py</code>: the map bounds (<code>LAT0, LAT1, LON0, LON1</code>).</li>
+<li>Check that the model archives in <code>pipeline/models.py</code> still hold your dates before a long run: try <code>--storms</code> on one storm first.</li>
+</ul></div>
+<div><b>Your customer's places and words</b>
+<ul>
+<li>Places: the <code>PLACES</code> table in <code>presentation/right-tool-20/chat.html</code> (approximate coordinates), and <code>--place --lat --lon</code> for <code>tools/ask.py</code>.</li>
+<li>Story: <code>deck.md</code> holds the slides; the talk track text is in <code>tools/build-talk-track.py</code> (THESIS, TAKEAWAYS, HIGHLIGHT, DEMO, BACKGROUND). Rebuild with Level 4.</li>
+<li>Territory slides are discovery ideas: replace them with your account's real workloads, and keep that label until something is tested.</li>
+</ul></div>
+<div><b>Your own data or model</b>
+<ul>
+<li>Every demo reads one file, <code>demo/data/season.js</code>, written by <code>pipeline/package_demo.py</code>. Write that shape from your own source and the replay and chat work unchanged.</li>
+<li>Add a model: one entry in <code>MODELS</code> in <code>pipeline/models.py</code> (URL pattern and GRIB fields); the same tracker scores it fairly.</li>
+<li>Run your own forecast model: start from <code>Containerfile.aifs</code>, then serve it on OpenShift AI.</li>
+</ul></div>
+</div>
+<p class="note">Before you present a customised version: rerun <code>tools/build-season-demo.py --check</code>, label anything preliminary, and keep the "not an official forecast" line.</p>
+</div></section>
+
+<section class="band section" id="help"><div class="wrap">
+<div class="eyebrow">The ask, part 3</div>
+<h2>Get help</h2>
+<div class="ask">
+<div><b>Read first</b><ul>
+<li><a href="../presentation/right-tool-20/how-the-demos-are-built.pdf">How the demos are built</a> (also <a href="../presentation/right-tool-20/how-the-demos-are-built.md">Markdown</a>)</li>
+<li><a href="https://github.com/nommsweyMX/weather-ai#readme">README</a>: method, caveats, every build command</li>
+<li><a href="../presentation/right-tool-20/talk-track.html">Talk track</a>: Q&amp;A background for each slide</li>
+</ul></div>
+<div><b>Ask</b><ul>
+<li>Open an issue on <a href="https://github.com/nommsweyMX/weather-ai/issues">github.com/nommsweyMX/weather-ai/issues</a> with what you ran, the level above and the output.</li>
+<li>To co-present or adapt it for an account, reach out to the author, Brad Michael Scalio, through the usual Red Hat channels.</li>
+<li>Changes welcome as pull requests; build outputs (slides, talk track, pptx) are generated, so change the source and rebuild.</li>
+</ul></div>
+</div>
+</div></section>
+</main>
+
+<footer class="site band"><div class="wrap">Red Hat Tech Sales kit · Will it rain tomorrow? Forecasting the Storm · Not an official forecast: follow NHC, SMN-CONAGUA and Protección Civil · Data: NOAA (public domain), ECMWF open data (CC BY 4.0) · <a href="https://github.com/nommsweyMX/weather-ai">nommsweyMX/weather-ai</a></div></footer>
+<script>
+document.getElementById('theme').onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme.includes('dark')&&d.getAttribute('data-theme')!=='light'||d.getAttribute('data-theme')==='dark';d.setAttribute('data-theme',dark?'light':'dark');try{localStorage.setItem('wx-theme',dark?'light':'dark')}catch(e){}};
+try{const t=localStorage.getItem('wx-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+</script>
+</html>
