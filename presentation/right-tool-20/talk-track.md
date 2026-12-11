@@ -252,6 +252,40 @@ The 20-minute talk, slide by slide. 19:45 with 15 seconds spare. [Slides](slides
 
 **Say:** "Every demo is linked here, and the deck is on Pages as slides and as PowerPoint." Take one question.
 
+## Q&A backup (after the appendix lead, not timed)
+
+### Could an AI forecast model just use a finer grid? (slide 39)
+
+![Slide 39](img/slides/s39.jpg)
+
+**Say:** Yes in principle; the graph mesh can be refined. What holds it at about a quarter degree is what it learns from. ERA5 is a 31 km record, and hurricanes in it are too weak, so the network never sees a sharp eyewall. Training scores a global average error, so a 30 km ring barely registers. And halving the spacing means four times the points. People are pushing finer: Aurora at 0.1 degree, CorrDiff down to 2 km over Taiwan. But notice where the fine data comes from: physics models. Hybrid again.
+
+**Light touch:** You can't learn to draw eyelashes from a passport photo.
+
+### What is ERA5? (slide 40)
+
+![Slide 40](img/slides/s40.jpg)
+
+**Say:** ECMWF's reanalysis. Take one frozen version of the forecast model, replay every observation since 1940 through data assimilation, and you get a consistent hourly picture of the whole atmosphere on a quarter-degree grid. It's free and it's what every AI weather model trained on. It isn't ground truth: it's the best model-plus-observation estimate, and it's soft on hurricanes.
+
+**Light touch:** ERA5 is the textbook every AI weather model studied. Great textbook. Blurry photos of hurricanes.
+
+### How is an AI forecast model trained? (slide 41)
+
+![Slide 41](img/slides/s41.jpg)
+
+**Say:** Cut decades of ERA5 into 6-hour pairs. The network learns to turn one state into the next, and the error against ERA5 is what training reduces. Then it practises on its own predictions for several steps so it doesn't drift, and it's fine-tuned on today's operational analyses. GraphCast took about three weeks on 32 TPUs, AIFS about a week on 64 GPUs. After that, a 10-day forecast is a minute or two.
+
+**Light touch:** Three weeks of training, then it works for minutes a day. Honestly, I'd like that contract.
+
+### What does "the 6-hour step" mean? (slide 42)
+
+![Slide 42](img/slides/s42.jpg)
+
+**Say:** The model learned one move: now to 6 hours from now. To reach day 10, it feeds its own answer back in, 40 times. Six hours matches the 00, 06, 12 and 18 UTC analyses it learned from. The catch is that small errors compound step to step, which is why training practises several steps in a row and why far-out AI forecasts look smoother.
+
+**Light touch:** A forecaster who can only see 6 hours ahead, but is allowed to ask themselves 40 times in a row.
+
 ## If something breaks
 
 | What happened | What to do and say |
