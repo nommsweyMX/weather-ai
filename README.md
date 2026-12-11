@@ -187,7 +187,7 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   **Connect a model** sends the same tools to any OpenAI-compatible endpoint with tool calling:
   Ollama (`OLLAMA_ORIGINS="*" ollama serve`) or RamaLama (`ramalama serve`) on a laptop, or vLLM
   behind Models-as-a-Service on OpenShift AI. URL options: `?mode=llm`, `?tools=off`, `?q=...`.
-- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the thirteen hero graphics one per
+- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the fourteen hero graphics one per
   slide): `CHROME_PATH=<chromium> marp --html --allow-local-files --pptx deck.md -o right-tool-20.pptx`.
   Marp writes each slide as a picture with the presenter notes attached, so text is not editable.
 - Embedded demos: slides 8, 14 and 17 of `slides.html` hold the season replay, the simulation
@@ -201,7 +201,7 @@ platform, other territories (discovery ideas) and five takeaways. Each slide car
   the next slide puts each AI model beside the physics model that starts from the same analysis (season
   72 h track error, 48 h peak-wind bias and Simon) to show the grid buys the eyewall but not the track; the third shows the training cost
   paid up front. Slide 22 is the open-data chain from bucket to human judgement.
-- Q&A backup (slides 38 to 42, after the appendix lead, not timed): finer AI grids, ERA5, how the
+- Q&A backup (slides 39 to 43, after the appendix lead, not timed): finer AI grids, ERA5, how the
   models are trained, the 6-hour step. Sources in each footer; notes and talk track included.
 - `tools/retime-deck.py deck.md` rewrites every slide clock and note time from each slide's own length.
 - `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
