@@ -236,6 +236,15 @@ what is real versus scripted, and how to recreate or customise it, from opening 
 data, the slides and the OpenShift deployment. `presentation/right-tool-20/how-the-demos-are-built.md`
 (with `.pdf` and `.docx`) is the build write-up it links to.
 
+## Weather-aware thermostat (IoT and agents)
+
+`comfort-index/` sets an indoor thermostat from how the weather feels (dew point, heat index), not
+the outdoor thermometer. Personal weather station first (Ambient Weather or Davis WeatherLink),
+Open-Meteo when the station is down or stale, the NWS NDFD grid for a day-ahead schedule, pushed
+to Home Assistant or MQTT. The same engine is an MCP server with a guarded write tool, deployed
+with the MCP lifecycle operator behind the Red Hat AI 3.6 MCP Gateway. Open
+`comfort-index/index.html` for the offline presenter demo; see `comfort-index/README.md`.
+
 ## AI Solution Showcase: the offline folder
 
 `showcase/ai-asa-bscalio.261210/` is the whole set as one folder that opens from disk with no

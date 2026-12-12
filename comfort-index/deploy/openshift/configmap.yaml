@@ -1,0 +1,18 @@
+# Non-secret settings. API keys and tokens go in the wxstat-secrets Secret.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wxstat-config
+data:
+  WXSTAT_LAT: "29.7604"
+  WXSTAT_LON: "-95.3698"
+  WXSTAT_UTC_OFFSET: "-5"
+  WXSTAT_PEAK: "16-21"
+  WXSTAT_STATIONS: "ambient,davis"
+  WXSTAT_THERMOSTAT: "homeassistant"   # mock | homeassistant | mqtt
+  HA_ENTITY: "climate.living_room"
+  HA_UNITS: "F"
+  WXSTAT_MIN_C: "21"
+  WXSTAT_MAX_C: "28"
+  WXSTAT_MAX_STEP_C: "3"
+  WXSTAT_MAX_WRITES_PER_HOUR: "6"
