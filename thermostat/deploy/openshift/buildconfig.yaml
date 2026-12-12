@@ -1,0 +1,19 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: wxstat
+spec:
+  source:
+    git:
+      uri: https://github.com/nommsweyMX/weather-ai.git
+      ref: main
+    contextDir: thermostat
+  strategy:
+    dockerStrategy:
+      dockerfilePath: Containerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: wxstat:latest
+  triggers:
+    - type: ConfigChange

@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 /demo/data/*.json
 !/demo/data/basemap.json
+.env
+thermostat-state.json
+.pytest_cache/

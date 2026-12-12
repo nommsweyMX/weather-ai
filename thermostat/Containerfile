@@ -1,0 +1,15 @@
+# wxstat: weather-aware thermostat. One image, three jobs:
+#   default                   MCP server, streamable HTTP on :8080/mcp
+#   python -m wxstat apply    CronJob: apply the current schedule block
+#   python -m wxstat publish  CronJob: push the day-ahead schedule
+# Core needs only the standard library; mcp and paho-mqtt are the extras.
+FROM registry.access.redhat.com/ubi9/python-312:latest
+
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+COPY wxstat/ /opt/app-root/src/wxstat/
+COPY fixtures/ /opt/app-root/src/fixtures/
+
+ENV PORT=8080 PYTHONUNBUFFERED=1
+EXPOSE 8080
+CMD ["python", "-m", "wxstat", "mcp", "--http"]
