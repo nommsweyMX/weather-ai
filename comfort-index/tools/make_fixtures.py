@@ -5,7 +5,7 @@ slowly varying dew point), tuned to typical summer climatology for each city.
 They are labelled as simulated everywhere they appear. The fixture JSON files
 copy the exact shape of the real API responses so the parsers are exercised.
 
-    python thermostat/tools/make_fixtures.py
+    python comfort-index/tools/make_fixtures.py
 """
 from __future__ import annotations
 

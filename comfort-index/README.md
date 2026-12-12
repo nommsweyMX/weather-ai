@@ -6,7 +6,7 @@ and sticky needs the air dried, not blasted colder. Then the same engine is
 handed to an AI agent as MCP tools on Red Hat AI 3.6, with the agent kept on a
 short leash.
 
-**Open `index.html`** for the presenter demo. It runs from a laptop with no
+**Live:** https://nommsweymx.github.io/weather-ai/comfort-index/ · **Offline:** open `index.html` for the presenter demo. It runs from a laptop with no
 network: four simulated summer days (Houston, Phoenix, Puerto Vallarta,
 Atlanta), a station-outage switch, the day-ahead schedule, the payloads sent
 to the thermostat, and a replay of an agent using the tools.
@@ -35,7 +35,7 @@ Many heat pumps and mini-splits honour `dry` with a setpoint; some central syste
 ## Run it
 
 ```bash
-cd thermostat
+cd comfort-index
 python -m wxstat --offline now          # bundled fixtures, no network
 python -m wxstat --offline plan
 python -m wxstat comfort 33 70          # what does 33 C at 70 % call for?

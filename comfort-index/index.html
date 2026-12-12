@@ -86,7 +86,7 @@ tr.now td{background:color-mix(in srgb,var(--redsolid) 12%,transparent)}
 footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 </style>
 
-<header class="mast band"><div class="wrap"><b>Comfort follows the weather</b><span>Weather-aware thermostat · IoT and agents demo · <a href="../">Forecasting the storm</a> · <a href="../techsales/">Tech Sales kit</a> · <a href="https://github.com/nommsweyMX/weather-ai/tree/main/thermostat">Source</a></span><button id="theme" type="button">Light / dark</button></div></header>
+<header class="mast band"><div class="wrap"><b>Comfort follows the weather</b><span>Weather-aware thermostat · IoT and agents demo · <a href="../">Forecasting the storm</a> · <a href="../techsales/">Tech Sales kit</a> · <a href="https://github.com/nommsweyMX/weather-ai/tree/HEAD/comfort-index">Source</a></span><button id="theme" type="button">Light / dark</button></div></header>
 
 <main>
 <section class="band"><div class="wrap">
@@ -216,7 +216,7 @@ footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 <div>
 <h2>Run it</h2>
 <p>This page needs nothing: open it from a laptop with no network and it still works (simulated days, labelled as such).</p>
-<pre>cd thermostat
+<pre>cd comfort-index
 python -m wxstat --offline now        # fixtures, no network
 python -m wxstat --offline plan
 python -m pytest -q tests
@@ -231,7 +231,7 @@ python -m wxstat mcp                  # MCP over stdio for a local agent</pre>
 <h2>On OpenShift</h2>
 <pre>oc new-project wxstat
 oc create secret generic wxstat-secrets --from-env-file=.env
-oc apply -k thermostat/deploy/openshift
+oc apply -k comfort-index/deploy/openshift
 oc start-build wxstat --follow
 # CronJobs: apply every 15 min, publish the schedule each morning
 # MCPServer: agents reach it only through the MCP Gateway</pre>
@@ -240,7 +240,7 @@ oc start-build wxstat --follow
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap">Demo, not a product. The four days on this page are simulated from typical summer climatology; the code reads real Ambient Weather, Davis WeatherLink, Open-Meteo and NWS data when keys and network are present. Comfort maths: NWS heat index (Rothfusz), Magnus dew point, Steadman apparent temperature, ASHRAE 55 adaptive comfort. Styled after the Red Hat brand standards for an internal briefing; not affiliated with or endorsed by Red Hat, Inc. Source: <a href="https://github.com/nommsweyMX/weather-ai/tree/main/thermostat">weather-ai/thermostat</a>.</div></footer>
+<footer class="band"><div class="wrap">Demo, not a product. The four days on this page are simulated from typical summer climatology; the code reads real Ambient Weather, Davis WeatherLink, Open-Meteo and NWS data when keys and network are present. Comfort maths: NWS heat index (Rothfusz), Magnus dew point, Steadman apparent temperature, ASHRAE 55 adaptive comfort. Styled after the Red Hat brand standards for an internal briefing; not affiliated with or endorsed by Red Hat, Inc. Source: <a href="https://github.com/nommsweyMX/weather-ai/tree/HEAD/comfort-index">weather-ai/comfort-index</a>.</div></footer>
 
 <script src="engine.js"></script>
 <script src="scenarios.js"></script>

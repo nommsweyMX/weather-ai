@@ -7,7 +7,7 @@ spec:
     git:
       uri: https://github.com/nommsweyMX/weather-ai.git
       ref: main
-    contextDir: thermostat
+    contextDir: comfort-index
   strategy:
     dockerStrategy:
       dockerfilePath: Containerfile

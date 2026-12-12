@@ -238,12 +238,12 @@ data, the slides and the OpenShift deployment. `presentation/right-tool-20/how-t
 
 ## Weather-aware thermostat (IoT and agents)
 
-`thermostat/` sets an indoor thermostat from how the weather feels (dew point, heat index), not
+`comfort-index/` sets an indoor thermostat from how the weather feels (dew point, heat index), not
 the outdoor thermometer. Personal weather station first (Ambient Weather or Davis WeatherLink),
 Open-Meteo when the station is down or stale, the NWS NDFD grid for a day-ahead schedule, pushed
 to Home Assistant or MQTT. The same engine is an MCP server with a guarded write tool, deployed
 with the MCP lifecycle operator behind the Red Hat AI 3.6 MCP Gateway. Open
-`thermostat/index.html` for the offline presenter demo; see `thermostat/README.md`.
+`comfort-index/index.html` for the offline presenter demo; see `comfort-index/README.md`.
 
 ## AI Solution Showcase: the offline folder
 
