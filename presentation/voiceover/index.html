@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecasting the Storm, narrated</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--mut:light-dark(#4d4d4d,#b8b8b8);--line:light-dark(#e0e0e0,#333);--red:#ee0000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+header{background:#151515;color:#fff;padding:28px 16px 32px;border-bottom:4px solid var(--red)}
+.w{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,48px)/1.05 "Red Hat Display",sans-serif;margin:0 0 8px}
+header p{margin:0;color:#c8c8c8;max-width:70ch}
+main{padding:24px 16px 48px}
+.g{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.g{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}}
+video{width:100%;aspect-ratio:16/9;background:#000;display:block;border-radius:4px}
+h2{font:700 20px/1.2 "Red Hat Display",sans-serif;margin:0 0 10px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li button{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;min-height:44px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+li button:hover,li button:focus-visible{background:light-dark(#fbeaea,#2a1a1a);outline:none}
+li button span{color:var(--red);font-weight:500;width:3.2em;flex:none}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+a{color:var(--red)}
+</style></head><body>
+<header><div class="w"><h1>Will it rain tomorrow? Forecasting the Storm</h1><p>Brad Michael Scalio · narrated talk, 13 minutes, with questions and answers at the end</p></div></header>
+<main class="w"><div class="g"><div><video id="v" controls preload="metadata" src="forecasting-the-storm-narrated.mp4" poster="poster.jpg"></video>
+<p class="note">Narration is an AI clone of the presenter's voice, made with the presenter's permission. <a href="forecasting-the-storm-narrated.mp4" download>Download the MP4</a> (28 MB) · <a href="../right-tool-20/slides.html">Slides</a> · <a href="../right-tool-20/talk-track.html">Talk track</a> · <a href="../../">Back to the main page</a></p></div>
+<nav><h2>Chapters</h2><ol><li><button data-t="0.0"><span>0:00</span>Open</button></li><li><button data-t="70.4"><span>1:10</span>Stop 1: two kinds of AI</button></li><li><button data-t="126.0"><span>2:05</span>Stop 2: the season replay</button></li><li><button data-t="305.2"><span>5:05</span>Stop 3: the chat assistant</button></li><li><button data-t="342.9"><span>5:42</span>Stop 4: Ask the season</button></li><li><button data-t="409.9"><span>6:49</span>Stop 5: small boxes</button></li><li><button data-t="455.2"><span>7:35</span>Stop 6: the big picture</button></li><li><button data-t="534.2"><span>8:54</span>Stop 7: other territories</button></li><li><button data-t="578.8"><span>9:38</span>Stop 8: takeaways</button></li><li><button data-t="614.4"><span>10:14</span>Q: Could an AI forecast model just use a finer grid?</button></li><li><button data-t="653.7"><span>10:53</span>Q: What is ERA5?</button></li><li><button data-t="682.7"><span>11:22</span>Q: How is an AI forecast model trained?</button></li><li><button data-t="718.1"><span>11:58</span>Q: What does the six-hour step mean?</button></li><li><button data-t="745.1"><span>12:25</span>Q: How were the demos made?</button></li><li><button data-t="777.5"><span>12:57</span>Q: Where does it run, and where are the docs?</button></li></ol></nav></div></main>
+<script>{const v=document.getElementById('v');for(const b of document.querySelectorAll('[data-t]'))b.addEventListener('click',()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})});}</script>
+</body></html>
