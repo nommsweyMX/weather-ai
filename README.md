@@ -228,6 +228,13 @@ platform, other territories (discovery ideas) and five takeaways. Each slide has
 - `tools/build-right-tool-heroes.py` writes the two new full-slide graphics,
   `presentation/assets/hero-route20.svg` and `hero-scale.svg`.
 
+## Demo Days reuse pages
+
+`demodays/reuse/README.md` fills in the Demo Days "Reuse this demo" template for the Dec 11 talk
+(Will It Rain Tomorrow) and the comfort index demo: schedule fields, prerequisites, setup steps, every
+link and what tripped us up, with a Red Hat style thumbnail for each (`thumb-weather-ai.png`,
+`thumb-comfort-index.png`, from `thumbnails.html` via `node tools/render-demodays-thumbs.js`).
+
 ## Tech Sales kit
 
 `techsales/index.html` is the landing page for Red Hat Tech Sales: every asset of the 20-minute talk
