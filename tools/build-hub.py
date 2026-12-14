@@ -113,7 +113,7 @@ ITEMS = [
     ("c", "demo", PAGES + "comfort-index/", "Comfort Index demo", "Demo de Comfort Index",
      "Four simulated days, outage fallback, agent replay", "Cuatro días simulados, respaldo y agente", ""),
     ("c", "video", PAGES + "presentation/voiceover/comfort-index/", "Narrated walkthrough", "Recorrido narrado",
-     "4:44, AI-cloned presenter voice", "4:44, voz del presentador clonada con IA", "soon"),
+     "4:44, AI-cloned presenter voice", "4:44, voz del presentador clonada con IA", ""),
     ("c", "guide", BLOB + "comfort-index/README.md", "README", "README",
      "Data chain, setpoint logic, Red Hat AI 3.6", "Cadena de datos, lógica y Red Hat AI 3.6", ""),
     ("c", "code", TREE + "comfort-index", "Code", "Código", "Engine, MCP server, tests", "Motor, servidor MCP, pruebas", ""),
