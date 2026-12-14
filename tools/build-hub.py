@@ -6,10 +6,13 @@ Every published page of the two talks is listed under two headlines:
   1. WeatherAI: Will It Rain Tomorrow (the Demo Days talk)
   2. Comfort Index (supplemental)
 Each link carries one icon from a fixed set (slides, demo, recording, video, ...).
+`python3 tools/build-hub.py --standalone DIR` also writes self-contained copies (fonts and
+thumbnails embedded, absolute links) for Google Drive or email.
 Edit ITEMS or the strings below, then run: python3 tools/build-hub.py
 `node tools/render-hub-icons.js` renders the icons to PNG for Google Docs.
 """
 import html
+import sys
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -230,3 +233,31 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def standalone(lang, out_path):
+    """One self-contained file for Drive or email: fonts and thumbnails embedded, every link absolute."""
+    import base64
+    import re
+    doc = page(lang)
+    pre = "../" if lang == "es" else ""
+    fonts_dir = os.path.join(ROOT, "demo", "fonts")
+    css = open(os.path.join(fonts_dir, "fonts.css")).read()
+    css = re.sub(r"url\(([^)]+\.woff2)\)", lambda m: "url(data:font/woff2;base64,%s)" % base64.b64encode(
+        open(os.path.join(fonts_dir, m.group(1)), "rb").read()).decode(), css)
+    doc = doc.replace(f'<link rel="stylesheet" href="{pre}../demo/fonts/fonts.css">', f"<style>{css}</style>")
+    for name in ("thumb-weather-ai.png", "thumb-comfort-index.png"):
+        data = base64.b64encode(open(os.path.join(ROOT, "demodays", "reuse", name), "rb").read()).decode()
+        doc = doc.replace(f'src="{pre}../demodays/reuse/{name}"', f'src="data:image/png;base64,{data}"')
+    other = "hub/" if lang == "es" else "hub/es-mx/"
+    doc = doc.replace(f'href="{L[lang]["switch"][1]}"', f'href="{PAGES}{other}"')
+    left = re.findall(r'(?:href|src)="(?!https?:|data:|#)([^"]+)"', doc)
+    if left:
+        raise SystemExit(f"relative links left in {out_path}: {left}")
+    with open(out_path, "w") as f:
+        f.write(doc)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "--standalone":
+    standalone("en", os.path.join(sys.argv[2], "WeatherAI-hub-en-US.html"))
+    standalone("es", os.path.join(sys.argv[2], "WeatherAI-hub-es-MX.html"))
