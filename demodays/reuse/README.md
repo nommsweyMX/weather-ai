@@ -32,10 +32,10 @@ Brad Scalio
 - Content Location (CM-Repurpose): https://github.com/nommsweyMX/weather-ai
 
 **Recordings**
-Demo Days Pt 6 -, Recording 6 (22 min)
+[Demo Days Pt 6 -, Recording 6](https://drive.google.com/file/d/1a6DVeyzQg8Is2qSbiOwMeubRRpCIPCDN/view) (22 min, access by request)
 
 **Source**
-Solution Showcase Schedule, tab Dec 11 - Virtual, row 9
+[Solution Showcase Schedule, tab Dec 11 - Virtual, row 9](https://docs.google.com/spreadsheets/d/1aRTv9PugBnoN9herv3tWJGKWBHIGiFNLmCm0YqJKONc/edit#gid=444759026) (access by request)
 
 **What it is.** A 20-minute talk ("Will it rain tomorrow? Forecasting the Storm") on the two kinds of AI an
 agency meets. Forecast AI (ECMWF AIFS, NOAA AIGFS on the GraphCast architecture) is scored against physics
