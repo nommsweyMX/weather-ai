@@ -228,6 +228,15 @@ platform, other territories (discovery ideas) and five takeaways. Each slide has
 - `tools/build-right-tool-heroes.py` writes the two new full-slide graphics,
   `presentation/assets/hero-route20.svg` and `hero-scale.svg`.
 
+## WeatherAI materials hub (EN and ES-MX)
+
+`hub/index.html` (US English) and `hub/es-mx/index.html` (Mexican Spanish) are the single root for
+every published page, under two headlines: 1, WeatherAI, the Demo Days talk; 2, the Comfort Index
+supplement; then more pages and the reuse files. Each link carries one icon from a fixed set (slides,
+demo, recording, video, talk track, guide, code, download, kit, deploy, page, folder). Edit `ITEMS` in
+`tools/build-hub.py` and rerun it; `node tools/render-hub-icons.js` makes PNG icons for Google Docs
+and page previews.
+
 ## Demo Days reuse pages
 
 `demodays/reuse/README.md` fills in the Demo Days "Reuse this demo" template for the Dec 11 talk
