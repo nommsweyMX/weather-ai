@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comfort follows the weather, narrated</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#151515,#f2f2f2);--mut:light-dark(#4d4d4d,#b8b8b8);--line:light-dark(#e0e0e0,#333);--red:#ee0000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+header{background:#151515;color:#fff;padding:28px 16px 32px;border-bottom:4px solid var(--red)}
+.w{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,48px)/1.05 "Red Hat Display",sans-serif;margin:0 0 8px}
+header p{margin:0;color:#c8c8c8;max-width:70ch}
+main{padding:24px 16px 48px}
+.g{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.g{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}}
+video{width:100%;aspect-ratio:16/9;background:#000;display:block;border-radius:4px}
+h2{font:700 20px/1.2 "Red Hat Display",sans-serif;margin:0 0 10px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li button{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;min-height:44px;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+li button:hover,li button:focus-visible{background:light-dark(#fbeaea,#2a1a1a);outline:none}
+li button span{color:var(--red);font-weight:500;width:3.2em;flex:none}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+a{color:var(--red)}
+</style></head><body>
+<header><div class="w"><h1>Comfort follows the weather</h1><p>Brad Michael Scalio · narrated walkthrough of the weather-aware thermostat demo, about 5 minutes</p></div></header>
+<main class="w"><div class="g"><div><video id="v" controls preload="metadata" src="comfort-index-narrated.mp4"></video>
+<p class="note">Narration is an AI clone of the presenter's voice, made with the presenter's permission. <a href="comfort-index-narrated.mp4" download>Download the MP4</a> (14 MB) · <a href="../../../comfort-index/">Open the live demo</a> · <a href="../">The main talk, narrated</a> · <a href="../../../">Back to the main page</a></p></div>
+<nav><h2>Chapters</h2><ol><li><button data-t="0.0"><span>0:00</span>Open</button></li><li><button data-t="22.5"><span>0:22</span>Outside now</button></li><li><button data-t="47.5"><span>0:47</span>Four kinds of heat</button></li><li><button data-t="70.9"><span>1:10</span>The data chain</button></li><li><button data-t="100.6"><span>1:40</span>How the setpoint is chosen</button></li><li><button data-t="125.9"><span>2:05</span>Tomorrow&#x27;s schedule</button></li><li><button data-t="153.0"><span>2:32</span>What gets sent</button></li><li><button data-t="167.6"><span>2:47</span>An agent, on a short leash</button></li><li><button data-t="207.1"><span>3:27</span>What&#x27;s new in Red Hat AI 3.6</button></li><li><button data-t="240.9"><span>4:00</span>Which MCP servers</button></li><li><button data-t="263.7"><span>4:23</span>Run it</button></li></ol></nav></div></main>
+<script>{const v=document.getElementById('v');for(const b of document.querySelectorAll('[data-t]'))b.addEventListener('click',()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})});}</script>
+</body></html>
