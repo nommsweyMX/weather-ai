@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo Days thumbnails</title>
+<!-- Source for the two Demo Days thumbnails. Render with: node tools/render-demodays-thumbs.js -->
+<link rel="stylesheet" href="../../demo/fonts/fonts.css">
+<style>
+  :root { --red:#ee0000; --black:#151515; --g1:#292929; --g2:#4d4d4d; --g3:#a3a3a3; --white:#ffffff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#777; font-family:'Red Hat Text',sans-serif; }
+  .thumb { width:1280px; height:720px; position:relative; overflow:hidden; background:var(--black); color:var(--white); margin:0 0 20px; }
+  .thumb .art { position:absolute; right:0; top:0; width:600px; height:720px; }
+  .thumb .copy { position:absolute; left:72px; top:64px; width:640px; bottom:64px; display:flex; flex-direction:column; }
+  .bar { width:96px; height:10px; background:var(--red); margin-bottom:34px; }
+  .eyebrow { font-family:'Red Hat Display',sans-serif; font-weight:700; font-size:22px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); margin-bottom:20px; }
+  h1 { max-width:580px; font-family:'Red Hat Display',sans-serif; font-weight:700; font-size:66px; line-height:1.04; letter-spacing:-.01em; margin-bottom:22px; }
+  .sub { font-size:26px; line-height:1.35; color:#d2d2d2; max-width:600px; }
+  .foot { margin-top:auto; display:flex; align-items:center; gap:22px; font-family:'Red Hat Display',sans-serif; font-size:22px; }
+  .foot .name { font-weight:700; }
+  .foot .dot { width:6px; height:6px; border-radius:50%; background:var(--red); }
+  .foot .meta { color:var(--g3); font-weight:500; }
+  .tag { position:absolute; right:40px; bottom:40px; font-family:'Red Hat Mono',monospace; font-size:16px; color:var(--g3); letter-spacing:.04em; }
+</style>
+</head>
+<body>
+
+<!-- 1. Weather AI talk -->
+<div class="thumb" id="weather">
+  <svg class="art" viewBox="0 0 600 720" aria-hidden="true">
+    <defs>
+      <radialGradient id="eye" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#151515"/><stop offset=".18" stop-color="#151515"/>
+        <stop offset=".24" stop-color="#ee0000" stop-opacity=".9"/><stop offset=".45" stop-color="#a30000" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#151515" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- lat/lon grid -->
+    <g stroke="#292929" stroke-width="1">
+      <path d="M40 0V720M140 0V720M240 0V720M340 0V720M440 0V720M540 0V720"/>
+      <path d="M0 80H600M0 200H600M0 320H600M0 440H600M0 560H600M0 680H600"/>
+    </g>
+    <!-- coast -->
+    <path d="M600 180 C560 230 540 270 520 330 C505 380 470 410 455 460 C440 510 470 560 440 620 C425 650 430 690 420 720 L600 720Z" fill="#292929"/>
+    <!-- storm -->
+    <circle cx="300" cy="420" r="190" fill="url(#eye)"/>
+    <g fill="none" stroke="#ee0000" stroke-width="3" opacity=".85">
+      <path d="M300 300 C380 300 420 360 420 420" />
+      <path d="M300 540 C220 540 180 480 180 420" />
+      <path d="M190 360 C210 320 250 300 300 300" opacity=".5"/>
+      <path d="M410 480 C390 520 350 540 300 540" opacity=".5"/>
+    </g>
+    <!-- observed track -->
+    <path d="M120 690 C190 600 250 500 300 420 C340 350 400 300 470 250" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <!-- AI forecast (close) -->
+    <path d="M300 420 C345 352 405 305 482 268" fill="none" stroke="#ee0000" stroke-width="4" stroke-dasharray="12 8" stroke-linecap="round"/>
+    <!-- physics forecast (off) -->
+    <path d="M300 420 C330 330 340 250 330 150" fill="none" stroke="#a3a3a3" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round"/>
+    <circle cx="300" cy="420" r="7" fill="#fff"/>
+    <g font-family="Red Hat Mono, monospace" font-size="17">
+      <text x="490" y="262" fill="#ee0000">AI</text>
+      <text x="340" y="150" fill="#a3a3a3">physics</text>
+      <text x="150" y="690" fill="#fff">observed</text>
+    </g>
+  </svg>
+  <div class="copy">
+    <div class="bar"></div>
+    <div class="eyebrow">Demo Days · Solution Showcase</div>
+    <h1>Will It Rain Tomorrow?</h1>
+    <div class="sub">Predictive and generative AI, democratized for better forward-deployed response. Forecasting the Storm on 2026's Pacific hurricanes.</div>
+    <div class="foot"><span class="name">Brad Michael Scalio</span><span class="dot"></span><span class="meta">Dec 11 · Red Hat</span></div>
+  </div>
+  <div class="tag">github.com/nommsweyMX/weather-ai</div>
+</div>
+
+<!-- 2. Comfort index talk -->
+<div class="thumb" id="comfort">
+  <svg class="art" viewBox="0 0 600 720" aria-hidden="true">
+    <g stroke="#292929" stroke-width="1">
+      <path d="M40 0V720M140 0V720M240 0V720M340 0V720M440 0V720M540 0V720"/>
+      <path d="M0 80H600M0 200H600M0 320H600M0 440H600M0 560H600M0 680H600"/>
+    </g>
+    <!-- dial -->
+    <circle cx="300" cy="380" r="210" fill="#1f1f1f" stroke="#4d4d4d" stroke-width="2"/>
+    <path d="M151.5 528.5 A210 210 0 1 1 448.5 528.5" fill="none" stroke="#4d4d4d" stroke-width="18" stroke-linecap="round"/>
+    <path d="M151.5 528.5 A210 210 0 0 1 300 170" fill="none" stroke="#ee0000" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="300" cy="170" r="16" fill="#fff"/>
+    <text x="300" y="400" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-weight="700" font-size="120" fill="#fff">75°</text>
+    <text x="300" y="450" text-anchor="middle" font-family="Red Hat Mono, monospace" font-size="24" fill="#ee0000">DRY MODE</text>
+    <text x="300" y="500" text-anchor="middle" font-family="Red Hat Mono, monospace" font-size="18" fill="#a3a3a3">dew point 76°F · feels like 109°F</text>
+    <!-- droplets -->
+    <g fill="#ee0000" opacity=".9">
+      <path d="M90 120 C90 120 70 148 70 160 A20 20 0 0 0 110 160 C110 148 90 120 90 120Z"/>
+      <path d="M520 90 C520 90 504 112 504 122 A16 16 0 0 0 536 122 C536 112 520 90 520 90Z" opacity=".6"/>
+    </g>
+    <!-- data chain -->
+    <g font-family="Red Hat Mono, monospace" font-size="16" fill="#a3a3a3">
+      <text x="40" y="630">station → Open-Meteo → NDFD → thermostat</text>
+    </g>
+  </svg>
+  <div class="copy">
+    <div class="bar"></div>
+    <div class="eyebrow">Demo Days · IoT and agents</div>
+    <h1>Comfort Follows the Weather</h1>
+    <div class="sub">A thermostat that sets itself from how the weather feels, then hands the same engine to an AI agent as MCP tools on Red Hat AI 3.6.</div>
+    <div class="foot"><span class="name">Brad Michael Scalio</span><span class="dot"></span><span class="meta">Red Hat</span></div>
+  </div>
+  <div class="tag">weather-ai/comfort-index</div>
+</div>
+
+</body>
+</html>
