@@ -231,7 +231,7 @@ the MCP lifecycle operator and guardrails in code.
 |---|---|---|
 | Live demo | https://nommsweymx.github.io/weather-ai/comfort-index/ | Offline presenter demo: four simulated days, outage fallback, day-ahead schedule, thermostat payloads, agent replay |
 | Code and README | https://github.com/nommsweyMX/weather-ai/tree/claude/project-thread-2hmehr/comfort-index | Engine (`wxstat`), MCP server, agent Skill, OpenShift manifests, tests |
-| Narrated video | https://nommsweymx.github.io/weather-ai/presentation/voiceover/comfort-index/ | 4:44 walkthrough of the live page in the presenter's AI-cloned voice (made with the presenter's consent). Goes live when [PR 31](https://github.com/nommsweyMX/weather-ai/pull/31) merges |
+| Narrated video | https://nommsweymx.github.io/weather-ai/presentation/voiceover/comfort-index/ | 4:44 walkthrough of the live page in the presenter's AI-cloned voice (made with the presenter's consent). |
 | Narrated video (private preview) | https://claude.ai/artifact/GJvDtMtiSxCDrZe7mA5qsm | Same video; opens only for the presenter until shared |
 | Agent Skill | [SKILL.md](https://github.com/nommsweyMX/weather-ai/blob/claude/project-thread-2hmehr/comfort-index/skill/weather-aware-thermostat/SKILL.md) | Tells any agent how to use the five tools |
 | OpenShift manifests | [comfort-index/deploy/openshift](https://github.com/nommsweyMX/weather-ai/tree/claude/project-thread-2hmehr/comfort-index/deploy/openshift) | `MCPServer`, MCP Gateway policy, CronJobs, egress policy |
