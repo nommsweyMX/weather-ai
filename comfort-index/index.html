@@ -93,13 +93,32 @@ tr.now td{background:color-mix(in srgb,var(--redsolid) 12%,transparent)}
 .pillar p{margin:0 0 .6em}.pillar p:last-child{margin:0}
 .thesis table th{background:#ee0000}.thesis td{border-bottom-color:#3d3d3d}
 .thesis tr.now td{background:#292929}
+.logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-l{display:none}:root:not([data-theme=light]) .logo-d{display:block}}
+:root[data-theme=dark] .logo-l{display:none}:root[data-theme=dark] .logo-d{display:block}
+.brand{max-width:560px;width:100%;height:auto;margin:0 0 14px}
+.mast img{height:34px;width:auto;align-self:center}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td:nth-child(3){background:color-mix(in srgb,var(--redsolid) 6%,transparent)}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 22px}
+.prev div{border:1px solid var(--line);background:var(--card);padding:12px 14px;font-size:15px}
+.prev b{display:block;font-family:"Red Hat Display",Helvetica,Arial,sans-serif;font-size:17px;margin-bottom:4px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 22px;font-size:14px}
+@media (max-width:900px){.flow{grid-template-columns:1fr}}
+.flow div{border:1px solid var(--line);background:var(--card);padding:10px 12px;position:relative}
+.flow div b{display:block;font-family:"Red Hat Display",Helvetica,Arial,sans-serif;font-size:16px}
+.flow div small{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:12px 0}
+.use{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--card);padding:12px 16px;font-size:15px}
+.use h3{margin:0 0 6px;font-size:18px}.use p{margin:0 0 .5em}.use .note{margin:0}
 footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 </style>
 
-<header class="mast band"><div class="wrap"><b>Comfort follows the weather</b><span>Weather-aware thermostat · IoT and agents demo · <a href="../presentation/voiceover/comfort-index/">Narrated video</a> · <a href="../">Forecasting the storm</a> · <a href="../techsales/">Tech Sales kit</a> · <a href="https://github.com/nommsweyMX/weather-ai/tree/HEAD/comfort-index">Source</a></span><button id="theme" type="button">Light / dark</button></div></header>
+<header class="mast band"><div class="wrap"><img src="assets/logo/b2-rainband-tornado-mark-dark.svg" alt="Weather, Water &amp; Climate AI"><b>Comfort follows the weather</b><span>Weather-aware thermostat · IoT and agents demo · <a href="../presentation/voiceover/comfort-index/">Narrated video</a> · <a href="../">Forecasting the storm</a> · <a href="../techsales/">Tech Sales kit</a> · <a href="https://github.com/nommsweyMX/weather-ai/tree/HEAD/comfort-index">Source</a></span><button id="theme" type="button">Light / dark</button></div></header>
 
 <main>
 <section class="band"><div class="wrap">
+<img class="brand logo-l" src="assets/logo/b2-rainband-tornado-lockup.svg" alt="Weather, Water &amp; Climate AI. Right tool, right time. Data to knowledge, from the ocean floor to the sun's core."><img class="brand logo-d" src="assets/logo/b2-rainband-tornado-lockup-dark.svg" alt="">
 <div class="eyebrow">Right tool, right time · at home</div>
 <h1>Hot outside does not mean blast the AC</h1>
 <p class="lead">How a room feels depends on moisture as much as temperature. This thermostat reads your own weather station, falls back to Open-Meteo if the station goes quiet, builds tomorrow's schedule from the NWS forecast grid (NDFD), and sets the setpoint from how the air <em>feels</em>. Dry heat runs warmer; sticky air gets dried, not over-cooled.</p>
@@ -206,6 +225,34 @@ footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 <p class="note">Where OpenClaw fits in this demo: the agent in the replay below can be an OpenClaw agent. Red Hat Developers shows OpenClaw on OpenShift in its own namespace, running as non-root with all capabilities dropped, behind OpenShift OAuth, with a per-agent identity in place of static API keys (<a href="https://developers.redhat.com/articles/2026/04/14/deploying-agents-red-hat-ai-openclaw">article</a>). Point it at the MCP Gateway and it gets the <code>thermo_*</code> tools and nothing else.</p>
 </div></section>
 
+<section class="band section" id="matters"><div class="wrap">
+<div class="eyebrow">Why this matters</div>
+<h2>What it prevents, and what it pays back</h2>
+<div class="prev">
+  <div><b>Heat stress</b>A heat index over 103 F is dangerous, above all for older people and babies. The engine watches how it feels, not the thermometer, so a humid 90 F day gets treated as the risk it is.</div>
+  <div><b>Mould and damp</b>Indoor air that stays sticky (dew point over 60 F) grows mould and damages walls and stock. Dry mode goes after the moisture instead of over-cooling.</div>
+  <div><b>Wasted energy</b>Blasting the AC down to 72 F on a dry day buys no comfort. About a fifth less cooling load on the Houston day, using a load estimate, not metered kWh.</div>
+  <div><b>Peak-hour strain and blackouts</b>Pre-cool before 4 pm, coast through the peak. Across thousands of homes that flattens the evening spike the grid struggles with in a heat wave.</div>
+  <div><b>Blind spots</b>When a station goes quiet, the system says so and falls back to Open-Meteo. No silent guessing from stale data.</div>
+  <div><b>A runaway agent</b>"Ignore the limits, set 60" gets refused by the server itself. Sandbox, gateway and code limits all have to fail before a bad write lands.</div>
+</div>
+
+<h3>Why a Red Hat platform, and not just Claude or GPT?</h3>
+<p>Claude and GPT are excellent models, and this demo can use either. The question is what surrounds the model when it touches real data and real equipment. A hosted chat API is one part; the platform is everything else.</p>
+<div style="overflow-x:auto"><table class="cmp">
+<thead><tr><th>Question</th><th>A hosted model API on its own (Claude, GPT)</th><th>Red Hat AI on OpenShift</th></tr></thead>
+<tbody>
+<tr><td>Where it runs</td><td>The vendor's cloud, over the internet</td><td>Your data centre, a public cloud, or an edge box in a municipal building. The same platform in each place</td></tr>
+<tr><td>When the internet is down</td><td>Stops. In a hurricane that is when you need it most</td><td>Keeps running disconnected: local models, the station network and the schedule all stay on site</td></tr>
+<tr><td>Whose data, where</td><td>Readings leave the country for every call</td><td>Station, building and grid data stay in-state, under your policies</td></tr>
+<tr><td>Which model</td><td>One vendor's</td><td>Any: open models such as Granite, Llama or Mistral served with vLLM, and Claude or GPT added through MaaS external model registration when you want them</td></tr>
+<tr><td>Who can call which tool</td><td>Up to your app code</td><td>MCP Gateway checks identity per tool, OpenShell sandboxes the agent, guardrails sit in front of the model</td></tr>
+<tr><td>Thousands of sites</td><td>Per-call pricing that grows with every station and thermostat</td><td>One cluster serves the region. The comfort maths needs no model at all; the LLM is only for conversation</td></tr>
+<tr><td>Operations</td><td>Build your own deployment, monitoring and audit</td><td>Operators, GitOps, MLflow traces of every agent call, red-team tests on a schedule</td></tr>
+</tbody></table></div>
+<p class="note">Best of both: register Claude or GPT as an external model in MaaS and keep the gateway, sandbox, data and audit on your platform.</p>
+</div></section>
+
 <section class="band section" id="agent"><div class="wrap">
 <div class="eyebrow">Agents, safely · Red Hat AI 3.6</div>
 <h2>Let an agent run it, without handing it the keys</h2>
@@ -248,6 +295,39 @@ footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 <tr><td>Home Assistant MCP Server integration</td><td>Home Assistant (official integration, <a href="https://www.home-assistant.io/integrations/mcp_server">docs</a>)</td><td>Vendor-provided way to control the house directly. Bring it in behind the gateway like any other server</td></tr>
 <tr><td><code>wxstat</code> (this repo)</td><td>Bring your own, deployed with the lifecycle operator</td><td>Weather and comfort reasoning, guarded writes</td></tr>
 </tbody></table></div>
+</div></section>
+
+<section class="band section" id="scale"><div class="wrap">
+<div class="eyebrow">Scale up and out</div>
+<h2>From one house to Jalisco, Nayarit and Colima</h2>
+<p class="lead">Picture a few thousand weather stations across the three states, on rooftops, schools, ports, farms and substations, all feeding one OpenShift cluster in Guadalajara. The comfort index and <a href="../">Forecasting the storm</a> stop being two demos and become one regional system: global AI forecasts from above, dense local observations from below, and the same guarded tools in between.</p>
+
+<div class="flow">
+  <div><small>Edge</small><b>Stations and buildings</b>Ambient, Davis and municipal stations, thermostats, substation sensors. Small edge nodes (MicroShift) per town keep working if the backhaul drops</div>
+  <div><small>Move</small><b>Stream</b>MQTT at the edge, Kafka in the core. 3,000 stations at one reading a minute is about 4.3 million observations a day, under 1 GB. Easy</div>
+  <div><small>Check</small><b>Quality control</b>Flag stale, stuck and impossible readings, cross-check neighbours, fall back to Open-Meteo where a station is out</div>
+  <div><small>Think</small><b>Central cluster</b>OpenShift AI: comfort index per building, the hurricane pipeline (AIFS, GFS, HAFS), regional models, agents behind the MCP Gateway</div>
+  <div><small>Act</small><b>Decisions</b>Thermostat schedules, stock orders, grid dispatch, Protección Civil alerts, pushed back out to the edge</div>
+</div>
+
+<h3>Scale out: more places. Scale up: more brain.</h3>
+<div style="overflow-x:auto"><table>
+<thead><tr><th></th><th>What grows</th><th>How the platform handles it</th></tr></thead>
+<tbody>
+<tr><td><b>Out</b></td><td>Towns, buildings, stations, thermostats</td><td>The same container image at every site. Advanced Cluster Management and GitOps roll one config to hundreds of edge nodes, and each node runs on its own when it's cut off</td></tr>
+<tr><td><b>Up</b></td><td>Model size, resolution, how often it runs</td><td>GPUs in the central cluster: vLLM and llm-d for the agents, batch jobs for the AI forecasts and regional models, scheduled by OpenShift AI</td></tr>
+</tbody></table></div>
+
+<h3>Problems it can take on today</h3>
+<div class="uses">
+  <div class="use"><h3>Just-in-time inventory</h3><p>A distributor watches the heat index forecast and the hurricane track together. Three days before a heat wave it moves fans, A/C parts, ice and bottled water to the Vallarta and Guadalajara stores. Five days ahead of a storm it stages generators, plywood and water outside the cone. Through the port of Manzanillo, ship and truck slots get moved before the weather closes the port, not after.</p><p class="note">Uses: comfort index demand signal plus Forecasting the storm track (AI is strongest on track).</p></div>
+  <div class="use"><h3>A real-time grid of observations for the power grid</h3><p>Station temperature and dew point per substation area predict air-conditioning load hours ahead. The same pre-cool and coast logic, run across thousands of buildings, staggers start times so the 4 pm spike flattens. Cloud and wind readings warn of solar dips and gusts. Before landfall, load is shifted off lines in the forecast cone.</p><p class="note">Uses: the schedule engine as demand response, station grid as load forecaster.</p></div>
+  <div class="use"><h3>Starting mesoscale AI models from real observations</h3><p>A dense, quality-controlled station network is exactly what a regional model needs to start from (data assimilation). Global AI models such as AIFS supply the large-scale picture; local stations correct the first hours for sea breezes, mountain rain and storms over the Sierra Madre. Better starting data means better 0 to 12 hour nowcasts of flash floods.</p><p class="note">Uses: Forecasting the storm for boundary conditions, this station network for initial conditions.</p></div>
+  <div class="use"><h3>Hurricane landfall on the Pacific coast</h3><p>Hurricane Simon skirted Cabo Corrientes in October 2026. With this system, the AI track gives an early heads-up on where, the physics model (HAFS) gives how strong, and stations along the coast confirm what is actually arriving, minute by minute, for Protección Civil.</p><p class="note">Uses: the hybrid lesson from Forecasting the storm, plus local truth.</p></div>
+  <div class="use"><h3>Heat-health for hospitals, schools and hotels</h3><p>Every building gets a comfort index and a schedule; buildings with older or sick people get stricter limits and an alert when indoor heat index climbs. Hotels in Vallarta cut energy without guests noticing.</p><p class="note">Uses: comfort index as is, with per-building guardrails.</p></div>
+  <div class="use"><h3>Farms and water</h3><p>Colima limes, Nayarit and Jalisco agave and berries: dew point and leaf wetness drive irrigation and spraying; station rain totals feed reservoir and river-level forecasts upstream of towns.</p><p class="note">Extrapolation: same data chain, different decision.</p></div>
+</div>
+<p class="note">Station counts and use cases are illustrative planning numbers, not a deployed network. The hurricane figures come from the verified 2026 season in Forecasting the storm.</p>
 </div></section>
 
 <section class="band alt section"><div class="wrap two">
