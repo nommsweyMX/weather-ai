@@ -11,6 +11,19 @@ network: four simulated summer days (Houston, Phoenix, Puerto Vallarta,
 Atlanta), a station-outage switch, the day-ahead schedule, the payloads sent
 to the thermostat, and a replay of an agent using the tools.
 
+## The thesis: data is the strategy
+
+The model is interchangeable; the data it can reach and trust is what makes it
+useful. Here that is a station on your roof, a fallback when it goes quiet, a
+forecast grid and a measured indoor dew point, and every answer carries its
+source trail. The demo then shows the three things that turn an agent from a
+toy into an enterprise asset: data first, standard plugs (MCP for tools, a
+reusable Skill for the procedure) and safe execution (sandbox, gateway,
+guardrail in code). It is the same path Linux and containers took: an open
+standard spreads, then a platform (RHEL, then OpenShift, now Red Hat AI on
+OpenShift) makes it safe at scale. Open agent frameworks such as OpenClaw,
+whose foundation Red Hat sponsors, can be the agent in the replay.
+
 ## The data chain
 
 | Step | Source | Why |

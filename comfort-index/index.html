@@ -83,6 +83,16 @@ tr.now td{background:color-mix(in srgb,var(--redsolid) 12%,transparent)}
 .layer.lit{border-color:var(--redsolid);box-shadow:inset 4px 0 0 var(--redsolid)}
 .st{font:700 11px "Red Hat Text",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:2px;margin-left:6px;vertical-align:1px}
 .st.ga{background:#3e8635;color:#fff}.st.tp{background:#f0ab00;color:#151515}.st.dp{background:#8a8d90;color:#fff}.st.os{background:#0066cc;color:#fff}
+.thesis{background:#151515;color:#f2f2f2}.thesis a{color:#92c5f9}.thesis .eyebrow{color:#f56e6e}.thesis .note{color:#c7c7c7}
+.thesis code{background:#292929;color:#f2f2f2}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}}
+.pillar{border:1px solid #3d3d3d;border-top:4px solid var(--redsolid);background:#1f1f1f;padding:14px 16px;font-size:15px}
+.pillar small{font:700 12px "Red Hat Text",Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f56e6e}
+.pillar h3{margin:.3em 0 .5em;font-size:19px}
+.pillar p{margin:0 0 .6em}.pillar p:last-child{margin:0}
+.thesis table th{background:#ee0000}.thesis td{border-bottom-color:#3d3d3d}
+.thesis tr.now td{background:#292929}
 footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 </style>
 
@@ -168,6 +178,34 @@ footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
 </div>
 </div></section>
 
+<section class="band thesis" id="thesis"><div class="wrap">
+<div class="eyebrow">The thesis</div>
+<h2>Data is the strategy. The agent is the easy part.</h2>
+<p class="lead">The model in this demo is interchangeable. What makes it useful is the data it can reach and trust: a station on your own roof, a fallback when that station goes quiet, a forecast grid for tomorrow, a measured indoor dew point instead of a guess. Enterprise AI works the same way. Getting a model to talk is solved. Getting it governed, fresh, explainable data through a standard interface, and running the thing that acts on that data safely, is the work.</p>
+<div class="pillars">
+  <div class="pillar"><small>1 · Data first</small><h3>Know where every number came from</h3>
+    <p>Every answer carries its source trail: station ok, or station stale and Open-Meteo used, or NDFD unavailable so the forecast came from Open-Meteo. Freshness is checked, not assumed (15 minutes and the station is out).</p>
+    <p class="note">Enterprise version: data products with an owner, a freshness promise and lineage the agent can show.</p></div>
+  <div class="pillar"><small>2 · Standard plugs</small><h3>MCP for tools, Skills for know-how</h3>
+    <p><b>MCP</b> is how any agent reaches the engine: five tools, the same for Claude, an OpenClaw agent or a model in Gen AI studio. A <b>Skill</b> (<code>skill/weather-aware-thermostat/SKILL.md</code>) packages the procedure: check conditions, read the limits, propose, get a yes, then act.</p>
+    <p class="note">Write the tool once, write the procedure once, reuse them everywhere.</p></div>
+  <div class="pillar"><small>3 · Safe execution</small><h3>Defense in depth for autonomous agents</h3>
+    <p>Sandbox the agent, gate the tools by identity, keep a hard limit in the code, and watch every call. No single layer has to be perfect, and the last one holds even when the others are misconfigured.</p>
+    <p class="note">That is the stack the next section plays out, layer by layer.</p></div>
+</div>
+
+<h3>We have seen this movie before</h3>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Wave</th><th>What got standardized in the open</th><th>What made it safe for the enterprise</th></tr></thead>
+<tbody>
+<tr><td>Linux (1990s to 2000s)</td><td>The operating system: a kernel, packages, POSIX</td><td>Supported distributions, certified hardware and software, SELinux, a long lifecycle: Red Hat Enterprise Linux</td></tr>
+<tr><td>Containers (2010s)</td><td>Packaging and running apps: OCI images, Kubernetes</td><td>Hardened orchestration: RBAC, network policy, security context constraints, operators, certified images: Red Hat OpenShift</td></tr>
+<tr class="now"><td><b>Agents (now)</b></td><td>Tool access (MCP), reusable procedures (Skills), open agent frameworks such as <a href="https://redhat.com/en/blog/red-hat-joins-openclaw-foundation-founding-member-advance-open-future-production-ai-agents">OpenClaw</a> (MIT licensed, governed by the OpenClaw Foundation, which Red Hat sponsors)</td><td>Sandboxes (OpenShell, tech preview), MCP Gateway (GA), a catalog with trust badges, the MCP lifecycle operator, MaaS guardrails, agent observability: Red Hat AI 3.6 on OpenShift</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">The pattern repeats: an open standard spreads first, then a platform makes it safe to run at scale. A thermostat is a small, friendly place to show it, because everyone knows what "don't set it to 60" means.</p>
+<p class="note">Where OpenClaw fits in this demo: the agent in the replay below can be an OpenClaw agent. Red Hat Developers shows OpenClaw on OpenShift in its own namespace, running as non-root with all capabilities dropped, behind OpenShift OAuth, with a per-agent identity in place of static API keys (<a href="https://developers.redhat.com/articles/2026/04/14/deploying-agents-red-hat-ai-openclaw">article</a>). Point it at the MCP Gateway and it gets the <code>thermo_*</code> tools and nothing else.</p>
+</div></section>
+
 <section class="band section" id="agent"><div class="wrap">
 <div class="eyebrow">Agents, safely · Red Hat AI 3.6</div>
 <h2>Let an agent run it, without handing it the keys</h2>
@@ -179,7 +217,7 @@ footer{font-size:13px;color:#c7c7c7;background:#151515}footer a{color:#92c5f9}
   </div>
   <div class="layers" id="layers">
     <div class="layer" data-l="model"><b>Model</b><span>Served through Models-as-a-Service with guardrails in front. Any OpenAI-compatible model works; the tools do the maths.</span></div>
-    <div class="layer" data-l="sandbox"><b>Agent sandbox</b><span><b>OpenShell</b><span class="st tp">tech preview</span> runs the agent framework in an isolated environment with a delegated identity, so it acts as the homeowner's agent, not as root.</span></div>
+    <div class="layer" data-l="sandbox"><b>Agent sandbox</b><span><b>OpenShell</b><span class="st tp">tech preview</span> runs the agent framework (an OpenClaw agent, for example) in an isolated environment with a delegated identity, so it acts as the homeowner's agent, not as root.</span></div>
     <div class="layer" data-l="gateway"><b>MCP Gateway</b><span><span class="st ga">GA in 3.6</span> One endpoint for all tools (<code>thermo_*</code>). Checks who is calling and allows <code>set_thermostat</code> only for the homeowner group.</span></div>
     <div class="layer" data-l="server"><b>wxstat MCP server</b><span>Deployed with the MCP lifecycle operator (<code>kind: MCPServer</code>). Four read-only tools, one write tool that defaults to a dry run. Egress allowed only to the weather APIs and the thermostat.</span></div>
     <div class="layer" data-l="guard"><b>Guardrail in code</b><span>Setpoint band, max 3 C per change, 6 writes an hour. Holds even if every layer above is misconfigured.</span></div>
