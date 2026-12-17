@@ -1,0 +1,21 @@
+[
+  {
+    "macAddress": "00:0E:C6:20:0F:7B",
+    "lastData": {
+      "dateutc": 1784142000000,
+      "tempf": 93.9,
+      "humidity": 56.0,
+      "tempinf": 75.2,
+      "humidityin": 62,
+      "windspeedmph": 4.5,
+      "baromrelin": 29.92,
+      "feelsLike": null,
+      "dewPoint": null,
+      "date": "2026-07-15T19:00:00+00:00"
+    },
+    "info": {
+      "name": "Backyard WS-2902",
+      "location": "Houston, TX"
+    }
+  }
+]

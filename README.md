@@ -172,6 +172,95 @@ gateway with identity, token quotas and showback.
 - Every number on the season slide comes from `demo/data/season.js`; every federal or product
   claim carries the page it was read from and the date.
 
+## Will it rain tomorrow? Forecasting the Storm: the 20-minute talk
+
+`presentation/right-tool-20/` holds a 20-minute cut in eight stops: the two kinds of AI, a demo of
+the forecast AI (season replay), chat assistant examples (season simulation scenes 6 to 8), the chat
+assistant with the data loaded, the laptop and edge footprints, how scale picks the tool and the
+platform, other territories (discovery ideas) and five takeaways. Each slide has a clock mark in `deck.md` (hidden on screen; the times are in the presenter notes and talk track).
+
+- `deck.md` (Marp, source of truth) and `slides.html` (`marp --html deck.md -o slides.html`).
+- `chat.html`, **Ask the season**: a chat assistant over `demo/data/season.js` with five tools
+  (`list_storms`, `season_scorecard`, `storm_scorecard`, `forecast_guidance`, `closest_approach`,
+  the last two ported from `tools/ask.py`) and a tool-trace pane. The default answerer is a keyword
+  router with fixed templates and no language model, so it works offline and cannot invent a number.
+  **Connect a model** sends the same tools to any OpenAI-compatible endpoint with tool calling:
+  Ollama (`OLLAMA_ORIGINS="*" ollama serve`) or RamaLama (`ramalama serve`) on a laptop, or vLLM
+  behind Models-as-a-Service on OpenShift AI. URL options: `?mode=llm`, `?tools=off`, `?q=...`.
+- `right-tool-20.pptx` and `hero-graphics.pptx` (from `heroes.md`, the fourteen hero graphics one per
+  slide): `CHROME_PATH=<chromium> marp --html --allow-local-files --pptx deck.md -o right-tool-20.pptx`.
+  Marp writes each slide as a picture with the presenter notes attached, so text is not editable.
+- Embedded demos: slides 9, 18 and 21 of `slides.html` hold the season replay, the simulation
+  (scene 6) and Ask the season in an iframe. A browser page cannot run inside PowerPoint, so the
+  .pptx build swaps each iframe for a screenshot in `img/` with a red "Open live" button, and embeds
+  the laptop session and walkthrough mp4s as real videos:
+  `python3 tools/pptx-variant.py deck.md _pp-deck.md`, marp `--pptx` on `_pp-deck.md`, then
+  `python3 tools/pptx-embed.py _pp-deck.md raw.pptx right-tool-20.pptx` (python-pptx).
+- Steering and cost (stop 2, slides 12 to 14): `presentation/assets/hero-steering.svg` (animated, from
+  `tools/build-steering-hero.py`) shows why every global grid sees the steering flow but not the eyewall;
+  the next slide puts each AI model beside the physics model that starts from the same analysis (season
+  72 h track error, 48 h peak-wind bias and Simon) to show the grid buys the eyewall but not the track; the third shows the training cost
+  paid up front. Slide 23 is the open-data chain from bucket to human judgement.
+- Q&A backup (slides 40 to 45, after the appendix lead, not timed): finer AI grids, ERA5, how the
+  models are trained, the 6-hour step, how the demos were made and where they are hosted (with links to this repository). Sources in each footer; notes and talk track included.
+- Route breadcrumbs: each stop's section title slide shows that stop's box from the route slide (`presentation/assets/stop-1.svg` to `stop-8.svg`, written by `tools/build-right-tool-heroes.py` with the route).
+- `tools/retime-deck.py deck.md` rewrites every (hidden) slide clock and note time from each slide's own length.
+- `right-tool-20-google.pptx` (`tools/pptx-small.py`): the deck at about 5 MB for Google Slides import,
+  JPEG slides, notes and live buttons kept, small videos replaced by links and full-slide animation videos dropped (the still picture stays) (the Google Drive connector takes
+  about 7 MB at most).
+- `talk-track.html` / `talk-track.md`: the presenter page. Presenter directions (setup, keys, timing
+  checkpoints, demos, questions) at the top, then one row per slide in three columns: the slide picture;
+  what to say, how it bridges to the next and one optional light joke; and a background column (two kinds
+  of AI, physics vs learned models, graph neural networks, training, and which Q&A slide answers what).
+  Buttons switch to two columns or a plain script. Written by `tools/build-talk-track.py` (BACKGROUND and
+  DIRECTIONS dicts; thumbnails in `img/slides/`), which also writes Say/Bridge/joke into each slide's
+  presenter notes in `deck.md` (marked TALK TRACK).
+- Animation videos: `presentation/media/hero-eyewall.mp4`, `hero-steering.mp4` and `hero-zoomout.mp4`
+  (with `-poster.png`) are the three animated graphics recorded frame by frame from the SVGs. Spans with
+  `data-pptx-box="full"` in `deck.md` make `tools/pptx-embed.py` place them full-slide in
+  `right-tool-20.pptx` (slides 11, 12 and 29), so they play in PowerPoint. The Google copy gets them as
+  Drive videos with a red Play animation button.
+- `tools/build-animated-heroes.py` writes the two animated graphics (SMIL inside the SVG, so they play
+  wherever the SVG is shown in a browser, with no script) and a still copy of each for PowerPoint:
+  `hero-eyewall.svg`, the grid window (an idealized 134 kt vortex averaged over 28, 13, 9 and 2 km
+  grid boxes: an illustration, not model output), and `hero-zoomout.svg`, from the two kinds of AI out
+  to Red Hat at the edge, data centre and cloud. The .pptx builds swap in the `-still` files.
+- `tools/build-right-tool-heroes.py` writes the two new full-slide graphics,
+  `presentation/assets/hero-route20.svg` and `hero-scale.svg`.
+
+## WeatherAI materials hub (EN and ES-MX)
+
+`hub/index.html` (US English) and `hub/es-mx/index.html` (Mexican Spanish) are the single root for
+every published page, under two headlines: 1, WeatherAI, the Demo Days talk; 2, the Comfort Index
+supplement; then more pages and the reuse files. Each link carries one icon from a fixed set (slides,
+demo, recording, video, talk track, guide, code, download, kit, deploy, page, folder). Edit `ITEMS` in
+`tools/build-hub.py` and rerun it; `node tools/render-hub-icons.js` makes PNG icons for Google Docs
+and page previews.
+
+## Demo Days reuse pages
+
+`demodays/reuse/README.md` fills in the Demo Days "Reuse this demo" template for the Dec 11 talk
+(Will It Rain Tomorrow) and the comfort index demo: schedule fields, prerequisites, setup steps, every
+link and what tripped us up, with a Red Hat style thumbnail for each (`thumb-weather-ai.png`,
+`thumb-comfort-index.png`, from `thumbnails.html` via `node tools/render-demodays-thumbs.js`).
+
+## Tech Sales kit
+
+`techsales/index.html` is the landing page for Red Hat Tech Sales: every asset of the 20-minute talk
+(slides, talk track, PowerPoint and Google Slides import copy, demos, write-ups), who each one is for,
+what is real versus scripted, and how to recreate or customise it, from opening a page to rebuilding the
+data, the slides and the OpenShift deployment. `presentation/right-tool-20/how-the-demos-are-built.md`
+(with `.pdf` and `.docx`) is the build write-up it links to.
+
+## Weather-aware thermostat (IoT and agents)
+
+`comfort-index/` sets an indoor thermostat from how the weather feels (dew point, heat index), not
+the outdoor thermometer. Personal weather station first (Ambient Weather or Davis WeatherLink),
+Open-Meteo when the station is down or stale, the NWS NDFD grid for a day-ahead schedule, pushed
+to Home Assistant or MQTT. The same engine is an MCP server with a guarded write tool, deployed
+with the MCP lifecycle operator behind the Red Hat AI 3.6 MCP Gateway. Open
+`comfort-index/index.html` for the offline presenter demo; see `comfort-index/README.md`.
+
 ## AI Solution Showcase: the offline folder
 
 `showcase/ai-asa-bscalio.261210/` is the whole set as one folder that opens from disk with no

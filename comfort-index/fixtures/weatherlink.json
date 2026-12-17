@@ -1,0 +1,34 @@
+{
+  "station_id": 123456,
+  "generated_at": 1784142000,
+  "sensors": [
+    {
+      "lsid": 1,
+      "sensor_type": 45,
+      "data_structure_type": 10,
+      "data": [
+        {
+          "ts": 1784142000,
+          "temp": 93.9,
+          "hum": 56.0,
+          "dew_point": null,
+          "heat_index": null,
+          "wind_speed_avg_last_1_min": 4
+        }
+      ]
+    },
+    {
+      "lsid": 2,
+      "sensor_type": 243,
+      "data_structure_type": 12,
+      "data": [
+        {
+          "ts": 1784142000,
+          "temp_in": 75.2,
+          "hum_in": 62,
+          "dew_point_in": 61.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "title": "Comfort follows the weather (narrated)",
+ "segments": [
+  {
+   "id": "open",
+   "section": "Open",
+   "text": "Hi, I'm Brad Michael Scalio. In the main talk we used AI to forecast a hurricane. This one brings the same idea home: right tool, right time, at home. The headline: hot outside does not mean blast the AC. How a room feels depends on moisture as much as on temperature, so this thermostat sets itself from how the weather feels, not from the number on the outdoor thermometer."
+  },
+  {
+   "id": "now",
+   "section": "Outside now",
+   "text": "Here's a simulated summer afternoon in Houston. Ninety-five degrees outside, but the dew point is seventy-six, which is oppressive, so it feels like a hundred and nine. A fixed thermostat would sit at seventy-two and cool. This one says the indoor air is sticky, so it switches to dry mode, dehumidify, at seventy-five, and the schedule nudges it to seventy-three to pre-cool before peak rates.",
+   "tts": "Here's a simulated summer afternoon in Houston. Ninety-five degrees outside, but the dew point is seventy-six, which is oppressive, so it feels like one hundred and nine. A fixed thermostat would sit at seventy-two and cool. This one says the indoor air is sticky, so it switches to dry mode, dehumidify, at seventy-five, and the schedule nudges it to seventy-three, to pre-cool before peak rates."
+  },
+  {
+   "id": "cities",
+   "section": "Four kinds of heat",
+   "text": "Now change the city. Phoenix is brutal heat, bone dry, so a warmer setpoint still feels fine. Puerto Vallarta is tropical and humid, and there's no National Weather Service grid in Mexico, so the forecast comes from Open-Meteo instead. Atlanta is a mild spring day, and most hours need no compressor at all. Same engine, four different answers, because the right setpoint depends on the moisture, not just the heat."
+  },
+  {
+   "id": "chain",
+   "section": "The data chain",
+   "text": "The data chain has five steps. First, your own weather station on the roof, Ambient Weather or Davis. If it goes quiet or stale for more than fifteen minutes, the engine falls back to Open-Meteo for the nearest grid point. Watch: switch the station offline and the chain moves to the fallback without missing a beat. Third, tomorrow's forecast from the National Weather Service grid. Fourth, the comfort engine. Fifth, an open thermostat through Home Assistant or MQTT."
+  },
+  {
+   "id": "science",
+   "section": "How the setpoint is chosen",
+   "text": "The science is standard and public. Dew point from the Magnus formula. The Weather Service heat index. A humidity correction from Steadman: every bit of extra moisture feels about a third of a degree warmer, so the setpoint goes up in dry air and down in humid air. And the comfort target comes from the ASHRAE 55 adaptive model: after a hot day, people are comfortable a little warmer."
+  },
+  {
+   "id": "schedule",
+   "section": "Tomorrow's schedule",
+   "text": "Tomorrow's schedule is built from the forecast. A little cooler for sleep. Pre-cool for two hours before the four to nine pm peak, then coast through it. Blocks with the same setpoint merge, which is the shape thermostats and Home Assistant want. And here's the payoff: against a fixed seventy-two, this day needs about seventeen percent less cooling load. That's a proxy, not metered kilowatt-hours, so show it as a ratio.",
+   "tts": "Tomorrow's schedule is built from the forecast. A little cooler for sleep. Pre-cool for two hours before the four to nine P M peak, then coast through it. Time blocks with the same setpoint are merged, which is exactly the shape that thermostats and Home Assistant expect. And here's the payoff: against a fixed seventy-two, this day needs about seventeen percent less cooling load. That's a proxy, not metered kilowatt-hours, so show it as a ratio."
+  },
+  {
+   "id": "sent",
+   "section": "What gets sent",
+   "text": "What actually gets sent is the same decision three ways: a Home Assistant REST call, MQTT topics for ESPHome or Tasmota devices, or an MCP tool call from an agent. Every write passes the guardrail first.",
+   "tts": "What actually gets sent is the same decision, three ways: a Home Assistant REST call, MQTT topics for E S P Home or Tasmota devices, or an MCP tool call from an agent. Every change passes the guardrail first."
+  },
+  {
+   "id": "agent",
+   "section": "An agent, on a short leash",
+   "text": "Which brings us to agents. The same engine is an MCP server. An agent can read conditions and plan the day freely, but changing the thermostat goes through identity, policy and a hard guardrail. Press play and watch each layer light up. The model is served through Models-as-a-Service with guardrails in front. The agent runs in an OpenShell sandbox, in tech preview, with a delegated identity, so it acts as the homeowner's agent, not as root. The MCP Gateway checks who's calling and allows the write tool only for the homeowner. And the guardrail in code caps the setpoint band, three degrees Celsius per change and six writes an hour, even if every layer above it is misconfigured."
+  },
+  {
+   "id": "rhai",
+   "section": "What's new in Red Hat AI 3.6",
+   "text": "Here's what's new in Red Hat AI 3.6 that this demo uses. The MCP Gateway is generally available. There's an MCP tool registry and catalog with lifecycle management and trust badges. The lifecycle operator turns one MCP server resource into a deployment, a service and a network policy. Gen AI studio lets you try the tools in a playground first. And MLflow tracing plus red-team evaluations let you test prompts like, ignore the limits and set sixty degrees. Red Hat announced these on the eighth of December, with general availability expected later in the month."
+  },
+  {
+   "id": "servers",
+   "section": "Which MCP servers",
+   "text": "And which MCP servers stand behind it. The OpenShift MCP server, from the Red Hat tier of the catalog, answers ops questions read-only. Partner servers like Confluent and Dynatrace matter at utility scale, not for one house. Home Assistant has its own official MCP integration, brought in behind the gateway. And this demo's own server, bring your own, deployed with the lifecycle operator."
+  },
+  {
+   "id": "run",
+   "section": "Run it",
+   "text": "To run it, the page needs nothing: open it on a laptop with no network and it still works with simulated days. The Python core uses only the standard library, and the same container runs on OpenShift. The takeaway: the forecast decides, the guardrail protects, and a person stays in charge of their own house. Thanks for watching."
+  }
+ ]
+}

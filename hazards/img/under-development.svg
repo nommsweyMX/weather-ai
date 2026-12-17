@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" width="240" height="72" role="img" aria-label="Under development">
+  <defs>
+    <pattern id="hz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#151515"/>
+      <rect width="8" height="16" fill="#F0AB00"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="236" height="68" rx="6" fill="url(#hz)"/>
+  <rect x="9" y="9" width="222" height="54" rx="3" fill="#151515"/>
+  <!-- traffic cone -->
+  <g transform="translate(20,15)">
+    <path d="M17 2 L27 38 H7 Z" fill="#EE0000"/>
+    <path d="M12.6 18 H21.4 L22.8 23 H11.2 Z" fill="#FFFFFF"/>
+    <path d="M14.8 10 H19.2 L20.1 13.5 H13.9 Z" fill="#FFFFFF"/>
+    <rect x="2" y="37" width="30" height="5" rx="1.5" fill="#EE0000"/>
+  </g>
+  <!-- gear -->
+  <g transform="translate(206,36)" fill="none" stroke="#F0AB00" stroke-width="3">
+    <circle r="7"/>
+    <path d="M0 -13 V-9 M0 9 V13 M-13 0 H-9 M9 0 H13 M-9.2 -9.2 L-6.4 -6.4 M6.4 6.4 L9.2 9.2 M-9.2 9.2 L-6.4 6.4 M6.4 -6.4 L9.2 -9.2" stroke-linecap="round"/>
+  </g>
+  <text x="62" y="33" font-family="'Red Hat Display',Helvetica,Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="1" fill="#FFFFFF">UNDER</text>
+  <text x="62" y="53" font-family="'Red Hat Display',Helvetica,Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="1" fill="#F0AB00">DEVELOPMENT</text>
+</svg>

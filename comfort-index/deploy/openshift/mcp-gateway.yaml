@@ -1,0 +1,32 @@
+# Register wxstat behind the MCP Gateway (GA in Red Hat AI 3.6; upstream
+# Kuadrant/mcp-gateway). The gateway federates tools from many MCP servers
+# under one endpoint, prefixes them (thermo_get_conditions, ...), checks the
+# caller's identity and can allow or deny per tool. Gateway and listener
+# names below are examples: match them to your cluster's MCP Gateway install.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: wxstat-route
+spec:
+  parentRefs:
+    - name: mcp-gateway
+      namespace: mcp-system
+  hostnames:
+    - wxstat.mcp.local
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: /mcp }
+      backendRefs:
+        - name: wxstat
+          port: 8080
+---
+apiVersion: mcp.kuadrant.io/v1alpha1
+kind: MCPServerRegistration
+metadata:
+  name: wxstat
+spec:
+  targetRef:
+    group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: wxstat-route
+  prefix: thermo_

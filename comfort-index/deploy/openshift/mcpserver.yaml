@@ -1,0 +1,46 @@
+# Deploy wxstat's MCP server with the MCP lifecycle operator
+# (kubernetes-sigs/mcp-lifecycle-operator; the operator behind the Red Hat
+# OpenShift AI MCP catalog's deploy button). The operator creates the
+# Deployment, Service and a NetworkPolicy from this one resource.
+apiVersion: mcp.x-k8s.io/v1
+kind: MCPServer
+metadata:
+  name: wxstat
+spec:
+  extraLabels:
+    app.kubernetes.io/part-of: wxstat
+  source:
+    type: ContainerImage
+    containerImage:
+      ref: image-registry.openshift-image-registry.svc:5000/wxstat/wxstat:latest
+  config:
+    port: 8080
+    path: /mcp
+    envFrom:
+      - configMapRef: { name: wxstat-config }
+      - secretRef: { name: wxstat-secrets }
+    env:
+      # Agents get dry runs only. Flip to "1" only after the gateway policy
+      # restricts set_thermostat to the right group.
+      - { name: WXSTAT_ALLOW_WRITE, value: "0" }
+      - { name: WXSTAT_MOCK_STATE, value: /tmp/thermostat-state.json }
+    storage:
+      - path: /tmp
+        permissions: ReadWrite
+        source:
+          type: EmptyDir
+          emptyDir: { sizeLimit: 16Mi }
+  runtime:
+    replicas: 1
+    resources:
+      requests: { cpu: 50m, memory: 96Mi }
+      limits: { cpu: 500m, memory: 256Mi }
+    security:
+      podSecurityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        capabilities: { drop: ["ALL"] }

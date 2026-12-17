@@ -1,0 +1,60 @@
+# The scheduler path: no AI involved. Applies the current block every 15 minutes
+# and republishes the day-ahead schedule when the morning forecast updates.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wxstat-apply
+spec:
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: apply
+              image: image-registry.openshift-image-registry.svc:5000/wxstat/wxstat:latest
+              command: ["python", "-m", "wxstat", "apply", "--write"]
+              env:
+                - { name: WXSTAT_ALLOW_WRITE, value: "1" }
+              envFrom:
+                - configMapRef: { name: wxstat-config }
+                - secretRef: { name: wxstat-secrets }
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                capabilities: { drop: ["ALL"] }
+                seccompProfile: { type: RuntimeDefault }
+              resources:
+                requests: { cpu: 20m, memory: 64Mi }
+                limits: { cpu: 200m, memory: 128Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: wxstat-plan
+spec:
+  schedule: "15 11 * * *"   # 05:15 local in Houston (CST); after the morning NDFD update
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: plan
+              image: image-registry.openshift-image-registry.svc:5000/wxstat/wxstat:latest
+              command: ["python", "-m", "wxstat", "publish", "--write"]
+              env:
+                - { name: WXSTAT_ALLOW_WRITE, value: "1" }
+              envFrom:
+                - configMapRef: { name: wxstat-config }
+                - secretRef: { name: wxstat-secrets }
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                capabilities: { drop: ["ALL"] }
+                seccompProfile: { type: RuntimeDefault }
