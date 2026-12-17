@@ -96,6 +96,16 @@ ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
 .slide details{clear:both;margin-top:12px;font-size:14px}.slide details summary{cursor:pointer;color:var(--blue)}
 .slide table{font-size:14px}
 .deckbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.eyebrow{font:700 13px "Red Hat Text",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.fuse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 24px}
+@media (max-width:900px){.fuse{grid-template-columns:1fr}}
+.dom{border:1px solid var(--line);background:var(--card);padding:14px 16px;display:grid;grid-template-columns:120px 1fr;gap:14px;font-size:15px}
+@media (max-width:520px){.dom{grid-template-columns:1fr}}
+.dom svg{width:120px;height:120px}
+.dom h3{margin:0 0 6px;font-size:18px}.dom p{margin:0 0 .5em}.dom ul{margin:0 0 .5em;padding-left:18px}.dom li{margin-bottom:3px}
+.dom .src{font-size:13px;color:var(--muted)}
+.fix{font-size:13px;border-left:3px solid #f0ab00;padding-left:8px;color:var(--muted);margin-top:6px}
+.score td:first-child{font-weight:700}
 footer.site{background:#151515;color:#c7c7c7;font-size:13px}
 footer.site a{color:#92c5f9}
 @media(max-width:900px){.grid2,.case{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
@@ -104,12 +114,13 @@ footer.site a{color:#92c5f9}
 @media(prefers-reduced-motion:reduce){.t-caret{animation:none}}
 </style>
 
-<header class="mast band"><div class="wrap"><b>Forecasting the storm</b><span>AI weather forecasting, the 2026 eastern Pacific hurricanes, and the platform behind it · briefing kit for account SAs · December 2026 · <a href="hub/" style="color:#92c5f9">All materials (EN)</a> · <a href="hub/es-mx/" style="color:#92c5f9">Materiales (ES-MX)</a> · <a href="presentation/voiceover/" style="color:#92c5f9">Narrated talk (video)</a> · <a href="techsales/" style="color:#92c5f9">Tech Sales kit</a> · <a href="comfort-index/" style="color:#92c5f9">Comfort index IoT demo</a> · <a href="hazards/" style="color:#92c5f9">Hazard warnings</a> · <a href="solutions-showcase.html" style="color:#92c5f9">11 Dec route</a> · <a href="landing.html" style="color:#92c5f9">Start here</a> · <a href="showcase.html" style="color:#92c5f9">Solution Showcase</a></span></div></header>
+<header class="mast band"><div class="wrap"><b>Forecasting the storm</b><span>AI weather forecasting, the 2026 eastern Pacific hurricanes, and the platform behind it · briefing kit for account SAs · December 2026 · <a href="explore/" style="color:#fff;font-weight:700">Everything in one place</a> · <a href="hub/" style="color:#92c5f9">All materials (EN)</a> · <a href="hub/es-mx/" style="color:#92c5f9">Materiales (ES-MX)</a> · <a href="presentation/voiceover/" style="color:#92c5f9">Narrated talk (video)</a> · <a href="techsales/" style="color:#92c5f9">Tech Sales kit</a> · <a href="comfort-index/" style="color:#92c5f9">Comfort index IoT demo</a> · <a href="hazards/" style="color:#92c5f9">Hazard warnings</a> · <a href="solutions-showcase.html" style="color:#92c5f9">11 Dec route</a> · <a href="landing.html" style="color:#92c5f9">Start here</a> · <a href="showcase.html" style="color:#92c5f9">Solution Showcase</a></span></div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
 <button role="tab" id="t-overview" aria-controls="overview" aria-selected="true">Overview</button>
 <button role="tab" id="t-deck" aria-controls="deck" aria-selected="false">Deck</button>
 <button role="tab" id="t-demo" aria-controls="demo" aria-selected="false">Live demo</button>
 <button role="tab" id="t-cases" aria-controls="cases" aria-selected="false">Simon, Trudy, Vance</button>
+<button role="tab" id="t-science" aria-controls="science" aria-selected="false">AI meets physics</button>
 <button role="tab" id="t-laptop" aria-controls="laptop" aria-selected="false">Laptop demo</button>
 <button role="tab" id="t-openshift" aria-controls="openshift" aria-selected="false">OpenShift demo</button>
 <button role="tab" id="t-federal" aria-controls="federal" aria-selected="false">Federal value</button>
@@ -145,6 +156,7 @@ footer.site a{color:#92c5f9}
 <div class="scroll"><table class="stack"><thead><tr><th>Tab</th><th>What you get</th></tr></thead><tbody>
 <tr><td data-l="Tab"><a href="#deck" data-go="deck">Deck</a></td><td data-l="What">The full talk as Markdown slides (Marp), 48 slides with speaker notes. Download it or present from this page</td></tr>
 <tr><td data-l="Tab"><a href="#cases" data-go="cases">Simon, Trudy, Vance</a></td><td data-l="What">Maps, per-model errors, what NHC said at the time and what a day of warning is worth</td></tr>
+<tr><td data-l="Tab"><a href="#science" data-go="science">AI meets physics</a></td><td data-l="What">2023 to 2026 in weather, climate, space weather and flooding: GraphCast to WeatherNext 3, NeuralGCM, EarlyDetect, Groundsource, and a scorecard</td></tr>
 <tr><td data-l="Tab"><a href="#laptop" data-go="laptop">Laptop demo</a></td><td data-l="What">Mock terminal recording and the real steps to run AIFS yourself on RHEL or Podman Desktop</td></tr>
 <tr><td data-l="Tab"><a href="#openshift" data-go="openshift">OpenShift demo</a></td><td data-l="What">Six commands from repo to URL, what gets deployed, hardware tiers, Mexico and remote sites</td></tr>
 <tr><td data-l="Tab"><a href="#federal" data-go="federal">Federal value</a></td><td data-l="What">The same story for DHS, IRS, DoD and others, plus the account SA playbook</td></tr>
@@ -239,6 +251,98 @@ footer.site a{color:#92c5f9}
 </div></section>
 
 <!-- LAPTOP -->
+<section role="tabpanel" id="science" aria-labelledby="t-science" class="band" hidden><div class="wrap">
+<div class="eyebrow">The science behind it · 2023 to 2026</div>
+<h2>AI is not replacing physics. It is fusing with it.</h2>
+<p class="lead">Across weather, climate, space weather and flooding, the last three years show the same pattern. AI wins where data is dense and speed matters. Physics stays where conservation laws, extremes and never-seen-before events matter. The best systems use both. This season's hurricanes showed it plainly: AI won on track, physics on intensity. The same split runs through every domain below.</p>
+
+<div class="fuse">
+  <div class="dom">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Icosahedral mesh sketch: nested triangles over a globe with long and short edges">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" opacity=".35"/>
+      <g fill="none" stroke="var(--blue)" stroke-width="1.2" opacity=".9">
+        <polygon points="60,12 105,86 15,86"/><polygon points="60,108 15,34 105,34" opacity=".55"/>
+        <polygon points="60,49 82,86 38,86" opacity=".6"/><polygon points="38,49 60,86 16,86" opacity=".35"/><polygon points="82,49 104,86 60,86" opacity=".35"/>
+      </g>
+      <path d="M22 40 Q60 -6 98 40" fill="none" stroke="var(--redsolid)" stroke-width="2"/>
+      <circle cx="22" cy="40" r="3" fill="var(--redsolid)"/><circle cx="98" cy="40" r="3" fill="var(--redsolid)"/>
+    </svg>
+    <div><h3>Weather: from GraphCast to WeatherNext 3</h3>
+    <ul>
+      <li><b>GraphCast</b> (Science, 2023): a graph neural network on a multi-scale icosahedral mesh. Ten-day global forecasts of 227 variables in under a minute on one TPU. It beat ECMWF's deterministic HRES on about 90% of 1,380 targets. Long edges jump continents; short ones follow fronts.</li>
+      <li>Its limits: one deterministic answer (which blurs eyewalls and rain peaks), 6-hour steps on a 0.25° (about 28 km) grid, and dependence on physics reanalysis to start from.</li>
+      <li><b>GenCast</b>, also called WeatherNext Gen (2024): diffusion ensembles instead of one answer, with up to about 12 hours more lead time on cyclone tracks than ECMWF's ensemble. <b>WeatherNext 2</b> (announced Nov 2025): hundreds of scenarios in under a minute.</li>
+      <li><b>WeatherNext 3</b> (2026): hourly, 64 members, 0.05° (about 5 km) for 2 m temperature and dew point and 0.1° for wind and rain. A live geostationary satellite mosaic (SatWeave) is fed straight in, alongside the physics analysis. DeepMind opened the data behind it: <b>PARDIG</b> (10 km rain every 15 minutes) and <b>SatWeave</b> (17 channels, hourly).</li>
+    </ul>
+    <p class="fix">Reality check: in a 2026 flash-flood study in Luxembourg, GraphCast, AIFS and FuXi ran about 140 times faster than the WRF physics chain and caught light rain better. At 20 mm, WRF won, and FuXi forecast no 20 mm events at all.</p>
+    <p class="src"><a href="https://www.science.org/doi/10.1126/science.adi2336">GraphCast, Science 2023</a> · <a href="https://www.nature.com/articles/s41586-024-08252-9">GenCast, Nature 2024</a> · <a href="https://developers.google.com/weathernext/guides/models">WeatherNext models</a> · <a href="https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/">PARDIG and SatWeave</a> · <a href="https://gmd.copernicus.org/articles/19/9831/2026/">Rehman and Teferle, GMD 2026</a></p></div>
+  </div>
+
+  <div class="dom">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Scale hand-off: small machine learning boxes for clouds feeding a large physics globe">
+      <circle cx="74" cy="64" r="40" fill="none" stroke="var(--blue)" stroke-width="2"/>
+      <path d="M36 64 Q74 40 112 64 M36 64 Q74 88 112 64" fill="none" stroke="var(--blue)" opacity=".5"/>
+      <text x="74" y="68" text-anchor="middle" font-size="11" fill="currentColor" font-family="Red Hat Text, Helvetica, Arial, sans-serif">physics</text>
+      <g fill="#5e40be"><rect x="6" y="14" width="22" height="16" rx="2"/><rect x="6" y="52" width="22" height="16" rx="2"/><rect x="6" y="90" width="22" height="16" rx="2"/></g>
+      <text x="17" y="10" text-anchor="middle" font-size="9" fill="currentColor" font-family="Red Hat Text, Helvetica, Arial, sans-serif">ML</text>
+      <path d="M28 22 L40 50 M28 60 L34 62 M28 98 L40 78" stroke="currentColor" opacity=".5" fill="none"/>
+    </svg>
+    <div><h3>Climate: hybrid physics plus ML (NeuralGCM)</h3>
+    <p>Pure AI drifts over 50 years: nothing forces it to conserve energy or mass, and a warmer world sits outside its training data.</p>
+    <ul>
+      <li><b>NeuralGCM</b> (Google Research): the global fluid dynamics stay a differentiable physics core. Neural networks replace the hand-tuned sub-grid pieces such as clouds, convection and rain.</li>
+      <li>In January 2026 its rainfall was trained directly on NASA satellite precipitation (IMERG, 2001 to 2018). Land error came in at 0.3 mm a day, under half that of leading tools, with big gains on the top 0.1% of rain.</li>
+      <li><b>NeuralGCM+</b> (announced Nov 2026, about $5 million from Google.org to Ai2 over three years) will couple it to ocean and sea-ice models for decades-long runs, with training code that runs on common GPUs. It is not released yet.</li>
+    </ul>
+    <p class="src"><a href="https://research.google/blog/neuralgcm-harnesses-ai-to-better-simulate-long-range-global-precipitation/">NeuralGCM precipitation</a> · <a href="https://www.geekwire.com/2026/ai2-gets-5m-from-google-to-turn-ai-weather-model-into-a-tool-for-projecting-climate-change/">NeuralGCM+ funding</a></p></div>
+  </div>
+
+  <div class="dom">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Sun on the left sending solar wind to Earth's magnetic field on the right">
+      <circle cx="14" cy="60" r="26" fill="#f0561d"/><circle cx="14" cy="60" r="16" fill="#ee0000" opacity=".7"/>
+      <g stroke="#f0ab00" stroke-width="1.5"><path d="M44 44 L70 50"/><path d="M44 60 L70 60"/><path d="M44 76 L70 70"/></g>
+      <path d="M78 34 Q66 60 78 86" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+      <ellipse cx="96" cy="60" rx="18" ry="24" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+      <circle cx="94" cy="60" r="8" fill="var(--blue)"/>
+    </svg>
+    <div><h3>Space weather: seeing solar storms before they surface</h3>
+    <p>A big unwarned coronal mass ejection can damage satellites, upset GPS timing, cut aviation radio and trip power grids. Forecasting has mostly been reactive: wait for a sunspot, then for a flare.</p>
+    <ul>
+      <li><b>EarlyDetect</b> (NJIT, Princeton and NASA Ames, published Aug 14, 2026, part of NASA's COFFIES centre): a transformer reads helioseismic acoustic power and magnetic field maps from NASA's Solar Dynamics Observatory. It spots active regions forming under the surface an average of about 9 hours before they appear.</li>
+      <li>It is still research. There are false alarms and late calls, and it is not ready for real-time forecasting.</li>
+    </ul>
+    <p class="src"><a href="https://news.njit.edu/new-ai-model-detects-hidden-signs-solar-eruptions-hours-they-emerge">NJIT</a> · <a href="https://science.nasa.gov/science-research/heliophysics/nasas-coffies-uses-ai-to-predict-storm-causing-active-regions-on-sun/">NASA COFFIES</a></p></div>
+  </div>
+
+  <div class="dom">
+    <svg viewBox="0 0 120 120" role="img" aria-label="River gauges as dots along a river with a city block flooding">
+      <path d="M4 30 Q40 50 54 70 T116 104" fill="none" stroke="var(--blue)" stroke-width="5" opacity=".75"/>
+      <g fill="var(--redsolid)"><circle cx="22" cy="38" r="3.5"/><circle cx="48" cy="62" r="3.5"/><circle cx="84" cy="86" r="3.5"/></g>
+      <g fill="currentColor" opacity=".55"><rect x="72" y="18" width="12" height="22"/><rect x="88" y="10" width="12" height="30"/><rect x="104" y="22" width="10" height="18"/></g>
+      <rect x="68" y="36" width="50" height="7" fill="var(--blue)" opacity=".5"/>
+    </svg>
+    <div><h3>Flooding: ungauged rivers and city flash floods</h3>
+    <ul>
+      <li><b>Flood Hub</b> (Google Research): an AI river model forecasts discharge up to 7 days ahead, including basins with no gauges, and an inundation model turns that into street-level flood maps. Its river forecasts reach over 2 billion people in 150 countries.</li>
+      <li><b>Groundsource</b> (March 2026): Gemini read news reports from 2000 onward, in 80 languages, and turned them into 2.6 million dated, mapped flash-flood events. That gave the world its first global flash-flood history.</li>
+      <li>Trained on Groundsource, a new model warns of urban flash floods up to 24 hours ahead on a 20 km grid. Generative AI built the training data so that predictive AI could forecast life-threatening events.</li>
+    </ul>
+    <p class="src"><a href="https://www.nature.com/articles/s41586-024-07145-1">Flood Hub river model, Nature 2024</a> · <a href="https://research.google/blog/introducing-groundsource-turning-news-reports-into-data-with-gemini/">Groundsource</a> · <a href="https://research.google/blog/protecting-cities-with-ai-driven-flash-flood-forecasting/">Urban flash-flood forecasting</a></p></div>
+  </div>
+</div>
+
+<h3>Scorecard: four domains, one pattern</h3>
+<div style="overflow-x:auto"><table class="score">
+<thead><tr><th>Domain</th><th>What AI does best</th><th>Where physics still leads</th><th>The hybrid</th><th>In Jalisco, Nayarit and Colima</th></tr></thead>
+<tbody>
+<tr><td>Weather</td><td>Speed, ensembles, hurricane track, hourly updates</td><td>Extreme rain rates, intensity, unprecedented events</td><td>AI ensembles started from physics analysis plus live satellite data</td><td>Hurricane track from AI, strength from HAFS, local truth from stations (see <a href="#cases" data-go="cases">Simon, Trudy, Vance</a>)</td></tr>
+<tr><td>Climate</td><td>Clouds, convection and rain below the grid scale</td><td>Conservation of energy and mass over decades</td><td>NeuralGCM: physics core, ML parameterizations</td><td>Long-range heat and rain risk for water, farms and building codes; the <a href="comfort-index/">comfort index</a> at building scale</td></tr>
+<tr><td>Space weather</td><td>Spotting faint precursors in solar data</td><td>Propagating the storm to Earth (solar wind models)</td><td>ML early warning feeding physics propagation</td><td>Grid, GPS and port operations (Manzanillo) get hours more notice</td></tr>
+<tr><td>Flooding</td><td>Ungauged basins; turning news reports into data</td><td>Hydraulics of a specific river or street</td><td>AI discharge, then inundation maps, then local gauges</td><td>Flash floods in Vallarta's arroyos and Guadalajara streets</td></tr>
+</tbody></table></div>
+<p class="note">Every figure above links to its source. Two claims from the draft this section was built from were tightened. WeatherNext 3 adds satellite data alongside the physics analysis rather than replacing it, and NeuralGCM+ is announced, not released. Visual sketches are illustrative.</p>
+</div></section>
+
 <section role="tabpanel" id="laptop" aria-labelledby="t-laptop" class="band" hidden><div class="wrap">
 <h1>Run your own AI weather model on a laptop, with Red Hat tools</h1>
 <p class="lead">What took a supercomputer queue now fits in a UBI container: replay and score a storm with no GPU, run ECMWF's AIFS yourself, then move the same container to OpenShift Local.</p>

@@ -44,6 +44,7 @@ L = {
         "lang": "en-US", "title": "WeatherAI: talks, demos and materials",
         "lead": "Every published page for Brad Michael Scalio's weather AI talk and its Comfort Index supplement, in one place. Pick a talk, then pick by icon.",
         "switch": ("Español (México)", "es-mx/"),
+        "all": "Everything in one place",
         "h1": "WeatherAI · Will It Rain Tomorrow?",
         "h1sub": "Predictive and generative AI democratized for better forward-deployed response. Demo Days Pt 6, Dec 11, virtual.",
         "h2": "Comfort Index · supplemental",
@@ -63,6 +64,7 @@ L = {
         "lang": "es-MX", "title": "WeatherAI: pláticas, demos y materiales",
         "lead": "Todas las páginas publicadas de la plática de IA para el clima de Brad Michael Scalio y su complemento Comfort Index, en un solo lugar. Elige una plática y luego busca por ícono.",
         "switch": ("English (US)", "../"),
+        "all": "Todo en un lugar",
         "h1": "WeatherAI · ¿Va a llover mañana?",
         "h1sub": "IA predictiva y generativa al alcance de todos para una mejor respuesta en campo. Demo Days parte 6, 11 de diciembre, virtual.",
         "h2": "Comfort Index · complemento",
@@ -164,6 +166,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text"
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
 header{background:#151515;color:#fff;border-bottom:4px solid var(--red);padding:26px 0 30px}
 header .top{display:flex;justify-content:space-between;gap:16px;align-items:center;font:500 14px "Red Hat Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a3a3a3}
+header .top .tl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 header .top a{color:#fff;text-transform:none;letter-spacing:0;border:1px solid #4d4d4d;padding:4px 10px;border-radius:3px;text-decoration:none}
 h1{font:700 clamp(30px,5vw,46px)/1.05 "Red Hat Display",sans-serif;margin:14px 0 8px}
 header p{margin:0;color:#c8c8c8;max-width:72ch}
@@ -201,7 +204,7 @@ def page(lang):
 <link rel="alternate" hreflang="en-US" href="{PAGES}hub/"><link rel="alternate" hreflang="es-MX" href="{PAGES}hub/es-mx/">
 <link rel="stylesheet" href="{pre}../demo/fonts/fonts.css">
 <style>{CSS}</style></head><body>
-<header><div class="w"><div class="top"><span>Red Hat · WeatherAI</span><a href="{t['switch'][1]}" hreflang="{'en-US' if es else 'es-MX'}">{t['switch'][0]}</a></div>
+<header><div class="w"><div class="top"><span>Red Hat · WeatherAI</span><span class="tl"><a href="{pre}../explore/">{t['all']}</a><a href="{t['switch'][1]}" hreflang="{'en-US' if es else 'es-MX'}">{t['switch'][0]}</a></span></div>
 <h1>{t['title']}</h1><p>{t['lead']}{note}</p>
 <div class="legend" aria-label="{t['legend']}">{legend}</div></div></header>
 <main class="w">
@@ -251,6 +254,7 @@ def standalone(lang, out_path):
         doc = doc.replace(f'src="{pre}../demodays/reuse/{name}"', f'src="data:image/png;base64,{data}"')
     other = "hub/" if lang == "es" else "hub/es-mx/"
     doc = doc.replace(f'href="{L[lang]["switch"][1]}"', f'href="{PAGES}{other}"')
+    doc = doc.replace(f'href="{pre}../explore/"', f'href="{PAGES}explore/"')
     left = re.findall(r'(?:href|src)="(?!https?:|data:|#)([^"]+)"', doc)
     if left:
         raise SystemExit(f"relative links left in {out_path}: {left}")
