@@ -37,6 +37,14 @@ mesoscale models, hurricane landfall and heat-health. Those are illustrative
 planning scenarios, not a deployed network. The Weather, Water & Climate AI
 logo is in `assets/logo/`.
 
+## The science behind it (2023 to 2026)
+
+The `#fusion` section on the page summarises how AI and physics are fusing in
+four domains, with a scorecard tying each one to Jalisco, Nayarit and Colima:
+weather (GraphCast to WeatherNext 3, PARDIG and SatWeave, and a 2026 WRF
+comparison), climate (NeuralGCM, NeuralGCM+), space weather (EarlyDetect) and
+flooding (Flood Hub, Groundsource). Every figure links to its source.
+
 ## The data chain
 
 | Step | Source | Why |
